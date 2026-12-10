@@ -1,0 +1,71 @@
+# 4. Gameplay
+
+## La boucle
+
+1. **Explorer** : la ville se parcourt uniquement avec les touches de Vim. Une rue bloquée signale une routine qu’il reste à installer.
+2. **Installer** : un allié apprend une commande en une scène courte. Elle devient aussitôt une routine dans la ville : <kbd>x</kbd> désintègre les blocs corrompus, <kbd>w</kbd> fait bondir par-dessus le flux.
+3. **Déboguer** : les glitchs barrent la route. On les bat en réparant leur mot.
+4. **Hacker** : les simulateurs proposent des énigmes en mini-jeu qui installent des routines, des implants ou des raccourcis.
+
+## Se déplacer
+
+| Touches | Effet dans la ville |
+|---|---|
+| <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> | une case à gauche, en bas, en haut, à droite. Les flèches sont « confisquées par la Famiglia ». |
+| <kbd>4</kbd><kbd>j</kbd>, <kbd>6</kbd><kbd>l</kbd>… | un compte répète la commande. Les chiffres ne marchent qu’après avoir parlé à Root : « routine de comptes non installée ». |
+| <kbd>w</kbd> / <kbd>b</kbd> | bondir vers l’est / l’ouest par-dessus le flux, de relais en relais. |
+| <kbd>x</kbd> | désintégrer le bloc corrompu sur lequel on se tient. |
+| <kbd>Maj</kbd><kbd>k</kbd> ou <kbd>Entrée</kbd> | ouvrir le canal : parler, lire une borne, entrer. |
+| <kbd>j</kbd> ou <kbd>Entrée</kbd> | faire défiler un dialogue. |
+
+**On agit sur sa case.** On parle à un personnage, on lit une borne ou on désintègre un bloc en se tenant dessus, pas en lui faisant face : <kbd>x</kbd> et <kbd>Maj</kbd><kbd>k</kbd> visent toujours ce qui est sous le curseur, comme dans Vim. Un bloc corrompu retient Cursy jusqu’à ce qu’il le désintègre, et on n’en ressort que par où on est entré. Marcher (ou bondir) sur un glitch déclenche le combat.
+
+## Les combats
+
+Un combat est une petite émulation de Vim sur une ligne. L’écran montre le **code source sain** et le **flux corrompu** ; chaque caractère réparé fait baisser la **corruption** du glitch.
+
+- **Objectif de frappes** : chaque combat a un nombre minimal de frappes, affiché « 4 frappes sur 6 ». Tant qu’on reste proche de l’objectif, le glitch attend. Au-delà, le **délai** expire et il ronge l’**intégrité** de Cursy.
+- **Débogage parfait** : vaincre en atteignant l’objectif, ou en dessous, rapporte de l’expérience en bonus. On comprend vite que <kbd>d</kbd><kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.
+- **Se déconnecter** : <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd> quitte le combat à tout moment. Un crash renvoie à la planque, sans autre pénalité.
+- **Commandes émulées** : <kbd>h</kbd> <kbd>l</kbd> <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>^</kbd> <kbd>$</kbd> <kbd>f</kbd> <kbd>t</kbd> <kbd>x</kbd> <kbd>r</kbd> <kbd>d</kbd><kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> <kbd>i</kbd> <kbd>a</kbd> <kbd>u</kbd> <kbd>.</kbd> et les comptes.
+
+### Les glitchs
+
+| Espèce | Faute | Exemple | Commande idéale | Dans la démo |
+|---|---|---|---|---|
+| Parasite | un caractère en trop | chqat → chat | <kbd>f</kbd> + lettre, <kbd>x</kbd> | oui, objectif 6 frappes |
+| Écho | un mot répété | le pont pont → le pont | <kbd>d</kbd><kbd>w</kbd>, <kbd>r</kbd> | oui, objectif 7 frappes |
+| Swap | deux caractères échangés | tarvail → travail | <kbd>x</kbd><kbd>p</kbd> | |
+| Usurpateur | un mot remplacé | le chien miaule → le chat miaule | <kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd> | |
+| Inverti | la casse retournée | pARIS → Paris | <kbd>~</kbd> | |
+| Botnet | la même faute sur dix lignes | var ×10 → let ×10 | <kbd>.</kbd>, <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> | |
+
+## Les simulateurs
+
+Des mini-jeux cachés dans la ville. Chacun isole une notion de Vim dans une règle simple, avec un objectif de coups. Ils rapportent des routines, des implants ou des raccourcis.
+
+| Simulateur | Notions | Principe |
+|---|---|---|
+| Simulateur de bond (démo) | <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> | des plateformes-mots au-dessus du vide : récupérer deux clés et atteindre la sortie ; <kbd>:</kbd><kbd>q</kbd> pour sortir |
+| Le Réacteur | <kbd>i</kbd> <kbd>v</kbd> <kbd>y</kbd> <kbd>p</kbd> | bâtir en Insertion, découper en Visuel, coller une passerelle |
+| La Serre hydroponique | <kbd>d</kbd> + mouvement, <kbd>d</kbd><kbd>i</kbd><kbd>w</kbd>, <kbd>.</kbd> | tailler les bonnes rangées sans toucher aux jeunes pousses |
+| Le Studio du Contrefacteur | golf de frappes | rendre un fichier identique au modèle, battre le fantôme du maître |
+| Le Club Métronome | réflexes | atteindre chaque cible en une commande avant le temps suivant |
+| Les Archives miroir | <kbd>/</kbd> <kbd>n</kbd> <kbd>*</kbd> <kbd>%</kbd> | retrouver un fichier dans des rayonnages infinis, sans marcher |
+
+## Progression
+
+- **Expérience et niveaux** : l’expérience fait monter de niveau et augmente l’intégrité, donc la marge d’erreur en combat.
+- **Implants** : ils s’installent comme des options de `.vimrc`. L’implant relatif (`set relativenumber`), lâché par le glitch parasite, affiche les distances dans la marge.
+- **Registre des glitchs** : chaque espèce rencontrée, avec la commande qui la bat le mieux.
+
+## Les frappes et les étoiles
+
+- Le HUD affiche le compteur de **frappes** de la zone. Comptent les touches en ville, en combat et en simulation ; lire un dialogue et l’écran de fin sont gratuits.
+- **Étoile d’argent** : zone terminée. **Étoile d’or** : terminée avec le minimum de frappes possible.
+- Le menu **☰ Zones** (<kbd>j</kbd> <kbd>k</kbd> <kbd>Entrée</kbd> <kbd>Échap</kbd>) permet de rejouer une zone terminée et garde le record de chaque zone dans le navigateur.
+- L’écran de fin résume la partie et propose « Copier mon score ».
+
+## Le clavier virtuel
+
+Sur mobile, un bouton ouvre un clavier aux couleurs de l’écran. Les touches s’allument au fur et à mesure qu’on les apprend ; une touche tout juste gagnée pulse en lime et le bandeau l’annonce. Il n’y a pas de touche <kbd>K</kbd> majuscule : on fait <kbd>Maj</kbd> puis <kbd>k</kbd>, comme sur un vrai clavier.

@@ -1,0 +1,71 @@
+# 6. Direction artistique
+
+La version illustrée de ce chapitre est la page [Design](../site/design/index.html) ; les personnages sont dessinés sur la [planche](../site/personnages/index.html).
+
+## Ambiance
+
+Une synthwave de terminal : la nuit d’une ville-écran, des néons qui tracent les rues, une grille d’horizon. Lisible avant d’être spectaculaire : chaque lueur porte une information.
+
+## Palette : une couleur, un seul sens
+
+| Couleur | Valeur | Sens, et seulement celui-là |
+|---|---|---|
+| Cyan | `#2ef2ff` | Cursy, le curseur, le mode Normal, ce qu’on contrôle |
+| Magenta | `#ff2bd6` | la corruption, les glitchs, le mode combat |
+| Ambre | `#ffc23d` | le canal (parler, lire), les étoiles, les récompenses |
+| Violet | `#a970ff` | la Famiglia et Don Puntatore |
+| Lime | `#b6ff3b` | le mode Insertion, une touche tout juste apprise, la réussite |
+| Rouge | `#ff3b5c` | le danger immédiat : intégrité basse, délai qui expire |
+| Glace | `#e6f2ff` | le texte courant, jamais de blanc pur |
+| Nuit | `#05061a` | le fond |
+| Bleus de structure | `#1b1e52`, `#3a3f86` | les corps, les murs, les cadres |
+
+- La couleur n’est jamais le seul signal : un mode s’affiche aussi en toutes lettres, une étoile a deux formes (argent, or).
+- Pas de dégradé entre deux sens. Un halo reprend la couleur de son objet.
+- Contraste d’au moins 4,5:1 pour le texte sur la nuit.
+
+## Typographies
+
+| Rôle | Police | Usage |
+|---|---|---|
+| Titres | Chakra Petch | titres, noms des personnages, ligne de mode |
+| Texte | Atkinson Hyperlegible | dialogues, consignes, documentation |
+| Code | JetBrains Mono | touches, lignes de combat, compteurs |
+
+## Les touches
+
+Une touche s’écrit toujours comme une touche de clavier (`<kbd>`), jamais en texte brut : <kbd>d</kbd><kbd>w</kbd>, <kbd>Maj</kbd><kbd>k</kbd>. Une touche par capuchon ; une combinaison s’écrit en capuchons accolés. Les libellés sont en français (<kbd>Maj</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd>).
+
+## Les dialogues
+
+Une seule boîte pour tout le monde : cadre néon, nom dans la couleur du personnage, portrait à gauche.
+
+- **En personne** : cadre plein.
+- **En hologramme** (« · holo » dans le nom) : cadre en pointillés et portrait projeté : teinte de la couleur du personnage, lignes de balayage, bande qui défile, scintillement, socle de projecteur. Néko-chan, hologramme de nature, garde son dessin normal.
+- **Sans visage** (borne, simulateur, sas, butin) : un moniteur sans pied dont l’écran affiche un signe : `i`, `[w]`, `+1`, `#` ou un `>_` qui clignote.
+
+## Les personnages : un seul dessin, deux échelles
+
+Chaque personnage est dessiné une fois, en vectoriel, dans une boîte de 100 unités. Le même code produit le sprite de la carte, le portrait de dialogue et la planche.
+
+1. **Une silhouette lisible en 16 pixels** : on reconnaît chacun à sa forme seule (le chapeau de Katia, le fedora du Don, le casque de Ping).
+2. **Un trait néon de sa couleur**, sur un corps en bleus de structure.
+3. **Pas de détail qui ne se lit pas** : ni texte, ni logo, ni accessoire ambigu.
+4. **L’expression par le visage et la posture** : six humeurs (neutre, joie, surprise, colère, ruse, inquiétude), choisies d’après la réplique.
+
+## L’interface
+
+- **HUD** : niveau, intégrité, frappes de la zone, quête en cours.
+- **Ligne de mode**, comme dans Vim : NORMAL en cyan, COMBAT en magenta, INSERTION en lime, CANAL en ambre.
+- **Clavier virtuel** : touche inconnue éteinte, touche apprise allumée, touche tout juste gagnée qui pulse en lime.
+
+## Mouvement et accessibilité
+
+| Élément | Mouvement | Avec `prefers-reduced-motion` |
+|---|---|---|
+| Lettres de Cursy | flottent en décalé | figées |
+| Hologrammes | balayage, scintillement, glitch de bande | balayage fixe, sans scintillement |
+| Fumée, curseur `>_` | dérive, clignotement | figés |
+| Touche apprise | pulsation lime | contour lime fixe |
+
+Cibles tactiles d’au moins 44 px sur le clavier virtuel. Tout se joue au clavier ; rien ne demande la souris, et pour cause.

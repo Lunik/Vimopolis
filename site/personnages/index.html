@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Personnages de Curseur</title>
+<meta name="description" content="Planche de character design de Curseur : Cursy, Root, Katia, Ping, Don Puntatore, Néko-chan et les glitchs.">
+<meta name="claude:search" content="Planche de character design pour Curseur, un RPG néon qui apprend Vim. Chaque personnage a un grand portrait de dialogue, sa version miniature pour la carte, sa silhouette et ses expressions, dessinés par le même code. Un aperçu interactif montre le portrait en grand au-dessus de la boîte de dialogue du jeu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : planche de character design d’un jeu néon
+   IDEA la feuille de modèle d’un studio d’animation, version terminal : chaque perso de face, aux deux échelles, avec sa silhouette
+   PICTURE la vraie boîte de dialogue du jeu, avec le portrait en grand qui se lève au-dessus, interactive
+   COLOUR nuit #06071a, encre glacée, cyan joueur, violet alliés, rouge Famiglia, magenta glitch, accents personnels
+   TYPE Chakra Petch + Atkinson Hyperlegible, JetBrains Mono pour les touches
+   LAYOUT laptop : titre court puis l’aperçu pleine largeur, règles en 4 colonnes, fiches en 3 colonnes ; téléphone : tout empilé */
+:root{color-scheme:dark;--nuit:#06071a;--term:#0c0e2c;--term2:#141640;--ink:#e6f2ff;--dim:#9aa2cc;--rule:#232861;--cyan:#2ef2ff;--violet:#a970ff;--rouge:#ff3b5c;--magenta:#ff2bd6;--lime:#b6ff3b;--ambre:#ffc23d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.tete{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:22px}
+.tete p{margin:6px 0 0;color:var(--dim);max-width:60ch}
+code{font:700 .9em "JetBrains Mono",monospace;color:var(--ink);background:var(--term2);padding:0 .3em;white-space:nowrap}
+kbd{font:700 .84em "JetBrains Mono",monospace;background:var(--term2);color:var(--cyan);border:1px solid rgba(46,242,255,.55);border-bottom-width:2px;border-radius:3px;padding:0 .35em;margin:0 1px}
+/* Aperçu */
+.apercu{position:relative;border:1px solid rgba(46,242,255,.45);border-radius:6px;overflow:hidden;height:clamp(380px,46vw,500px);box-shadow:0 0 0 1px rgba(255,43,214,.15),0 0 40px rgba(46,242,255,.18)}
+.apercu>canvas.fond{position:absolute;inset:0;width:100%;height:100%}
+.apercu .portrait{position:absolute;left:clamp(8px,3vw,40px);bottom:96px;width:clamp(170px,26vw,290px);height:clamp(170px,26vw,290px);z-index:2}
+.dlg{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;background:rgba(5,6,26,.94);border:1px solid var(--accent,var(--cyan));padding:12px 16px 14px calc(clamp(170px,26vw,290px) + clamp(8px,3vw,40px) - 4px);min-height:112px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);box-shadow:0 0 22px rgba(46,242,255,.25)}
+.dlg b{display:block;font:700 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,var(--cyan));margin-bottom:4px}
+.dlg p{margin:0;font-size:16px;min-height:2.9em}
+.dlg .suite{position:absolute;right:12px;bottom:6px;font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.commandes{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;margin-top:14px}
+.groupe{display:flex;flex-wrap:wrap;gap:6px}
+.groupe button{font:700 13px "JetBrains Mono",monospace;background:var(--term);color:var(--ink);border:1px solid var(--rule);padding:8px 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.groupe button canvas{width:28px;height:28px}
+.groupe button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(46,242,255,.35)}
+.groupe button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+/* Règles */
+.regles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.regle{border-top:2px solid var(--violet);padding-top:12px}
+.regle h3{font-size:18px;margin-bottom:6px}
+.regle p{margin:0;color:var(--dim);font-size:15px}
+/* Fiches */
+.fiches{display:grid;gap:18px}
+.fiche{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:20px;background:var(--term);border:1px solid var(--rule);border-left:3px solid var(--c);padding:18px}
+.fiche .grand{width:250px;height:250px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%)}
+.fiche h3{font-size:28px;color:var(--c)}
+.role{font:13px "JetBrains Mono",monospace;color:var(--dim);margin:4px 0 10px}
+.fiche p{margin:0 0 10px}
+.fiche ul{margin:0 0 12px;padding-left:18px;color:var(--dim)}
+.fiche li{margin:2px 0}
+.fiche li b{color:var(--ink);font-weight:700}
+.palette{display:flex;gap:6px;flex-wrap:wrap}
+.palette span{display:inline-flex;align-items:center;gap:6px;font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.palette i{width:16px;height:16px;border:1px solid rgba(230,242,255,.25);display:inline-block}
+.echelles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.echelle{display:grid;justify-items:center;gap:6px;font:12px "JetBrains Mono",monospace;color:var(--dim);text-align:center}
+.tuile{width:44px;height:44px}
+.x3{width:96px;height:96px}
+.expr{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border-top:1px solid var(--rule);padding-top:10px}
+.expr canvas{width:100%;aspect-ratio:1;max-width:72px;justify-self:center}
+.holos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.holo-carte{background:var(--term);border:1px dashed var(--c);display:grid;justify-items:center;gap:6px;padding:12px 8px 10px;font:12px "JetBrains Mono",monospace;color:var(--dim);text-align:center}
+.holo-carte canvas{width:140px;height:140px}
+.holo-carte.plein{border-style:solid}
+.holo-carte b{color:var(--c);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.apercu.holo .dlg{border-style:dashed}
+.echelle .boite{display:grid;place-items:center;width:96px;height:96px;background:var(--term2);border:1px solid var(--rule)}
+.dlg::before{content:"";position:absolute;top:0;right:0;width:16px;height:16px;background:linear-gradient(to bottom left,transparent calc(50% - .75px),var(--accent,var(--cyan)) calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px));pointer-events:none}
+/* Troupe */
+.troupe{display:grid;gap:10px}
+.rang{border:1px solid var(--rule);background:var(--term);overflow-x:auto}
+.rang canvas{display:block;height:auto}
+.legende{color:var(--dim);font-size:14px;margin:0}
+@media (max-width:1050px){.fiche{grid-template-columns:200px minmax(0,1fr)}.fiche .grand{width:200px;height:200px}.echelles{grid-column:1/-1;grid-template-columns:repeat(3,auto) minmax(0,1fr);justify-content:start}.expr{grid-column:auto}.regles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fiche{grid-template-columns:minmax(0,1fr)}.fiche .grand{justify-self:center}.echelles{grid-template-columns:repeat(3,minmax(0,1fr))}.expr{grid-column:1/-1}.regles{grid-template-columns:minmax(0,1fr)}.dlg{padding-left:16px;padding-top:12px}.apercu .portrait{bottom:150px;left:50%;transform:translateX(-50%)}.dlg{min-height:140px}}
+</style>
+</head>
+<body>
+<nav class="vp-nav" aria-label="Navigation du site"><a class="vp-marque" href="../"><i aria-hidden="true"></i>Vimopolis</a><a href="../jeu/">Jouer</a><a href="../personnages/" aria-current="page">Personnages</a><a href="../design/">Design</a><a href="https://github.com/Lunik/Vimopolis/tree/main/docs">Concept</a></nav>
+<style>.vp-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));min-height:48px;background:#05061a;border-bottom:1px solid rgba(46,242,255,.25);font:13px "JetBrains Mono",ui-monospace,monospace;position:relative;z-index:30}.vp-nav a{color:#8f98c9;text-decoration:none;padding:12px 2px}.vp-nav a:hover,.vp-nav a[aria-current]{color:#e3eaff;box-shadow:inset 0 -2px 0 #ff2bd6}.vp-nav .vp-marque{margin-right:auto;color:#2ef2ff;font:700 15px "Chakra Petch",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center;box-shadow:none}.vp-nav .vp-marque i{width:.5em;height:1em;background:#ff2bd6;display:inline-block}</style>
+
+
+<section class="band"><div class="wrap">
+  <div class="tete">
+    <div><h1>Personnages de Curseur</h1>
+    <p>Chaque habitant de Vimopolis est un programme&nbsp;: un corps en bloc, un écran pour visage, un accessoire qu’on reconnaît à 44&nbsp;pixels. Le portrait de dialogue et le sprite de la carte sortent du même dessin.</p></div>
+  </div>
+  <div class="apercu" id="apercu" style="--accent:var(--violet)">
+    <canvas class="fond" id="fond" aria-hidden="true"></canvas>
+    <canvas class="portrait" id="portrait" role="img" aria-label="Portrait du personnage qui parle"></canvas>
+    <div class="dlg"><b id="dlg-nom">Root</b><p id="dlg-txt"></p><span class="suite"><kbd>j</kbd> ou <kbd>Entrée</kbd> ▾</span></div>
+  </div>
+  <div class="commandes">
+    <div class="groupe" id="choix-perso" aria-label="Personnage"></div>
+    <div class="groupe" id="choix-expr" aria-label="Expression"></div>
+    <div class="groupe"><button type="button" id="btn-holo" aria-pressed="false">Transmission holo</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2>Quatre règles du trait</h2>
+  <div class="regles">
+    <div class="regle"><h3>Un seul dessin</h3><p>Le sprite de la carte est le portrait simplifié&nbsp;: même corps, même tête, même accessoire signature, traits plus épais. Bras, textures, bouche et décor n’apparaissent qu’en grand.</p></div>
+    <div class="regle"><h3>Une forme primaire</h3><p>Chacun tient dans une forme simple, qui doit se reconnaître en aplat à 44&nbsp;px&nbsp;: rectangle (Cursy), cercle (Root), trapèze (Katia), ovale (Ping), flèche (Puntatore), triangle (Néko), grille (glitchs).</p></div>
+    <div class="regle"><h3>Une couleur de rôle</h3><p>Le contour dit qui l’on est&nbsp;: cyan pour Cursy, violet pour les alliés, rouge pour la Famiglia, magenta pour les glitchs. Yeux et accessoires des alliés sont en glace. L’ambre (interactif) et le lime (réussite) appartiennent à l’interface&nbsp;: aucun personnage ne les porte.</p></div>
+    <div class="regle"><h3>Un visage en ASCII</h3><p>Pas de peau&nbsp;: des caractères, posés sur une grille commune de 26&nbsp;×&nbsp;16, yeux au même tiers, même police pour tous. <code>o_o</code> neutre, <code>^_^</code> joie, <code>\o n o/</code> colère, <code>O o O</code> surprise, <code>-u-</code> suffisant, <code>-_-</code> au clignement. Aucun écran&nbsp;: les caractères se posent directement sur le personnage. Sur la carte, seuls les deux yeux restent.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2>Fiches</h2>
+  <div class="fiches" id="fiches"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2>En transmission</h2>
+  <p class="legende">Quand un personnage intervient à distance, au milieu du dialogue d’un autre, il apparaît en hologramme&nbsp;: même dessin, mais teinté de sa couleur, traversé de lignes de balayage et d’une bande lumineuse, avec un scintillement, des tranches qui sautent comme un signal perturbé, un faisceau et un socle de projecteur. La boîte de dialogue passe en pointillés. Néko-chan est déjà un hologramme&nbsp;: elle garde son rendu. Les voix sans visage parlent par un moniteur, projeté lui aussi quand c’est une borne holo.</p>
+  <div class="holos" id="holos"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2>La troupe à l’échelle</h2>
+  <div class="troupe">
+    <div class="rang"><canvas id="rang-carte" aria-label="Tous les personnages à la taille de la carte"></canvas></div>
+    <p class="legende">À la taille réelle d’une case de la carte (44&nbsp;px). Root déborde de sa case, Cursy est le plus petit et le seul en inverse vidéo.</p>
+    <div class="rang"><canvas id="rang-sil" aria-label="Toutes les silhouettes à la taille de la carte"></canvas></div>
+    <p class="legende">Le test des formes primaires&nbsp;: en aplat, à 44&nbsp;px, chacun doit se lire seul. Rectangle, cercle à casque, trapèze à chapka, ovale à sac à dos, flèche à feutre, triangle à oreilles, grille de pixels.</p>
+    <div class="rang"><canvas id="rang-grand" aria-label="Tous les personnages à la taille des portraits"></canvas></div>
+    <p class="legende">Les mêmes, à la taille des portraits de dialogue.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = { nuit: '#05061a', term: '#0c0e2c', corps: '#1b1e52', corpsHl: '#2c3178', fourrure: '#3a3f86', cyan: '#2ef2ff', magenta: '#ff2bd6', violet: '#a970ff', lime: '#b6ff3b', ambre: '#ffc23d', rouge: '#ff3b5c', glace: '#e6f2ff', costume: '#1a0f2e', cigare: '#8a5a3c' };
+let G, O, K;
+const P2 = Math.PI * 2;
+const f = c => { G.fillStyle = O.sil ? COL.glace : c; };
+const st = (c, w = 2.2) => { G.strokeStyle = O.sil ? COL.glace : c; G.lineWidth = w * (O.mini ? 1.8 : 1); };
+const lu = (c, b) => { if (O.sil) return; G.shadowColor = c; G.shadowBlur = b * K * (O.mini ? 0.6 : 1); };
+const no = () => { G.shadowBlur = 0; };
+const rr = (x, y, w, h, r) => { G.beginPath(); G.roundRect(x, y, w, h, r); };
+const el = (x, y, rx, ry, a = 0) => { G.beginPath(); G.ellipse(x, y, rx, ry, a, 0, P2); };
+const pg = p => { G.beginPath(); p.forEach(([x, y], i) => i ? G.lineTo(x, y) : G.moveTo(x, y)); G.closePath(); };
+const ln = p => { G.beginPath(); p.forEach(([x, y], i) => i ? G.lineTo(x, y) : G.moveTo(x, y)); };
+const detail = () => !O.mini && !O.sil;
+const cligne = (periode, phase = 0) => !RM && ((O.t + phase) % periode) < 140;
+function corps(chemin, role, lumiere) {
+  f(COL.corps); chemin(); G.fill();
+  if (detail() && lumiere) { G.save(); chemin(); G.clip(); f(COL.corpsHl); G.globalAlpha = 0.55; el(...lumiere); G.fill(); G.restore(); }
+  lu(role, 10); st(role); chemin(); G.stroke(); no();
+}
+/* Grille de visage commune : même écran 26 × 16, yeux au même tiers, même police pour toute la troupe.
+   Les visages sont en pur ASCII. */
+const VISAGES = { neutre: ['o', '_', 'o'], joie: ['^', '_', '^'], colere: ['o', 'n', 'o'], surprise: ['O', 'o', 'O'], suffisant: ['-', 'u', '-'] };
+const FACE = { w: 26, h: 16, px: 9, ecart: 7 };
+function visage(cx, top, e, o = {}) {
+  const w = FACE.w, h = FACE.h, cadre = () => rr(cx - w / 2, top, w, h, 4.5);
+  if (o.ecran !== false) { f(COL.term); cadre(); G.fill(); if (o.bord && !O.sil) { st(o.bord, 1.2); G.stroke(); } }
+  let [g1, m, g2] = VISAGES[e] || VISAGES.neutre;
+  if (O.cligne && (e === 'neutre' || e === 'joie')) g1 = g2 = '-';
+  const px = FACE.px * (O.mini ? 1.25 : 1), ey = top + h * 0.42, ec = FACE.ecart, c = o.c || COL.glace;
+  G.save(); (o.clip || cadre)(); G.clip();
+  G.textAlign = 'center'; G.textBaseline = 'middle'; G.font = `700 ${px}px "JetBrains Mono",monospace`;
+  G.globalAlpha *= o.a || 1; f(c); if (!o.sombre) lu(c, 5);
+  G.fillText(g1, cx - ec, ey); G.fillText(g2, cx + ec, ey);
+  if (!O.mini || e === 'surprise') G.fillText(m, cx, (O.mini ? top + h * 0.86 : top + h * 0.8) - (m === '_' ? px * 0.3 : 0));
+  if (e === 'colere') { G.font = `700 ${px * 0.8}px "JetBrains Mono",monospace`; G.fillText('\\', cx - ec, ey - px * 0.52); G.fillText('/', cx + ec, ey - px * 0.52); }
+  no(); G.restore();
+}
+/* Texte décoratif (étiquettes, fragments corrompus), seulement sur le portrait. */
+function mot(t, x, y, px, c, a = 1) { if (!detail()) return; G.globalAlpha = a; G.font = `700 ${px}px "JetBrains Mono",monospace`; G.textAlign = 'center'; G.textBaseline = 'middle'; f(c); G.fillText(t, x, y); G.globalAlpha = 1; }
+const bras = (x, y, rx, ry, a, c = COL.violet) => { if (!detail()) return; f(COL.corps); st(c, 1.8); el(x, y, rx, ry, a); G.fill(); G.stroke(); };
+const main = (x, y, r, c = COL.violet) => { if (!detail()) return; f(COL.corpsHl); st(c, 1.4); el(x, y, r, r); G.fill(); G.stroke(); };
+const ROUGE_SOMBRE = '#3a0f1f', MAGENTA_SOMBRE = '#7a1d6b';
+/* Le pointeur de Don Puntatore, réutilisé pour son ombre et ses sbires. */
+const FLECHE = [[28, 12], [28, 88], [45, 74], [56, 97], [68, 92], [57, 70], [82, 70]];
+
+/* Fumée organique : une volute qui ondule, s’élargit et s’efface en montant. */
+function fumee(x, y, haut, phase, c = '230,242,255', a0 = 0.5) {
+  if (!detail()) return;
+  const t = RM ? 0 : O.t, n = 16, a1 = G.globalAlpha;
+  const p = s => [x + Math.sin(s * 5.5 - t / 520 + phase * 6) * (0.8 + s * 4.5) + s * 3, y - s * haut];
+  G.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const s0 = i / n, [x0, y0] = p(s0), [x1, y1] = p((i + 1) / n);
+    G.globalAlpha = a1 * a0 * (1 - s0) * Math.min(1, s0 * 4 + 0.3);
+    st(`rgb(${c})`, 1.7 - s0 * 0.9); ln([[x0, y0], [x1, y1]]); G.stroke();
+  }
+  G.globalAlpha = a1;
+}
+/* ---------- Les personnages : un dessin, deux échelles ---------- */
+const PERSOS = {
+  cursy: { nom: 'Cursy', c: COL.cyan, forme: 'rectangle', role: 'Le héros · un curseur que la Famiglia n’a pas réussi à effacer',
+    essence: 'Petit, têtu, toujours en train de clignoter. Il ne parle pas : il agit, une frappe à la fois.',
+    signes: [['Rectangle plein', 'le seul personnage en inverse vidéo : corps cyan, visage sombre'], ['Le clignement', 'tout son corps pâlit une fois toutes les trois secondes, comme un vrai curseur'], ['Le soulignement', 'un trait « _ » à ses pieds, reste de son ancienne forme'], ['Sur le portrait', 'une traînée de ses positions passées et ses quatre touches qui flottent chacune à son rythme, un peu de travers : k en haut, j en bas, h à gauche, l à droite']],
+    palette: [['#2ef2ff', 'cyan'], ['#05061a', 'nuit']], expr: 'neutre',
+    ligne: '*clignote* Pas de flèches ? Pas grave. J’ai {h}{j}{k}{l}.',
+    dessin(e) {
+      const dy = detail() ? -6 : 0, chemin = () => rr(34, 24 + dy, 32, 64, 7);
+      if (detail()) { f(COL.cyan); [[-16, 0.07], [-9, 0.14]].forEach(([dx, a]) => { G.globalAlpha = a; rr(34 + dx, 24 + dy, 32, 64, 7); G.fill(); }); G.globalAlpha = 1; }
+      G.globalAlpha = cligne(3000) ? 0.35 : 1;
+      f(COL.cyan); lu(COL.cyan, 12); chemin(); G.fill(); no();
+      if (detail()) {
+        G.save(); chemin(); G.clip(); f('rgba(5,6,26,.12)'); for (let y = 27 + dy; y < 88 + dy; y += 4) G.fillRect(34, y, 32, 1.3); f('rgba(230,242,255,.42)'); rr(37, 28 + dy, 4, 54, 2); G.fill(); G.restore();
+        st('rgba(5,6,26,.35)', 1.2); rr(37.5, 27.5 + dy, 25, 57, 5); G.stroke();
+      }
+      visage(50, 33 + dy, e, { ecran: false, c: COL.nuit, sombre: true, clip: chemin });
+      f(COL.cyan); G.globalAlpha *= 0.6; rr(30, 91 + dy, 40, 3.5, 1.5); G.fill(); G.globalAlpha = 1;
+      /* Les touches flottent hors des axes, chacune avec sa phase, sa dérive et sa petite inclinaison. */
+      if (detail()) [['k', 57, 13, 0.14], ['h', 12, 44, -0.17], ['l', 87, 60, 0.11], ['j', 42, 90, -0.09]].forEach(([k, x, y, r], i) => {
+        const ph = O.t / 900 + i * 1.9, m = RM ? 0 : 1;
+        const xx = x + Math.cos(ph * 0.8) * 1.6 * m, yy = y + Math.sin(ph) * 1.8 * m, rot = r + Math.sin(ph * 0.7) * 0.07 * m;
+        G.save(); G.translate(xx, yy); G.rotate(rot);
+        f(COL.term); st(COL.cyan, 1.3); lu(COL.cyan, 5); rr(-5.5, -5.5, 11, 11, 2.2); G.fill(); G.stroke(); no();
+        st('rgba(46,242,255,.4)', 1); ln([[-4, 4], [4, 4]]); G.stroke();
+        mot(k, 0, -0.5, 7.5, COL.cyan); G.restore();
+      });
+    } },
+  root: { nom: 'Root', c: COL.violet, forme: 'cercle', role: 'Allié · ingénieur légendaire, chef de la résistance de Petit-Octet',
+    essence: 'Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan.',
+    signes: [['Cercle', 'une boule posée au sol, la plus large de la troupe, coiffée d’un gros casque'], ['Casque et lunettes rondes', 'pas d’écran : ses yeux ASCII sont directement dans les verres'], ['Le bol de nouilles', 'baguettes plantées dans les nouilles, vapeur qui ondule sur le portrait, réduit à un bol sur la carte'], ['Sur le portrait', 'bras courts, barbe de trois jours, câble de casque, tache de café, et Néko-chan qui flotte à sa droite en prenant les mêmes expressions que lui']],
+    palette: [['#a970ff', 'violet'], ['#1b1e52', 'corps'], ['#e6f2ff', 'glace']], expr: 'joie',
+    ligne: 'Conseil de vieux briscard : un nombre devant une commande la répète. {6l}, et tu es chez elle.',
+    dessin(e) {
+      bras(21, 74, 7, 11, 0.5);
+      corps(() => el(52, 63, 34, 32), COL.violet, [40, 46, 26, 22]);
+      if (detail()) { f('rgba(138,90,60,.45)'); el(40, 75, 4, 3, 0.3); G.fill(); el(43, 78, 1.6, 1.4); G.fill(); }
+      visage(52, 40, e, { ecran: false });
+      if (detail()) { f('rgba(230,242,255,.3)'); for (let i = 0; i < 12; i++) G.fillRect(42 + (i * 37) % 20, 57.5 + (i * 13) % 3, 0.9, 0.9); }
+      st(COL.glace, 1.5); el(45, 46.7, 5.8, 5.8); G.stroke(); el(59, 46.7, 5.8, 5.8); G.stroke(); ln([[50.8, 46.4], [53.2, 46.4]]); G.stroke();
+      lu(COL.violet, 6); st(COL.violet, 3.4); G.beginPath(); G.arc(52, 48, 30, Math.PI * 1.08, Math.PI * 1.92); G.stroke(); no();
+      f(COL.corpsHl); st(COL.violet, 1.8); rr(18, 40, 9, 17, 3); G.fill(); G.stroke(); rr(77, 40, 9, 17, 3); G.fill(); G.stroke();
+      if (detail()) { st('rgba(169,112,255,.7)', 1.2); G.beginPath(); G.moveTo(82, 57); G.bezierCurveTo(90, 66, 70, 70, 76, 80); G.stroke(); }
+      bras(78, 80, 6.5, 8, -0.5); main(74, 84, 3.6);
+      /* Le bol, puis ses nouilles, puis les baguettes qui sortent des nouilles. */
+      f(COL.glace); pg([[70, 71], [85, 71], [83, 88], [72, 88]]); G.fill(); f(COL.violet); G.fillRect(71, 76, 13.4, 3);
+      if (detail()) {
+        f(COL.corps); el(77.5, 71.2, 7.2, 1.6); G.fill();
+        st(COL.cigare, 1.6); ln([[76, 71.6], [82, 60.5]]); G.stroke(); ln([[79.5, 71.2], [86.5, 61.5]]); G.stroke();
+      }
+      fumee(74, 67, 22, 0); fumee(80, 67, 18, 0.45, '230,242,255', 0.35);
+      /* Néko-chan flotte près de lui, en grand comme sur la carte. */
+      if (!O.sil && O.compagne !== false) { const [nx, nk] = O.mini ? [70, 0.36] : [76, 0.3]; G.save(); G.translate(nx, RM ? 2 : 2 + Math.sin(O.t / 420) * 2); G.scale(nk, nk); PERSOS.neko.dessin(e); G.restore(); }
+    } },
+  kea: { nom: 'Camarade Katia', c: COL.violet, forme: 'trapèze', role: 'Alliée · bricoleuse de l’atelier de patchs',
+    essence: 'Elle répare tout avec un marteau et du ruban adhésif. Directe, chaleureuse, n’a peur de rien. « Davaï ! »',
+    signes: [['Trapèze', 'un corps qui s’évase vers le bas, coiffé d’une chapka'], ['Chapka', 'calotte bombée, bandeau de fourrure et rabats qui tombent le long des joues'], ['Lunettes de soudeuse', 'deux cercles autour des yeux ASCII, sans écran'], ['La clé à molette', 'une vraie, tenue en diagonale : mâchoire fixe, mâchoire mobile et molette crantée'], ['Sur le portrait', 'salopette, ceinture à outils, bottes, étincelles']],
+    palette: [['#a970ff', 'violet'], ['#3a3f86', 'fourrure'], ['#e6f2ff', 'glace']], expr: 'joie',
+    ligne: 'Davaï, Cursy, entre ! Ici, on répare tout avec un marteau et du ruban adhésif.',
+    dessin(e) {
+      if (detail()) { f(COL.fourrure); st(COL.violet, 1.4); rr(33, 88, 13, 7, 3); G.fill(); G.stroke(); rr(54, 88, 13, 7, 3); G.fill(); G.stroke(); }
+      const tronc = () => pg([[36, 43], [64, 43], [71, 92], [29, 92]]);
+      corps(tronc, COL.violet, [40, 52, 20, 26]);
+      if (detail()) {
+        G.save(); tronc(); G.clip(); f('#22265e'); G.fillRect(28, 64, 44, 28); G.restore();
+        st('rgba(169,112,255,.6)', 1.4); ln([[40, 58], [39, 65]]); G.stroke(); ln([[60, 58], [61, 65]]); G.stroke();
+        f(COL.glace); el(39, 66, 1.5, 1.5); G.fill(); el(61, 66, 1.5, 1.5); G.fill();
+        f(COL.cigare); pg([[31, 80], [69, 80], [69.6, 85], [30.4, 85]]); G.fill(); f(COL.glace); G.fillRect(48, 80.5, 4, 4);
+        f(COL.glace); G.fillRect(57, 75, 2, 6); f(COL.violet); G.fillRect(61, 76, 2.4, 5); f(COL.fourrure); G.fillRect(36, 74, 2.4, 7);
+      }
+      if (detail()) { f(COL.corps); st(COL.violet, 1.8); el(31, 60, 4.6, 13, 0.28); G.fill(); G.stroke(); main(27.6, 73, 3.8); }
+      visage(50, 44, e, { ecran: false });
+      st(COL.violet, 1.6); el(43, 50.7, 5.6, 5.6); G.stroke(); el(57, 50.7, 5.6, 5.6); G.stroke(); ln([[48.6, 50.5], [51.4, 50.5]]); G.stroke();
+      if (detail()) { f(COL.glace); G.globalAlpha = 0.45; el(40.8, 48.4, 1.4, 0.9); G.fill(); el(54.8, 48.4, 1.4, 0.9); G.fill(); G.globalAlpha = 1; }
+      /* Chapka : rabats, calotte bombée, puis bandeau de fourrure par-dessus. */
+      f(COL.corpsHl); st(COL.violet, 1.8); rr(27, 37, 9, 21, 4); G.fill(); G.stroke(); rr(64, 37, 9, 21, 4); G.fill(); G.stroke();
+      if (detail()) { st('rgba(230,242,255,.4)', 1); ln([[31.5, 58], [30.5, 66]]); G.stroke(); ln([[68.5, 58], [69.5, 66]]); G.stroke(); }
+      const calotte = () => { G.beginPath(); G.moveTo(31, 36); G.bezierCurveTo(31, 24, 40, 20.5, 50, 20.5); G.bezierCurveTo(60, 20.5, 69, 24, 69, 36); G.closePath(); };
+      f(COL.corpsHl); calotte(); G.fill(); st(COL.violet, 1.8); calotte(); G.stroke();
+      if (detail()) { st('rgba(169,112,255,.45)', 1); G.beginPath(); G.moveTo(50, 21); G.quadraticCurveTo(48.5, 27, 50, 33); G.stroke(); }
+      f(COL.fourrure); st(COL.violet, 1.8); rr(27, 32, 46, 9, 4.5); G.fill(); G.stroke();
+      if (detail()) { st('rgba(230,242,255,.25)', 1); for (let i = 0; i < 9; i++) { const x = 30.5 + i * 4.6; ln([[x, 34 + (i % 2) * 2], [x + 1.4, 37 + (i % 2) * 2]]); G.stroke(); } }
+      /* Clé à molette, dessinée dans son axe puis tournée en diagonale. */
+      const cle = () => {
+        rr(0, -2.6, 31, 5.2, 2.6); G.fill(); G.stroke();
+        pg([[29, -4.6], [34, -7.6], [44, -7], [44.6, -3], [37, -2.4], [37, 2.4], [42, 2.6], [42, 6.6], [34, 7], [29, 4.6]]); G.fill(); G.stroke();
+      };
+      const sc = Math.hypot(24, 46) / 44.6;
+      G.save(); G.translate(64, 86); G.rotate(Math.atan2(-46, 24)); G.scale(sc, sc);
+      f(COL.glace); st(COL.violet, 1.1 / sc); lu(COL.violet, 6); cle(); no();
+      if (detail()) { st(COL.corps, 0.9); for (const x of [32.6, 34.2, 35.8]) { ln([[x, 3.2], [x, 6]]); G.stroke(); } }
+      G.restore();
+      main(69, 76, 4.2);
+      if (detail()) { st(COL.glace, 1.1); const p = RM ? 0.5 : (O.t / 400) % 1; G.globalAlpha = 1 - p; for (const a of [-0.5, 0, 0.5]) { const r = 6 + p * 8, b = Math.PI * 1.65 + a; ln([[91 + Math.cos(b) * r * 0.4, 34 + Math.sin(b) * r * 0.4], [91 + Math.cos(b) * r * 0.75, 34 + Math.sin(b) * r * 0.75]]); G.stroke(); } G.globalAlpha = 1; }
+    } },
+  ping: { nom: 'Ping', c: COL.violet, forme: 'ovale', role: 'Allié · farmeur de paquets, campé près du flux',
+    essence: 'Joueur de MMO reconverti, il farme vingt heures par jour et connaît chaque relais du flux. Calcule tout en loot. « Nǐ hǎo ! »',
+    signes: [['Ovale', 'une tête ronde sur un corps arrondi, adossé à son sac'], ['Sac de randonnée', 'un sac à dos étroit qui dépasse au-dessus des épaules'], ['Antenne à diode', 'vissée sur l’arceau du casque, la diode clignote sur le portrait comme sur la carte'], ['Sur le portrait', 'casque de téléopérateur d’un seul tenant avec micro-perche et câble qui pend, bretelles et sangle de poitrine, baskets, butin qui monte']],
+    palette: [['#a970ff', 'violet'], ['#2c3178', 'sac'], ['#e6f2ff', 'glace']], expr: 'joie',
+    ligne: 'Nǐ hǎo, Cursy ! Moi, je farme des paquets dans le flux, vingt heures par jour. Le loot est bon ce soir.',
+    dessin(e) {
+      /* Sac à dos, plus étroit, qui dépasse au-dessus des épaules. */
+      f(COL.corpsHl); st(COL.violet, 1.8); rr(29, 36, 44, 43, 9); G.fill(); G.stroke();
+      if (detail()) { st('rgba(169,112,255,.5)', 1); ln([[33, 42], [69, 42]]); G.stroke(); }
+      if (detail()) { f(COL.glace); st(COL.violet, 1.2); rr(36, 89, 12, 6, 3); G.fill(); G.stroke(); rr(54, 89, 12, 6, 3); G.fill(); G.stroke(); f(COL.violet); G.fillRect(38, 92, 8, 1.2); G.fillRect(56, 92, 8, 1.2); }
+      corps(() => rr(34, 50, 34, 42, 13), COL.violet, [40, 58, 16, 20]);
+      if (detail()) {
+        st(COL.fourrure, 3); ln([[40, 52], [41, 86]]); G.stroke(); ln([[62, 52], [61, 86]]); G.stroke();
+        st(COL.glace, 1); ln([[40.5, 66], [61.5, 66]]); G.stroke(); f(COL.glace); G.fillRect(49, 64.6, 4, 2.8);
+      }
+      /* Bras simples : un ovale chacun, le long du corps. */
+      f(COL.corps); st(COL.violet, 1.8); el(30.5, 66, 4.6, 13, 0.12); G.fill(); G.stroke(); el(71.5, 66, 4.6, 13, -0.12); G.fill(); G.stroke();
+      /* Tête ronde, mèches en bataille, serre-tête à antenne. */
+      corps(() => el(51, 37, 15.5, 14.5), COL.violet, [45, 31, 8, 6]);
+      visage(51, 32.5, e, { ecran: false });
+      /* Casque de téléopérateur bas de gamme, d’un seul tenant : arceau fin, deux écouteurs plats, micro-perche
+         qui part de l’écouteur gauche, antenne vissée sur l’arceau, câble qui pend. */
+      if (detail()) { st(COL.fourrure, 1.2); G.beginPath(); G.moveTo(34.5, 42); G.bezierCurveTo(32, 50, 38, 52, 37, 60); G.stroke(); }
+      st(COL.violet, 1.8); ln([[60.4, 24], [65, 11]]); G.stroke();
+      if (RM || Math.floor(O.t / 700) % 2 === 0) { f(COL.glace); lu(COL.violet, 8); el(65.4, 9.6, 3.2, 3.2); G.fill(); no(); } else { st(COL.glace, 1); el(65.4, 9.6, 2.8, 2.8); G.stroke(); }
+      st(COL.glace, 1.8); G.beginPath(); G.arc(51, 37, 16.2, Math.PI, Math.PI * 2); G.stroke();
+      if (detail()) { f(COL.fourrure); G.fillRect(33.6, 33, 3.2, 4); G.fillRect(65.2, 33, 3.2, 4); }
+      f(COL.corpsHl); st(COL.glace, 1.4); rr(31.5, 35.5, 6, 9, 2.5); G.fill(); G.stroke(); rr(64.5, 35.5, 6, 9, 2.5); G.fill(); G.stroke();
+      st(COL.glace, 1.6); G.beginPath(); G.moveTo(35, 43.5); G.quadraticCurveTo(36, 49.5, 43, 48.5); G.stroke();
+      f(COL.fourrure); st(COL.glace, 1); el(44.6, 48.3, 2.2, 1.8); G.fill(); G.stroke();
+      if (detail()) { const p = RM ? 0.4 : (O.t / 1300) % 1; mot('+1 loot', 84, 30 - p * 14, 5, COL.glace, 1 - p); }
+    } },
+  puntatore: { nom: 'Don Puntatore', c: COL.rouge, forme: 'flèche', role: 'Antagoniste · parrain de la Famiglia Puntatore',
+    essence: 'Le pointeur de souris devenu parrain. Il a confisqué les flèches du clavier et vend des clics. Poli, menaçant, très content de lui. « Capisce ? »',
+    signes: [['Flèche', 'son corps entier est le pointeur classique, plus massif que les alliés'], ['Le fedora', 'en feutre, calotte pincée et ruban rouge, enfoncé sur la pointe jusqu’à la cacher'], ['L’air suffisant', 'paupières mi-closes « - u - » par défaut ; la colère, il la garde pour vous'], ['Une ombre en pointeur', 'même son ombre au sol a la forme d’une flèche'], ['Sur le portrait', 'deux sbires-flèches dans son dos, cravate rouge inclinée dans l’axe du pointeur, qui se balance, chaussures bicolores']],
+    palette: [['#ff3b5c', 'rouge'], ['#1a0f2e', 'costume'], ['#2a1530', 'feutre'], ['#3a0f1f', 'sbires']], expr: 'suffisant',
+    ligne: 'Les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Capisce ?',
+    dessin(e) {
+      const fleche = () => pg(FLECHE), FEUTRE = '#2a1530';
+      if (!O.sil) { f('rgba(0,0,0,.5)'); pg(FLECHE.map(([x, y]) => [x + (y - 12) * 0.28 + 2, 92.5 + (y - 12) * 0.055])); G.fill(); }
+      if (detail()) for (const [ox, oy, s] of [[4, 56, 0.27], [64, 22, 0.24]]) {
+        G.save(); G.translate(ox, oy); G.scale(s, s); f(ROUGE_SOMBRE); fleche(); G.fill(); st('rgba(255,59,92,.55)', 4); fleche(); G.stroke();
+        f(COL.glace); G.globalAlpha = 0.8; G.fillRect(36, 44, 5, 3); G.fillRect(46, 44, 5, 3); G.globalAlpha = 1; G.restore();
+      }
+      if (detail()) { f(COL.glace); pg([[54, 93], [67, 88], [70, 93], [57, 98]]); G.fill(); f(COL.costume); pg([[54, 93], [59, 91], [61, 96], [57, 98]]); G.fill(); }
+      f(COL.costume); fleche(); G.fill();
+      if (detail()) { const a = -0.32 + (RM ? 0 : Math.sin(O.t / 520) * 0.035); G.save(); G.translate(43.5, 61); G.rotate(a); f(COL.rouge); pg([[-2.1, 0], [2.1, 0], [1.4, 3], [-1.4, 3]]); G.fill(); pg([[-1.3, 3.4], [1.3, 3.4], [2.7, 13], [0, 16.5], [-2.7, 13]]); G.fill(); G.restore(); }
+      lu(COL.rouge, 10); st(COL.rouge, 2.4); G.lineJoin = 'round'; fleche(); G.stroke(); no();
+      visage(43, 42, e, { ecran: false, c: COL.rouge });
+      /* Fedora en feutre, enfoncé : la calotte cache la pointe de la flèche. */
+      G.save(); G.translate(31, 21); G.rotate(-0.14);
+      const calotte = () => { G.beginPath(); G.moveTo(-11, 1); G.lineTo(-10, -9); G.quadraticCurveTo(-9, -12.5, -5, -12.5); G.quadraticCurveTo(0, -10, 5, -12.5); G.quadraticCurveTo(9, -12.5, 10, -9); G.lineTo(11, 1); G.closePath(); };
+      f(FEUTRE); calotte(); G.fill(); st(COL.rouge, 1.8); calotte(); G.stroke();
+      if (detail()) {
+        st('rgba(255,59,92,.45)', 1); ln([[-5.5, -10.6], [-4.6, -6.5]]); G.stroke(); ln([[5.5, -10.6], [4.6, -6.5]]); G.stroke();
+        G.beginPath(); G.moveTo(-3.5, -11.3); G.quadraticCurveTo(0, -8.3, 3.5, -11.3); G.stroke();
+      }
+      f(COL.rouge); G.fillRect(-10.6, -4.6, 21.2, 3);
+      if (detail()) { pg([[6.5, -4.6], [9.5, -6.4], [9.5, -1.6]]); G.fill(); }
+      const bord = () => { G.beginPath(); G.moveTo(-19, -1.5); G.quadraticCurveTo(-21, 1.5, -15, 2.5); G.quadraticCurveTo(0, 6.5, 15, 2.5); G.quadraticCurveTo(21, 1.5, 19, -1.5); G.quadraticCurveTo(0, 1.5, -19, -1.5); G.closePath(); };
+      f(FEUTRE); bord(); G.fill(); st(COL.rouge, 1.8); bord(); G.stroke();
+      G.restore();
+    } },
+  neko: { nom: 'Néko-chan', c: COL.violet, forme: 'triangle', role: 'Alliée · intelligence holographique de Root',
+    essence: 'La seule à pouvoir dire à Root d’aller dormir. Douce, inquiète pour lui, toujours en projection. « Ganbatte ! »',
+    signes: [['Triangle', 'une robe triangulaire, des couettes qui tombent droit le long du corps'], ['Hologramme', 'translucide, lignes de balayage sur la robe, elle scintille'], ['Oreilles de chat', 'deux triangles au-dessus de la tête, visibles à 44 px'], ['Sur le portrait', 'faisceau et socle de projecteur, nœud dans les cheveux, mèches, joues violettes, volants, cœur et étincelles en ASCII']],
+    palette: [['#e6f2ff', 'glace'], ['#a970ff', 'violet']], expr: 'joie',
+    ligne: 'Ganbatte, Cursy ! Root-senpai compte sur toi <3',
+    dessin(e) {
+      const a0 = RM ? 0.82 : 0.74 + 0.1 * Math.sin(O.t / 260);
+      if (detail() || O.seule) { f('rgba(169,112,255,.12)'); pg([[40, 96], [60, 96], [72, 26], [28, 26]]); G.fill(); f(COL.corpsHl); st(COL.violet, 1.2); el(50, 96, 11, 2.5); G.fill(); G.stroke(); }
+      G.globalAlpha = a0; lu(COL.violet, 8);
+      f('rgba(230,242,255,.72)'); st(COL.violet, 1.8);
+      const couette = s => { G.beginPath(); G.moveTo(50 + s * 13, 42); G.quadraticCurveTo(50 + s * 22, 54, 50 + s * 18, 72); G.quadraticCurveTo(50 + s * 15, 56, 50 + s * 9, 47); G.closePath(); };
+      couette(-1); G.fill(); G.stroke(); couette(1); G.fill(); G.stroke();
+      pg([[50, 52], [67, 88], [33, 88]]); G.fill(); G.stroke();
+      pg([[36, 33], [39, 16], [47, 28]]); G.fill(); G.stroke(); pg([[64, 33], [61, 16], [53, 28]]); G.fill(); G.stroke();
+      el(50, 39, 16, 15); G.fill(); G.stroke(); no();
+      if (detail()) {
+        st(COL.violet, 1.2); ln([[35.5, 85], [40, 81], [44.5, 85], [50, 81], [55.5, 85], [60, 81], [64.5, 85]]); G.stroke();
+        ln([[42, 27], [44, 33]]); G.stroke(); ln([[50, 25], [49, 31]]); G.stroke(); ln([[58, 27], [56, 33]]); G.stroke();
+        f(COL.violet); pg([[57, 25], [64, 21], [63, 29]]); G.fill(); pg([[57, 25], [51, 20], [52, 28]]); G.fill(); el(57, 25, 1.6, 1.6); G.fill();
+        f('rgba(169,112,255,.35)'); el(40.5, 46, 3, 1.5); G.fill(); el(59.5, 46, 3, 1.5); G.fill();
+      }
+      visage(50, 33.3, e, { ecran: false, c: COL.nuit, sombre: true, a: 0.8, clip: () => el(50, 39, 16, 15) });
+      if (detail()) {
+        f('rgba(6,7,26,.2)'); for (let y = 56; y < 90; y += 3.5) G.fillRect(28, y, 44, 1);
+        mot('<3', 77, 28, 7, COL.violet, a0);
+        [['+', 22, 22], ['*', 82, 52], ['+', 18, 76]].forEach(([c, x, y], i) => mot(c, x, y + (RM ? 0 : Math.sin(O.t / 400 + i) * 2), 7, COL.glace, 0.4 + 0.4 * ((i + Math.floor(O.t / 500)) % 2)));
+      }
+      G.globalAlpha = 1;
+    } },
+  glitchs: { nom: 'Les glitchs', c: COL.magenta, forme: 'grille', role: 'Ennemis · fautes de frappe qui ont pris confiance en elles',
+    essence: 'Le parasite ronge les lettres, l’écho répète tout ce qu’il touche. Ils ne parlent pas : ils déforment.',
+    signes: [['Grilles de pixels', 'le parasite est une tique à pattes, l’écho une onde sonore en losange'], ['Dédoublement en magenta sombre', 'jamais en cyan, la couleur du joueur'], ['Yeux glacés', 'deux pixels clairs, la seule chose fixe chez eux'], ['Sur le portrait', 'l’écho traîne deux copies fantômes ; chacun porte au-dessus de lui le mot qu’il a corrompu']],
+    palette: [['#ff2bd6', 'magenta'], ['#7a1d6b', 'magenta sombre'], ['#e6f2ff', 'glace']], expr: 'neutre',
+    ligne: 'Le pont pont est est soljde soljde…',
+    dessin() {
+      const motif = (P, ox, oy, px, alpha, yeux) => {
+        const w = P[0].length, tick = RM ? 0 : Math.floor(O.t / 110), dx = RM ? px * 0.25 : ((tick * 7 + ox) % 3 - 1) * px * 0.3 + px * 0.2;
+        [[MAGENTA_SOMBRE, -dx, 0.9], [COL.magenta, dx, 1]].forEach(([c, off, a], k) => {
+          if (O.sil && k === 0) return;
+          f(c); G.globalAlpha = a * alpha; if (k === 1) lu(COL.magenta, 8);
+          P.forEach((row, i) => { const sh = (!RM && detail() && (tick + i * 3) % 7 === 0) ? px * 0.6 : 0; for (let j = 0; j < w; j++) if (row[j] === '1') G.fillRect(ox + j * px + off + sh, oy + i * px, px - 0.8, px - 0.8); });
+          no();
+        });
+        G.globalAlpha = alpha; f(COL.glace); lu(COL.glace, 4); yeux.forEach(([i, j]) => G.fillRect(ox + j * px + px * 0.2 + dx, oy + i * px + px * 0.2, px * 0.6, px * 0.6)); no(); G.globalAlpha = 1;
+      };
+      const TIQUE = ['10001', '01110', '11111', '01110', '10101'], ONDE = ['0001000', '0011100', '1011101', '1111111', '1011101', '0011100'];
+      motif(TIQUE, 8, 48, 6.4, 1, [[1, 1], [1, 3]]);
+      if (detail()) {
+        motif(ONDE, 62, 38, 5.6, 0.18, [[2, 2], [2, 4]]); motif(ONDE, 56, 38, 5.6, 0.35, [[2, 2], [2, 4]]);
+        const j = RM ? 0 : (Math.floor(O.t / 140) % 5 === 0 ? 1.5 : 0);
+        mot('chqat', 24 - j, 38, 7, MAGENTA_SOMBRE); mot('chqat', 24 + j, 38, 7, COL.magenta);
+        mot('pont pont', 68 - j, 26, 7, MAGENTA_SOMBRE); mot('pont pont', 68 + j, 26, 7, COL.magenta);
+        f(COL.magenta); for (let i = 0; i < 7; i++) { const x = (i * 37 + Math.floor(O.t / 300) * 11) % 90 + 5, y = 80 + (i * 17) % 14; G.globalAlpha = 0.5; G.fillRect(x, y, 2.4, 2.4); } G.globalAlpha = 1;
+      }
+      motif(ONDE, 48, 38, 5.6, 1, [[2, 2], [2, 4]]);
+    } }
+};
+
+/* Les voix sans visage (système, bornes, simulateur, butin, sas) : un moniteur sans pied, avec un signe à l’écran. */
+let glyphe = '>_';
+PERSOS.systeme = { nom: 'Système', c: COL.cyan, expr: 'neutre',
+  dessin() {
+    G.save(); G.translate(0, 16); /* sans pied : l’écran flotte, centré */
+    /* Écran : cadre, dalle, reflet, lignes de balayage, menton avec diode. */
+    f(COL.term); st(COL.cyan, 2.4); lu(COL.cyan, 10); rr(12, 12, 76, 50, 7); G.fill(); G.stroke(); no();
+    const dalle = () => rr(17, 17, 66, 37, 3);
+    f('#071430'); dalle(); G.fill();
+    G.save(); dalle(); G.clip();
+    f('rgba(46,242,255,.08)'); for (let y = 18; y < 54; y += 3) G.fillRect(17, y, 66, 1.2);
+    if (detail()) { f('rgba(230,242,255,.06)'); pg([[17, 17], [42, 17], [28, 54], [17, 54]]); G.fill(); }
+    G.restore();
+    const vis = RM || Math.floor(O.t / 530) % 2 === 0, txt = glyphe.endsWith('_') && !vis ? glyphe.slice(0, -1) + ' ' : glyphe;
+    G.font = `700 ${glyphe.length > 2 ? 14 : 18}px "JetBrains Mono",monospace`; G.textAlign = 'center'; G.textBaseline = 'middle';
+    f(COL.cyan); lu(COL.cyan, 6); G.fillText(txt, 50, 36); no();
+    if (detail()) { f('rgba(46,242,255,.35)'); rr(44, 56.8, 12, 2, 1); G.fill(); }
+    f(COL.cyan); lu(COL.cyan, 4); el(80, 58, 1.3, 1.3); G.fill(); no(); G.restore();
+  } };
+function glypheDe(nom) {
+  if (/Borne/.test(nom)) return 'i';
+  if (/Simulateur/.test(nom)) return '[w]';
+  if (/Butin/.test(nom)) return '+1';
+  if (/Sas/.test(nom)) return '#';
+  return '>_';
+}
+
+const ORDRE = ['cursy', 'root', 'kea', 'ping', 'puntatore', 'neko', 'glitchs'];
+const EXPRS = [['neutre', 'Neutre'], ['joie', 'Joie'], ['colere', 'Colère'], ['surprise', 'Surprise'], ['suffisant', 'Suffisant']];
+
+/* ---------- Rendu ---------- */
+const teinte = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+let horsChamp = null;
+/* opts.holo : le personnage intervient à distance. Même dessin, projeté : teinte de sa couleur, lignes de balayage,
+   bande lumineuse qui défile, scintillement, tranches qui sautent, faisceau et socle. Néko-chan garde son propre rendu. */
+function peindre(cv, id, opts) {
+  const taille = cv.clientWidth || +cv.dataset.t || 100, dpr = devicePixelRatio || 1, h = !!opts.holo && id !== 'neko' && !opts.mini && !opts.sil;
+  if (cv.width !== Math.round(taille * dpr) || cv.height !== Math.round(taille * dpr)) { cv.width = Math.round(taille * dpr); cv.height = Math.round(taille * dpr); }
+  let cible = cv;
+  if (h) { horsChamp = horsChamp || document.createElement('canvas'); if (horsChamp.width !== cv.width || horsChamp.height !== cv.height) { horsChamp.width = cv.width; horsChamp.height = cv.height; } cible = horsChamp; }
+  glyphe = glypheDe(opts.nom || '');
+  G = cible.getContext('2d'); K = taille / 100; O = { t: opts.t, mini: !!opts.mini, sil: !!opts.sil, compagne: opts.compagne, seule: opts.seule };
+  G.setTransform(dpr * K, 0, 0, dpr * K, 0, 0); G.clearRect(0, 0, 100, 100);
+  if (opts.tuile) { G.fillStyle = '#10123a'; G.fillRect(0, 0, 100, 100); G.strokeStyle = 'rgba(46,242,255,.12)'; G.lineWidth = 1.5; G.strokeRect(0.75, 0.75, 98.5, 98.5); }
+  if (!h && !O.sil && !['glitchs', 'neko', 'puntatore', 'systeme'].includes(id)) { G.fillStyle = 'rgba(0,0,0,.45)'; el(50, 95, 27, 4); G.fill(); }
+  O.cligne = !['cursy', 'systeme'].includes(id) && cligne(4200, id.length * 700);
+  G.save(); G.translate(0, RM ? 0 : Math.sin(opts.t / 320 + id.length) * 1.4);
+  G.lineCap = 'round'; G.lineJoin = 'round';
+  PERSOS[id].dessin(opts.expr || PERSOS[id].expr);
+  G.restore();
+  if (!h) return;
+  const c = PERSOS[id].c, t = opts.t;
+  G.save(); G.globalCompositeOperation = 'source-atop';
+  G.fillStyle = teinte(c, 0.4); G.fillRect(0, 0, 100, 100);
+  G.fillStyle = 'rgba(5,6,26,.5)'; for (let y = 0; y < 100; y += 2.6) G.fillRect(0, y, 100, 1);
+  if (!RM) { G.fillStyle = teinte('#e6f2ff', 0.22); G.fillRect(0, (t / 16) % 130 - 15, 100, 5); }
+  G.restore();
+  const g = cv.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+  g.setTransform(dpr * K, 0, 0, dpr * K, 0, 0);
+  g.fillStyle = teinte(c, 0.1); g.beginPath(); g.moveTo(40, 97); g.lineTo(60, 97); g.lineTo(90, 6); g.lineTo(10, 6); g.closePath(); g.fill();
+  g.fillStyle = '#1b1e52'; g.strokeStyle = c; g.lineWidth = 1.2; g.beginPath(); g.ellipse(50, 97, 13, 2.4, 0, 0, P2); g.fill(); g.stroke();
+  g.fillStyle = teinte(c, 0.5); g.beginPath(); g.ellipse(50, 96.6, 7, 1.2, 0, 0, P2); g.fill();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const tic = Math.floor(t / 110) + id.length * 3, saute = !RM && (tic % 11 === 0 || tic % 17 === 0);
+  g.globalAlpha = RM ? 0.8 : 0.7 + 0.08 * Math.sin(t / 70) + (tic % 23 === 0 ? -0.25 : 0);
+  if (!saute) g.drawImage(horsChamp, 0, 0);
+  else {
+    const H = cv.height, W = cv.width, b1 = Math.round(H * (0.25 + (tic % 5) * 0.08)), b2 = b1 + Math.round(H * 0.12), dx = (tic % 2 ? 1 : -1) * 4 * dpr * K;
+    g.drawImage(horsChamp, 0, 0, W, b1, 0, 0, W, b1);
+    g.drawImage(horsChamp, 0, b1, W, b2 - b1, dx, b1, W, b2 - b1);
+    g.drawImage(horsChamp, 0, b2, W, H - b2, 0, b2, W, H - b2);
+  }
+  g.globalAlpha = 1;
+}
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const touches = s => esc(s).replace(/\{([^{}]+)\}/g, (_, k) => [...k].map(c => `<kbd>${c}</kbd>`).join(''));
+const $ = id => document.getElementById(id);
+
+/* Fiches */
+$('fiches').innerHTML = ORDRE.map(id => { const p = PERSOS[id]; return `
+  <article class="fiche" style="--c:${p.c}">
+    <canvas class="grand" data-p="${id}" role="img" aria-label="Portrait de ${esc(p.nom)}"></canvas>
+    <div><h3>${esc(p.nom)}</h3><div class="role">${esc(p.role)}</div><p>${esc(p.essence)}</p>
+      <ul>${p.signes.map(([a, b]) => `<li><b>${esc(a)}</b> : ${esc(b)}</li>`).join('')}</ul>
+      <div class="palette">${p.palette.map(([c, n]) => `<span><i style="background:${c}"></i>${n} ${c}</span>`).join('')}</div></div>
+    <div class="echelles">
+      <div class="echelle"><span class="boite"><canvas class="tuile" data-p="${id}" data-mini="1" data-tuile="1" role="img" aria-label="${esc(p.nom)} sur la carte"></canvas></span>sur la carte</div>
+      <div class="echelle"><canvas class="x3" data-p="${id}" data-mini="1" role="img" aria-label="${esc(p.nom)}, version carte agrandie"></canvas>carte ×2</div>
+      <div class="echelle"><canvas class="x3" data-p="${id}" data-mini="1" data-sil="1" role="img" aria-label="Silhouette de ${esc(p.nom)}"></canvas>silhouette</div>
+      ${id === 'glitchs' ? '' : `<div class="expr">${EXPRS.map(([e, n]) => `<div class="echelle"><canvas data-p="${id}" data-expr="${e}" role="img" aria-label="${esc(p.nom)}, ${n.toLowerCase()}"></canvas>${n}</div>`).join('')}</div>`}
+    </div>
+  </article>`; }).join('');
+
+/* En transmission */
+const HOLOS = [['root', 'Root · holo', 1], ['kea', 'Camarade Katia · holo', 1], ['ping', 'Ping · holo', 1], ['puntatore', 'Don Puntatore · holo', 1], ['neko', 'Néko-chan · holo', 1], ['systeme', '// Système', 0], ['systeme', 'Borne holo', 1], ['systeme', 'Simulateur de bond', 0], ['systeme', 'Butin', 0], ['systeme', 'Sas de la tour', 0]];
+$('holos').innerHTML = HOLOS.map(([id, nom, h]) => `<div class="holo-carte${h ? '' : ' plein'}" style="--c:${PERSOS[id].c}"><canvas data-p="${id}" data-holo="${h}" data-nom="${esc(nom)}" role="img" aria-label="${esc(nom)}"></canvas><b>${esc(nom)}</b>${h ? 'transmission' : 'voix du système'}</div>`).join('');
+
+/* Aperçu interactif */
+let choix = 'root', expr = PERSOS.root.expr, holo = false, t0 = performance.now();
+const btnMini = id => `<canvas data-p="${id}" data-mini="1" data-compagne="0" aria-hidden="true"></canvas>`;
+$('choix-perso').innerHTML = ORDRE.map(id => `<button type="button" data-perso="${id}">${btnMini(id)}${esc(PERSOS[id].nom.replace('Camarade ', ''))}</button>`).join('');
+$('choix-expr').innerHTML = EXPRS.map(([e, n]) => `<button type="button" data-expr-btn="${e}">${n}</button>`).join('');
+function majApercu() {
+  const p = PERSOS[choix];
+  $('apercu').style.setProperty('--accent', p.c);
+  $('dlg-nom').textContent = p.nom + (holo ? ' · holo' : ''); t0 = performance.now(); $('apercu').classList.toggle('holo', holo); $('btn-holo').setAttribute('aria-pressed', holo);
+  document.querySelectorAll('[data-perso]').forEach(b => b.setAttribute('aria-pressed', b.dataset.perso === choix));
+  document.querySelectorAll('[data-expr-btn]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.exprBtn === expr); b.disabled = choix === 'glitchs'; });
+  $('portrait').setAttribute('aria-label', `Portrait de ${p.nom}`);
+}
+$('choix-perso').addEventListener('click', e => { const b = e.target.closest('[data-perso]'); if (!b) return; choix = b.dataset.perso; expr = PERSOS[choix].expr; majApercu(); });
+$('choix-expr').addEventListener('click', e => { const b = e.target.closest('[data-expr-btn]'); if (!b) return; expr = b.dataset.exprBtn; majApercu(); });
+$('btn-holo').addEventListener('click', () => { holo = !holo; majApercu(); });
+majApercu();
+
+/* Décor de l’aperçu : une rue de Petit-Octet assombrie */
+function fond() {
+  const cv = $('fond'), W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#06071a'; g.fillRect(0, 0, W, H);
+  const T = 44; let s = 7;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let x = 0; x < W; x += T) for (let y = 0; y < H; y += T) { g.fillStyle = (x / T + y / T) % 2 ? '#0b0d2a' : '#0d0f30'; g.fillRect(x, y, T, T); }
+  for (let i = 0; i < 9; i++) {
+    const bx = Math.floor(rnd() * W / T) * T, bw = T * (2 + Math.floor(rnd() * 3)), bh = T * (1 + Math.floor(rnd() * 2)), by = Math.floor(rnd() * (H * 0.55) / T) * T;
+    g.fillStyle = '#1a1d4a'; g.fillRect(bx, by, bw, bh); g.fillStyle = '#262a63'; g.fillRect(bx, by, bw, 8);
+    g.fillStyle = 'rgba(230,242,255,.28)'; for (let wx = bx + 8; wx < bx + bw - 8; wx += 12) for (let wy = by + 16; wy < by + bh - 6; wy += 12) if (rnd() > 0.35) g.fillRect(wx, wy, 5, 4);
+  }
+  g.fillStyle = 'rgba(46,242,255,.18)'; g.fillRect(W * 0.62, 0, T * 2.2, H);
+  g.fillStyle = 'rgba(5,6,26,.55)'; g.fillRect(0, 0, W, H);
+}
+const roFond = new ResizeObserver(fond); roFond.observe($('apercu'));
+
+/* La troupe à l’échelle */
+function rang(cv, taille, mini) {
+  const ids = ORDRE, pas = taille * (mini ? 1.25 : 1.08), W = Math.max(cv.parentElement.clientWidth, ids.length * pas + 20), H = taille + 16, dpr = devicePixelRatio || 1;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  return { ids, pas, W, H, dpr, taille, mini, x0: (W - ids.length * pas) / 2 + (pas - taille) / 2 };
+}
+function peindreRang(cv, t, taille, mini, sil = false) {
+  const r = rang(cv, taille, mini), g = cv.getContext('2d');
+  g.setTransform(r.dpr, 0, 0, r.dpr, 0, 0); g.fillStyle = '#0c0e2c'; g.fillRect(0, 0, r.W, r.H);
+  if (mini && !sil) { for (let x = 0; x < r.W; x += 44) { g.fillStyle = (x / 44) % 2 ? '#0e1034' : '#10123a'; g.fillRect(x, 8, 44, 44); } }
+  r.ids.forEach((id, i) => {
+    const x = r.x0 + i * r.pas;
+    G = g; K = taille / 100; O = { t, mini, sil };
+    g.save(); g.setTransform(r.dpr * K, 0, 0, r.dpr * K, r.dpr * x, r.dpr * 8);
+    if (!sil && !['glitchs', 'neko', 'puntatore'].includes(id)) { g.fillStyle = 'rgba(0,0,0,.45)'; el(50, 95, 27, 4); g.fill(); }
+    g.translate(0, RM ? 0 : Math.sin(t / 320 + id.length) * 1.4); g.lineCap = 'round'; g.lineJoin = 'round';
+    O.cligne = false; PERSOS[id].dessin(PERSOS[id].expr); g.restore();
+  });
+}
+
+/* Boucle : une seule pour toutes les vignettes visibles */
+const visibles = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)));
+document.querySelectorAll('canvas[data-p], #portrait, #rang-carte, #rang-sil, #rang-grand').forEach(c => io.observe(c));
+let dernier = 0;
+function boucle(now) {
+  if (now - dernier > 33 || RM) {
+    dernier = now;
+    for (const cv of visibles) {
+      if (cv.id === 'portrait') { peindre(cv, choix, { t: now, expr, seule: true, holo }); continue; }
+      if (cv.id === 'rang-carte') { peindreRang(cv, now, 44, true); continue; }
+      if (cv.id === 'rang-sil') { peindreRang(cv, now, 44, true, true); continue; }
+      if (cv.id === 'rang-grand') { peindreRang(cv, now, 140, false); continue; }
+      const d = cv.dataset;
+      peindre(cv, d.p, { t: now, mini: d.mini === '1', sil: d.sil === '1', tuile: d.tuile === '1', expr: d.expr, holo: d.holo === '1', nom: d.nom, compagne: d.compagne === '0' ? false : undefined });
+    }
+    const txt = PERSOS[choix].ligne, n = RM ? Infinity : Math.floor((now - t0) / 22);
+    const vis = txt.length <= n ? txt : txt.slice(0, n).replace(/\{[^}]*$/, '');
+    const html = touches(vis);
+    if ($('dlg-txt').dataset.h !== html) { $('dlg-txt').innerHTML = html; $('dlg-txt').dataset.h = html; }
+  }
+  if (!RM) requestAnimationFrame(boucle);
+}
+requestAnimationFrame(boucle);
+if (RM) { const r = () => requestAnimationFrame(boucle); new ResizeObserver(r).observe(document.body); document.addEventListener('click', () => setTimeout(r, 0)); }
+if (document.fonts) document.fonts.ready.then(() => { dernier = 0; });
+}
+</script>
+</body>
+</html>

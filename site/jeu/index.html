@@ -1,0 +1,2177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Curseur · jouer à Vimopolis</title>
+<meta name="description" content="Un RPG néon pour apprendre Vim en jouant : la zone 1, Petit-Octet, jouable dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Mise en page : en-tête néon avec horizon en grille, démo jouable (écran du jeu + panneau de mission), puis le dossier de conception. */
+:root{
+  --bg:#eef0f7; --surface:#f8f9fd; --fg:#0f1130; --muted:#4c5175; --rule:#d0d4e8;
+  --accent:#b80d86; --accent-2:#006d8c; --on:#f8f9fd;
+  --neon-titre:2px 0 0 rgba(184,13,134,.35);
+  --lueur-carte:none;
+  /* écran du jeu : toujours sombre */
+  --term:#05061a; --term-2:#0c0e2c; --term-fg:#e3eaff; --term-dim:#8f98c9;
+  /* palette du jeu (identique dans les deux thèmes) */
+  --g-void:#05061a; --g-floor:#0b0d28; --g-grid:#1a2168; --g-street:#141944; --g-bldg:#0c0f30; --g-bldg2:#181d50; --g-edge:#2b3496;
+  --g-cyan:#2ef2ff; --g-magenta:#ff2bd6; --g-violet:#a970ff; --g-lime:#b6ff3b; --g-amber:#ffc23d; --g-red:#ff3b5c; --g-ice:#e6f2ff;
+  --g-flux:#071f5c; --g-flux2:#0d3db0;
+  --g-roof:#232a72; --g-roof-hl:#3c47b0; --g-roof2:#171c55; --g-facade:#0e1240; --g-window:#a9b8ff;
+  --f-d:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --f-b:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#06071a; --surface:#0d0f2c; --fg:#e6ebff; --muted:#9aa2cc; --rule:#232861;
+  --accent:#ff4fe0; --accent-2:#2ef2ff; --on:#06071a;
+  --neon-titre:0 0 6px rgba(46,242,255,.85),0 0 24px rgba(46,242,255,.45),3px 0 0 rgba(255,43,214,.6);
+  --lueur-carte:0 0 0 1px rgba(46,242,255,.08),0 0 24px rgba(46,242,255,.06);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06071a; --surface:#0d0f2c; --fg:#e6ebff; --muted:#9aa2cc; --rule:#232861;
+  --accent:#ff4fe0; --accent-2:#2ef2ff; --on:#06071a;
+  --neon-titre:0 0 6px rgba(46,242,255,.85),0 0 24px rgba(46,242,255,.45),3px 0 0 rgba(255,43,214,.6);
+  --lueur-carte:0 0 0 1px rgba(46,242,255,.08),0 0 24px rgba(46,242,255,.06);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-b);font-size:16px;line-height:1.55}
+.page{max-width:1180px;margin:0 auto;padding-block:40px 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:72px}
+h1,h2,h3{font-family:var(--f-d);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0}
+code,kbd{font-family:var(--f-m)}
+kbd{font-size:.82em;background:var(--surface);color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent-2) 45%,var(--rule));border-bottom-width:3px;border-radius:4px;padding:0 .38em;white-space:nowrap;display:inline-block;line-height:1.5}
+.coupe{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+
+/* En-tête */
+.hero{display:grid;gap:18px;position:relative}
+.cmdline{font-family:var(--f-m);font-size:.9rem;color:var(--muted)}
+.cmdline b{color:var(--accent)}
+h1{font-size:clamp(3.2rem,11vw,7.4rem);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);text-shadow:var(--neon-titre);animation:glitch 5s infinite}
+h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);vertical-align:-.04em;margin-left:.08em;box-shadow:0 0 14px var(--accent);animation:clign 1.1s steps(1) infinite}
+@keyframes clign{50%{opacity:0}}
+@keyframes glitch{0%,90%,100%{transform:none}91%{transform:translateX(-3px) skewX(-8deg)}93%{transform:translateX(3px)}95%{transform:translateX(-1px) skewX(4deg)}96%{transform:none}}
+.accroche{font-family:var(--f-d);font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:600;color:var(--accent);letter-spacing:.02em}
+.lead{max-width:64ch;font-size:1.18rem}
+.lead strong{color:var(--accent-2)}
+.lead em{font-style:normal;color:var(--accent)}
+.fiche{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.92rem;color:var(--muted)}
+.fiche b{display:block;font-family:var(--f-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+.horizon{height:110px;overflow:hidden;margin-top:-8px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent);pointer-events:none}
+.horizon div{height:260px;margin:0 -40%;transform:perspective(260px) rotateX(62deg);transform-origin:50% 0;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,transparent) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent-2) 50%,transparent) 0 1px,transparent 1px 30px);
+  animation:defile 2.4s linear infinite}
+@keyframes defile{to{background-position:0 0,0 30px}}
+
+/* Démo */
+.jouer{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+@media (max-width:980px){.jouer{grid-template-columns:minmax(0,1fr)}}
+.ecran{position:relative;background:var(--term);color:var(--term-fg);border-radius:6px;overflow:hidden;font-family:var(--f-m);font-size:12.5px;cursor:pointer;border:1px solid rgba(46,242,255,.45);box-shadow:0 0 0 1px rgba(255,43,214,.18),0 0 32px rgba(46,242,255,.22),0 0 70px rgba(255,43,214,.12)}
+.ecran::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(0deg,rgba(230,242,255,.035) 0 1px,transparent 1px 3px)}
+.ecran:focus{outline:2px solid var(--g-magenta);outline-offset:3px}
+.ecran-haut{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding:8px 14px;background:var(--term-2);color:var(--term-dim);border-bottom:1px solid rgba(46,242,255,.2)}
+.ecran-haut b{color:var(--g-cyan);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.hud{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums;align-items:center}
+.hud b{color:var(--term-fg)}
+.int{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}
+.int i{width:7px;height:11px;background:var(--g-cyan);box-shadow:0 0 6px var(--g-cyan)}
+.int i.vide{background:transparent;box-shadow:inset 0 0 0 1px rgba(46,242,255,.4)}
+.etoile{color:var(--g-amber)}
+.scene{position:relative;display:flex;justify-content:center;align-items:center;min-height:340px;overflow:hidden}
+.scene canvas{display:block}
+.ligne-mode{display:flex;gap:14px;padding:0 14px 0 0;background:var(--term-2);color:var(--term-dim);font-variant-numeric:tabular-nums;align-items:stretch;flex-wrap:wrap;min-height:28px;border-top:1px solid rgba(46,242,255,.2)}
+.ligne-mode .m{color:var(--g-void);background:var(--g-cyan);font-weight:700;padding:5px 12px;letter-spacing:.06em;box-shadow:0 0 14px rgba(46,242,255,.5);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:20px}
+.ligne-mode .m[data-m="combat"]{background:var(--g-magenta);box-shadow:0 0 14px rgba(255,43,214,.55)}
+.ligne-mode .m[data-m="insert"]{background:var(--g-lime)}
+.ligne-mode .m[data-m="enigme"]{background:var(--g-violet)}
+.ligne-mode .m[data-m="dialogue"]{background:var(--g-amber)}
+.ligne-mode .pend{color:var(--g-amber);align-self:center}
+.ligne-mode .droite{margin-left:auto;align-self:center}
+.journal{padding:6px 14px 10px;background:var(--term-2);min-height:30px;color:var(--term-fg)}
+.journal::before{content:"> ";color:var(--g-magenta)}
+.journal.ok{color:var(--g-lime)} .journal.ko{color:var(--g-red)}
+.voile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,6,26,.62);pointer-events:none;font-family:var(--f-d);font-size:16px;letter-spacing:.04em;z-index:5}
+.voile span{background:var(--term-2);color:var(--g-cyan);padding:10px 18px;border:1px solid var(--g-cyan);box-shadow:0 0 18px rgba(46,242,255,.35)}
+.ecran:focus .voile{display:none}
+
+.btn-zones{margin-left:auto;background:transparent;border:1px solid rgba(46,242,255,.45);color:var(--g-cyan);font-family:var(--f-m);font-size:11px;letter-spacing:.08em;padding:2px 10px;min-height:28px;cursor:pointer;text-transform:uppercase}
+.btn-zones:hover,.btn-zones:focus-visible{background:rgba(46,242,255,.12)}
+.calque.zones{z-index:3;font-family:var(--f-b);gap:12px}
+.zn-haut{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap}
+.zn-haut b{font-family:var(--f-d);color:var(--g-cyan);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 12px rgba(46,242,255,.5)}
+.zn-aide{font-family:var(--f-m);font-size:11px;color:var(--term-dim)}
+.zn-bilan{border:1px solid var(--g-lime);background:rgba(182,255,59,.07);padding:12px 14px;display:grid;gap:6px;box-shadow:0 0 18px rgba(182,255,59,.18)}
+.zn-bilan h3{margin:0;font-family:var(--f-d);color:var(--g-lime);font-size:1.1rem;letter-spacing:.04em}
+.zn-bilan p{margin:0;font-size:14px}
+.zn-bilan .chiffre{font-family:var(--f-m);font-size:1.6rem;color:var(--term-fg);font-weight:700}
+.zn-bilan button{justify-self:start;background:transparent;border:1px solid var(--g-lime);color:var(--g-lime);font-family:var(--f-m);font-size:12px;padding:4px 12px;min-height:32px;cursor:pointer}
+.zn-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zn-liste li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid rgba(46,242,255,.25);background:var(--term-2);padding:10px 12px}
+.zn-liste li.choisie{border-color:var(--g-cyan);box-shadow:0 0 14px rgba(46,242,255,.3)}
+.zn-liste li.verrou{opacity:.55}
+.zn-num{font-family:var(--f-m);color:var(--term-dim);font-size:1.3rem;font-weight:700}
+.zn-nom{font-family:var(--f-d);color:var(--term-fg);font-size:1rem;letter-spacing:.03em}
+.zn-notions{font-family:var(--f-m);font-size:11px;color:var(--term-dim);margin-top:2px}
+.zn-record{font-family:var(--f-m);font-size:12px;color:var(--term-fg);margin-top:4px}
+.zn-record span{color:var(--term-dim)}
+.zn-droite{display:grid;justify-items:end;gap:6px}
+.zn-droite button{background:var(--g-cyan);color:var(--g-void);border:0;font-family:var(--f-m);font-weight:700;font-size:12px;padding:4px 12px;min-height:32px;cursor:pointer;letter-spacing:.04em}
+.zn-droite .bientot{font-family:var(--f-m);font-size:11px;color:var(--term-dim);text-transform:uppercase;letter-spacing:.08em}
+.zn-etoiles{display:inline-flex;gap:4px;font-size:20px;line-height:1}
+.et{color:transparent;-webkit-text-stroke:1px var(--term-dim)}
+.et.argent{color:var(--g-ice);-webkit-text-stroke:0;text-shadow:0 0 8px rgba(230,242,255,.7)}
+.et.or{color:var(--g-amber);-webkit-text-stroke:0;text-shadow:0 0 10px rgba(255,194,61,.8)}
+.zn-regle{font-size:12.5px;color:var(--term-dim);margin:0}
+.zn-regle .et{font-size:14px}
+.boutons-zone{display:grid;gap:8px}
+@media (max-width:600px){.zn-liste li{grid-template-columns:minmax(0,1fr) auto}.zn-num{display:none}.zn-aide{display:none}}
+.dlg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(5,6,26,.93);border:1px solid var(--g-cyan);padding:12px 16px 14px;font-family:var(--f-b);font-size:15px;line-height:1.45;z-index:3;box-shadow:0 0 22px rgba(46,242,255,.3);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.dlg b{display:block;font-family:var(--f-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g-magenta);margin-bottom:4px}
+.dlg p{min-height:2.9em}
+.dlg-portrait{display:none;position:absolute;left:10px;bottom:6px;width:150px;height:150px;pointer-events:none}
+.dlg.avec-portrait{padding-left:172px;min-height:118px;clip-path:none}
+.dlg:not(.avec-portrait) .dlg-portrait{display:none!important}
+.dlg.avec-portrait .dlg-portrait{display:block}
+.dlg.holo{border-style:dashed}
+.dlg .suite{position:absolute;right:12px;bottom:6px;font-family:var(--f-m);font-size:11px;color:var(--term-dim)}
+[hidden]{display:none!important}
+.ecran kbd,.clavier kbd{background:var(--term-2);color:var(--g-cyan);border:1px solid rgba(46,242,255,.55);border-bottom-width:2px;border-radius:3px;font-size:.84em;font-weight:700;padding:0 .36em;margin:0 1px;line-height:1.4;box-shadow:0 0 6px rgba(46,242,255,.2);vertical-align:.06em}
+.ecran kbd + kbd,.clavier kbd + kbd{margin-left:2px}
+.calque{position:absolute;inset:0;background:var(--term);z-index:2;display:flex;flex-direction:column;gap:10px;padding:14px 16px;overflow:auto}
+.cb-haut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cb-info{display:grid;gap:4px;font-variant-numeric:tabular-nums;min-width:0}
+.cb-info b{font-family:var(--f-d);font-size:1.35rem;color:var(--g-magenta);text-shadow:0 0 12px rgba(255,43,214,.6);text-transform:uppercase;letter-spacing:.04em}
+.cb-info .lecon{color:var(--term-dim);font-family:var(--f-b);font-size:13px;max-width:44ch}
+.barre{display:inline-block;width:130px;height:8px;background:var(--term-2);overflow:hidden;vertical-align:middle;margin:0 6px;border:1px solid rgba(143,152,201,.3)}
+.barre i{display:block;height:100%;background:var(--g-cyan);box-shadow:0 0 8px var(--g-cyan)}
+.barre.m i{background:var(--g-magenta);box-shadow:0 0 8px var(--g-magenta)}
+.barre.p i{background:var(--g-amber);box-shadow:0 0 8px var(--g-amber)}
+.etiq{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--term-dim)}
+.buf{margin:2px 0 0;padding:8px 10px;background:var(--term-2);overflow-x:auto;white-space:pre;font:inherit;font-size:15px;line-height:1.6;border-left:2px solid var(--g-cyan)}
+.buf.corrompu{border-left-color:var(--g-magenta)}
+.cur{background:var(--g-cyan);color:var(--g-void);box-shadow:0 0 8px var(--g-cyan)}
+.cur.ins{background:transparent;color:inherit;box-shadow:inset 2px 0 0 var(--g-lime)}
+.sup{color:var(--g-magenta);text-decoration:line-through}
+.aecrire{color:var(--g-lime);text-decoration:underline}
+.cb-msg{font-family:var(--f-m);color:var(--term-fg);min-height:1.5em}
+.cb-msg.ok{color:var(--g-lime)} .cb-msg.ko{color:var(--g-red)}
+.enig-haut{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:baseline}
+.enig-haut b{font-family:var(--f-d);font-size:1.35rem;color:var(--g-violet);text-shadow:0 0 12px rgba(169,112,255,.6);text-transform:uppercase;letter-spacing:.04em}
+.enig-scene{display:flex;justify-content:center}
+.calque .lecon b{color:var(--g-cyan)}
+
+.cote{display:grid;gap:16px}
+.carte-info{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:grid;gap:8px;box-shadow:var(--lueur-carte)}
+.carte-info h3{font-family:var(--f-m);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.carte-info h3::before{content:"// ";color:var(--accent)}
+.quete{font-family:var(--f-d);font-size:1.18rem;font-weight:600;color:var(--accent-2);line-height:1.25}
+.grim{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.grim kbd.verrou{opacity:.35}
+.controles{display:grid;gap:6px;font-size:.9rem}
+.controles div{display:flex;gap:8px;align-items:baseline}
+.controles div span:first-child{min-width:62px}
+button{font:inherit;font-family:var(--f-d);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.88rem;padding:8px 14px;min-height:44px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Dossier */
+.section{display:grid;gap:24px}
+.section > h2{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.section > h2::before{content:"// ";color:var(--accent);font-family:var(--f-m);font-weight:400}
+.intro{max-width:66ch;font-size:1.08rem}
+.intro strong{color:var(--accent-2)}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:820px){.deux{grid-template-columns:minmax(0,1fr)}}
+.boucle{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:etape}
+@media (max-width:900px){.boucle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.boucle{grid-template-columns:minmax(0,1fr)}}
+.boucle li{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:grid;gap:6px;align-content:start;counter-increment:etape;box-shadow:var(--lueur-carte)}
+.boucle li::before{content:"0" counter(etape);font-family:var(--f-m);font-weight:700;font-size:.85rem;color:var(--accent)}
+.boucle b{font-family:var(--f-d);font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+.boucle p{font-size:.92rem;color:var(--muted)}
+.bloc-texte{display:grid;gap:12px;align-content:start}
+.bloc-texte h3{font-size:1.35rem;text-transform:uppercase;letter-spacing:.03em}
+.bloc-texte ul{margin:0;padding-left:1.1em;display:grid;gap:6px;align-content:start}
+.bloc-texte li::marker{color:var(--accent);content:"▸  "}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:grid;gap:6px;align-content:start;box-shadow:var(--lueur-carte);border-top:2px solid var(--trait,var(--accent-2))}
+.carte b{font-family:var(--f-d);font-size:1.12rem;text-transform:uppercase;letter-spacing:.03em}
+.carte .cmd{font-family:var(--f-m);font-size:.82rem;color:var(--accent)}
+.carte p{font-size:.92rem;color:var(--muted)}
+.carte .ex{font-family:var(--f-m);font-size:.82rem;color:var(--fg)}
+.carte .role{font-family:var(--f-m);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.carte.glitch{--trait:var(--accent)}
+.carte.allie{--trait:#8a4fe0}
+.carte.ennemi{--trait:#e0284a}
+.nuancier{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.teinte{border:1px solid var(--rule);background:var(--surface);display:grid;grid-template-rows:auto 1fr}
+.teinte i{display:block;height:64px;background:var(--c);box-shadow:inset 0 -1px 0 var(--rule)}
+.teinte div{padding:10px 12px;display:grid;gap:2px;align-content:start}
+.teinte b{font-family:var(--f-d);text-transform:uppercase;letter-spacing:.04em}
+.teinte span{font-size:.86rem;color:var(--muted)}
+.teinte code{font-size:.74rem;color:var(--muted)}
+.tableau{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+thead th{font-family:var(--f-m);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+td:first-child{font-family:var(--f-d);font-weight:700;font-size:1.02rem;text-transform:uppercase;letter-spacing:.02em}
+tr.ici td:first-child{color:var(--accent-2)}
+.note{font-size:.88rem;color:var(--muted);max-width:80ch}
+/* Clavier virtuel (mobile) : toujours aux couleurs de l’écran du jeu */
+.colonne-jeu{min-width:0}
+.btn-clavier{display:none;margin-top:12px;width:100%;gap:10px;align-items:center;justify-content:center}
+.btn-clavier svg{width:22px;height:22px;flex:none}
+@media (pointer:coarse),(max-width:980px){.btn-clavier{display:flex}}
+.clavier{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,6,26,.97);border-top:1px solid rgba(46,242,255,.5);box-shadow:0 -10px 30px rgba(46,242,255,.16);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));display:grid;gap:6px;font-family:var(--f-m)}
+.clavier{grid-template-columns:minmax(0,1fr)}
+.clavier > *{width:100%;max-width:640px;margin:0 auto;min-width:0}
+.clavier .entete{display:flex;justify-content:space-between;align-items:center;color:var(--term-dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.clavier .entete b{color:var(--g-cyan)}
+.clavier .entete .indic{color:var(--g-amber);letter-spacing:.02em;text-transform:none;font-size:12px;flex:1;min-width:0;margin:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clavier .touches{display:grid;gap:6px}
+.clavier .rang{display:flex;gap:5px;justify-content:center}
+.clavier button{flex:1 1 0;min-width:0;max-width:58px;min-height:44px;padding:0;border:1px solid rgba(46,242,255,.28);background:var(--term-2);color:var(--term-fg);font-family:var(--f-m);font-size:17px;font-weight:700;text-transform:none;letter-spacing:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.clavier button:hover{background:var(--term-2)}
+.clavier button.large{flex-grow:1.6;max-width:none}
+.clavier button.espace{flex-grow:5;max-width:none}
+.clavier button.spe{color:var(--g-cyan);font-size:13px}
+.clavier button.vim{border-color:rgba(46,242,255,.8);color:var(--g-cyan);box-shadow:inset 0 -2px 0 rgba(46,242,255,.5)}
+.clavier button:not(.vim):not(.actif){color:var(--term-dim);border-color:rgba(143,152,201,.18)}
+.clavier button.vim{background:rgba(46,242,255,.08);text-shadow:0 0 8px rgba(46,242,255,.55)}
+.clavier button.cible{outline:2px solid var(--g-amber);outline-offset:-2px}
+.clavier button.nouvelle{animation:neuve 1s ease-out 3}
+@keyframes neuve{0%{background:var(--g-lime);color:var(--g-void);box-shadow:0 0 20px var(--g-lime)}100%{background:rgba(46,242,255,.08);box-shadow:0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.clavier button.nouvelle{animation:none;border-color:var(--g-lime);color:var(--g-lime)}}
+.clavier button.actif,.clavier button:active{background:var(--g-cyan);color:var(--g-void);box-shadow:0 0 14px rgba(46,242,255,.6)}
+.clavier .fermer{min-height:36px;max-width:none;flex:none;padding:0 12px;font-size:12px;color:var(--term-dim);border-color:rgba(143,152,201,.35)}
+body.clavier-ouvert .page{padding-bottom:340px}
+body.clavier-ouvert .voile{display:none}
+@media (max-width:600px){.dlg-portrait{width:80px;height:80px;left:4px;bottom:22px}.dlg.avec-portrait{padding-left:90px;min-height:110px}}
+@media (max-width:600px){.scene{min-height:0}.scene.calque-ouvert{min-height:340px}#cb-cv{width:72px!important;height:48px!important}.cb-haut{flex-wrap:nowrap;gap:10px;align-items:flex-start}.cb-info{font-size:11.5px}.cb-info b{font-size:1.05rem}.barre{width:72px}body.clavier-ouvert .cb-info .lecon,body.clavier-ouvert #en-lecon{display:none}.clavier button{min-height:42px}.clavier .touches,.clavier{gap:5px}}
+@media (prefers-reduced-motion: reduce){h1,h1 .bloc,.horizon div{animation:none}}
+</style>
+</head>
+<body>
+<nav class="vp-nav" aria-label="Navigation du site"><a class="vp-marque" href="../"><i aria-hidden="true"></i>Vimopolis</a><a href="../jeu/" aria-current="page">Jouer</a><a href="../personnages/">Personnages</a><a href="../design/">Design</a><a href="https://github.com/Lunik/Vimopolis/tree/main/docs">Concept</a></nav>
+<style>.vp-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));min-height:48px;background:#05061a;border-bottom:1px solid rgba(46,242,255,.25);font:13px "JetBrains Mono",ui-monospace,monospace;position:relative;z-index:30}.vp-nav a{color:#8f98c9;text-decoration:none;padding:12px 2px}.vp-nav a:hover,.vp-nav a[aria-current]{color:#e3eaff;box-shadow:inset 0 -2px 0 #ff2bd6}.vp-nav .vp-marque{margin-right:auto;color:#2ef2ff;font:700 15px "Chakra Petch",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center;box-shadow:none}.vp-nav .vp-marque i{width:.5em;height:1em;background:#ff2bd6;display:inline-block}</style>
+
+
+<main class="page">
+  <header class="hero">
+    <p class="cmdline"><b>:</b>e ~/vimopolis/curseur.vim</p>
+    <h1>Curseur<span class="bloc" aria-hidden="true"></span></h1>
+    <p class="accroche">La ville est un terminal. Don Puntatore veut vous imposer la souris.</p>
+    <p class="lead">Un RPG néon où l’on apprend Vim en jouant. Vimopolis est une ville-terminal&nbsp;: chaque rue est une ligne, chaque tour un fichier. La <em>Famiglia Puntatore</em> a mis la main sur le réseau, confisqué les flèches et lâché des <em>glitchs</em>, des fautes de frappe vivantes qui rongent les mots et coupent les rues. Vous incarnez <strong>Cursy</strong>, un petit curseur, le dernier programme qui clignote encore. Vous traversez la ville avec les touches de Vim, vous déboguez les glitchs en corrigeant leurs mots, et des simulateurs cachés vous proposent des énigmes facultatives qui installent de nouvelles routines.</p>
+    <div class="fiche">
+      <div><b>Genre</b>RPG d’aventure vu de dessus, cyberpunk</div>
+      <div><b>Public</b>débutants complets à intermédiaires</div>
+      <div><b>Durée</b>6 quartiers, 8 à 10 heures</div>
+      <div><b>Support</b>navigateur, clavier physique</div>
+    </div>
+    <div class="horizon" aria-hidden="true"><div></div></div>
+  </header>
+
+  <!-- ============ DÉMO ============ -->
+  <section class="section" aria-labelledby="h-demo">
+    <h2 id="h-demo">Jouer la zone 1&nbsp;: Petit-Octet</h2>
+    <div class="jouer">
+      <div class="colonne-jeu">
+      <div class="ecran" id="ecran" tabindex="0" aria-label="Démo du RPG Curseur, avec Cursy. Cliquez puis jouez au clavier avec les touches de Vim.">
+        <div class="ecran-haut"><b id="zone">Petit-Octet · la planque</b><span class="hud" id="hud"></span><button type="button" class="btn-zones" id="btn-zones" aria-controls="zones">☰ Zones</button></div>
+        <div class="scene" id="scene">
+          <canvas id="cv"></canvas>
+          <div class="dlg" id="dlg" hidden><canvas class="dlg-portrait" id="dlg-portrait" aria-hidden="true"></canvas><b id="dlg-nom"></b><p id="dlg-txt"></p><span class="suite"><kbd>j</kbd> ou <kbd>Entrée</kbd> ▾</span></div>
+          <div class="calque" id="combat" hidden>
+            <div class="cb-haut">
+              <canvas id="cb-cv" width="150" height="100" aria-hidden="true"></canvas>
+              <div class="cb-info">
+                <b id="cb-nom"></b>
+                <span>Corruption <span class="barre m"><i id="cb-bm"></i></span><span id="cb-m"></span></span>
+                <span>Intégrité <span class="barre"><i id="cb-bp"></i></span><span id="cb-p"></span></span>
+                <span>Délai <span class="barre p"><i id="cb-bt"></i></span><span id="cb-t"></span></span>
+                <span class="lecon" id="cb-lecon"></span>
+              </div>
+            </div>
+            <div><div class="etiq">Code source sain</div><pre class="buf" id="cb-tgt"></pre></div>
+            <div><div class="etiq">Flux corrompu</div><pre class="buf corrompu" id="cb-buf"></pre></div>
+            <p class="cb-msg" id="cb-msg"></p>
+          </div>
+          <div class="calque" id="enig" hidden>
+            <div class="enig-haut"><b>Simulateur de bond</b><span class="hud" id="en-hud"></span></div>
+            <p class="lecon" style="font-family:var(--f-b);font-size:14px;color:var(--term-dim)" id="en-lecon">Récupérez les deux clés, puis atteignez la sortie. Ici, <kbd>w</kbd> saute à la plateforme suivante, <kbd>b</kbd> revient, <kbd>e</kbd> file au bout de la plateforme. Le cyan et le violet sont deux sortes de mots. Tapez <kbd>:</kbd><kbd>q</kbd> puis <kbd>Entrée</kbd> pour sortir.</p>
+            <div class="enig-scene"><canvas id="en-cv"></canvas></div>
+            <p class="cb-msg" id="en-msg"></p>
+          </div>
+          <div class="calque zones" id="zones" hidden>
+            <div class="zn-haut"><b>Zones de Vimopolis</b><span class="zn-aide"><kbd>j</kbd><kbd>k</kbd> choisir · <kbd>Entrée</kbd> jouer · <kbd>Échap</kbd> fermer</span></div>
+            <div class="zn-bilan" id="zn-bilan" hidden></div>
+            <ol class="zn-liste" id="zn-liste"></ol>
+            <p class="zn-regle"><span class="et argent">★</span> argent&nbsp;: zone terminée. <span class="et or">★</span> or&nbsp;: terminée avec le minimum de frappes possible. Seules les frappes en ville, en combat et en simulation comptent&nbsp;; lire un dialogue est gratuit.</p>
+          </div>
+        </div>
+        <div class="ligne-mode"><span class="m" id="mode"></span><span class="pend" id="pend"></span><span class="droite" id="pos"></span></div>
+        <p class="journal" id="journal" aria-live="polite"></p>
+        <div class="voile"><span>Cliquez pour brancher le clavier</span></div>
+      </div>
+      <button type="button" class="btn-clavier" id="btn-clavier" aria-expanded="false" aria-controls="clavier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Ouvrir le clavier</span></button>
+      </div>
+      <aside class="cote">
+        <div class="carte-info"><h3>Mission</h3><p class="quete" id="quete"></p></div>
+        <div class="carte-info"><h3>Routines installées</h3><div class="grim" id="grim"></div></div>
+        <div class="carte-info"><h3>Contrôles</h3>
+          <div class="controles">
+            <div><span><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></span><span>se déplacer (flèches confisquées)</span></div>
+            <div><span><kbd>4</kbd><kbd>j</kbd></span><span>un nombre répète la commande</span></div>
+            <div><span><kbd>Maj</kbd>+<kbd>k</kbd></span><span>ouvrir le canal, lire, entrer (ou <kbd>Entrée</kbd>)</span></div>
+            <div><span><kbd>j</kbd></span><span>faire défiler un dialogue</span></div>
+            <div><span><kbd>:</kbd><kbd>q</kbd><kbd>!</kbd></span><span>se déconnecter d’un combat</span></div>
+            <div><span><kbd>⌨</kbd></span><span>sur mobile, bouton «&nbsp;Ouvrir le clavier&nbsp;» sous l’écran</span></div>
+          </div>
+        </div>
+        <div class="boutons-zone"><button type="button" id="reset">Rejouer la zone</button><button type="button" id="ouvrir-zones">Menu des zones</button></div>
+      </aside>
+    </div>
+    <p class="note">La démo couvre le premier chapitre, environ 10 minutes&nbsp;: la planque de Petit-Octet, deux glitchs à déboguer, un simulateur à énigme et la traversée du flux de données jusqu’à la tour Puntatore. Les combats utilisent une vraie petite émulation de Vim (<kbd>f</kbd>, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>w</kbd>, <kbd>i</kbd>, <kbd>u</kbd>, <kbd>.</kbd>…).</p>
+  </section>
+
+  <!-- ============ LORE ============ -->
+  <section class="section" aria-labelledby="h-histoire">
+    <h2 id="h-histoire">Le lore</h2>
+    <div class="deux">
+      <p class="intro">Vimopolis a été bâtie dans un terminal. Ses habitants sont des programmes, ses rues des lignes, ses gratte-ciel des fichiers ouverts. Pendant des décennies, on s’y est déplacé au clavier, vite et sans quitter la rangée de repos. Puis la <strong>Famiglia Puntatore</strong>, un clan qui ne jure que par le clic, a mis la main sur le réseau. Son parrain, Don Puntatore, a confisqué les flèches, promis une souris dans chaque main (moyennant un petit pourcentage), et lâché des <strong>glitchs</strong> pour que personne ne puisse se passer de sa protection.</p>
+      <p class="intro">Vous incarnez <strong>Cursy</strong>, un petit curseur lumineux que la Famiglia n’a pas réussi à effacer. Chaque quartier est tenu par une résistance qui garde une part de l’art de Vim. Vous installez leurs routines, vous déboguez les rues et vous remontez jusqu’à la Spire de Commande, où Don Puntatore vous attend. Le ton est nerveux et plein d’humour de développeur, jamais scolaire&nbsp;: on se moque de la souris, pas du joueur.</p>
+    </div>
+    <div class="grille">
+      <div class="carte"><span class="role">Vous</span><b>Cursy, le curseur</b><p>Un petit bloc cyan qui clignote. Cursy ne parle pas, il agit&nbsp;: chaque touche tapée est un geste dans la ville.</p><span class="ex">«&nbsp;Un petit curseur clignote encore. Il n’a aucune intention de s’éteindre.&nbsp;»</span></div>
+      <div class="carte allie"><span class="role">Allié</span><b>Root</b><p>L’admin légendaire de Petit-Octet et chef de la résistance. Sweat à capuche taché de sauce, queue de cheval, bol de nouilles toujours à portée de main, et Néko-chan, sa waifu holographique, qui flotte à côté de lui. On sourit en le voyant, puis on le voit coder&nbsp;: personne ne tape plus vite, ni plus juste.</p><span class="ex">«&nbsp;Néko-chan dit que je devrais dormir. Néko-chan a toujours raison.&nbsp;»</span></div>
+      <div class="carte allie"><span class="role">Alliée</span><b>Camarade Katia</b><p>Bricoleuse de l’atelier de patchs, chapka vissée sur la tête et clé à molette à la main. Son matériel est moche, lourd et indestructible, et elle répare tout avec un marteau, du ruban adhésif et beaucoup de conviction. C’est elle qui installe vos modules.</p><span class="ex">«&nbsp;Ce qui est simple ne casse pas. Vim, c’est pareil, camarade.&nbsp;»</span></div>
+      <div class="carte allie"><span class="role">Allié</span><b>Ping, farmeur</b><p>Farmeur de paquets, il récolte le flux de données jour et nuit et connaît chaque relais. Il parle en jargon de MMO et répond toujours, avec un peu de latence.</p><span class="ex">«&nbsp;Vim, c’est du farm optimisé.&nbsp;»</span></div>
+      <div class="carte ennemi"><span class="role">Antagoniste</span><b>Don Puntatore</b><p>Parrain de la Famiglia, une IA en forme de flèche de souris, costume rayé et accent de film de gangsters. Pour lui, taper est archaïque&nbsp;: tout devrait se cliquer, et lui rapporter sa part.</p><span class="ex">«&nbsp;Tou n’as qu’une seule intégrité. Réfléchis bien, piccolo.&nbsp;»</span></div>
+    </div>
+  </section>
+
+  <!-- ============ BOUCLE ============ -->
+  <section class="section" aria-labelledby="h-boucle">
+    <h2 id="h-boucle">La boucle de jeu</h2>
+    <ol class="boucle">
+      <li><b>Explorer</b><p>La ville se parcourt uniquement avec les touches de Vim. Une rue bloquée signale une routine qu’il vous reste à installer.</p></li>
+      <li><b>Installer</b><p>Un allié vous apprend une commande en une scène courte. Elle devient aussitôt une routine dans la ville&nbsp;: <kbd>x</kbd> désintègre les blocs corrompus, <kbd>w</kbd> fait bondir par-dessus le flux.</p></li>
+      <li><b>Déboguer</b><p>Les glitchs barrent la route. On les bat en réparant leur mot. Moins de frappes, plus de dégâts&nbsp;: le combat récompense l’efficacité, pas la vitesse.</p></li>
+      <li><b>Hacker</b><p>Les simulateurs proposent des énigmes en mini-jeu, facultatives mais généreuses&nbsp;: routines, implants, raccourcis dans la ville.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ COMBATS ============ -->
+  <section class="section" aria-labelledby="h-combats">
+    <h2 id="h-combats">Les glitchs et le débogage</h2>
+    <div class="deux">
+      <div class="bloc-texte">
+        <h3>Réparer, c’est frapper</h3>
+        <ul>
+          <li>Chaque glitch a corrompu un mot. L’écran montre le code source sain&nbsp;: chaque caractère réparé fait baisser sa corruption.</li>
+          <li>Chaque combat a un objectif&nbsp;: le nombre minimal de frappes, affiché «&nbsp;4 frappes sur 6&nbsp;». Tant que vous restez proche de l’objectif, le glitch attend. Au-delà, le délai expire et il ronge votre intégrité.</li>
+          <li>Vaincre en atteignant l’objectif de frappes, ou en dessous, donne un débogage parfait et de l’expérience en bonus. On comprend vite que <kbd>d</kbd><kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.</li>
+          <li>On peut toujours se déconnecter avec <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd>. Un crash renvoie à la planque, sans autre pénalité.</li>
+        </ul>
+      </div>
+      <div class="bloc-texte">
+        <h3>Une progression de RPG</h3>
+        <ul>
+          <li>Chaque zone terminée rapporte une étoile d’argent. La finir avec le minimum de frappes possible rapporte l’étoile d’or. Le menu des zones permet de rejouer une zone déjà finie et garde votre record de frappes, pour vous mesurer aux autres joueurs.</li>
+          <li>L’expérience fait monter de niveau et augmente l’intégrité, donc la marge d’erreur. Un débutant avance en tâtonnant, un expert fait le compte juste.</li>
+          <li>Les implants s’installent comme des options de <code>.vimrc</code>. L’implant relatif (<code>set relativenumber</code>) affiche les distances dans la marge&nbsp;: vous le trouvez dans la démo.</li>
+          <li>Le registre des glitchs répertorie chaque espèce avec la commande qui la bat le mieux&nbsp;: un aide-mémoire qu’on a envie de compléter.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grille">
+      <div class="carte glitch"><b>Parasite</b><span class="cmd"><kbd>x</kbd> · <kbd>f</kbd> + lettre</span><p>Un caractère en trop s’est glissé dans le mot.</p><span class="ex">chqat → chat</span></div>
+      <div class="carte glitch"><b>Écho</b><span class="cmd"><kbd>d</kbd><kbd>w</kbd></span><p>Il répète un mot deux fois.</p><span class="ex">le pont pont → le pont</span></div>
+      <div class="carte glitch"><b>Swap</b><span class="cmd"><kbd>x</kbd><kbd>p</kbd></span><p>Il échange deux caractères voisins.</p><span class="ex">tarvail → travail</span></div>
+      <div class="carte glitch"><b>Usurpateur</b><span class="cmd"><kbd>c</kbd><kbd>w</kbd> · <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd></span><p>Il remplace un mot entier&nbsp;: il faut le réécrire.</p><span class="ex">le chien miaule → le chat miaule</span></div>
+      <div class="carte glitch"><b>Inverti</b><span class="cmd"><kbd>~</kbd></span><p>Il retourne la casse.</p><span class="ex">pARIS → Paris</span></div>
+      <div class="carte glitch"><b>Botnet</b><span class="cmd"><kbd>.</kbd> · <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd></span><p>La même faute sur dix lignes&nbsp;: une réparation, puis on la rejoue.</p><span class="ex">var ×10 → let ×10</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ÉNIGMES ============ -->
+  <section class="section" aria-labelledby="h-enigmes">
+    <h2 id="h-enigmes">Les simulateurs</h2>
+    <p class="intro">Les simulateurs sont des mini-jeux facultatifs, cachés dans la ville. Chacun isole une notion de Vim dans une règle simple, avec un objectif de coups et trois étoiles. Les réussir rapporte des routines, des implants ou des raccourcis, mais jamais de quoi bloquer la mission principale.</p>
+    <div class="grille">
+      <div class="carte allie"><b>Simulateur de bond</b><span class="cmd"><kbd>w</kbd> · <kbd>b</kbd> · <kbd>e</kbd> · <kbd>Maj</kbd>+<kbd>w</kbd></span><p>Des plateformes-mots au-dessus du vide&nbsp;: bondir de l’une à l’autre sans tomber. Jouable dans la démo.</p></div>
+      <div class="carte allie"><b>Le Réacteur</b><span class="cmd"><kbd>i</kbd> · <kbd>v</kbd> · <kbd>y</kbd> · <kbd>p</kbd></span><p>Une plateforme vue de côté&nbsp;: bâtir en mode Insertion, découper en Visuel, coller une passerelle avec <kbd>p</kbd>.</p></div>
+      <div class="carte allie"><b>La Serre hydroponique</b><span class="cmd"><kbd>d</kbd> + mouvement · <kbd>d</kbd><kbd>i</kbd><kbd>w</kbd> · <kbd>d</kbd><kbd>i</kbd><kbd>p</kbd> · <kbd>.</kbd></span><p>Tailler les bonnes rangées sans toucher aux jeunes pousses, puis replanter et rejouer.</p></div>
+      <div class="carte allie"><b>Le Studio du Contrefacteur</b><span class="cmd">golf de frappes</span><p>Rendre un fichier identique au modèle en un minimum de frappes, puis battre le fantôme du maître.</p></div>
+      <div class="carte allie"><b>Le Club Métronome</b><span class="cmd">réflexes</span><p>Un jeu de rythme sur fond de synthwave&nbsp;: atteindre chaque cible en une commande avant le temps suivant.</p></div>
+      <div class="carte allie"><b>Les Archives miroir</b><span class="cmd"><kbd>/</kbd> · <kbd>n</kbd> · <kbd>*</kbd> · <kbd>%</kbd></span><p>Retrouver un fichier dans des rayonnages infinis avec la recherche, sans marcher.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ VILLE ============ -->
+  <section class="section" aria-labelledby="h-monde">
+    <h2 id="h-monde">La ville, quartier par quartier</h2>
+    <p class="intro">Chaque quartier enseigne une famille de commandes et la transforme en routine. L’ordre suit celui dans lequel on apprend Vim, et chaque routine rouvre des zones déjà visitées, comme dans un metroidvania.</p>
+    <div class="tableau">
+      <table>
+        <thead><tr><th>Quartier</th><th>Notions de Vim</th><th>Routine dans la ville</th><th>Boss</th></tr></thead>
+        <tbody>
+          <tr class="ici"><td>Petit-Octet (la démo)</td><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>f</kbd></td><td>Se déplacer, désintégrer, bondir par-dessus le flux</td><td>Le glitch écho</td></tr>
+          <tr><td>District Insertion</td><td><kbd>i</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd>+<kbd>a</kbd> <kbd>Maj</kbd>+<kbd>i</kbd>, <kbd>Échap</kbd></td><td>Écrire sur les façades, coder des passerelles</td><td>La Boucle infinie, qui n’échappe jamais</td></tr>
+          <tr><td>Marché des Opérateurs</td><td><kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + motions, <kbd>i</kbd><kbd>w</kbd> <kbd>i</kbd><kbd>p</kbd> <kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd></td><td>Découper, recâbler, rejouer un geste</td><td>Le Répétiteur</td></tr>
+          <tr><td>Quartier Visuel</td><td><kbd>v</kbd> <kbd>Maj</kbd>+<kbd>v</kbd> <kbd>Ctrl</kbd>+<kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd></td><td>Déplacer des pans entiers d’immeubles</td><td>Le Bloc-Golem</td></tr>
+          <tr><td>Coffres des Registres</td><td><kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd></td><td>Mémoires nommées, drone qui rejoue vos gestes</td><td>L’Archiviste</td></tr>
+          <tr><td>Spire de Commande</td><td><kbd>/</kbd>, <code>:s</code>, <code>:g</code>, <code>:normal</code></td><td>Se téléporter par recherche, réécrire tout un quartier</td><td>Don Puntatore</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ IDENTITÉ ============ -->
+  <section class="section" aria-labelledby="h-identite">
+    <h2 id="h-identite">Direction artistique</h2>
+    <p class="intro">Une ville de nuit en vue de dessus, construite en formes simples qui brillent sur un fond bleu nuit. Chaque couleur néon a un seul sens dans le jeu, pour qu’un coup d’œil suffise à lire l’écran. L’écran du jeu reste sombre dans les deux thèmes de la page.</p>
+    <div class="nuancier">
+      <div class="teinte"><i style="--c:var(--g-cyan)"></i><div><b>Cyan</b><span>vous, votre curseur, votre intégrité</span><code>#2ef2ff</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-magenta)"></i><div><b>Magenta</b><span>les glitchs et la corruption</span><code>#ff2bd6</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-amber)"></i><div><b>Ambre</b><span>ce qui s’active&nbsp;: portes, clés, délai</span><code>#ffc23d</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-violet)"></i><div><b>Violet</b><span>les alliés et les simulateurs</span><code>#a970ff</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-lime)"></i><div><b>Lime</b><span>la réussite, le mode Insertion</span><code>#b6ff3b</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-red)"></i><div><b>Rouge</b><span>la Famiglia Puntatore et les dégâts</span><code>#ff3b5c</code></div></div>
+    </div>
+    <div class="deux">
+      <div class="bloc-texte">
+        <h3>Formes et mouvement</h3>
+        <ul>
+          <li>Cursy est un bloc qui clignote, comme dans un vrai terminal. Les glitchs sont des amas de pixels qui tremblent et se dédoublent.</li>
+          <li>Les rues sont bordées de néons, le flux de données coule en traits lumineux, les immeubles s’allument fenêtre par fenêtre.</li>
+          <li>Des lignes de balayage couvrent l’écran, et la ligne de mode reprend la barre d’état de Vim, colorée selon le mode.</li>
+          <li>Avec «&nbsp;réduire les animations&nbsp;», le néon reste mais rien ne tremble ni ne clignote.</li>
+        </ul>
+      </div>
+      <div class="bloc-texte">
+        <h3>Ton et écriture</h3>
+        <ul>
+          <li>Le jeu parle comme un terminal de rue&nbsp;: «&nbsp;Patch appliqué&nbsp;», «&nbsp;Délai dépassé&nbsp;», «&nbsp;Crash système… Entrée pour rebooter&nbsp;».</li>
+          <li>Les alliés vous tutoient, l’interface vous vouvoie. Don Puntatore parle comme un parrain de film («&nbsp;capisce&nbsp;?&nbsp;», «&nbsp;piccolo&nbsp;»), Ping en farmeur de MMO («&nbsp;mon spot&nbsp;», «&nbsp;loot&nbsp;»), Root en vieux geek («&nbsp;Néko-chan l’avait prédit&nbsp;») et la camarade Katia en bricoleuse qui n’a peur de rien («&nbsp;davaï&nbsp;», «&nbsp;tovarich&nbsp;»).</li>
+          <li>Les jeux de mots viennent de l’informatique (Root, Ping, octet, flux), jamais au détriment de la consigne&nbsp;: chaque réplique contient la touche à essayer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTION ============ -->
+  <section class="section" aria-labelledby="h-prod">
+    <h2 id="h-prod">Pourquoi ça marche, et la suite</h2>
+    <div class="deux">
+      <div class="bloc-texte">
+        <h3>Pourquoi ça marche</h3>
+        <ul>
+          <li>Le RPG donne une raison de revenir&nbsp;: une ville à libérer, des alliés, un ennemi qu’on a envie de faire taire. Les simulateurs apportent la variété sans casser le rythme.</li>
+          <li>Chaque commande sert deux fois&nbsp;: comme routine dans la ville et comme arme en combat. On la retient parce qu’on s’en sert.</li>
+          <li>Les combats entraînent exactement ce qu’on fait dans un vrai éditeur&nbsp;: corriger un texte vite et proprement.</li>
+          <li>L’intégrité et l’objectif de frappes laissent chacun jouer à son niveau, sans échec bloquant.</li>
+        </ul>
+      </div>
+      <div class="bloc-texte">
+        <h3>Prochaines étapes</h3>
+        <ul>
+          <li>Faire tester ce chapitre à cinq débutants et mesurer où ils bloquent.</li>
+          <li>Remplacer l’émulation maison par Neovim embarqué (ou vim.wasm) pour les combats, afin d’être fidèle à 100&nbsp;%.</li>
+          <li>Écrire le District Insertion et son simulateur, le Réacteur.</li>
+          <li>Composer une bande-son synthwave qui change avec le mode&nbsp;: Normal, Insertion, combat.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="clavier" id="clavier" role="group" aria-label="Clavier virtuel" hidden>
+  <div class="entete"><span><b>Clavier</b> · Vim</span><span class="indic" id="cl-indic"></span><button type="button" class="fermer" id="cl-fermer">Fermer ✕</button></div>
+  <div class="touches" id="cl-touches"></div>
+</div>
+
+<script id="portraits">
+/* Portraits de dialogue : le même dessin que la planche de personnages, isolé du reste de la page. */
+const PORTRAIT = (() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = { nuit: '#05061a', term: '#0c0e2c', corps: '#1b1e52', corpsHl: '#2c3178', fourrure: '#3a3f86', cyan: '#2ef2ff', magenta: '#ff2bd6', violet: '#a970ff', lime: '#b6ff3b', ambre: '#ffc23d', rouge: '#ff3b5c', glace: '#e6f2ff', costume: '#1a0f2e', cigare: '#8a5a3c' };
+let G, O, K;
+const P2 = Math.PI * 2;
+const f = c => { G.fillStyle = O.sil ? COL.glace : c; };
+const st = (c, w = 2.2) => { G.strokeStyle = O.sil ? COL.glace : c; G.lineWidth = w * (O.mini ? 1.8 : 1); };
+const lu = (c, b) => { if (O.sil) return; G.shadowColor = c; G.shadowBlur = b * K * (O.mini ? 0.6 : 1); };
+const no = () => { G.shadowBlur = 0; };
+const rr = (x, y, w, h, r) => { G.beginPath(); G.roundRect(x, y, w, h, r); };
+const el = (x, y, rx, ry, a = 0) => { G.beginPath(); G.ellipse(x, y, rx, ry, a, 0, P2); };
+const pg = p => { G.beginPath(); p.forEach(([x, y], i) => i ? G.lineTo(x, y) : G.moveTo(x, y)); G.closePath(); };
+const ln = p => { G.beginPath(); p.forEach(([x, y], i) => i ? G.lineTo(x, y) : G.moveTo(x, y)); };
+const detail = () => !O.mini && !O.sil;
+const cligne = (periode, phase = 0) => !RM && ((O.t + phase) % periode) < 140;
+function corps(chemin, role, lumiere) {
+  f(COL.corps); chemin(); G.fill();
+  if (detail() && lumiere) { G.save(); chemin(); G.clip(); f(COL.corpsHl); G.globalAlpha = 0.55; el(...lumiere); G.fill(); G.restore(); }
+  lu(role, 10); st(role); chemin(); G.stroke(); no();
+}
+/* Grille de visage commune : même écran 26 × 16, yeux au même tiers, même police pour toute la troupe.
+   Les visages sont en pur ASCII. */
+const VISAGES = { neutre: ['o', '_', 'o'], joie: ['^', '_', '^'], colere: ['o', 'n', 'o'], surprise: ['O', 'o', 'O'], suffisant: ['-', 'u', '-'] };
+const FACE = { w: 26, h: 16, px: 9, ecart: 7 };
+function visage(cx, top, e, o = {}) {
+  const w = FACE.w, h = FACE.h, cadre = () => rr(cx - w / 2, top, w, h, 4.5);
+  if (o.ecran !== false) { f(COL.term); cadre(); G.fill(); if (o.bord && !O.sil) { st(o.bord, 1.2); G.stroke(); } }
+  let [g1, m, g2] = VISAGES[e] || VISAGES.neutre;
+  if (O.cligne && (e === 'neutre' || e === 'joie')) g1 = g2 = '-';
+  const px = FACE.px * (O.mini ? 1.25 : 1), ey = top + h * 0.42, ec = FACE.ecart, c = o.c || COL.glace;
+  G.save(); (o.clip || cadre)(); G.clip();
+  G.textAlign = 'center'; G.textBaseline = 'middle'; G.font = `700 ${px}px "JetBrains Mono",monospace`;
+  G.globalAlpha *= o.a || 1; f(c); if (!o.sombre) lu(c, 5);
+  G.fillText(g1, cx - ec, ey); G.fillText(g2, cx + ec, ey);
+  if (!O.mini || e === 'surprise') G.fillText(m, cx, (O.mini ? top + h * 0.86 : top + h * 0.8) - (m === '_' ? px * 0.3 : 0));
+  if (e === 'colere') { G.font = `700 ${px * 0.8}px "JetBrains Mono",monospace`; G.fillText('\\', cx - ec, ey - px * 0.52); G.fillText('/', cx + ec, ey - px * 0.52); }
+  no(); G.restore();
+}
+/* Texte décoratif (étiquettes, fragments corrompus), seulement sur le portrait. */
+function mot(t, x, y, px, c, a = 1) { if (!detail()) return; G.globalAlpha = a; G.font = `700 ${px}px "JetBrains Mono",monospace`; G.textAlign = 'center'; G.textBaseline = 'middle'; f(c); G.fillText(t, x, y); G.globalAlpha = 1; }
+const bras = (x, y, rx, ry, a, c = COL.violet) => { if (!detail()) return; f(COL.corps); st(c, 1.8); el(x, y, rx, ry, a); G.fill(); G.stroke(); };
+const main = (x, y, r, c = COL.violet) => { if (!detail()) return; f(COL.corpsHl); st(c, 1.4); el(x, y, r, r); G.fill(); G.stroke(); };
+const ROUGE_SOMBRE = '#3a0f1f', MAGENTA_SOMBRE = '#7a1d6b';
+/* Le pointeur de Don Puntatore, réutilisé pour son ombre et ses sbires. */
+const FLECHE = [[28, 12], [28, 88], [45, 74], [56, 97], [68, 92], [57, 70], [82, 70]];
+
+/* Fumée organique : une volute qui ondule, s’élargit et s’efface en montant. */
+function fumee(x, y, haut, phase, c = '230,242,255', a0 = 0.5) {
+  if (!detail()) return;
+  const t = RM ? 0 : O.t, n = 16, a1 = G.globalAlpha;
+  const p = s => [x + Math.sin(s * 5.5 - t / 520 + phase * 6) * (0.8 + s * 4.5) + s * 3, y - s * haut];
+  G.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const s0 = i / n, [x0, y0] = p(s0), [x1, y1] = p((i + 1) / n);
+    G.globalAlpha = a1 * a0 * (1 - s0) * Math.min(1, s0 * 4 + 0.3);
+    st(`rgb(${c})`, 1.7 - s0 * 0.9); ln([[x0, y0], [x1, y1]]); G.stroke();
+  }
+  G.globalAlpha = a1;
+}
+/* ---------- Les personnages : un dessin, deux échelles ---------- */
+const PERSOS = {
+  cursy: { nom: 'Cursy', c: COL.cyan, forme: 'rectangle', role: 'Le héros · un curseur que la Famiglia n’a pas réussi à effacer',
+    essence: 'Petit, têtu, toujours en train de clignoter. Il ne parle pas : il agit, une frappe à la fois.',
+    signes: [['Rectangle plein', 'le seul personnage en inverse vidéo : corps cyan, visage sombre'], ['Le clignement', 'tout son corps pâlit une fois toutes les trois secondes, comme un vrai curseur'], ['Le soulignement', 'un trait « _ » à ses pieds, reste de son ancienne forme'], ['Sur le portrait', 'une traînée de ses positions passées et ses quatre touches qui flottent chacune à son rythme, un peu de travers : k en haut, j en bas, h à gauche, l à droite']],
+    palette: [['#2ef2ff', 'cyan'], ['#05061a', 'nuit']], expr: 'neutre',
+    ligne: '*clignote* Pas de flèches ? Pas grave. J’ai {h}{j}{k}{l}.',
+    dessin(e) {
+      const dy = detail() ? -6 : 0, chemin = () => rr(34, 24 + dy, 32, 64, 7);
+      if (detail()) { f(COL.cyan); [[-16, 0.07], [-9, 0.14]].forEach(([dx, a]) => { G.globalAlpha = a; rr(34 + dx, 24 + dy, 32, 64, 7); G.fill(); }); G.globalAlpha = 1; }
+      G.globalAlpha = cligne(3000) ? 0.35 : 1;
+      f(COL.cyan); lu(COL.cyan, 12); chemin(); G.fill(); no();
+      if (detail()) {
+        G.save(); chemin(); G.clip(); f('rgba(5,6,26,.12)'); for (let y = 27 + dy; y < 88 + dy; y += 4) G.fillRect(34, y, 32, 1.3); f('rgba(230,242,255,.42)'); rr(37, 28 + dy, 4, 54, 2); G.fill(); G.restore();
+        st('rgba(5,6,26,.35)', 1.2); rr(37.5, 27.5 + dy, 25, 57, 5); G.stroke();
+      }
+      visage(50, 33 + dy, e, { ecran: false, c: COL.nuit, sombre: true, clip: chemin });
+      f(COL.cyan); G.globalAlpha *= 0.6; rr(30, 91 + dy, 40, 3.5, 1.5); G.fill(); G.globalAlpha = 1;
+      /* Les touches flottent hors des axes, chacune avec sa phase, sa dérive et sa petite inclinaison. */
+      if (detail()) [['k', 57, 13, 0.14], ['h', 12, 44, -0.17], ['l', 87, 60, 0.11], ['j', 42, 90, -0.09]].forEach(([k, x, y, r], i) => {
+        const ph = O.t / 900 + i * 1.9, m = RM ? 0 : 1;
+        const xx = x + Math.cos(ph * 0.8) * 1.6 * m, yy = y + Math.sin(ph) * 1.8 * m, rot = r + Math.sin(ph * 0.7) * 0.07 * m;
+        G.save(); G.translate(xx, yy); G.rotate(rot);
+        f(COL.term); st(COL.cyan, 1.3); lu(COL.cyan, 5); rr(-5.5, -5.5, 11, 11, 2.2); G.fill(); G.stroke(); no();
+        st('rgba(46,242,255,.4)', 1); ln([[-4, 4], [4, 4]]); G.stroke();
+        mot(k, 0, -0.5, 7.5, COL.cyan); G.restore();
+      });
+    } },
+  root: { nom: 'Root', c: COL.violet, forme: 'cercle', role: 'Allié · ingénieur légendaire, chef de la résistance de Petit-Octet',
+    essence: 'Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan.',
+    signes: [['Cercle', 'une boule posée au sol, la plus large de la troupe, coiffée d’un gros casque'], ['Casque et lunettes rondes', 'pas d’écran : ses yeux ASCII sont directement dans les verres'], ['Le bol de nouilles', 'baguettes plantées dans les nouilles, vapeur qui ondule sur le portrait, réduit à un bol sur la carte'], ['Sur le portrait', 'bras courts, barbe de trois jours, câble de casque, tache de café, et Néko-chan qui flotte à sa droite en prenant les mêmes expressions que lui']],
+    palette: [['#a970ff', 'violet'], ['#1b1e52', 'corps'], ['#e6f2ff', 'glace']], expr: 'joie',
+    ligne: 'Conseil de vieux briscard : un nombre devant une commande la répète. {6l}, et tu es chez elle.',
+    dessin(e) {
+      bras(21, 74, 7, 11, 0.5);
+      corps(() => el(52, 63, 34, 32), COL.violet, [40, 46, 26, 22]);
+      if (detail()) { f('rgba(138,90,60,.45)'); el(40, 75, 4, 3, 0.3); G.fill(); el(43, 78, 1.6, 1.4); G.fill(); }
+      visage(52, 40, e, { ecran: false });
+      if (detail()) { f('rgba(230,242,255,.3)'); for (let i = 0; i < 12; i++) G.fillRect(42 + (i * 37) % 20, 57.5 + (i * 13) % 3, 0.9, 0.9); }
+      st(COL.glace, 1.5); el(45, 46.7, 5.8, 5.8); G.stroke(); el(59, 46.7, 5.8, 5.8); G.stroke(); ln([[50.8, 46.4], [53.2, 46.4]]); G.stroke();
+      lu(COL.violet, 6); st(COL.violet, 3.4); G.beginPath(); G.arc(52, 48, 30, Math.PI * 1.08, Math.PI * 1.92); G.stroke(); no();
+      f(COL.corpsHl); st(COL.violet, 1.8); rr(18, 40, 9, 17, 3); G.fill(); G.stroke(); rr(77, 40, 9, 17, 3); G.fill(); G.stroke();
+      if (detail()) { st('rgba(169,112,255,.7)', 1.2); G.beginPath(); G.moveTo(82, 57); G.bezierCurveTo(90, 66, 70, 70, 76, 80); G.stroke(); }
+      bras(78, 80, 6.5, 8, -0.5); main(74, 84, 3.6);
+      /* Le bol, puis ses nouilles, puis les baguettes qui sortent des nouilles. */
+      f(COL.glace); pg([[70, 71], [85, 71], [83, 88], [72, 88]]); G.fill(); f(COL.violet); G.fillRect(71, 76, 13.4, 3);
+      if (detail()) {
+        f(COL.corps); el(77.5, 71.2, 7.2, 1.6); G.fill();
+        st(COL.cigare, 1.6); ln([[76, 71.6], [82, 60.5]]); G.stroke(); ln([[79.5, 71.2], [86.5, 61.5]]); G.stroke();
+      }
+      fumee(74, 67, 22, 0); fumee(80, 67, 18, 0.45, '230,242,255', 0.35);
+      /* Néko-chan flotte près de lui, en grand comme sur la carte. */
+      if (!O.sil && O.compagne !== false) { const [nx, nk] = O.mini ? [70, 0.36] : [76, 0.3]; G.save(); G.translate(nx, RM ? 2 : 2 + Math.sin(O.t / 420) * 2); G.scale(nk, nk); PERSOS.neko.dessin(e); G.restore(); }
+    } },
+  kea: { nom: 'Camarade Katia', c: COL.violet, forme: 'trapèze', role: 'Alliée · bricoleuse de l’atelier de patchs',
+    essence: 'Elle répare tout avec un marteau et du ruban adhésif. Directe, chaleureuse, n’a peur de rien. « Davaï ! »',
+    signes: [['Trapèze', 'un corps qui s’évase vers le bas, coiffé d’une chapka'], ['Chapka', 'calotte bombée, bandeau de fourrure et rabats qui tombent le long des joues'], ['Lunettes de soudeuse', 'deux cercles autour des yeux ASCII, sans écran'], ['La clé à molette', 'une vraie, tenue en diagonale : mâchoire fixe, mâchoire mobile, molette et trou au bout du manche'], ['Sur le portrait', 'salopette, ceinture à outils, bottes, étincelles']],
+    palette: [['#a970ff', 'violet'], ['#3a3f86', 'fourrure'], ['#e6f2ff', 'glace']], expr: 'joie',
+    ligne: 'Davaï, Cursy, entre ! Ici, on répare tout avec un marteau et du ruban adhésif.',
+    dessin(e) {
+      if (detail()) { f(COL.fourrure); st(COL.violet, 1.4); rr(33, 88, 13, 7, 3); G.fill(); G.stroke(); rr(54, 88, 13, 7, 3); G.fill(); G.stroke(); }
+      const tronc = () => pg([[36, 43], [64, 43], [71, 92], [29, 92]]);
+      corps(tronc, COL.violet, [40, 52, 20, 26]);
+      if (detail()) {
+        G.save(); tronc(); G.clip(); f('#22265e'); G.fillRect(28, 64, 44, 28); G.restore();
+        st('rgba(169,112,255,.6)', 1.4); ln([[40, 58], [39, 65]]); G.stroke(); ln([[60, 58], [61, 65]]); G.stroke();
+        f(COL.glace); el(39, 66, 1.5, 1.5); G.fill(); el(61, 66, 1.5, 1.5); G.fill();
+        f(COL.cigare); pg([[31, 80], [69, 80], [69.6, 85], [30.4, 85]]); G.fill(); f(COL.glace); G.fillRect(48, 80.5, 4, 4);
+        f(COL.glace); G.fillRect(57, 75, 2, 6); f(COL.violet); G.fillRect(61, 76, 2.4, 5); f(COL.fourrure); G.fillRect(36, 74, 2.4, 7);
+      }
+      if (detail()) { f(COL.corps); st(COL.violet, 1.8); el(31, 60, 4.6, 13, 0.28); G.fill(); G.stroke(); main(27.6, 73, 3.8); }
+      visage(50, 44, e, { ecran: false });
+      st(COL.violet, 1.6); el(43, 50.7, 5.6, 5.6); G.stroke(); el(57, 50.7, 5.6, 5.6); G.stroke(); ln([[48.6, 50.5], [51.4, 50.5]]); G.stroke();
+      if (detail()) { f(COL.glace); G.globalAlpha = 0.45; el(40.8, 48.4, 1.4, 0.9); G.fill(); el(54.8, 48.4, 1.4, 0.9); G.fill(); G.globalAlpha = 1; }
+      /* Chapka : rabats, calotte bombée, puis bandeau de fourrure par-dessus. */
+      f(COL.corpsHl); st(COL.violet, 1.8); rr(27, 37, 9, 21, 4); G.fill(); G.stroke(); rr(64, 37, 9, 21, 4); G.fill(); G.stroke();
+      if (detail()) { st('rgba(230,242,255,.4)', 1); ln([[31.5, 58], [30.5, 66]]); G.stroke(); ln([[68.5, 58], [69.5, 66]]); G.stroke(); }
+      const calotte = () => { G.beginPath(); G.moveTo(31, 36); G.bezierCurveTo(31, 24, 40, 20.5, 50, 20.5); G.bezierCurveTo(60, 20.5, 69, 24, 69, 36); G.closePath(); };
+      f(COL.corpsHl); calotte(); G.fill(); st(COL.violet, 1.8); calotte(); G.stroke();
+      if (detail()) { st('rgba(169,112,255,.45)', 1); G.beginPath(); G.moveTo(50, 21); G.quadraticCurveTo(48.5, 27, 50, 33); G.stroke(); }
+      f(COL.fourrure); st(COL.violet, 1.8); rr(27, 32, 46, 9, 4.5); G.fill(); G.stroke();
+      if (detail()) { st('rgba(230,242,255,.25)', 1); for (let i = 0; i < 9; i++) { const x = 30.5 + i * 4.6; ln([[x, 34 + (i % 2) * 2], [x + 1.4, 37 + (i % 2) * 2]]); G.stroke(); } }
+      /* Clé à molette, dessinée dans son axe puis tournée en diagonale. */
+      const cle = () => {
+        rr(0, -2.6, 31, 5.2, 2.6); G.fill(); G.stroke();
+        pg([[29, -4.6], [34, -7.6], [44, -7], [44.6, -3], [37, -2.4], [37, 2.4], [42, 2.6], [42, 6.6], [34, 7], [29, 4.6]]); G.fill(); G.stroke();
+      };
+      const sc = Math.hypot(24, 46) / 44.6;
+      G.save(); G.translate(64, 86); G.rotate(Math.atan2(-46, 24)); G.scale(sc, sc);
+      f(COL.glace); st(COL.violet, 1.1 / sc); lu(COL.violet, 6); cle(); no();
+      if (detail()) { st(COL.corps, 0.9); for (const x of [32.6, 34.2, 35.8]) { ln([[x, 3.2], [x, 6]]); G.stroke(); } }
+      G.restore();
+      main(69, 76, 4.2);
+      if (detail()) { st(COL.glace, 1.1); const p = RM ? 0.5 : (O.t / 400) % 1; G.globalAlpha = 1 - p; for (const a of [-0.5, 0, 0.5]) { const r = 6 + p * 8, b = Math.PI * 1.65 + a; ln([[91 + Math.cos(b) * r * 0.4, 34 + Math.sin(b) * r * 0.4], [91 + Math.cos(b) * r * 0.75, 34 + Math.sin(b) * r * 0.75]]); G.stroke(); } G.globalAlpha = 1; }
+    } },
+  ping: { nom: 'Ping', c: COL.violet, forme: 'ovale', role: 'Allié · farmeur de paquets, campé près du flux',
+    essence: 'Joueur de MMO reconverti, il farme vingt heures par jour et connaît chaque relais du flux. Calcule tout en loot. « Nǐ hǎo ! »',
+    signes: [['Ovale', 'une tête ronde sur un corps arrondi, adossé à son sac'], ['Sac de randonnée', 'un sac à dos étroit qui dépasse au-dessus des épaules'], ['Antenne à diode', 'vissée sur l’arceau du casque, la diode clignote sur le portrait comme sur la carte'], ['Sur le portrait', 'casque de téléopérateur d’un seul tenant avec micro-perche et câble qui pend, bretelles et sangle de poitrine, baskets, butin qui monte']],
+    palette: [['#a970ff', 'violet'], ['#2c3178', 'sac'], ['#e6f2ff', 'glace']], expr: 'joie',
+    ligne: 'Nǐ hǎo, Cursy ! Moi, je farme des paquets dans le flux, vingt heures par jour. Le loot est bon ce soir.',
+    dessin(e) {
+      /* Sac à dos, plus étroit, qui dépasse au-dessus des épaules. */
+      f(COL.corpsHl); st(COL.violet, 1.8); rr(29, 36, 44, 43, 9); G.fill(); G.stroke();
+      if (detail()) { st('rgba(169,112,255,.5)', 1); ln([[33, 42], [69, 42]]); G.stroke(); }
+      if (detail()) { f(COL.glace); st(COL.violet, 1.2); rr(36, 89, 12, 6, 3); G.fill(); G.stroke(); rr(54, 89, 12, 6, 3); G.fill(); G.stroke(); f(COL.violet); G.fillRect(38, 92, 8, 1.2); G.fillRect(56, 92, 8, 1.2); }
+      corps(() => rr(34, 50, 34, 42, 13), COL.violet, [40, 58, 16, 20]);
+      if (detail()) {
+        st(COL.fourrure, 3); ln([[40, 52], [41, 86]]); G.stroke(); ln([[62, 52], [61, 86]]); G.stroke();
+        st(COL.glace, 1); ln([[40.5, 66], [61.5, 66]]); G.stroke(); f(COL.glace); G.fillRect(49, 64.6, 4, 2.8);
+      }
+      /* Bras simples : un ovale chacun, le long du corps. */
+      f(COL.corps); st(COL.violet, 1.8); el(30.5, 66, 4.6, 13, 0.12); G.fill(); G.stroke(); el(71.5, 66, 4.6, 13, -0.12); G.fill(); G.stroke();
+      /* Tête ronde, mèches en bataille, serre-tête à antenne. */
+      corps(() => el(51, 37, 15.5, 14.5), COL.violet, [45, 31, 8, 6]);
+      visage(51, 32.5, e, { ecran: false });
+      /* Casque de téléopérateur bas de gamme, d’un seul tenant : arceau fin, deux écouteurs plats, micro-perche
+         qui part de l’écouteur gauche, antenne vissée sur l’arceau, câble qui pend. */
+      if (detail()) { st(COL.fourrure, 1.2); G.beginPath(); G.moveTo(34.5, 42); G.bezierCurveTo(32, 50, 38, 52, 37, 60); G.stroke(); }
+      st(COL.violet, 1.8); ln([[60.4, 24], [65, 11]]); G.stroke();
+      if (RM || Math.floor(O.t / 700) % 2 === 0) { f(COL.glace); lu(COL.violet, 8); el(65.4, 9.6, 3.2, 3.2); G.fill(); no(); } else { st(COL.glace, 1); el(65.4, 9.6, 2.8, 2.8); G.stroke(); }
+      st(COL.glace, 1.8); G.beginPath(); G.arc(51, 37, 16.2, Math.PI, Math.PI * 2); G.stroke();
+      if (detail()) { f(COL.fourrure); G.fillRect(33.6, 33, 3.2, 4); G.fillRect(65.2, 33, 3.2, 4); }
+      f(COL.corpsHl); st(COL.glace, 1.4); rr(31.5, 35.5, 6, 9, 2.5); G.fill(); G.stroke(); rr(64.5, 35.5, 6, 9, 2.5); G.fill(); G.stroke();
+      st(COL.glace, 1.6); G.beginPath(); G.moveTo(35, 43.5); G.quadraticCurveTo(36, 49.5, 43, 48.5); G.stroke();
+      f(COL.fourrure); st(COL.glace, 1); el(44.6, 48.3, 2.2, 1.8); G.fill(); G.stroke();
+      if (detail()) { const p = RM ? 0.4 : (O.t / 1300) % 1; mot('+1 loot', 84, 30 - p * 14, 5, COL.glace, 1 - p); }
+    } },
+  puntatore: { nom: 'Don Puntatore', c: COL.rouge, forme: 'flèche', role: 'Antagoniste · parrain de la Famiglia Puntatore',
+    essence: 'Le pointeur de souris devenu parrain. Il a confisqué les flèches du clavier et vend des clics. Poli, menaçant, très content de lui. « Capisce ? »',
+    signes: [['Flèche', 'son corps entier est le pointeur classique, plus massif que les alliés'], ['Le fedora', 'en feutre, calotte pincée et ruban rouge, enfoncé sur la pointe jusqu’à la cacher'], ['L’air suffisant', 'paupières mi-closes « - u - » par défaut ; la colère, il la garde pour vous'], ['Une ombre en pointeur', 'même son ombre au sol a la forme d’une flèche'], ['Sur le portrait', 'deux sbires-flèches dans son dos, cravate rouge inclinée dans l’axe du pointeur, qui se balance, chaussures bicolores']],
+    palette: [['#ff3b5c', 'rouge'], ['#1a0f2e', 'costume'], ['#2a1530', 'feutre'], ['#3a0f1f', 'sbires']], expr: 'suffisant',
+    ligne: 'Les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Capisce ?',
+    dessin(e) {
+      const fleche = () => pg(FLECHE), FEUTRE = '#2a1530';
+      if (!O.sil) { f('rgba(0,0,0,.5)'); pg(FLECHE.map(([x, y]) => [x + (y - 12) * 0.28 + 2, 92.5 + (y - 12) * 0.055])); G.fill(); }
+      if (detail()) for (const [ox, oy, s] of [[4, 56, 0.27], [64, 22, 0.24]]) {
+        G.save(); G.translate(ox, oy); G.scale(s, s); f(ROUGE_SOMBRE); fleche(); G.fill(); st('rgba(255,59,92,.55)', 4); fleche(); G.stroke();
+        f(COL.glace); G.globalAlpha = 0.8; G.fillRect(36, 44, 5, 3); G.fillRect(46, 44, 5, 3); G.globalAlpha = 1; G.restore();
+      }
+      if (detail()) { f(COL.glace); pg([[54, 93], [67, 88], [70, 93], [57, 98]]); G.fill(); f(COL.costume); pg([[54, 93], [59, 91], [61, 96], [57, 98]]); G.fill(); }
+      f(COL.costume); fleche(); G.fill();
+      if (detail()) { const a = -0.32 + (RM ? 0 : Math.sin(O.t / 520) * 0.035); G.save(); G.translate(43.5, 61); G.rotate(a); f(COL.rouge); pg([[-2.1, 0], [2.1, 0], [1.4, 3], [-1.4, 3]]); G.fill(); pg([[-1.3, 3.4], [1.3, 3.4], [2.7, 13], [0, 16.5], [-2.7, 13]]); G.fill(); G.restore(); }
+      lu(COL.rouge, 10); st(COL.rouge, 2.4); G.lineJoin = 'round'; fleche(); G.stroke(); no();
+      visage(43, 42, e, { ecran: false, c: COL.rouge });
+      /* Fedora en feutre, enfoncé : la calotte cache la pointe de la flèche. */
+      G.save(); G.translate(31, 21); G.rotate(-0.14);
+      const calotte = () => { G.beginPath(); G.moveTo(-11, 1); G.lineTo(-10, -9); G.quadraticCurveTo(-9, -12.5, -5, -12.5); G.quadraticCurveTo(0, -10, 5, -12.5); G.quadraticCurveTo(9, -12.5, 10, -9); G.lineTo(11, 1); G.closePath(); };
+      f(FEUTRE); calotte(); G.fill(); st(COL.rouge, 1.8); calotte(); G.stroke();
+      if (detail()) {
+        st('rgba(255,59,92,.45)', 1); ln([[-5.5, -10.6], [-4.6, -6.5]]); G.stroke(); ln([[5.5, -10.6], [4.6, -6.5]]); G.stroke();
+        G.beginPath(); G.moveTo(-3.5, -11.3); G.quadraticCurveTo(0, -8.3, 3.5, -11.3); G.stroke();
+      }
+      f(COL.rouge); G.fillRect(-10.6, -4.6, 21.2, 3);
+      if (detail()) { pg([[6.5, -4.6], [9.5, -6.4], [9.5, -1.6]]); G.fill(); }
+      const bord = () => { G.beginPath(); G.moveTo(-19, -1.5); G.quadraticCurveTo(-21, 1.5, -15, 2.5); G.quadraticCurveTo(0, 6.5, 15, 2.5); G.quadraticCurveTo(21, 1.5, 19, -1.5); G.quadraticCurveTo(0, 1.5, -19, -1.5); G.closePath(); };
+      f(FEUTRE); bord(); G.fill(); st(COL.rouge, 1.8); bord(); G.stroke();
+      G.restore();
+    } },
+  neko: { nom: 'Néko-chan', c: COL.violet, forme: 'triangle', role: 'Alliée · intelligence holographique de Root',
+    essence: 'La seule à pouvoir dire à Root d’aller dormir. Douce, inquiète pour lui, toujours en projection. « Ganbatte ! »',
+    signes: [['Triangle', 'une robe triangulaire, des couettes qui tombent droit le long du corps'], ['Hologramme', 'translucide, lignes de balayage sur la robe, elle scintille'], ['Oreilles de chat', 'deux triangles au-dessus de la tête, visibles à 44 px'], ['Sur le portrait', 'faisceau et socle de projecteur, nœud dans les cheveux, mèches, joues violettes, volants, cœur et étincelles en ASCII']],
+    palette: [['#e6f2ff', 'glace'], ['#a970ff', 'violet']], expr: 'joie',
+    ligne: 'Ganbatte, Cursy ! Root-senpai compte sur toi <3',
+    dessin(e) {
+      const a0 = RM ? 0.82 : 0.74 + 0.1 * Math.sin(O.t / 260);
+      if (detail() || O.seule) { f('rgba(169,112,255,.12)'); pg([[40, 96], [60, 96], [72, 26], [28, 26]]); G.fill(); f(COL.corpsHl); st(COL.violet, 1.2); el(50, 96, 11, 2.5); G.fill(); G.stroke(); }
+      G.globalAlpha = a0; lu(COL.violet, 8);
+      f('rgba(230,242,255,.72)'); st(COL.violet, 1.8);
+      const couette = s => { G.beginPath(); G.moveTo(50 + s * 13, 42); G.quadraticCurveTo(50 + s * 22, 54, 50 + s * 18, 72); G.quadraticCurveTo(50 + s * 15, 56, 50 + s * 9, 47); G.closePath(); };
+      couette(-1); G.fill(); G.stroke(); couette(1); G.fill(); G.stroke();
+      pg([[50, 52], [67, 88], [33, 88]]); G.fill(); G.stroke();
+      pg([[36, 33], [39, 16], [47, 28]]); G.fill(); G.stroke(); pg([[64, 33], [61, 16], [53, 28]]); G.fill(); G.stroke();
+      el(50, 39, 16, 15); G.fill(); G.stroke(); no();
+      if (detail()) {
+        st(COL.violet, 1.2); ln([[35.5, 85], [40, 81], [44.5, 85], [50, 81], [55.5, 85], [60, 81], [64.5, 85]]); G.stroke();
+        ln([[42, 27], [44, 33]]); G.stroke(); ln([[50, 25], [49, 31]]); G.stroke(); ln([[58, 27], [56, 33]]); G.stroke();
+        f(COL.violet); pg([[57, 25], [64, 21], [63, 29]]); G.fill(); pg([[57, 25], [51, 20], [52, 28]]); G.fill(); el(57, 25, 1.6, 1.6); G.fill();
+        f('rgba(169,112,255,.35)'); el(40.5, 46, 3, 1.5); G.fill(); el(59.5, 46, 3, 1.5); G.fill();
+      }
+      visage(50, 33.3, e, { ecran: false, c: COL.nuit, sombre: true, a: 0.8, clip: () => el(50, 39, 16, 15) });
+      if (detail()) {
+        f('rgba(6,7,26,.2)'); for (let y = 56; y < 90; y += 3.5) G.fillRect(28, y, 44, 1);
+        mot('<3', 77, 28, 7, COL.violet, a0);
+        [['+', 22, 22], ['*', 82, 52], ['+', 18, 76]].forEach(([c, x, y], i) => mot(c, x, y + (RM ? 0 : Math.sin(O.t / 400 + i) * 2), 7, COL.glace, 0.4 + 0.4 * ((i + Math.floor(O.t / 500)) % 2)));
+      }
+      G.globalAlpha = 1;
+    } },
+  glitchs: { nom: 'Les glitchs', c: COL.magenta, forme: 'grille', role: 'Ennemis · fautes de frappe qui ont pris confiance en elles',
+    essence: 'Le parasite ronge les lettres, l’écho répète tout ce qu’il touche. Ils ne parlent pas : ils déforment.',
+    signes: [['Grilles de pixels', 'le parasite est une tique à pattes, l’écho une onde sonore en losange'], ['Dédoublement en magenta sombre', 'jamais en cyan, la couleur du joueur'], ['Yeux glacés', 'deux pixels clairs, la seule chose fixe chez eux'], ['Sur le portrait', 'l’écho traîne deux copies fantômes ; chacun porte au-dessus de lui le mot qu’il a corrompu']],
+    palette: [['#ff2bd6', 'magenta'], ['#7a1d6b', 'magenta sombre'], ['#e6f2ff', 'glace']], expr: 'neutre',
+    ligne: 'Le pont pont est est soljde soljde…',
+    dessin() {
+      const motif = (P, ox, oy, px, alpha, yeux) => {
+        const w = P[0].length, tick = RM ? 0 : Math.floor(O.t / 110), dx = RM ? px * 0.25 : ((tick * 7 + ox) % 3 - 1) * px * 0.3 + px * 0.2;
+        [[MAGENTA_SOMBRE, -dx, 0.9], [COL.magenta, dx, 1]].forEach(([c, off, a], k) => {
+          if (O.sil && k === 0) return;
+          f(c); G.globalAlpha = a * alpha; if (k === 1) lu(COL.magenta, 8);
+          P.forEach((row, i) => { const sh = (!RM && detail() && (tick + i * 3) % 7 === 0) ? px * 0.6 : 0; for (let j = 0; j < w; j++) if (row[j] === '1') G.fillRect(ox + j * px + off + sh, oy + i * px, px - 0.8, px - 0.8); });
+          no();
+        });
+        G.globalAlpha = alpha; f(COL.glace); lu(COL.glace, 4); yeux.forEach(([i, j]) => G.fillRect(ox + j * px + px * 0.2 + dx, oy + i * px + px * 0.2, px * 0.6, px * 0.6)); no(); G.globalAlpha = 1;
+      };
+      const TIQUE = ['10001', '01110', '11111', '01110', '10101'], ONDE = ['0001000', '0011100', '1011101', '1111111', '1011101', '0011100'];
+      motif(TIQUE, 8, 48, 6.4, 1, [[1, 1], [1, 3]]);
+      if (detail()) {
+        motif(ONDE, 62, 38, 5.6, 0.18, [[2, 2], [2, 4]]); motif(ONDE, 56, 38, 5.6, 0.35, [[2, 2], [2, 4]]);
+        const j = RM ? 0 : (Math.floor(O.t / 140) % 5 === 0 ? 1.5 : 0);
+        mot('chqat', 24 - j, 38, 7, MAGENTA_SOMBRE); mot('chqat', 24 + j, 38, 7, COL.magenta);
+        mot('pont pont', 68 - j, 26, 7, MAGENTA_SOMBRE); mot('pont pont', 68 + j, 26, 7, COL.magenta);
+        f(COL.magenta); for (let i = 0; i < 7; i++) { const x = (i * 37 + Math.floor(O.t / 300) * 11) % 90 + 5, y = 80 + (i * 17) % 14; G.globalAlpha = 0.5; G.fillRect(x, y, 2.4, 2.4); } G.globalAlpha = 1;
+      }
+      motif(ONDE, 48, 38, 5.6, 1, [[2, 2], [2, 4]]);
+    } }
+};
+
+  /* Les voix sans visage (système, bornes, simulateur, butin, sas) : un moniteur sans pied, avec un signe à l’écran. */
+  let glyphe = '>_';
+  PERSOS.systeme = { nom: 'Système', c: COL.cyan, expr: 'neutre',
+    dessin() {
+      G.save(); G.translate(0, 16); /* sans pied : l’écran flotte, centré */
+      /* Écran : cadre, dalle, reflet, lignes de balayage, menton avec diode. */
+      f(COL.term); st(COL.cyan, 2.4); lu(COL.cyan, 10); rr(12, 12, 76, 50, 7); G.fill(); G.stroke(); no();
+      const dalle = () => rr(17, 17, 66, 37, 3);
+      f('#071430'); dalle(); G.fill();
+      G.save(); dalle(); G.clip();
+      f('rgba(46,242,255,.08)'); for (let y = 18; y < 54; y += 3) G.fillRect(17, y, 66, 1.2);
+      if (detail()) { f('rgba(230,242,255,.06)'); pg([[17, 17], [42, 17], [28, 54], [17, 54]]); G.fill(); }
+      G.restore();
+      const vis = RM || Math.floor(O.t / 530) % 2 === 0, txt = glyphe.endsWith('_') && !vis ? glyphe.slice(0, -1) + ' ' : glyphe;
+      G.font = `700 ${glyphe.length > 2 ? 14 : 18}px "JetBrains Mono",monospace`; G.textAlign = 'center'; G.textBaseline = 'middle';
+      f(COL.cyan); lu(COL.cyan, 6); G.fillText(txt, 50, 36); no();
+      if (detail()) { f('rgba(46,242,255,.35)'); rr(44, 56.8, 12, 2, 1); G.fill(); }
+      f(COL.cyan); lu(COL.cyan, 4); el(80, 58, 1.3, 1.3); G.fill(); no(); G.restore();
+    } };
+  function glypheDe(nom) {
+    if (/Borne/.test(nom)) return 'i';
+    if (/Simulateur/.test(nom)) return '[w]';
+    if (/Butin/.test(nom)) return '+1';
+    if (/Sas/.test(nom)) return '#';
+    return '>_';
+  }
+  const teinte = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+  let horsChamp = null;
+  /* holo : le personnage intervient à distance. Même dessin, mais projeté : teinté dans sa couleur, lignes de balayage,
+     bande lumineuse qui défile, scintillement, tranches qui sautent, faisceau et socle de projecteur.
+     Néko-chan est déjà un hologramme : elle garde son propre rendu. */
+  function peindre(cv, id, expr, t, holo, nom = '') {
+    glyphe = glypheDe(nom);
+    const taille = cv.clientWidth || 100, dpr = devicePixelRatio || 1, h = !!holo && id !== 'neko';
+    if (cv.width !== Math.round(taille * dpr) || cv.height !== Math.round(taille * dpr)) { cv.width = Math.round(taille * dpr); cv.height = Math.round(taille * dpr); }
+    let cible = cv;
+    if (h) { horsChamp = horsChamp || document.createElement('canvas'); if (horsChamp.width !== cv.width || horsChamp.height !== cv.height) { horsChamp.width = cv.width; horsChamp.height = cv.height; } cible = horsChamp; }
+    G = cible.getContext('2d'); K = taille / 100; O = { t, mini: false, sil: false, seule: true };
+    G.setTransform(dpr * K, 0, 0, dpr * K, 0, 0); G.clearRect(0, 0, 100, 100);
+    if (!h && !['glitchs', 'neko', 'puntatore', 'systeme'].includes(id)) { G.fillStyle = 'rgba(0,0,0,.45)'; el(50, 95, 27, 4); G.fill(); }
+    O.cligne = !['cursy', 'systeme'].includes(id) && cligne(4200, id.length * 700);
+    G.save(); G.translate(0, RM ? 0 : Math.sin(t / 320 + id.length) * 1.4);
+    G.lineCap = 'round'; G.lineJoin = 'round';
+    PERSOS[id].dessin(expr || PERSOS[id].expr);
+    G.restore();
+    if (!h) return;
+    const c = PERSOS[id].c;
+    G.save(); G.globalCompositeOperation = 'source-atop';
+    G.fillStyle = teinte(c, 0.4); G.fillRect(0, 0, 100, 100);
+    G.fillStyle = 'rgba(5,6,26,.5)'; for (let y = 0; y < 100; y += 2.6) G.fillRect(0, y, 100, 1);
+    if (!RM) { G.fillStyle = teinte('#e6f2ff', 0.22); G.fillRect(0, (t / 16) % 130 - 15, 100, 5); }
+    G.restore();
+    const g = cv.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+    g.setTransform(dpr * K, 0, 0, dpr * K, 0, 0);
+    g.fillStyle = teinte(c, 0.1); g.beginPath(); g.moveTo(40, 97); g.lineTo(60, 97); g.lineTo(90, 6); g.lineTo(10, 6); g.closePath(); g.fill();
+    g.fillStyle = '#1b1e52'; g.strokeStyle = c; g.lineWidth = 1.2; g.beginPath(); g.ellipse(50, 97, 13, 2.4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = teinte(c, 0.5); g.beginPath(); g.ellipse(50, 96.6, 7, 1.2, 0, 0, Math.PI * 2); g.fill();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    const tic = Math.floor(t / 110), saute = !RM && (tic % 11 === 0 || tic % 17 === 0);
+    g.globalAlpha = RM ? 0.8 : 0.7 + 0.08 * Math.sin(t / 70) + (tic % 23 === 0 ? -0.25 : 0);
+    if (!saute) g.drawImage(horsChamp, 0, 0);
+    else {
+      const H = cv.height, W = cv.width, b1 = Math.round(H * (0.25 + (tic % 5) * 0.08)), b2 = b1 + Math.round(H * 0.12), dx = (tic % 2 ? 1 : -1) * 4 * dpr * K;
+      g.drawImage(horsChamp, 0, 0, W, b1, 0, 0, W, b1);
+      g.drawImage(horsChamp, 0, b1, W, b2 - b1, dx, b1, W, b2 - b1);
+      g.drawImage(horsChamp, 0, b2, W, H - b2, 0, b2, W, H - b2);
+    }
+    g.globalAlpha = 1;
+  }
+  /* Qui parle : le nom affiché dans la boîte de dialogue donne le portrait. */
+  function qui(nom) {
+    if (/^Root/.test(nom)) return 'root';
+    if (/Katia/.test(nom)) return 'kea';
+    if (/^Ping/.test(nom)) return 'ping';
+    if (/Puntatore/.test(nom)) return 'puntatore';
+    if (/^Néko/.test(nom)) return 'neko';
+    if (/^Glitch/.test(nom)) return 'glitchs';
+    return 'systeme';
+  }
+  /* L’humeur de la réplique, devinée du texte : assez pour faire vivre le visage sans annoter chaque ligne. */
+  function humeur(id, txt) {
+    if (id === 'glitchs') return 'neutre';
+    if (id === 'puntatore') return /abîmé|cassé|Mamma mia|va cliquer/i.test(txt) ? 'colere' : 'suffisant';
+    if (/Alerte|\?!|Quoi|Hein/.test(txt)) return 'surprise';
+    if (/Puntatore|Famiglia|vendeur/.test(txt) && id !== 'neko') return 'colere';
+    if (/!/.test(txt)) return 'joie';
+    return id === 'root' || id === 'neko' ? 'joie' : 'neutre';
+  }
+  return { peindre, qui, humeur, couleur: id => PERSOS[id].c };
+})();
+</script>
+<script id="moteur">
+/* =========================================================
+   1. Émulation de Vim sur une ligne (combats)
+   ========================================================= */
+const estMot = ch => ch !== undefined && /[\p{L}\p{N}_]/u.test(ch);
+const cls = ch => (ch === undefined || ch === ' ' || ch === '\t') ? 0 : (estMot(ch) ? 2 : 1);
+const lastCol = (L, r) => Math.max(0, L[r].length - 1);
+const firstNb = line => { const m = line.search(/\S/); return m < 0 ? 0 : m; };
+function nxt(L, r, c) { if (c + 1 < L[r].length) return [r, c + 1]; if (r + 1 < L.length) return [r + 1, 0]; return null; }
+function prv(L, r, c) { if (c > 0) return [r, c - 1]; if (r > 0) return [r - 1, lastCol(L, r - 1)]; return null; }
+function wOnce(L, r, c) {
+  let line = L[r]; const k = cls(line[c]);
+  if (k) while (c < line.length && cls(line[c]) === k) c++;
+  for (;;) {
+    if (c >= line.length) { if (r >= L.length - 1) return [r, lastCol(L, r), true]; r++; line = L[r]; c = 0; if (line.length === 0) return [r, 0]; continue; }
+    if (cls(line[c]) === 0) c++; else return [r, c];
+  }
+}
+function eOnce(L, r, c) {
+  let p = nxt(L, r, c); if (!p) return [r, c]; [r, c] = p;
+  while (cls(L[r][c]) === 0) { p = nxt(L, r, c); if (!p) return [r, c]; [r, c] = p; }
+  const k = cls(L[r][c]); while (c + 1 < L[r].length && cls(L[r][c + 1]) === k) c++;
+  return [r, c];
+}
+function bOnce(L, r, c) {
+  let p = prv(L, r, c); if (!p) return [r, c]; [r, c] = p;
+  while (L[r].length > 0 && cls(L[r][c]) === 0) { p = prv(L, r, c); if (!p) return [r, c]; [r, c] = p; }
+  const k = cls(L[r][c]); if (k) while (c > 0 && cls(L[r][c - 1]) === k) c--;
+  return [r, c];
+}
+function motion(L, r, c, want, m, n, op) {
+  const has = n > 0; n = n || 1;
+  switch (m.key) {
+    case 'h': { const nc = Math.max(0, c - n); return nc === c && !op ? null : { r, c: nc, want: nc }; }
+    case 'l': { const lim = op ? L[r].length : lastCol(L, r); const nc = Math.min(lim, c + n); return nc === c ? null : { r, c: nc, want: nc }; }
+    case 'j': case 'k': { const nr = m.key === 'j' ? Math.min(L.length - 1, r + n) : Math.max(0, r - n); if (nr === r) return null; return { r: nr, c: Math.min(want, lastCol(L, nr)), want, line: true }; }
+    case '0': return { r, c: 0, want: 0 };
+    case '^': { const f = firstNb(L[r]); return { r, c: f, want: f }; }
+    case '$': { const nr = Math.min(L.length - 1, r + n - 1); return { r: nr, c: lastCol(L, nr), want: Infinity, incl: true }; }
+    case 'w': { let p = [r, c]; for (let i = 0; i < n; i++) p = wOnce(L, p[0], p[1]); return { r: p[0], c: p[1], want: p[1], stuck: !!p[2] }; }
+    case 'e': { let p = [r, c]; for (let i = 0; i < n; i++) p = eOnce(L, p[0], p[1]); return { r: p[0], c: p[1], want: p[1], incl: true }; }
+    case 'b': { let p = [r, c]; for (let i = 0; i < n; i++) p = bOnce(L, p[0], p[1]); return { r: p[0], c: p[1], want: p[1] }; }
+    case 'G': case 'gg': { const nr = has ? Math.min(L.length, n) - 1 : (m.key === 'G' ? L.length - 1 : 0); const f = firstNb(L[nr]); return { r: nr, c: f, want: f, line: true }; }
+    case 'f': case 't': { let cc = c; for (let i = 0; i < n; i++) { const idx = L[r].indexOf(m.arg, cc + 1); if (idx < 0) return null; cc = idx; } const nc = m.key === 't' ? cc - 1 : cc; return { r, c: nc, want: nc, incl: true }; }
+    case 'F': case 'T': { let cc = c; for (let i = 0; i < n; i++) { if (cc - 1 < 0) return null; const idx = L[r].lastIndexOf(m.arg, cc - 1); if (idx < 0) return null; cc = idx; } const nc = m.key === 'T' ? cc + 1 : cc; return { r, c: nc, want: nc }; }
+  }
+  return null;
+}
+function textObj(L, r, c, kind, ch) {
+  const line = L[r];
+  if (ch === 'w') {
+    if (!line.length) return null;
+    const k = cls(line[c]); let s = c, e = c;
+    while (s > 0 && cls(line[s - 1]) === k) s--;
+    while (e + 1 < line.length && cls(line[e + 1]) === k) e++;
+    if (kind === 'a') {
+      if (k !== 0) { let e2 = e; while (e2 + 1 < line.length && cls(line[e2 + 1]) === 0) e2++; if (e2 > e) e = e2; else while (s > 0 && cls(line[s - 1]) === 0) s--; }
+      else if (e + 1 < line.length) { const k2 = cls(line[e + 1]); e++; while (e + 1 < line.length && cls(line[e + 1]) === k2) e++; }
+    }
+    return { s, e };
+  }
+  if (ch === '"' || ch === "'") {
+    const q = []; for (let i = 0; i < line.length; i++) if (line[i] === ch) q.push(i);
+    let pair = null;
+    for (let i = 0; i + 1 < q.length; i += 2) { if (q[i] <= c && c <= q[i + 1]) { pair = [q[i], q[i + 1]]; break; } if (q[i] > c) { pair = [q[i], q[i + 1]]; break; } }
+    if (!pair) return null;
+    return kind === 'i' ? { s: pair[0] + 1, e: pair[1] - 1 } : { s: pair[0], e: pair[1] };
+  }
+  return null;
+}
+const MOVES = new Set(['h', 'j', 'k', 'l', 'w', 'b', 'e', '0', '^', '$', 'G']);
+const SIMPLE = new Set(['x', 'X', 'D', 'C', 's', 'u', '.', 'i', 'a', 'I', 'A', '~']);
+const estChiffre = t => /^[0-9]$/.test(t);
+function parse(t) {
+  let i = 0, n1 = '';
+  while (i < t.length && estChiffre(t[i]) && !(t[i] === '0' && n1 === '')) n1 += t[i++];
+  if (i >= t.length) return 'more';
+  const n = n1 ? +n1 : 0;
+  const mot = () => {
+    if (i >= t.length) return 'more';
+    const m = t[i++];
+    if (MOVES.has(m)) return { key: m };
+    if (m === 'g') { if (i >= t.length) return 'more'; return t[i++] === 'g' ? { key: 'gg' } : 'bad'; }
+    if (m.length === 1 && 'fFtT'.includes(m)) { if (i >= t.length) return 'more'; const a = t[i++]; return a.length === 1 ? { key: m, arg: a } : 'bad'; }
+    return 'bad';
+  };
+  const k = t[i];
+  if (MOVES.has(k) || k === 'g' || (k.length === 1 && 'fFtT'.includes(k))) { const m = mot(); return typeof m === 'string' ? m : { type: 'move', m, n }; }
+  i++;
+  if (SIMPLE.has(k)) return { type: k, n };
+  if (k === 'p') return { type: 'p', n };
+  if (k === 'r') { if (i >= t.length) return 'more'; return t[i].length === 1 ? { type: 'r', arg: t[i], n } : 'bad'; }
+  if (k === 'd' || k === 'c') {
+    let n2 = ''; while (i < t.length && estChiffre(t[i]) && !(t[i] === '0' && n2 === '')) n2 += t[i++];
+    if (i >= t.length) return 'more';
+    const nn = (n || 1) * (n2 ? +n2 : 1), aN = !!(n || n2);
+    if (t[i] === k) return { type: 'op', op: k, lineop: true, n: nn };
+    if (t[i] === 'i' || t[i] === 'a') { const kind = t[i++]; if (i >= t.length) return 'more'; return t[i].length === 1 ? { type: 'op', op: k, obj: { kind, ch: t[i] }, n: nn } : 'bad'; }
+    const m = mot(); if (typeof m === 'string') return m;
+    return { type: 'op', op: k, m, n: aN ? nn : 0 };
+  }
+  return 'bad';
+}
+class Vim {
+  constructor(lines) { this.reset(lines); }
+  reset(lines) { this.L = lines.slice(); this.r = 0; this.c = 0; this.want = 0; this.mode = 'normal'; this.t = []; this.undo = []; this.last = null; this.rec = null; this.replay = false; this.reg = ''; }
+  setPos(r, c, want) { this.r = r; this.c = c; this.want = want === undefined ? c : want; }
+  key(k) {
+    if (this.mode === 'insert') return this.ins(k);
+    if (k === '<Esc>') { this.t = []; return; }
+    this.t.push(k);
+    const p = parse(this.t); if (p === 'more') return;
+    const toks = this.t; this.t = [];
+    if (p !== 'bad') this.exec(p, toks);
+  }
+  exec(p, toks) {
+    const L = this.L, r = this.r, c = this.c;
+    if (p.type === 'u') { const s = this.undo.pop(); if (!s) return false; this.L = s.L; this.setPos(s.r, Math.min(s.c, lastCol(s.L, s.r))); return true; }
+    if (p.type === '.') { if (!this.last || this.replay) return false; this.replay = true; for (const k of this.last) this.key(k); this.replay = false; return true; }
+    if (p.type === 'move') { const t = motion(L, r, c, this.want, p.m, p.n, false); if (!t) return false; this.setPos(t.r, t.c, t.want); return true; }
+    this.undo.push({ L: L.slice(), r, c });
+    let ok = true;
+    switch (p.type) {
+      case 'x': { const line = L[r]; if (!line.length) { ok = false; break; } const n = Math.min(p.n || 1, line.length - c); this.reg = line.slice(c, c + n); L[r] = line.slice(0, c) + line.slice(c + n); this.setPos(r, Math.min(c, lastCol(L, r))); break; }
+      case 'X': { if (c === 0) { ok = false; break; } const n = Math.min(p.n || 1, c); L[r] = L[r].slice(0, c - n) + L[r].slice(c); this.setPos(r, c - n); break; }
+      case 'p': { if (!this.reg) { ok = false; break; } const at = Math.min(c + 1, L[r].length); L[r] = L[r].slice(0, at) + this.reg + L[r].slice(at); this.setPos(r, at + this.reg.length - 1); break; }
+      case '~': { const line = L[r]; if (!line.length) { ok = false; break; } const n = Math.min(p.n || 1, line.length - c); const seg = [...line.slice(c, c + n)].map(ch => ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()).join(''); L[r] = line.slice(0, c) + seg + line.slice(c + n); this.setPos(r, Math.min(c + n, lastCol(L, r))); break; }
+      case 'D': ok = this.opRange('d', r, c, L[r].length); break;
+      case 'C': ok = this.opRange('c', r, c, L[r].length); break;
+      case 's': ok = this.opRange('c', r, c, Math.min(L[r].length, c + (p.n || 1))); break;
+      case 'r': { const n = p.n || 1; if (c + n > L[r].length) { ok = false; break; } L[r] = L[r].slice(0, c) + p.arg.repeat(n) + L[r].slice(c + n); this.setPos(r, c + n - 1); break; }
+      case 'i': this.mode = 'insert'; break;
+      case 'a': this.c = Math.min(c + 1, L[r].length); this.mode = 'insert'; break;
+      case 'I': this.c = firstNb(L[r]); this.mode = 'insert'; break;
+      case 'A': this.c = L[r].length; this.mode = 'insert'; break;
+      case 'op': ok = this.op(p); break;
+    }
+    if (!ok) { this.undo.pop(); return false; }
+    if (!this.replay) { if (this.mode === 'insert') this.rec = toks.slice(); else this.last = toks.slice(); }
+    return true;
+  }
+  op(p) {
+    const L = this.L, r = this.r, c = this.c;
+    if (p.lineop) { if (p.op === 'd') { this.reg = L[r]; L[r] = ''; this.setPos(r, 0); return true; } L[r] = ''; this.setPos(r, 0); this.mode = 'insert'; return true; }
+    if (p.obj) { const o = textObj(L, r, c, p.obj.kind, p.obj.ch); if (!o) return false; return this.opRange(p.op, r, o.s, o.e + 1); }
+    let m = p.m;
+    if (p.op === 'c' && m.key === 'w' && cls(L[r][c]) !== 0) { if ((p.n || 1) === 1 && cls(L[r][c + 1]) !== cls(L[r][c])) return this.opRange('c', r, c, c + 1); m = { key: 'e' }; }
+    const t = motion(L, r, c, this.want, m, p.n, true);
+    if (!t) return false;
+    let s, e;
+    if (t.r > r || t.stuck) { s = c; e = L[r].length; }
+    else if (t.r < r) { s = 0; e = c; }
+    else { s = Math.min(c, t.c); e = Math.max(c, t.c) + (t.incl ? 1 : 0); }
+    return this.opRange(p.op, r, s, e);
+  }
+  opRange(op, r, s, e) {
+    const L = this.L; this.reg = L[r].slice(s, Math.max(s, e)); L[r] = L[r].slice(0, s) + L[r].slice(Math.max(s, e));
+    if (op === 'c') { this.setPos(r, s); this.mode = 'insert'; } else this.setPos(r, Math.min(s, lastCol(L, r)));
+    return true;
+  }
+  ins(k) {
+    if (this.rec && !this.replay) this.rec.push(k);
+    const L = this.L, r = this.r, c = this.c;
+    if (k === '<Esc>') { this.mode = 'normal'; this.setPos(r, Math.max(0, Math.min(c - 1, lastCol(L, r)))); if (this.rec && !this.replay) { this.last = this.rec; this.rec = null; } return; }
+    if (k === '<BS>') { if (c > 0) { L[r] = L[r].slice(0, c - 1) + L[r].slice(c); this.c = c - 1; } return; }
+    if (k.length === 1) { L[r] = L[r].slice(0, c) + k + L[r].slice(c); this.c = c + 1; }
+  }
+}
+function lev(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[b.length];
+}
+
+/* =========================================================
+   2. Motions de mots sur une grille (Simulateur de bond)
+   ========================================================= */
+function grille(rows, kind) { return { n: rows.length, len: r => rows[r].length, k: (r, c) => (c >= 0 && c < rows[r].length) ? kind(rows[r][c]) : 0 }; }
+const gLast = (g, r) => Math.max(0, g.len(r) - 1);
+function gNx(g, r, c) { if (c + 1 < g.len(r)) return [r, c + 1]; if (r + 1 < g.n) return [r + 1, 0]; return null; }
+function gPv(g, r, c) { if (c > 0) return [r, c - 1]; if (r > 0) return [r - 1, gLast(g, r - 1)]; return null; }
+function gW(g, r, c) { const k = g.k(r, c); if (k) while (c < g.len(r) && g.k(r, c) === k) c++; for (;;) { if (c >= g.len(r)) { if (r >= g.n - 1) return [r, gLast(g, r)]; r++; c = 0; if (g.len(r) === 0) return [r, 0]; continue; } if (g.k(r, c) === 0) c++; else return [r, c]; } }
+function gE(g, r, c) { let p = gNx(g, r, c); if (!p) return [r, c]; [r, c] = p; while (g.k(r, c) === 0) { p = gNx(g, r, c); if (!p) return [r, c]; [r, c] = p; } const k = g.k(r, c); while (c + 1 < g.len(r) && g.k(r, c + 1) === k) c++; return [r, c]; }
+function gB(g, r, c) { let p = gPv(g, r, c); if (!p) return [r, c]; [r, c] = p; while (g.len(r) > 0 && g.k(r, c) === 0) { p = gPv(g, r, c); if (!p) return [r, c]; [r, c] = p; } const k = g.k(r, c); if (k) while (c > 0 && g.k(r, c - 1) === k) c--; return [r, c]; }
+function gmove(g, r, c, want, key, n) {
+  n = n || 1; const rep = f => { let p = [r, c]; for (let i = 0; i < n; i++) p = f(g, p[0], p[1]); return p; };
+  switch (key) {
+    case 'h': { const nc = Math.max(0, c - n); return nc === c ? null : { r, c: nc, want: nc }; }
+    case 'l': { const nc = Math.min(gLast(g, r), c + n); return nc === c ? null : { r, c: nc, want: nc }; }
+    case 'j': case 'k': { const nr = key === 'j' ? Math.min(g.n - 1, r + n) : Math.max(0, r - n); if (nr === r) return null; return { r: nr, c: Math.min(want, gLast(g, nr)), want }; }
+    case 'w': { const p = rep(gW); return { r: p[0], c: p[1], want: p[1] }; }
+    case 'e': { const p = rep(gE); return { r: p[0], c: p[1], want: p[1] }; }
+    case 'b': { const p = rep(gB); return { r: p[0], c: p[1], want: p[1] }; }
+  }
+  return null;
+}
+const GUE = ['gggg~~ssgg~~~ggg~~gs', '~~~~~~~~~~~~~~~~~~~s', 'g~~ss~~ggg~~ss~~gggg'];
+const GUE_PERLES = [[0, 3], [2, 9]], GUE_DRAPEAU = [2, 16];
+const GUE_G = grille(GUE, ch => ch === '~' ? 0 : ch === 'g' ? 2 : 1);
+const gueEau = (r, c) => c >= GUE[r].length || GUE[r][c] === '~';
+function parGue() {
+  const cle = s => `${s.r},${s.c},${s.want},${s.m}`, plein = (1 << GUE_PERLES.length) - 1;
+  const perle = (r, c) => GUE_PERLES.findIndex(([a, b]) => a === r && b === c);
+  let file = [{ r: 0, c: 0, want: 0, m: 0 }]; const vu = new Set([cle(file[0])]);
+  for (let d = 1; d < 30 && file.length; d++) {
+    const suiv = [];
+    for (const s of file) for (const k of 'hjklwbe') for (let n = 1; n <= 6; n++) {
+      const t = gmove(GUE_G, s.r, s.c, s.want, k, n); if (!t || gueEau(t.r, t.c)) continue;
+      const i = perle(t.r, t.c); const ns = { r: t.r, c: t.c, want: t.want, m: s.m | (i >= 0 ? 1 << i : 0) };
+      if (ns.m === plein && t.r === GUE_DRAPEAU[0] && t.c === GUE_DRAPEAU[1]) return d;
+      const k2 = cle(ns); if (vu.has(k2)) continue; vu.add(k2); suiv.push(ns);
+    }
+    file = suiv;
+  }
+  return 99;
+}
+const GUE_PAR = parGue();
+
+/* =========================================================
+   3. La ville
+   ========================================================= */
+const FX = { label() {}, eclat() {}, plouf() {}, morsure() {}, coup() {} };
+const MW = 26, MH = 15, DEPART = { r: 11, c: 6 };
+const SOLIDES = 'TR#~W';
+/* Cases où l’on se pose pour agir : comme dans Vim, {x} et {K} visent ce qui est sous le curseur. */
+const ACTIVES = 'DoPSE';
+function carte() {
+  const M = Array.from({ length: MH }, (_, r) => Array.from({ length: MW }, (_, c) => (r === 0 || r === MH - 1 || c === 0 || c === MW - 1) ? 'T' : '.'));
+  const set = (r, c, ch) => { M[r][c] = ch; };
+  for (let r = 1; r < MH - 1; r++) for (let c = 14; c <= 17; c++) set(r, c, '~');
+  set(7, 16, '.');
+  for (let c = 1; c <= 13; c++) set(8, c, 'T');
+  set(8, 6, 'o');
+  for (let c = 2; c <= 4; c++) { set(9, c, 'R'); set(10, c, '#'); } set(10, 3, 'D');
+  for (let c = 9; c <= 11; c++) { set(9, c, 'R'); set(10, c, '#'); } set(10, 10, 'D');
+  for (let r = 9; r <= 13; r++) set(r, 6, ',');
+  set(12, 8, 'P');
+  [[12, 2], [13, 3], [11, 12], [13, 11], [12, 12]].forEach(([r, c]) => set(r, c, 'F'));
+  for (let r = 4; r <= 7; r++) { set(r, 5, 'T'); set(r, 7, 'T'); set(r, 6, ','); }
+  for (let c = 6; c <= 12; c++) set(3, c, ',');
+  set(2, 10, 'S');
+  [[1, 2], [2, 2], [5, 2], [6, 3], [5, 10], [7, 9], [1, 9], [1, 11]].forEach(([r, c]) => set(r, c, 'T'));
+  set(4, 12, 'P');
+  for (let c = 18; c <= 21; c++) set(7, c, ',');
+  for (let r = 4; r <= 6; r++) set(r, 21, ',');
+  for (let r = 1; r <= 2; r++) for (let c = 20; c <= 22; c++) set(r, c, 'W');
+  set(3, 21, 'E');
+  for (let r = 9; r <= 13; r++) for (let c = 18; c <= 24; c++) if ((r * 2 + c) % 4 === 0) set(r, c, 'T');
+  [[10, 19], [12, 22], [5, 23], [2, 18]].forEach(([r, c]) => set(r, c, 'F'));
+  return M;
+}
+const PNJ = [
+  { id: 'doyenne', nom: 'Root', r: 12, c: 4, genre: 'root' },
+  { id: 'forge', nom: 'Camarade Katia', r: 12, c: 10, genre: 'kea' },
+  { id: 'passeur', nom: 'Ping, farmeur', r: 6, c: 12, genre: 'ping' }
+];
+const MONSTRES = [{ id: 'c1', r: 5, c: 6 }, { id: 'c2', r: 5, c: 21 }];
+const COMBATS = {
+  c1: { nom: 'Glitch parasite', src: 'le chqat doort', tgt: 'le chat dort', par: 6, xp: 10,
+    lecon: '{f} puis une lettre place le curseur sur cette lettre. {x} efface le caractère sous le curseur.' },
+  c2: { nom: 'Glitch écho', src: 'le pont pont est soljde', tgt: 'le pont est solide', par: 7, xp: 15,
+    lecon: '{w} saute au mot suivant, {dw} efface un mot entier. {r} puis une lettre remplace le caractère sous le curseur.' }
+};
+const PALIERS = [0, 10, 25, 45, 70];
+/* Zones : finir donne l’étoile d’argent ; finir avec le minimum de frappes donne l’étoile d’or.
+   Le minimum de Petit-Octet est calculé par un solveur qui joue toutes les routes possibles. */
+const ZONES = [
+  { id: 'bas-tampon', nom: 'Petit-Octet', notions: '{h}{j}{k}{l}, comptes, {x}, {f}, {w} {b} {e}, {d}{w}, {r}', min: 48, jouable: true },
+  { id: 'insertion', nom: 'District Insertion', notions: '{i} {a} {o} {A} {I}, {Échap}' },
+  { id: 'operateurs', nom: 'Marché des Opérateurs', notions: '{d} {c} {y} + mouvements, {.}' },
+  { id: 'visuel', nom: 'Quartier Visuel', notions: '{v} {V}, {p}, {>}' },
+  { id: 'registres', nom: 'Coffres des Registres', notions: '{"}{a}, {q}{a}…{@}{a}, {m}{a}' },
+  { id: 'spire', nom: 'Spire de Commande', notions: '{/}, {:}{s}, {:}{g}' }
+];
+/* Une frappe compte quand Cursy agit : en ville, en combat ou en simulation.
+   Lire un dialogue ou valider un écran de fin ne coûte rien. */
+const compte = () => !JEU.fin && (JEU.mode === 'monde' || (JEU.mode === 'combat' && !JEU.combat.fini) || (JEU.mode === 'enigme' && !JEU.enig.fini));
+const JEU = {};
+function jeuReset() {
+  Object.assign(JEU, { M: carte(), r: DEPART.r, c: DEPART.c, dir: [-1, 0], mode: 'monde', pend: '', niv: 1, xp: 0, pvMax: 5, pv: 5,
+    frappes: 0, resultat: null, entree: null, chiffres: false, cap: new Set(), vivants: { c1: true, c2: true }, vus: new Set(), bavard: {}, dlg: null, combat: null, enig: null, fin: false, etoiles: 0, msg: '', ton: '' });
+  dire('// Système', [
+    'Vimopolis, 03 h 14. La Famiglia Puntatore a mis la main sur le réseau. Depuis, des glitchs rongent les mots et coupent les rues.',
+    'Message holo entrant…'
+  ], () => dire('Don Puntatore · holo', [
+    'Buonasera, Vimopolis. Ici, c’est Don Puntatore qui parle, capisce ?',
+    'À partir d’aujourd’hui, les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Et vous payez la Famiglia.',
+    'Et si quelqu’un tape encore au clavier… mes petits glitchs vont lui faire une offre qu’il peut pas refuser.'
+  ], () => dire('// Système', [
+    'Quelque part dans Petit-Octet, un petit curseur clignote encore. Il s’appelle Cursy, et il n’a aucune intention de s’éteindre.',
+    'Sans flèches, Cursy se déplace avec {h} ← {j} ↓ {k} ↑ {l} →.',
+    'Root vous attend juste en bas à gauche. Placez-vous sur lui, puis tapez {K} pour ouvrir le canal.'
+  ])));
+}
+function dire(nom, lignes, ensuite) { JEU.dlg = { nom, lignes, i: 0, ensuite: ensuite || null }; JEU.mode = 'dialogue'; }
+const msg = (t, ton = '') => { JEU.msg = t; JEU.ton = ton; };
+/* Dans les textes, {6l} s’affiche en deux touches et {Entrée} en une seule. */
+const touches = t => '{' + String(t).replace(/[{}]/g, '') + '}';
+const pnjEn = (r, c) => PNJ.find(p => p.r === r && p.c === c);
+const monstreEn = (r, c) => MONSTRES.find(m => m.r === r && m.c === c && JEU.vivants[m.id]);
+const bloque = (r, c) => r < 0 || r >= MH || c < 0 || c >= MW || SOLIDES.includes(JEU.M[r][c]);
+/* Un bloc corrompu retient Cursy : on n’en ressort que par où l’on est entré. */
+const retenu = (nr, nc) => JEU.M[JEU.r][JEU.c] === 'o' && JEU.entree && (nr !== JEU.entree[0] || nc !== JEU.entree[1]);
+function indice() {
+  const t = JEU.M[JEU.r][JEU.c];
+  if (pnjEn(JEU.r, JEU.c)) return 'Tapez {K} pour ouvrir le canal.';
+  if (t === 'P') return 'Une borne holo. Tapez {K} pour la lire.';
+  if (t === 'S' || t === 'E') return 'Un accès. Tapez {K} pour entrer.';
+  if (t === 'D') return 'Une porte. Tapez {K} pour frapper.';
+  if (t === 'o') return JEU.cap.has('x') ? 'Vous êtes sur un bloc corrompu. Tapez {x} pour le désintégrer.' : 'Un bloc corrompu vous retient. Impossible de passer.';
+  return '';
+}
+
+function quete() {
+  if (JEU.fin) return 'Chapitre 1 terminé. Prochain quartier : le District Insertion.';
+  if (!JEU.vus.has('doyenne')) return 'Contacter Root ({K})';
+  if (!JEU.cap.has('x')) return 'Trouver la camarade Katia, à l’atelier de patchs, à l’est';
+  if (JEU.M[8][6] === 'o') return 'Désintégrer le bloc corrompu, au nord ({x})';
+  if (JEU.vivants.c1) return 'Déboguer le glitch parasite, rue du Nord';
+  if (!JEU.cap.has('w')) return 'Réussir le Simulateur de bond';
+  if (JEU.c < 18) return 'Franchir le flux par le relais ({w})';
+  if (JEU.vivants.c2) return 'Déboguer le glitch écho';
+  return 'Infiltrer la tour Puntatore';
+}
+function jeuTouche(k) {
+  if (compte()) JEU.frappes++;
+  /* Les comptes sont une routine que Root installe : avant lui, un chiffre ne fait rien. */
+  if (/^[1-9]$/.test(k) && !JEU.chiffres && JEU.mode !== 'dialogue') {
+    const t = `${touches(k)} : routine de comptes non installée. Root, à la planque, vous l’apprendra.`;
+    if (JEU.mode === 'combat') { JEU.combat.msg = t; JEU.combat.ton = 'ko'; } else if (JEU.mode === 'enigme') { JEU.enig.msg = t; JEU.enig.ton = 'ko'; } else msg(t, 'ko');
+    return;
+  }
+  switch (JEU.mode) {
+    case 'dialogue': return dlgTouche(k);
+    case 'combat': return combatTouche(k);
+    case 'enigme': return enigTouche(k);
+    case 'monde': return mondeTouche(k);
+  }
+}
+function dlgTouche(k) {
+  if (!['j', '<CR>', ' ', 'K', '<Esc>'].includes(k)) return;
+  const d = JEU.dlg; d.i++;
+  if (d.i >= d.lignes.length) { JEU.dlg = null; JEU.mode = 'monde'; if (d.ensuite) d.ensuite(); }
+}
+function mondeTouche(k) {
+  if (k === '<Fleche>') return msg('Flèches confisquées par la Famiglia Puntatore. Utilisez {h} ← {j} ↓ {k} ↑ {l} →.', 'ko');
+  if (k === '<Esc>') { JEU.pend = ''; return; }
+  if (k === '<CR>') return interagir();
+  if (k.length !== 1) return;
+  if (/[0-9]/.test(k) && !(k === '0' && JEU.pend === '')) { JEU.pend += k; return; }
+  const n = JEU.pend ? +JEU.pend : 1, txt = JEU.pend + k; JEU.pend = '';
+  const DIRS = { h: [0, -1], j: [1, 0], k: [-1, 0], l: [0, 1] };
+  if (DIRS[k]) return marcher(DIRS[k], n, txt);
+  if (k === 'K') return interagir();
+  if (k === 'x') {
+    if (!JEU.cap.has('x')) return msg('Aucun module de désintégration installé.', 'ko');
+    if (JEU.M[JEU.r][JEU.c] === 'o') { JEU.M[JEU.r][JEU.c] = ','; JEU.entree = null; FX.eclat(JEU.r, JEU.c); FX.label('x', JEU.r, JEU.c); return msg('{x} : le bloc corrompu se désintègre sous vous.', 'ok'); }
+    return msg('{x} désintègre ce qui est sous le curseur : placez-vous sur un bloc corrompu.', 'ko');
+  }
+  if (k === 'w' || k === 'b') {
+    if (!JEU.cap.has('w')) return msg(`${touches(k)} : routine de bond non installée. Le Simulateur l’enseigne.`, 'ko');
+    return sauter(k === 'w' ? 1 : -1, n, txt);
+  }
+  if (k === ':') return msg('La ligne de commande s’ouvrira dans la Spire. Ici, {:q!} sert à vous déconnecter d’un combat.');
+  return msg(`${touches(txt)} ne fait rien ici.`, 'ko');
+}
+function marcher(d, n, txt) {
+  JEU.dir = d; let pas = 0;
+  for (let i = 0; i < n; i++) {
+    const nr = JEU.r + d[0], nc = JEU.c + d[1];
+    if (retenu(nr, nc)) { if (pas === 0) msg(indice(), 'ko'); else msg(`${touches(txt)} : arrêt après ${pas} pas.`); return; }
+    if (bloque(nr, nc)) {
+      if (pas === 0) {
+        const t = JEU.M[nr][nc];
+        if (t === '~') msg(JEU.cap.has('w') ? 'Le flux de données. {w} ou {b} pour bondir, deux cases au plus.' : 'Le flux de données. Y tomber, c’est se faire effacer.', 'ko');
+        else msg('Bloqué.', 'ko');
+      } else msg(`${touches(txt)} : arrêt après ${pas} pas.`);
+      return;
+    }
+    const depuis = [JEU.r, JEU.c];
+    JEU.r = nr; JEU.c = nc; pas++;
+    if (monstreEn(nr, nc)) { FX.label(txt, JEU.r, JEU.c); return rencontre(monstreEn(nr, nc).id); }
+    if (JEU.M[nr][nc] === 'o') { JEU.entree = depuis; break; }
+  }
+  FX.label(txt, JEU.r, JEU.c);
+  const ind = indice();
+  if (ind) msg(`${touches(txt)} · ${ind}`, JEU.M[JEU.r][JEU.c] === 'o' && !JEU.cap.has('x') ? 'ko' : '');
+  else msg(touches(txt));
+}
+function sauter(sens, n, txt) {
+  JEU.dir = [0, sens];
+  const r = JEU.r, M = JEU.M;
+  if (M[r][JEU.c] === 'o') return msg(indice(), 'ko');
+  const solide = cc => cc < 0 || cc >= MW || (SOLIDES.includes(M[r][cc]) && M[r][cc] !== '~');
+  const arret = cc => M[r][cc] === 'o' || !!monstreEn(r, cc);
+  const eau = cc => cc >= 0 && cc < MW && M[r][cc] === '~';
+  let franchi = false, couru = false;
+  for (let i = 0; i < n; i++) {
+    let p = JEU.c;
+    while (!solide(p + sens) && !eau(p + sens)) { p += sens; if (arret(p)) break; }
+    if (arret(p) || !eau(p + sens)) {
+      if (p !== JEU.c) { if (M[r][p] === 'o') JEU.entree = [r, p - sens]; JEU.c = p; couru = true; }
+      break;
+    }
+    let q = p + sens, largeur = 0;
+    while (eau(q)) { q += sens; largeur++; }
+    if (largeur > 2) { JEU.c = p; FX.label(txt, r, p); return msg(`Trop large : ${largeur} cases de flux. Vous bondissez au plus par-dessus deux. Cherchez un relais.`, 'ko'); }
+    if (solide(q)) { JEU.c = p; return msg('Pas de sol où atterrir.', 'ko'); }
+    if (sens < 0) while (!solide(q - 1) && !eau(q - 1)) q--;
+    FX.plouf(r, q); JEU.c = q; franchi = true;
+  }
+  if (!franchi && !couru) return msg(`${touches(txt)} : rien à franchir de ce côté.`, 'ko');
+  FX.label(txt, JEU.r, JEU.c);
+  if (monstreEn(JEU.r, JEU.c)) return rencontre(monstreEn(JEU.r, JEU.c).id);
+  if (indice()) return msg(`${touches(txt)} · ${indice()}`);
+  msg(franchi ? `${touches(txt)} : vous bondissez par-dessus le flux.` : `${touches(txt)} : sprint jusqu’au bout de la rue.`, franchi ? 'ok' : '');
+}
+function rencontre(id) {
+  const def = COMBATS[id];
+  if (id === 'c1') return dire(def.nom, ['Alerte : glitch parasite détecté !', 'Il a corrompu un mot. Réparez-le avec les commandes de Vim pour le déboguer.'], () => combatDebut(id));
+  dire('Don Puntatore · holo', ['Eh, eh, eh… Le petit Cursy arrive jusqu’à ma porte. Bravo, piccolo.', 'Je te présente l’Écho, mon meilleur homme de main. Il répète tout, il oublie rien. Capisce ?'],
+    () => dire(def.nom, ['Le glitch écho se dresse devant la tour !', 'Il répète et déforme tout ce qu’il touche. Restez proche de l’objectif de frappes, sinon il ronge votre intégrité.'], () => combatDebut(id)));
+}
+function interagir() {
+  const tr = JEU.r, tc = JEU.c;
+  const p = pnjEn(tr, tc); if (p) return parler(p);
+  const t = JEU.M[tr]?.[tc];
+  if (t === 'P' && tr === 12) return dire('Borne holo', ['« Un nombre devant une commande la répète. {4k} : quatre cases vers le nord, en un seul ordre. »', 'En dessous, une pub de la Famiglia : « Pourquoi taper quand on peut cliquer ? » Quelqu’un a tagué par-dessus : « {hjkl} ou rien. »']);
+  if (t === 'P') return dire('Borne holo', ['« Flux de données. Un seul relais permet de le franchir, sur la 8ᵉ ligne. »', '« Le Simulateur, au nord-ouest, installe la routine de bond. »']);
+  if (t === 'S') return dire('Simulateur de bond', JEU.cap.has('w')
+    ? ['Le simulateur ronronne encore. Relancez l’épreuve pour viser l’objectif de bonds.']
+    : ['Une voix synthétique : « Prouvez que vous savez bondir de mot en mot. »', 'Épreuve : récupérez deux clés, puis atteignez la sortie. Ici, {w}, {b} et {e} sont permis.'], () => enigDebut());
+  if (t === 'E') {
+    if (JEU.vivants.c2) return dire('Sas de la tour', ['Le sas est verrouillé. L’interphone grésille : « Personne entre chez Don Puntatore sans rendez-vous. »', 'Le glitch écho, sur la rue, garde la clé.']);
+    return dire('Don Puntatore', ['Mamma mia… Guarda chi c’è. Le petit Cursy sait marcher, désintégrer et bondir.', 'Tou as abîmé mon Écho. Ça, c’est pas très respectueux envers la Famiglia, capisce ?', 'Ma les étages de ma tour, ils s’ouvrent qu’en mode Insertion. Et toi, piccolo, tou sais même pas écrire.', 'On se reverra au District Insertion. Arrivederci… — Fin du chapitre 1.'], () => { JEU.fin = true; const z = ZONES[0]; JEU.resultat = { zone: z.id, frappes: JEU.frappes, min: z.min, or: JEU.frappes <= z.min }; msg(`Zone terminée en ${JEU.frappes} frappes.`, 'ok'); });
+  }
+  if (t === 'D') return msg(tc === 3 ? 'La planque de Root. Ça sent les nouilles et le café froid. La porte ne s’ouvre que sur mot de passe.' : 'L’atelier de Katia. Une pancarte : « Ici, on répare. On ne vend pas. »');
+  if (t === 'o') return msg(indice(), 'ko');
+  msg('Rien sous le curseur. Placez-vous sur un allié, une borne ou un accès, puis tapez {K}.');
+}
+/* Chaque allié a une réplique utile la première fois, puis des répliques qui tournent
+   et révèlent qui il est. tour() avance d’une réplique à chaque visite. */
+function tour(cle, repliques) { const n = JEU.bavard[cle] = (JEU.bavard[cle] || 0) + 1; return repliques[(n - 1) % repliques.length]; }
+function parler(p) {
+  const deja = JEU.vus.has(p.id);
+  JEU.vus.add(p.id);
+  if (p.id === 'doyenne') {
+    if (!JEU.cap.has('x') && !deja) return dire(p.nom, ['*slurp* Ah, Cursy ! Pardon, je finissais mes nouilles. Néko-chan m’avait dit que tu passerais ce soir.', 'Don Puntatore s’est barricadé dans sa tour, de l’autre côté du flux, au nord-est. Et un bloc corrompu ferme la rue du Nord.', 'Va voir la camarade Katia, à l’atelier de patchs, à l’est. Elle a de quoi le désintégrer.', 'Tiens, je t’installe la routine de comptes. Un nombre devant une commande la répète : {6l}, et tu es chez elle. Une frappe gâchée, c’est une frappe de trop.'],
+      () => { JEU.chiffres = true; JEU.cap.add('comptes'); msg('Nouvelle routine : les comptes ({4j}, {6l}…)', 'ok'); dire('Néko-chan · holo', ['Ganbatte, Cursy ! Root-senpai compte sur toi ♡']); });
+    if (!JEU.chiffres) return dire(p.nom, ['*slurp* Tiens, Cursy ! Katia t’a déjà équipé, à ce que je vois. Personne ne t’a appris les comptes ?', 'Je t’installe la routine. Un nombre devant une commande la répète : {4k}, et tu montes de quatre cases en un seul ordre.'],
+      () => { JEU.chiffres = true; JEU.cap.add('comptes'); msg('Nouvelle routine : les comptes ({4j}, {6l}…)', 'ok'); });
+    if (!JEU.cap.has('x')) return dire(p.nom, tour('root0', [
+      ['Katia, c’est à l’est. Elle est sur ta ligne : {6l}. Moi, je reste ici : quelqu’un doit surveiller le réseau. Et les nouilles.'],
+      ['Tu sais pourquoi on m’appelle Root ? Parce que j’ai tous les droits sur cette ville.', 'Et parce que mon vrai nom tient sur trop de caractères.']
+    ]));
+    if (JEU.vivants.c1) return dire(p.nom, tour('root1', [
+      ['La rue du Nord est infestée. Un glitch parasite y monte la garde : Néko-chan l’a repéré sur les caméras.', 'Si le combat tourne mal, tape {:q!} pour te déconnecter. Même les meilleurs ont déjà fait un rage quit.'],
+      ['Un glitch, c’est juste une faute qui a pris confiance en elle. Vise-la avec {f}, efface-la avec {x}. Pas besoin de taper fort.', 'Taper fort, c’est pour les gens qui cliquent.']
+    ]));
+    const r = tour('root2', [
+      ['Pas mal du tout. Néko-chan est impressionnée, et crois-moi, elle est difficile.', 'Ping, le farmeur, campe près du flux : il connaît le relais.'],
+      ['Tu veux un secret ? J’ai écrit le premier pilote clavier de Vimopolis. En une nuit, avec Néko-chan qui me lisait la doc à voix haute.', 'Puntatore, je l’ai connu quand ce n’était qu’une petite flèche de souris dans un coin de l’écran. Il voulait déjà tout contrôler.'],
+      ['Les gens se moquent de ma queue de cheval. Puis ils voient mes macros. Après, ils ne disent plus rien.', 'Garde tes doigts sur {hjkl}, Cursy. Les miens n’en sont pas sortis depuis vingt ans.'],
+      ['Katia a réparé mon clavier avec une cuillère et du ruban adhésif. Il tape mieux qu’avant. Je n’ai jamais compris comment elle fait.'],
+      ['Néko-chan dit que je devrais dormir. Néko-chan a raison. Néko-chan a toujours raison.', 'Mais tant que la Famiglia tient le réseau, je reste devant mon écran.']
+    ]);
+    if (r[0].startsWith('Néko-chan dit')) return dire(p.nom, r, () => dire('Néko-chan · holo', ['Il n’a pas dormi depuis 72 heures… Cursy, finis vite, s’il te plaît. Pour lui.']));
+    return dire(p.nom, r);
+  }
+  if (p.id === 'forge') {
+    if (!JEU.cap.has('x')) return dire(p.nom, ['Davaï, Cursy, entre ! Bloc corrompu sur la rue du Nord ? Nu, pas de problème. Ici, on répare tout avec un marteau et du ruban adhésif.', 'Je t’installe le module {x}. Matériel de l’ancien temps : moche, lourd, indestructible. Comme moi.', 'Monte sur le bloc et tape {x}. Bam ! Il se désintègre sous toi.', 'Dans un texte, {x} efface le caractère sous le curseur. Contre les glitchs, ça marche aussi, tovarich.'], () => {
+      JEU.cap.add('x'); msg('Nouvelle routine : {x}', 'ok');
+      dire('Don Puntatore · holo', ['Eh, camarade Katia… Toujours à bricoler dans ton petit atelier ?', 'Tou installes des modules sans licence de la Famiglia. Ça, c’est très mauvais pour la santé de ton atelier, capisce ?'],
+        () => dire(p.nom, ['Nu, va cliquer ailleurs, Puntatore ! Mon atelier a survécu à des coupures de courant plus terribles que toi.', 'Toi, Cursy, file. Et désintègre-moi ce bloc.']));
+    });
+    return dire(p.nom, tour('kea', [
+      ['Le module {x}, c’est ta lame, camarade. Vise d’abord le caractère fautif avec {f}, puis frappe.', 'Une frappe, un glitch. Pas de gaspillage. Chez nous, on ne jette rien, on répare.'],
+      ['Tu t’es trompé de touche ? {u}, et on annule. Même moi, je rate un coup de marteau, parfois.', 'On ne pleure pas, on recommence. C’est ça, le travail.'],
+      ['Puntatore vend des souris à crédit. Moi, je répare les claviers gratuitement.', 'Devine qui les gens viennent voir à trois heures du matin.'],
+      ['Ma grand-mère avait un terminal de l’ancien temps. Quarante ans, jamais une panne. Elle disait : « Ce qui est simple ne casse pas. »', 'Vim, c’est pareil, camarade. Simple. Et ça ne casse pas.'],
+      ['Root ? Il mange des nouilles sur mon établi et il laisse des miettes dans mes condensateurs.', 'Mais quand le réseau tombe, c’est lui qui le relève. Alors je le laisse faire. On est une équipe.']
+    ]));
+  }
+  if (p.id === 'passeur') {
+    if (!JEU.cap.has('w') && !deja) return dire(p.nom, ['Nǐ hǎo, Cursy ! Moi, je farme des paquets dans le flux, vingt heures par jour. Le loot est bon ce soir.', 'Mais toi, tu passes pas : le flux est trop large, un pas de travers et tu te fais effacer.', 'Va au Simulateur, au nord, installer la routine de bond. Après, reviens : je te montre mon spot.']);
+    if (!JEU.cap.has('w')) return dire(p.nom, tour('ping0', [
+      ['Toujours pas la routine de bond ? Le Simulateur est au nord, sur le chemin du haut. Moi, j’attends : je suis payé au paquet, pas à l’heure.'],
+      ['Tu vois ce flux ? Des millions de paquets par seconde. La Famiglia trouve ça sale.', 'Moi, je trouve ça rentable.']
+    ]));
+    if (!JEU.vus.has('passeur2')) {
+      JEU.vus.add('passeur2');
+      return dire(p.nom, ['Bien joué, tu as la routine de bond ! Mon spot secret, c’est le relais, ligne 8. Place-toi au bord, puis {w}, et encore {w}.', 'Avec l’implant relatif, la marge te dit combien de lignes descendre. Pas de frais pour toi, cette fois.', 'De l’autre côté, le glitch écho bégaie : {dw} efface un mot entier, {r} puis une lettre remplace un caractère.', 'Débarrasse-moi de lui : il fait fuir les clients. Xièxie !']);
+    }
+    if (!JEU.vivants.c2 && !JEU.vus.has('ping-echo')) { JEU.vus.add('ping-echo'); return dire(p.nom, ['Tu as débogué l’Écho ! Mes clients reviennent, mon rendement remonte de quarante pour cent.', 'Je te dois une faveur. Un jour, je te montrerai les macros de Root. Le vrai farm, c’est là.']); }
+    return dire(p.nom, tour('ping', [
+      ['Règle numéro un du farmeur : jamais un pas de trop. Douze pas à pied, ou deux bonds avec {w} ? Fais le calcul.', 'C’est pour ça que j’aime Vim. Vim, c’est du farm optimisé.'],
+      ['Avant, je farmais pour la Famiglia. Vingt heures par jour, et Puntatore gardait quatre-vingt-dix pour cent du loot.', 'Un jour, Root m’a montré les macros. Maintenant, je farme pour moi. Et pour la résistance.'],
+      ['Ma latence ? Trois cents millisecondes. Mais quand je réponds, je réponds juste.'],
+      ['Katia m’a réparé mon antenne avec un trombone. Elle n’a rien voulu en échange.', 'Dans ce métier, c’est la première fois qu’on me fait un prix pareil.']
+    ]));
+  }
+}
+
+/* ---- Combat ---- */
+function combatDebut(id) {
+  const def = COMBATS[id];
+  JEU.mode = 'combat';
+  JEU.combat = { id, def, vim: new Vim([def.src]), frappes: 0, cmd: null, fini: null, msg: 'Connexion établie. Chaque frappe compte.', ton: '', fautes0: lev(def.src, def.tgt) };
+}
+const patience = cb => cb.def.par + 2;
+function combatTouche(k) {
+  const cb = JEU.combat;
+  if (cb.fini) { if (['<CR>', ' ', 'j', 'K'].includes(k)) combatFin(); return; }
+  if (cb.cmd !== null) {
+    if (k === '<CR>') { const c = cb.cmd; cb.cmd = null; if (c === 'q!' || c === 'q') { cb.fini = 'fuite'; cb.msg = 'Déconnexion d’urgence. {Entrée} pour continuer.'; } else { cb.msg = `${touches(':' + c)} ne fait rien en combat. {:q!} pour vous déconnecter.`; cb.ton = 'ko'; } return; }
+    if (k === '<Esc>') { cb.cmd = null; return; }
+    if (k === '<BS>') { cb.cmd = cb.cmd.slice(0, -1); return; }
+    if (k.length === 1) cb.cmd += k;
+    return;
+  }
+  if (k === '<Fleche>') { cb.msg = 'Pas de flèches ici non plus : {h} et {l} déplacent le curseur.'; cb.ton = 'ko'; return; }
+  if (k === ':' && cb.vim.mode === 'normal' && cb.vim.t.length === 0) { cb.cmd = ''; return; }
+  if (k === '<CR>') return;
+  const avant = lev(cb.vim.L[0], cb.def.tgt);
+  cb.frappes++; cb.vim.key(k);
+  const apres = lev(cb.vim.L[0], cb.def.tgt);
+  if (apres < avant) { FX.coup(); cb.msg = `Patch appliqué ! −${avant - apres} corruption.`; cb.ton = 'ok'; }
+  else if (cb.frappes <= patience(cb)) { cb.msg = ''; cb.ton = ''; }
+  if (cb.vim.mode === 'normal' && cb.vim.L[0] === cb.def.tgt) {
+    const parfait = cb.frappes <= cb.def.par, gain = cb.def.xp + (parfait ? 5 : 0);
+    cb.fini = 'victoire'; JEU.xp += gain;
+    const avantNiv = JEU.niv; while (JEU.niv < PALIERS.length && JEU.xp >= PALIERS[JEU.niv]) JEU.niv++;
+    let t = `${parfait ? 'Débogage parfait ! ' : ''}Le glitch se désagrège en pixels. ${cb.frappes} frappes sur ${cb.def.par}, +${gain} XP.`;
+    if (JEU.niv > avantNiv) { JEU.pvMax = 3 + 2 * JEU.niv; JEU.pv = JEU.pvMax; t += ` Niveau ${JEU.niv} ! Intégrité max : ${JEU.pvMax}.`; }
+    cb.msg = t + ' {Entrée} pour continuer.'; cb.ton = 'ok';
+    return;
+  }
+  const exces = cb.frappes - patience(cb);
+  if (exces > 0 && exces % 2 === 0) {
+    JEU.pv--; FX.morsure(); cb.msg = 'Délai dépassé : le glitch ronge votre intégrité ! −1'; cb.ton = 'ko';
+    if (JEU.pv <= 0) { cb.fini = 'defaite'; cb.msg = 'Crash système… {Entrée} pour rebooter.'; }
+  }
+}
+function combatFin() {
+  const cb = JEU.combat; JEU.combat = null; JEU.mode = 'monde';
+  if (cb.fini === 'victoire') {
+    JEU.vivants[cb.id] = false;
+    if (cb.id === 'c1') dire('Butin', ['Le glitch laisse tomber un implant relatif.', 'Implant installé : set relativenumber. La marge de gauche affiche désormais la distance de chaque ligne.', 'Repérez une ligne, tapez ce nombre puis {j} ou {k} : vous y êtes en une commande.'], () => { JEU.cap.add('rel'); msg('Implant : numéros relatifs', 'ok');
+      dire('Don Puntatore · holo', ['Tou as cassé un de mes petits glitchs, Cursy. C’est pas grave, j’en ai mille.', 'Ma toi, tou n’as qu’une seule intégrité. Réfléchis bien avant de continuer, piccolo.']); });
+    else msg('Glitch écho débogué ! Le sas de la tour est déverrouillé.', 'ok');
+  } else if (cb.fini === 'defaite') {
+    JEU.pv = JEU.pvMax; JEU.r = DEPART.r; JEU.c = DEPART.c; JEU.dir = [-1, 0];
+    dire('Don Puntatore · holo', ['Ah, ah, ah ! Tou vois, piccolo ? Le clavier, c’est trop compliqué pour toi.', 'Prends une souris. C’est plus simple. Et c’est seulement neuf crédits par mois.'],
+      () => dire('Root', ['On t’a récupéré de justesse. J’ai recompilé ton intégrité entre deux bouchées de nouilles.', 'N’écoute pas ce vendeur de tapis de souris. Corrige avec le moins de frappes possible : {f} puis une lettre t’y emmène directement.']));
+  } else {
+    JEU.r -= JEU.dir[0]; JEU.c -= JEU.dir[1];
+    msg('Déconnecté. Le glitch vous attend toujours.');
+  }
+}
+
+/* ---- Énigme ---- */
+function enigDebut() {
+  JEU.mode = 'enigme';
+  JEU.enig = { r: 0, c: 0, want: 0, pend: '', coups: 0, plongeons: 0, perles: new Set(), fini: false, cmd: null, msg: 'Le curseur est sur la première plateforme.', ton: '' };
+}
+function enigTouche(k) {
+  const e = JEU.enig;
+  if (e.fini) { if (['<CR>', ' ', 'j', 'K'].includes(k)) enigFin(); return; }
+  if (e.cmd !== null) {
+    if (k === '<CR>') { const c = e.cmd; e.cmd = null; if (c === 'q' || c === 'q!') { JEU.enig = null; JEU.mode = 'monde'; msg('Vous quittez le simulateur.'); } else { e.msg = `${touches(':' + c)} ne fait rien ici. {:q} pour sortir.`; e.ton = 'ko'; } return; }
+    if (k === '<Esc>') { e.cmd = null; return; }
+    if (k === '<BS>') { e.cmd = e.cmd.slice(0, -1); return; }
+    if (k.length === 1) e.cmd += k;
+    return;
+  }
+  if (k === ':' && e.pend === '') { e.cmd = ''; return; }
+  if (k === '<Esc>') { e.pend = ''; return; }
+  if (k.length !== 1) return;
+  if (/[0-9]/.test(k) && !(k === '0' && e.pend === '')) { e.pend += k; return; }
+  const n = e.pend ? +e.pend : 1, txt = e.pend + k; e.pend = '';
+  if (!'hjklwbe'.includes(k)) { e.msg = `${touches(txt)} n’est pas permis ici : {h} {j} {k} {l} {w} {b} {e}.`; e.ton = 'ko'; return; }
+  const t = gmove(GUE_G, e.r, e.c, e.want, k, n);
+  if (!t) { e.msg = `${touches(txt)} : rien par là.`; e.ton = 'ko'; return; }
+  e.coups++; FX.label(txt, e.r, e.c, true);
+  if (gueEau(t.r, t.c)) {
+    e.plongeons++; FX.plouf(t.r, t.c, true);
+    if (e.plongeons >= 3) { Object.assign(e, { r: 0, c: 0, want: 0, coups: 0, plongeons: 0, perles: new Set() }); e.msg = 'Trois chutes : la simulation redémarre.'; }
+    else e.msg = `Chute dans le vide ! ${touches(txt)} vous a lâché hors plateforme. (${e.plongeons}/3)`;
+    e.ton = 'ko'; return;
+  }
+  e.r = t.r; e.c = t.c; e.want = t.want; e.msg = touches(txt); e.ton = '';
+  const i = GUE_PERLES.findIndex(([a, b]) => a === e.r && b === e.c);
+  if (i >= 0 && !e.perles.has(i)) { e.perles.add(i); e.msg = `Clé ${e.perles.size}/${GUE_PERLES.length} récupérée !`; e.ton = 'ok'; }
+  if (e.r === GUE_DRAPEAU[0] && e.c === GUE_DRAPEAU[1]) {
+    if (e.perles.size < GUE_PERLES.length) { e.msg = 'La sortie exige les deux clés.'; e.ton = 'ko'; return; }
+    const et = e.coups <= GUE_PAR ? 3 : e.coups <= GUE_PAR + 2 ? 2 : 1;
+    JEU.etoiles = Math.max(JEU.etoiles, et);
+    e.fini = true; e.msg = `Simulation réussie : ${e.coups} bonds sur ${GUE_PAR} ${'★'.repeat(et)}${'☆'.repeat(3 - et)}. {Entrée} pour continuer.`; e.ton = 'ok';
+  }
+}
+function enigFin() {
+  JEU.enig = null; JEU.mode = 'monde';
+  if (!JEU.cap.has('w')) {
+    JEU.cap.add('w');
+    dire('Simulateur de bond', ['Nouvelle routine : {w} et {b}.', 'Dans la ville, {w} vous fait bondir vers l’est par-dessus le flux, {b} vers l’ouest. Deux cases au plus : cherchez le relais.']);
+  } else msg('Vous quittez le simulateur.');
+}
+</script>
+
+<script>
+/* =========================================================
+   Interface et rendu néon
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = {};
+['void','floor','grid','street','bldg','bldg2','edge','cyan','magenta','violet','lime','amber','red','ice','flux','flux2','roof','roof-hl','roof2','facade','window'].forEach(k => C[k] = css('--g-' + k));
+const NOMMEES = new Set(['Entrée', 'Échap', 'Espace', 'Maj', 'Ctrl', 'Tab']);
+function segments(t) {
+  const out = [], re = /\{([^{}]*)\}/g; let i = 0, m;
+  while ((m = re.exec(t))) {
+    if (m.index > i) out.push({ x: t.slice(i, m.index) });
+    if (NOMMEES.has(m[1])) out.push({ k: m[1] }); else for (const ch of m[1]) { if (/[A-Z]/.test(ch)) out.push({ k: 'Maj' }, { k: ch.toLowerCase() }); else out.push({ k: ch === ' ' ? 'Espace' : ch }); }
+    i = re.lastIndex;
+  }
+  if (i < t.length) out.push({ x: t.slice(i) });
+  return out;
+}
+const longueurVisible = t => segments(t).reduce((n, s) => n + (s.k ? 1 : s.x.length), 0);
+function rendre(t, n = Infinity) {
+  let h = '';
+  for (const s of segments(t || '')) {
+    if (n <= 0) break;
+    if (s.k) { h += `<kbd>${esc(s.k)}</kbd>`; n--; } else { const part = s.x.slice(0, n); h += esc(part); n -= part.length; }
+  }
+  return h;
+}
+const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+function rr(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
+const hash = (a, b) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; };
+const lueur = (g, col, blur) => { g.shadowColor = col; g.shadowBlur = blur; };
+const eteindre = g => { g.shadowBlur = 0; g.shadowColor = 'transparent'; };
+const MONO = px => `700 ${Math.round(px)}px "JetBrains Mono", monospace`;
+
+function keyTok(e) {
+  if (e.metaKey || e.altKey) return null;
+  if (e.key.startsWith('Arrow')) return '<Fleche>';
+  if (e.ctrlKey) return (e.key === '[' || e.key === 'c') ? '<Esc>' : null;
+  switch (e.key) { case 'Escape': return '<Esc>'; case 'Backspace': return '<BS>'; case 'Enter': return '<CR>'; case 'Dead': return e.code === 'BracketLeft' ? '^' : null; }
+  return e.key.length === 1 ? e.key : null;
+}
+
+/* ---- Toiles ---- */
+const cv = $('cv'), ctx = cv.getContext('2d');
+const base = document.createElement('canvas'), bctx = base.getContext('2d');
+let T = 24, ENT = 28, baseCle = '';
+function ajuster() {
+  const W = $('scene').clientWidth || 640;
+  T = Math.max(11, Math.min(32, Math.floor(W / MW)));
+  cv.width = MW * T * DPR; cv.height = MH * T * DPR; cv.style.width = MW * T + 'px'; cv.style.height = MH * T + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const ew = Math.min(W - 32, 640), ET = Math.max(12, Math.floor(ew / 20));
+  const ec = $('en-cv'); ec.width = 20 * ET * DPR; ec.height = 3 * ET * DPR; ec.style.width = 20 * ET + 'px'; ec.style.height = 3 * ET + 'px';
+  ec.getContext('2d').setTransform(DPR, 0, 0, DPR, 0, 0); ENT = ET;
+  baseCle = ''; cam.x = -1; motifProfond = null;
+}
+
+/* ---- Effets ---- */
+const FXL = [];
+const hero = { x: 0, y: 0, ex: 0, ey: 0 };
+let secousse = 0, eclair = 0;
+FX.label = (txt, r, c, enig) => FXL.push({ k: 'label', txt, r, c, enig: !!enig, t0: performance.now() });
+FX.eclat = (r, c) => FXL.push({ k: 'eclat', r, c, t0: performance.now() });
+FX.plouf = (r, c, enig) => FXL.push({ k: 'plouf', r, c, enig: !!enig, t0: performance.now() + 120 });
+FX.coup = () => { secousse = performance.now(); };
+FX.morsure = () => { eclair = performance.now(); };
+
+function dessinerEffets(g, S, enig, now) {
+  for (let i = FXL.length - 1; i >= 0; i--) {
+    const f = FXL[i]; const p = (now - f.t0) / 900;
+    if (p > 1) { FXL.splice(i, 1); continue; }
+    if (p < 0 || f.enig !== enig) continue;
+    const x = (f.c + 0.5) * S, y = (f.r + 0.5) * S;
+    g.globalAlpha = 1 - p;
+    if (f.k === 'label') {
+      g.font = MONO(Math.max(12, S * 0.55)); g.textAlign = 'center'; g.textBaseline = 'middle';
+      const ly = Math.max(10, y - S * 0.75 - p * S * 0.6);
+      g.strokeStyle = C.void; g.lineWidth = 4; g.strokeText(f.txt, x, ly);
+      g.fillStyle = C.cyan; lueur(g, C.cyan, 10); g.fillText(f.txt, x, ly); eteindre(g);
+    } else if (f.k === 'plouf') {
+      g.strokeStyle = C.cyan; g.lineWidth = 1.5; lueur(g, C.cyan, 8);
+      for (let j = 0; j < 2; j++) { const s = S * (0.2 + p * 0.7 + j * 0.2); g.strokeRect(x - s, y - s, s * 2, s * 2); }
+      eteindre(g);
+    } else if (f.k === 'eclat') {
+      g.fillStyle = C.magenta; lueur(g, C.magenta, 8);
+      for (let j = 0; j < 10; j++) { const a = j * Math.PI / 5 + 0.3, d = S * (0.2 + p * 1.1) * (j % 2 ? 1 : 0.7); g.fillRect(x + Math.cos(a) * d - 2, y + Math.sin(a) * d - 2, 4, 4); }
+      eteindre(g);
+    }
+    g.globalAlpha = 1;
+  }
+}
+
+/* ---- La ville : couche fixe (mise en cache) ---- */
+const rueLike = ch => ch === ',' || ch === 'o' || ch === 'E';
+function tuileFixe(g, t, r, c) {
+  const x = c * T, y = r * T, h = hash(r, c), M = JEU.M;
+  const ombre = () => { if ('T#DW'.includes(M[r - 1]?.[c] ?? '.')) { g.fillStyle = C.void; g.globalAlpha = 0.45; g.fillRect(x, y, T, T * 0.22); g.globalAlpha = 1; } };
+  const sol = () => {
+    g.fillStyle = C.floor; g.fillRect(x, y, T, T);
+    g.strokeStyle = C.grid; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, T - 1, T - 1);
+    if (h % 9 === 0) { g.fillStyle = C.window; g.globalAlpha = 0.2; g.fillRect(x + T * 0.46, y + T * 0.46, 2, 2); g.globalAlpha = 1; }
+    ombre();
+  };
+  const rue = () => {
+    g.fillStyle = C.street; g.fillRect(x, y, T, T);
+    g.fillStyle = C.amber; g.globalAlpha = 0.35; g.fillRect(x + T * 0.47, y + T * 0.47, T * 0.06, T * 0.06); g.globalAlpha = 1;
+    ombre();
+    g.strokeStyle = C.magenta; g.lineWidth = 1.5; lueur(g, C.magenta, 6); g.beginPath();
+    if (!rueLike(M[r - 1]?.[c] ?? 'T')) { g.moveTo(x, y + 1); g.lineTo(x + T, y + 1); }
+    if (!rueLike(M[r + 1]?.[c] ?? 'T')) { g.moveTo(x, y + T - 1); g.lineTo(x + T, y + T - 1); }
+    if (!rueLike(M[r]?.[c - 1] ?? 'T')) { g.moveTo(x + 1, y); g.lineTo(x + 1, y + T); }
+    if (!rueLike(M[r]?.[c + 1] ?? 'T')) { g.moveTo(x + T - 1, y); g.lineTo(x + T - 1, y + T); }
+    g.stroke(); eteindre(g);
+  };
+  const fenetres = (n, dens, couleurs) => {
+    const p = T / (n + 1);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const k = hash(r * 31 + i, c * 17 + j) % 10; if (k >= dens) continue;
+      g.fillStyle = couleurs[k % couleurs.length]; g.globalAlpha = 0.75;
+      g.fillRect(x + p * (j + 0.7), y + p * (i + 0.7), Math.max(1.5, p * 0.6), Math.max(1.5, p * 0.6));
+    }
+    g.globalAlpha = 1;
+  };
+  switch (t) {
+    case '.':
+      sol();
+      if (r === 7 && c === 16) { g.clearRect(x, y, T, T); g.fillStyle = C.flux; g.globalAlpha = 0.5; g.fillRect(x, y, T, T); g.globalAlpha = 1; g.fillStyle = C.bldg2; rr(g, x + T * 0.12, y + T * 0.12, T * 0.76, T * 0.76, 3); g.fill(); g.strokeStyle = C.cyan; g.lineWidth = 1.5; lueur(g, C.cyan, 10); g.stroke(); eteindre(g); }
+      break;
+    case 'F': {
+      sol(); const cx = x + T * (0.35 + (h % 3) * 0.12), cy = y + T * 0.55;
+      g.fillStyle = C.edge; g.fillRect(cx - 1, cy - T * 0.22, 2, T * 0.32);
+      g.fillStyle = C.window; g.globalAlpha = 0.8; lueur(g, C.window, 6); g.beginPath(); g.arc(cx, cy - T * 0.24, T * 0.06, 0, 7); g.fill(); eteindre(g); g.globalAlpha = 1;
+      break;
+    }
+    case ',': case 'o': rue(); break;
+    case 'T': {
+      /* Vue de trois quarts : un toit, et une façade côté sud quand la case du dessous est libre. */
+      const bat = ch => ch === undefined || ch === 'T';
+      const nord = bat(M[r - 1]?.[c]), sud = bat(M[r + 1]?.[c]), ouest = bat(M[r]?.[c - 1]), est = bat(M[r]?.[c + 1]);
+      const fh = sud ? 0 : Math.round(T * 0.5), rh = T - fh;
+      g.fillStyle = C.roof; g.fillRect(x, y, T, rh);
+      g.strokeStyle = C['roof-hl']; g.lineWidth = Math.max(1.5, T / 14); g.beginPath();
+      const i = g.lineWidth / 2;
+      if (!nord) { g.moveTo(x, y + i); g.lineTo(x + T, y + i); }
+      if (!ouest) { g.moveTo(x + i, y); g.lineTo(x + i, y + rh); }
+      if (!est) { g.moveTo(x + T - i, y); g.lineTo(x + T - i, y + rh); }
+      if (fh) { g.moveTo(x, y + rh - i); g.lineTo(x + T, y + rh - i); }
+      g.stroke();
+      if (rh > T * 0.6 && h % 4 === 0) { g.fillStyle = C.roof2; g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, T * 0.24); g.fillStyle = C['roof-hl']; g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, 1.5); }
+      if (fh) {
+        g.fillStyle = C.facade; g.fillRect(x, y + rh, T, fh);
+        if (!ouest) g.fillRect(x, y + rh, 1, fh);
+        const fw = T * 0.16, fhh = Math.max(2, fh * 0.24);
+        for (let ligne = 0; ligne < 2; ligne++) for (let col = 0; col < 3; col++) {
+          const allume = hash(r * 7 + ligne, c * 5 + col) % 10 < 6;
+          g.fillStyle = allume ? C.window : C.roof2; g.globalAlpha = allume ? 0.8 : 1;
+          g.fillRect(x + T * (0.11 + col * 0.31), y + rh + fh * (0.2 + ligne * 0.42), fw, fhh);
+        }
+        g.globalAlpha = 1; g.fillStyle = C.void; g.fillRect(x, y + T - 1.5, T, 1.5);
+      }
+      if (!nord && h % 7 === 0) { g.fillStyle = C.red; lueur(g, C.red, 6); g.fillRect(x + T * 0.48, y + T * 0.12, 2.5, 2.5); eteindre(g); }
+      break;
+    }
+    case '~': {
+      g.fillStyle = C.flux; g.globalAlpha = 0.5; g.fillRect(x, y, T, T); g.globalAlpha = 1;
+      g.strokeStyle = C.cyan; g.lineWidth = 1.5; lueur(g, C.cyan, 8); g.beginPath();
+      if (M[r][c - 1] !== '~') { g.moveTo(x + 1, y); g.lineTo(x + 1, y + T); }
+      if (M[r][c + 1] !== '~') { g.moveTo(x + T - 1, y); g.lineTo(x + T - 1, y + T); }
+      g.stroke(); eteindre(g);
+      break;
+    }
+    case 'R': {
+      g.fillStyle = C.bldg2; g.fillRect(x, y, T, T);
+      g.fillStyle = C.bldg; for (let i = 1; i < 3; i++) g.fillRect(x, y + i * T / 3 - 1, T, 1);
+      const col = C.violet;
+      g.fillStyle = col; lueur(g, col, 10); g.fillRect(x, y + T * 0.7, T, Math.max(2, T * 0.12)); eteindre(g);
+      if (c === 3 || c === 10) { g.fillStyle = C.red; g.fillRect(x + T * 0.48, y + T * 0.12, 2, 2); }
+      break;
+    }
+    case '#': g.fillStyle = C.facade; g.fillRect(x, y, T, T); fenetres(2, 7, [C.window]); g.fillStyle = C.void; g.fillRect(x, y + T - 1.5, T, 1.5); break;
+    case 'D':
+      g.fillStyle = C.bldg; g.fillRect(x, y, T, T);
+      g.fillStyle = C.amber; lueur(g, C.amber, 12); g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.4, T * 0.7); eteindre(g);
+      g.fillStyle = C.void; g.fillRect(x + T * 0.36, y + T * 0.36, T * 0.28, T * 0.64);
+      break;
+    case 'P': sol(); g.fillStyle = C.edge; g.fillRect(x + T * 0.46, y + T * 0.55, T * 0.08, T * 0.38); g.fillStyle = C.bldg2; g.fillRect(x + T * 0.3, y + T * 0.86, T * 0.4, T * 0.08); break;
+    case 'S': sol(); g.fillStyle = C.bldg2; g.beginPath(); g.arc(x + T / 2, y + T / 2, T * 0.42, 0, 7); g.fill(); break;
+    case 'W': {
+      g.fillStyle = C.bldg; g.fillRect(x, y, T, T);
+      g.strokeStyle = C.red; g.lineWidth = 1.5; lueur(g, C.red, 10); g.beginPath();
+      const W = ch => ch === 'W';
+      if (!W(M[r - 1]?.[c])) { g.moveTo(x, y + 1); g.lineTo(x + T, y + 1); }
+      if (!W(M[r]?.[c - 1])) { g.moveTo(x + 1, y); g.lineTo(x + 1, y + T); }
+      if (!W(M[r]?.[c + 1])) { g.moveTo(x + T - 1, y); g.lineTo(x + T - 1, y + T); }
+      g.stroke(); eteindre(g);
+      g.fillStyle = C.red; g.globalAlpha = 0.45; for (let i = 0; i < 3; i++) g.fillRect(x + T * 0.2, y + T * (0.25 + i * 0.22), T * 0.6, 1); g.globalAlpha = 1;
+      break;
+    }
+    case 'E': {
+      rue(); g.fillStyle = C.bldg; g.fillRect(x, y, T, T * 0.45);
+      const col = JEU.vivants.c2 ? C.red : C.lime;
+      g.fillStyle = C.void; g.fillRect(x + T * 0.22, y + T * 0.08, T * 0.56, T * 0.8);
+      g.strokeStyle = col; g.lineWidth = 2; lueur(g, col, 12); g.strokeRect(x + T * 0.22, y + T * 0.08, T * 0.56, T * 0.8); eteindre(g);
+      g.fillStyle = col; g.globalAlpha = 0.7; g.fillRect(x + T * 0.3, y + T * 0.44, T * 0.4, 2); g.globalAlpha = 1;
+      break;
+    }
+  }
+}
+function logoPuntatore(g, x, y, s) {
+  g.fillStyle = C.red; lueur(g, C.red, 14); g.beginPath();
+  g.moveTo(x, y); g.lineTo(x, y + s); g.lineTo(x + s * 0.28, y + s * 0.74); g.lineTo(x + s * 0.48, y + s * 1.12); g.lineTo(x + s * 0.62, y + s * 1.04); g.lineTo(x + s * 0.42, y + s * 0.68); g.lineTo(x + s * 0.76, y + s * 0.66); g.closePath(); g.fill(); eteindre(g);
+}
+function dessinerBase() {
+  const cle = T + '|' + JEU.M.map(l => l.join('')).join('') + '|' + JEU.vivants.c2;
+  if (cle === baseCle) return; baseCle = cle;
+  base.width = MW * T * DPR; base.height = MH * T * DPR; bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  bctx.clearRect(0, 0, MW * T, MH * T);
+  for (let r = 0; r < MH; r++) for (let c = 0; c < MW; c++) tuileFixe(bctx, JEU.M[r][c], r, c);
+  logoPuntatore(bctx, 20.95 * T, 1.15 * T, T * 1.15);
+}
+
+/* ---- La ville : couche animée ---- */
+function tuileAnimee(t, r, c, now) {
+  const x = c * T, y = r * T, h = hash(r, c);
+  if (t === '~') {
+    ctx.fillStyle = C.cyan;
+    for (let j = 0; j < 2; j++) {
+      const len = T * 0.28, v = RM ? 0 : now / (26 + j * 12), off = (v + (h >> (j * 4)) % 97) % (T + len) - len;
+      const yy = Math.max(y, y + off), y2 = Math.min(y + T, y + off + len); if (y2 <= yy) continue;
+      ctx.globalAlpha = 0.35 + j * 0.25; ctx.fillRect(x + T * (0.28 + j * 0.38) + (h % 3), yy, 1.5, y2 - yy);
+    }
+    ctx.globalAlpha = 1;
+  } else if (t === 'o') {
+    const tick = RM ? 0 : Math.floor(now / 120), dx = RM ? 1.5 : ((hash(tick, 7) % 5) - 2) * 0.9;
+    const bx = x + T * 0.14, by = y + T * 0.14, s = T * 0.72;
+    ctx.globalAlpha = 0.65; ctx.fillStyle = C.cyan; ctx.fillRect(bx - dx, by, s, s); ctx.globalAlpha = 1;
+    ctx.fillStyle = C.magenta; lueur(ctx, C.magenta, 12); ctx.fillRect(bx + dx, by, s, s); eteindre(ctx);
+    ctx.fillStyle = C.void; for (let i = 0; i < 4; i++) { const k = hash(tick, i); ctx.fillRect(bx + dx + (k % 5) * s / 6, by + i * s / 4 + 2, s / 3, Math.max(1.5, s / 10)); }
+  } else if (t === 'P') {
+    const a = RM ? 0.85 : 0.65 + 0.35 * Math.abs(Math.sin(now / 900 + c)) * (hash(Math.floor(now / 90), c) % 9 === 0 ? 0.3 : 1);
+    ctx.globalAlpha = a; ctx.fillStyle = C.cyan; lueur(ctx, C.cyan, 12);
+    ctx.fillRect(x + T * 0.14, y + T * 0.14, T * 0.72, T * 0.42); eteindre(ctx);
+    ctx.fillStyle = C.void; ctx.fillRect(x + T * 0.22, y + T * 0.24, T * 0.5, 1.5); ctx.fillRect(x + T * 0.22, y + T * 0.34, T * 0.36, 1.5); ctx.fillRect(x + T * 0.22, y + T * 0.44, T * 0.44, 1.5);
+    ctx.globalAlpha = 1;
+  } else if (t === 'S') {
+    const p = RM ? 0.5 : (Math.sin(now / 500) + 1) / 2;
+    ctx.strokeStyle = C.violet; ctx.lineWidth = 2; lueur(ctx, C.violet, 8 + p * 10);
+    ctx.beginPath(); ctx.arc(x + T / 2, y + T / 2, T * 0.34, 0, 7); ctx.stroke();
+    ctx.globalAlpha = 0.5 + p * 0.5; ctx.beginPath(); ctx.arc(x + T / 2, y + T / 2, T * 0.18, 0, 7); ctx.stroke();
+    ctx.globalAlpha = 1; eteindre(ctx);
+  }
+}
+
+/* ---- Personnages ---- */
+function curseur(g, x, y, S, dir, now) {
+  const w = S * 0.46, h = S * 0.64, a = RM ? 1 : (Math.floor(now / 530) % 2 ? 0.72 : 1);
+  g.globalAlpha = a; g.fillStyle = C.cyan; lueur(g, C.cyan, S * 0.6); g.fillRect(x - w / 2, y - h / 2, w, h); eteindre(g); g.globalAlpha = 1;
+  g.fillStyle = C.void; const ex = dir[1] * w * 0.16, ey = dir[0] * h * 0.1;
+  g.fillRect(x - w * 0.3 + ex, y - h * 0.14 + ey, w * 0.17, h * 0.2); g.fillRect(x + w * 0.13 + ex, y - h * 0.14 + ey, w * 0.17, h * 0.2);
+}
+function allie(g, x, y, genre, now) {
+  const b = RM ? 0 : Math.sin(now / 320 + x) * T * 0.03;
+  const gros = genre === 'root', w = T * (gros ? 0.7 : 0.52), h = T * (gros ? 0.66 : 0.62), top = y - T * 0.3 + b;
+  if (gros) { /* queue de cheval, derrière la tête */
+    g.fillStyle = C['roof-hl']; g.strokeStyle = C.violet; g.lineWidth = 1.2;
+    g.beginPath(); g.ellipse(x - w * 0.42, top + T * 0.16, T * 0.08, T * 0.17, 0.5, 0, 7); g.fill(); g.stroke();
+  }
+  g.fillStyle = C.bldg2; g.strokeStyle = C.violet; g.lineWidth = 1.6; lueur(g, C.violet, T * 0.4);
+  rr(g, x - w / 2, top, w, h, T * (gros ? 0.3 : 0.22)); g.fill(); g.stroke(); eteindre(g);
+  const visiere = genre === 'kea' ? C.amber : genre === 'ping' ? C.lime : C.violet;
+  g.fillStyle = visiere;
+  if (gros) { /* lunettes rondes et casque audio */
+    g.beginPath(); g.arc(x - T * 0.11, top + T * 0.22, T * 0.075, 0, 7); g.arc(x + T * 0.11, top + T * 0.22, T * 0.075, 0, 7); g.fill();
+    g.fillRect(x - T * 0.05, top + T * 0.21, T * 0.1, 1.5);
+    g.strokeStyle = C.violet; g.lineWidth = 1.6; g.beginPath(); g.arc(x, top + T * 0.12, w * 0.46, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    g.fillStyle = C.violet; g.fillRect(x - w * 0.5 - 1, top + T * 0.12, T * 0.08, T * 0.14); g.fillRect(x + w * 0.5 - T * 0.07, top + T * 0.12, T * 0.08, T * 0.14);
+    /* Néko-chan, sa waifu holographique, flotte à côté de lui */
+    const hx = x + T * 0.56, hy = y - T * 0.32 + (RM ? 0 : Math.sin(now / 420) * T * 0.05);
+    g.globalAlpha = RM ? 0.8 : 0.65 + 0.2 * Math.sin(now / 260); g.fillStyle = C.window; lueur(g, C.violet, 8);
+    g.beginPath(); g.moveTo(hx - T * 0.1, hy - T * 0.06); g.lineTo(hx - T * 0.06, hy - T * 0.16); g.lineTo(hx - T * 0.02, hy - T * 0.07);
+    g.moveTo(hx + T * 0.02, hy - T * 0.07); g.lineTo(hx + T * 0.06, hy - T * 0.16); g.lineTo(hx + T * 0.1, hy - T * 0.06); g.fill();
+    g.beginPath(); g.arc(hx, hy, T * 0.085, 0, 7); g.fill();
+    g.fillRect(hx - T * 0.15, hy - T * 0.02, T * 0.04, T * 0.16); g.fillRect(hx + T * 0.11, hy - T * 0.02, T * 0.04, T * 0.16);
+    g.beginPath(); g.moveTo(hx, hy + T * 0.06); g.lineTo(hx + T * 0.09, hy + T * 0.22); g.lineTo(hx - T * 0.09, hy + T * 0.22); g.closePath(); g.fill();
+    eteindre(g); g.globalAlpha = 1;
+  } else g.fillRect(x - T * 0.18, y - T * 0.1 + b, T * 0.36, T * 0.1);
+  if (genre === 'kea') {
+    /* chapka à rabats */
+    g.fillStyle = C['roof-hl']; g.strokeStyle = C.violet; g.lineWidth = 1.2;
+    rr(g, x - T * 0.3, top - T * 0.1, T * 0.6, T * 0.16, T * 0.05); g.fill(); g.stroke();
+    g.fillRect(x - T * 0.31, top + T * 0.04, T * 0.08, T * 0.2); g.fillRect(x + T * 0.23, top + T * 0.04, T * 0.08, T * 0.2);
+    /* grosse clé à molette */
+    g.strokeStyle = C.amber; g.lineWidth = Math.max(2, T * 0.07); g.beginPath(); g.moveTo(x + T * 0.22, y + T * 0.2 + b); g.lineTo(x + T * 0.44, y - T * 0.08 + b); g.stroke();
+    g.lineWidth = Math.max(1.5, T * 0.05); g.beginPath(); g.arc(x + T * 0.47, y - T * 0.13 + b, T * 0.08, Math.PI * 0.9, Math.PI * 2.4); g.stroke();
+  }
+  if (genre === 'ping') {
+    g.strokeStyle = C.violet; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + T * 0.12, y - T * 0.3 + b); g.lineTo(x + T * 0.2, y - T * 0.55 + b); g.stroke();
+    if (RM || Math.floor(now / 700) % 2 === 0) { g.fillStyle = C.lime; lueur(g, C.lime, 6); g.beginPath(); g.arc(x + T * 0.2, y - T * 0.57 + b, T * 0.05, 0, 7); g.fill(); eteindre(g); }
+  }
+}
+const MOTIFS = {
+  c1: ['01110', '11111', '10101', '11111', '01010'],
+  c2: ['1000001', '0111110', '1101011', '1111111', '1011101', '0100010']
+};
+function glitch(g, x, y, s, now, phase, id) {
+  const P = MOTIFS[id], w = P[0].length, px = s / (w + 1), oy = y - px * P.length / 2 + (RM ? 0 : Math.sin(now / 300 + phase) * px * 0.3), ox = x - px * w / 2;
+  const tick = RM ? 0 : Math.floor(now / 110 + phase), dx = RM ? px * 0.25 : ((hash(tick, phase | 0) % 3) - 1) * px * 0.3 + px * 0.2;
+  [[C.cyan, -dx, 0.55], [C.magenta, dx, 1]].forEach(([col, off, a]) => {
+    g.fillStyle = col; g.globalAlpha = a; if (a === 1) lueur(g, C.magenta, s * 0.22);
+    P.forEach((row, i) => { const sh = (!RM && hash(tick, i + 9) % 6 === 0) ? px * 0.6 : 0; for (let j = 0; j < w; j++) if (row[j] === '1') g.fillRect(ox + j * px + off + sh, oy + i * px, px - 0.6, px - 0.6); });
+    eteindre(g);
+  });
+  g.globalAlpha = 1;
+  const ey = id === 'c1' ? 2 : 2, xs = id === 'c1' ? [1, 3] : [2, 4];
+  g.fillStyle = C.amber; lueur(g, C.amber, s * 0.12);
+  xs.forEach(j => g.fillRect(ox + j * px + px * 0.2 + dx, oy + ey * px + px * 0.2, px * 0.6, px * 0.6)); eteindre(g);
+}
+function bulle(x, y, txt, col) {
+  ctx.fillStyle = C.void; ctx.strokeStyle = col; ctx.lineWidth = 1.5; lueur(ctx, col, 8);
+  rr(ctx, x - T * 0.22, y - T * 0.22, T * 0.44, T * 0.44, 3); ctx.fill(); ctx.stroke(); eteindre(ctx);
+  ctx.fillStyle = col; ctx.font = MONO(T * 0.32); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y + 1);
+}
+function aQuelqueChose(p) {
+  if (p.id === 'doyenne') return !JEU.vus.has('doyenne');
+  if (p.id === 'forge') return JEU.vus.has('doyenne') && !JEU.cap.has('x');
+  if (p.id === 'passeur') return !JEU.vus.has('passeur') || (JEU.cap.has('w') && JEU.c < 14 && !JEU.vus.has('passeur2'));
+  return false;
+}
+/* ---- Caméra et parallaxe ----
+   Trois plans : la ville d’en bas (visible à travers le flux, 0,45×), la ville jouable (1×, zoomée),
+   et un premier plan de poussière et de drones (1,6×). Seule la caméra bouge : elle suit Cursy. */
+const Z = 1.35, cam = { x: -1, y: 0 };
+const mod = (a, n) => ((a % n) + n) % n;
+const profond = document.createElement('canvas'); profond.width = profond.height = 360;
+(() => {
+  const g = profond.getContext('2d');
+  g.fillStyle = '#02030f'; g.fillRect(0, 0, 360, 360);
+  g.fillStyle = '#0a0f38'; for (let i = 0; i < 360; i += 45) { g.fillRect(i, 0, 3, 360); g.fillRect(0, i, 360, 3); }
+  for (let i = 0; i < 64; i++) {
+    const x = hash(i, 11) % 330, y = hash(i, 12) % 330, w = 8 + hash(i, 13) % 22, h = 8 + hash(i, 14) % 22;
+    g.fillStyle = '#080b2c'; g.fillRect(x, y, w, h); g.fillStyle = '#10154a'; g.fillRect(x, y, w, 2);
+    for (let j = 0; j < 4; j++) { const k = hash(i, 20 + j); g.fillStyle = k % 7 === 0 ? 'rgba(255,43,214,.45)' : k % 5 === 0 ? 'rgba(46,242,255,.4)' : 'rgba(169,184,255,.35)'; g.fillRect(x + 2 + k % Math.max(1, w - 4), y + 4 + (k >> 4) % Math.max(1, h - 6), 1.5, 1.5); }
+  }
+})();
+let motifProfond = null;
+const POUSSIERE = Array.from({ length: 40 }, (_, i) => ({ x: (hash(i, 1) % 1000) / 1000, y: (hash(i, 2) % 1000) / 1000, s: 1 + hash(i, 3) % 2, a: 0.12 + (hash(i, 4) % 30) / 100, v: 0.3 + (hash(i, 5) % 70) / 100 }));
+const DRONES = [{ y: 0.22, v: 0.02, ph: 0 }, { y: 0.74, v: -0.014, ph: 0.55 }];
+function planLointain(VW, VH) {
+  if (!motifProfond) motifProfond = ctx.createPattern(profond, 'repeat');
+  const k = 0.45, ox = mod(cam.x * Z * k, 360), oy = mod(cam.y * Z * k, 360);
+  ctx.save(); ctx.translate(-ox, -oy); ctx.fillStyle = motifProfond; ctx.fillRect(0, 0, VW + 360, VH + 360); ctx.restore();
+}
+function premierPlan(now, VW, VH) {
+  const k = 1.6, ox = -cam.x * Z * k, oy = -cam.y * Z * k, t = RM ? 0 : now / 1000;
+  ctx.fillStyle = C.window;
+  for (const p of POUSSIERE) {
+    const x = mod(p.x * VW * 1.3 + ox + t * 9 * p.v, VW * 1.3) - VW * 0.15, y = mod(p.y * VH * 1.3 + oy - t * 6 * p.v, VH * 1.3) - VH * 0.15;
+    ctx.globalAlpha = p.a; ctx.fillRect(x, y, p.s, p.s);
+  }
+  ctx.globalAlpha = 1;
+  const S = T * Z;
+  for (const d of DRONES) {
+    const x = mod(d.ph * VW * 1.8 + t * VW * d.v + ox * 1.1, VW * 1.8) - VW * 0.4, y = d.y * VH + oy * 0.35 + (RM ? 0 : Math.sin(t * 2 + d.ph * 9) * 3);
+    ctx.globalAlpha = 0.07; ctx.fillStyle = C.window; ctx.beginPath(); ctx.moveTo(x - S * 0.12, y); ctx.lineTo(x + S * 0.12, y); ctx.lineTo(x + S * 0.5, y + S * 1.4); ctx.lineTo(x - S * 0.5, y + S * 1.4); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 0.9; ctx.fillStyle = C.void; rr(ctx, x - S * 0.4, y - S * 0.08, S * 0.8, S * 0.16, S * 0.08); ctx.fill();
+    ctx.strokeStyle = C.edge; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - S * 0.55, y - S * 0.12); ctx.lineTo(x - S * 0.25, y - S * 0.12); ctx.moveTo(x + S * 0.25, y - S * 0.12); ctx.lineTo(x + S * 0.55, y - S * 0.12); ctx.stroke();
+    if (RM || Math.floor(now / 400) % 2) { ctx.fillStyle = C.red; lueur(ctx, C.red, 6); ctx.fillRect(x - 1.5, y - 1.5, 3, 3); eteindre(ctx); }
+    ctx.globalAlpha = 1;
+  }
+  const v = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * 0.35, VW / 2, VH / 2, Math.max(VW, VH) * 0.72);
+  v.addColorStop(0, 'rgba(5,6,26,0)'); v.addColorStop(1, 'rgba(5,6,26,.6)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, VW, VH);
+}
+function dessinerMonde(now) {
+  dessinerBase();
+  const VW = MW * T, VH = MH * T, vw = VW / Z, vh = VH / Z;
+  const tx = (JEU.c + 0.5) * T, ty = (JEU.r + 0.5) * T;
+  if (!hero.x) { hero.x = tx; hero.y = ty; }
+  const d = Math.hypot(tx - hero.x, ty - hero.y), saut = d > T * 1.5, px = hero.x, py = hero.y;
+  hero.x += (tx - hero.x) * (RM ? 1 : 0.3); hero.y += (ty - hero.y) * (RM ? 1 : 0.3);
+  const cx = Math.max(0, Math.min(VW - vw, hero.x - vw / 2)), cy = Math.max(0, Math.min(VH - vh, hero.y - vh / 2));
+  if (cam.x < 0 || RM) { cam.x = cx; cam.y = cy; } else { cam.x += (cx - cam.x) * 0.1; cam.y += (cy - cam.y) * 0.1; }
+
+  ctx.fillStyle = C.void; ctx.fillRect(0, 0, VW, VH);
+  planLointain(VW, VH);
+  ctx.save(); ctx.scale(Z, Z); ctx.translate(-cam.x, -cam.y);
+  ctx.drawImage(base, 0, 0, VW, VH);
+  for (let r = 0; r < MH; r++) for (let c = 0; c < MW; c++) { const t = JEU.M[r][c]; if ('~oPS'.includes(t)) tuileAnimee(t, r, c, now); }
+  for (const m of MONSTRES) if (JEU.vivants[m.id]) glitch(ctx, (m.c + 0.5) * T, (m.r + 0.5) * T, T * (m.id === 'c2' ? 1.2 : 0.9), now, m.c, m.id);
+  for (const p of PNJ) {
+    allie(ctx, (p.c + 0.5) * T, (p.r + 0.5) * T, p.genre, now);
+    if (aQuelqueChose(p) && (RM || Math.floor(now / 500) % 2 === 0)) bulle((p.c + 0.5) * T, p.r * T - T * 0.3, '!', C.amber);
+  }
+  if (saut && !RM) { ctx.fillStyle = C.cyan; for (let i = 1; i <= 3; i++) { ctx.globalAlpha = 0.12 * (4 - i); const k = i * 0.12; ctx.fillRect(px - (tx - px) * k - T * 0.2, py - (ty - py) * k - T * 0.3, T * 0.4, T * 0.6); } ctx.globalAlpha = 1; }
+  curseur(ctx, hero.x, hero.y - (saut ? Math.min(T, d * 0.3) : 0), T, JEU.dir, now);
+  const ft = JEU.M[JEU.r][JEU.c], immobile = Math.abs(hero.x - (JEU.c + 0.5) * T) + Math.abs(hero.y - (JEU.r + 0.5) * T) < 1;
+  if (JEU.mode === 'monde' && immobile && (pnjEn(JEU.r, JEU.c) || 'PSED'.includes(ft))) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'K', C.amber);
+  if (JEU.mode === 'monde' && immobile && ft === 'o' && JEU.cap.has('x')) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'x', C.amber);
+  dessinerEffets(ctx, T, false, now);
+  ctx.restore();
+
+  premierPlan(now, VW, VH);
+  if (JEU.cap.has('rel')) {
+    const S = T * Z, w = S * 0.8;
+    ctx.fillStyle = C.void; ctx.globalAlpha = 0.82; ctx.fillRect(0, 0, w, VH); ctx.globalAlpha = 1;
+    ctx.fillStyle = C.cyan; ctx.fillRect(w - 1, 0, 1, VH);
+    ctx.font = MONO(S * 0.36); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let r = 0; r < MH; r++) {
+      const sy = (r * T + T / 2 - cam.y) * Z; if (sy < -S || sy > VH + S) continue;
+      const ici = r === JEU.r, v = ici ? r + 1 : Math.abs(r - JEU.r);
+      ctx.fillStyle = ici ? C.amber : C.cyan; ctx.globalAlpha = ici ? 1 : 0.8; ctx.fillText(String(v), w / 2, sy);
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---- Combat ---- */
+const cbcv = $('cb-cv'), cbctx = cbcv.getContext('2d');
+cbcv.width = 150 * DPR; cbcv.height = 100 * DPR; cbcv.style.width = '150px'; cbcv.style.height = '100px'; cbctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+function dessinerCombat(now) {
+  const cb = JEU.combat; if (!cb) return;
+  cbctx.fillStyle = C.void; cbctx.fillRect(0, 0, 150, 100);
+  cbctx.strokeStyle = C.grid; cbctx.lineWidth = 1; for (let i = 0; i <= 150; i += 15) { cbctx.beginPath(); cbctx.moveTo(i + 0.5, 0); cbctx.lineTo(i + 0.5, 100); cbctx.stroke(); } for (let j = 0; j <= 100; j += 15) { cbctx.beginPath(); cbctx.moveTo(0, j + 0.5); cbctx.lineTo(150, j + 0.5); cbctx.stroke(); }
+  const s = RM ? 0 : Math.max(0, 1 - (now - secousse) / 300) * 8 * Math.sin(now / 20);
+  if (cb.fini === 'victoire') cbctx.globalAlpha = Math.max(0.12, 1 - (now % 2000) / 2000);
+  glitch(cbctx, 75 + s, 50, cb.id === 'c2' ? 96 : 80, now, 0, cb.id);
+  cbctx.globalAlpha = 1;
+  const ec = Math.max(0, 1 - (now - eclair) / 400);
+  $('combat').style.boxShadow = ec > 0 ? `inset 0 0 0 ${Math.round(ec * 6)}px ${C.red}` : 'none';
+}
+function lcs(a, b) {
+  const n = a.length, m = b.length, dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ka = new Array(n).fill(false), kb = new Array(m).fill(false); let i = 0, j = 0;
+  while (i < n && j < m) { if (a[i] === b[j]) { ka[i] = kb[j] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  return [ka, kb];
+}
+function majCombat() {
+  const cb = JEU.combat; if (!cb) return;
+  const v = cb.vim, line = v.L[0], [ka, kb] = lcs(line, cb.def.tgt);
+  $('cb-nom').textContent = cb.def.nom;
+  const f = lev(line, cb.def.tgt);
+  $('cb-bm').style.width = (100 * f / Math.max(1, cb.fautes0)) + '%'; $('cb-m').textContent = f;
+  $('cb-bp').style.width = (100 * JEU.pv / JEU.pvMax) + '%'; $('cb-p').textContent = `${JEU.pv}/${JEU.pvMax}`;
+  const pat = Math.max(0, patience(cb) - cb.frappes);
+  $('cb-bt').style.width = (100 * pat / patience(cb)) + '%'; $('cb-t').textContent = `${cb.frappes} frappe${cb.frappes > 1 ? 's' : ''} sur ${cb.def.par}`;
+  $('cb-lecon').innerHTML = rendre(cb.def.lecon);
+  $('cb-tgt').innerHTML = [...cb.def.tgt].map((ch, i) => kb[i] ? esc(ch) : `<span class="aecrire">${esc(ch)}</span>`).join('');
+  const len = Math.max(line.length, v.c + 1, 1); let s = '';
+  for (let i = 0; i < len; i++) {
+    const ch = line[i] ?? ' '; let k = (i < line.length && !ka[i]) ? 'sup' : '';
+    if (i === v.c && !cb.fini) k += v.mode === 'insert' ? ' cur ins' : ' cur';
+    s += k ? `<span class="${k.trim()}">${esc(ch)}</span>` : esc(ch);
+  }
+  $('cb-buf').innerHTML = s;
+  const m = $('cb-msg'); m.innerHTML = rendre(cb.msg); m.className = 'cb-msg' + (cb.ton ? ' ' + cb.ton : '');
+}
+
+/* ---- Simulateur ---- */
+const ecv = $('en-cv');
+function dessinerEnigme(now) {
+  const e = JEU.enig; if (!e) return;
+  const g = ecv.getContext('2d'), S = ENT, W = 20 * S, H = 3 * S;
+  g.fillStyle = C.void; g.fillRect(0, 0, W, H);
+  g.strokeStyle = C.grid; g.lineWidth = 1; g.globalAlpha = 0.6;
+  for (let c = 0; c <= 20; c++) { g.beginPath(); g.moveTo(c * S + 0.5, 0); g.lineTo(c * S + 0.5, H); g.stroke(); }
+  g.globalAlpha = 1;
+  for (let r = 0; r < 3; r++) {
+    const row = GUE[r]; let s = 0;
+    while (s < row.length) {
+      if (row[s] === '~') { s++; continue; }
+      let u = s; while (u < row.length && row[u] === row[s]) u++;
+      const col = row[s] === 'g' ? C.cyan : C.violet;
+      g.fillStyle = col; g.globalAlpha = 0.16; g.fillRect(s * S + 3, r * S + 5, (u - s) * S - 6, S - 10); g.globalAlpha = 1;
+      g.strokeStyle = col; g.lineWidth = 1.5; lueur(g, col, 10); g.strokeRect(s * S + 3.5, r * S + 5.5, (u - s) * S - 7, S - 11); eteindre(g);
+      g.fillStyle = col; g.fillRect(s * S + 3, r * S + S - 7, (u - s) * S - 6, 2);
+      s = u;
+    }
+  }
+  GUE_PERLES.forEach(([r, c], i) => {
+    if (e.perles.has(i)) return;
+    const x = (c + 0.5) * S, y = (r + 0.45) * S, k = S * 0.17, b = RM ? 0 : Math.sin(now / 300 + i) * 2;
+    g.fillStyle = C.amber; lueur(g, C.amber, 12); g.beginPath(); g.moveTo(x, y - k + b); g.lineTo(x + k, y + b); g.lineTo(x, y + k + b); g.lineTo(x - k, y + b); g.closePath(); g.fill(); eteindre(g);
+  });
+  const [fr, fc] = GUE_DRAPEAU, p = RM ? 0.5 : (Math.sin(now / 400) + 1) / 2;
+  g.strokeStyle = C.lime; g.lineWidth = 2; lueur(g, C.lime, 8 + p * 10);
+  g.beginPath(); g.ellipse((fc + 0.5) * S, (fr + 0.45) * S, S * 0.22, S * 0.32, 0, 0, 7); g.stroke(); eteindre(g);
+  g.fillStyle = C.lime; g.globalAlpha = 0.15 + p * 0.2; g.fill(); g.globalAlpha = 1;
+  const tx = (e.c + 0.5) * S, ty = (e.r + 0.45) * S;
+  if (!hero.ex) { hero.ex = tx; hero.ey = ty; }
+  hero.ex += (tx - hero.ex) * (RM ? 1 : 0.3); hero.ey += (ty - hero.ey) * (RM ? 1 : 0.3);
+  curseur(g, hero.ex, hero.ey, S, [0, 1], now);
+  dessinerEffets(g, S, true, now);
+}
+function majEnigme() {
+  const e = JEU.enig; if (!e) return;
+  $('en-hud').innerHTML = `<span>Clés <b>${e.perles.size}/${GUE_PERLES.length}</b></span><span>Bonds <b>${e.coups}</b> sur ${GUE_PAR}</span><span>Chutes <b>${e.plongeons}/3</b></span>`;
+  const m = $('en-msg'); m.innerHTML = rendre(e.msg); m.className = 'cb-msg' + (e.ton ? ' ' + e.ton : '');
+}
+
+/* ---- Dialogue ---- */
+const DLG = { cle: '', t0: 0, rendu: '' };
+function texteDlg() { const d = JEU.dlg; return d ? d.lignes[d.i] : ''; }
+function dlgVisible(now) { const n = longueurVisible(texteDlg()); return RM ? n : Math.min(n, Math.floor((now - DLG.t0) / 18)); }
+
+/* ---- Mises à jour DOM ---- */
+const GRIM = [['h', 'j', 'k', 'l', 'se déplacer', 'toujours'], ['4', 'j', 'comptes', 'comptes'], ['x', 'désintégrer', 'x'], ['w', 'b', 'bondir', 'w'], ['rel', 'implant relatif', 'rel']];
+function maj() {
+  const int = Array.from({ length: JEU.pvMax }, (_, i) => `<i class="${i < JEU.pv ? '' : 'vide'}"></i>`).join('');
+  $('hud').innerHTML = `<span>Niv. <b>${JEU.niv}</b></span><span aria-label="Intégrité ${JEU.pv} sur ${JEU.pvMax}">INT<span class="int">${int}</span></span><span>XP <b>${JEU.xp}</b></span><span>Frappes <b>${JEU.frappes}</b></span>${JEU.etoiles ? `<span>Sim <span class="etoile">${'★'.repeat(JEU.etoiles)}</span></span>` : ''}`;
+  $('zone').textContent = JEU.mode === 'combat' ? 'Combat · débogage' : JEU.mode === 'enigme' ? 'Simulateur de bond' : JEU.c >= 18 ? 'Rive est · tour Puntatore' : JEU.r <= 7 ? 'Rue du Nord' : 'Petit-Octet · la planque';
+  const ins = JEU.combat && JEU.combat.vim.mode === 'insert';
+  const modes = { monde: 'NORMAL', dialogue: 'CANAL', combat: ins ? '-- INSERTION --' : 'NORMAL · COMBAT', enigme: 'NORMAL · SIMULATION' };
+  $('mode').textContent = modes[JEU.mode]; $('mode').dataset.m = ins ? 'insert' : JEU.mode;
+  const cmd = JEU.mode === 'combat' && JEU.combat.cmd !== null ? ':' + JEU.combat.cmd : JEU.mode === 'enigme' && JEU.enig.cmd !== null ? ':' + JEU.enig.cmd : '';
+  $('pend').textContent = cmd || (JEU.mode === 'combat' ? JEU.combat.vim.t.join('') : JEU.mode === 'enigme' ? JEU.enig.pend : JEU.pend);
+  $('pos').textContent = JEU.mode === 'monde' || JEU.mode === 'dialogue' ? `${JEU.r + 1},${JEU.c + 1}` : '';
+  const j = $('journal'); j.innerHTML = rendre(JEU.msg); j.className = 'journal' + (JEU.ton ? ' ' + JEU.ton : '');
+  $('quete').innerHTML = rendre(quete());
+  $('grim').innerHTML = GRIM.map(g => { const cle = g[g.length - 1], ok = cle === 'toujours' || JEU.cap.has(cle); const touches = g.slice(0, g.length - 2); const nom = g[g.length - 2];
+    return touches.map(t => `<kbd class="${ok ? '' : 'verrou'}">${t === 'rel' ? '12' : t}</kbd>`).join('') + `<span style="font-size:.85rem;color:var(--muted);margin:0 8px 0 2px">${ok ? nom : '???'}</span>`; }).join('');
+  $('scene').classList.toggle('calque-ouvert', JEU.mode === 'combat' || JEU.mode === 'enigme' || MENU.ouvert);
+  $('zones').hidden = !MENU.ouvert; if (MENU.ouvert) majMenu();
+  $('combat').hidden = JEU.mode !== 'combat';
+  $('enig').hidden = JEU.mode !== 'enigme';
+  $('dlg').hidden = JEU.mode !== 'dialogue' || MENU.ouvert;
+  if (JEU.mode === 'dialogue') {
+    const cle = JEU.dlg.nom + '|' + JEU.dlg.i + '|' + texteDlg();
+    if (cle !== DLG.cle) { DLG.cle = cle; DLG.t0 = performance.now(); }
+    $('dlg-nom').textContent = JEU.dlg.nom;
+    const id = PORTRAIT.qui(JEU.dlg.nom), d = $('dlg');
+    DLG.portrait = id; DLG.holo = /holo/i.test(JEU.dlg.nom); d.classList.toggle('avec-portrait', !!id); d.classList.toggle('holo', !!id && DLG.holo);
+    d.style.borderColor = id ? PORTRAIT.couleur(id) : '';
+    $('dlg-nom').style.color = id ? PORTRAIT.couleur(id) : '';
+  }
+  majCombat(); majEnigme();
+}
+function envoyer(k) {
+  if (MENU.ouvert) { menuTouche(k); maj(); indicClavier(); return; }
+  if (JEU.mode === 'dialogue' && dlgVisible(performance.now()) < longueurVisible(texteDlg()) && ['j', '<CR>', ' ', 'K'].includes(k)) { DLG.t0 = -1e9; return; }
+  const avant = JEU.mode;
+  jeuTouche(k);
+  if (avant !== 'enigme' && JEU.mode === 'enigme') { hero.ex = 0; }
+  if (JEU.resultat && !JEU.resultat.enregistre && JEU.mode === 'monde') enregistrer();
+  maj(); indicClavier();
+}
+
+/* ---- Zones : étoiles, records, menu ---- */
+const SAUVE = 'curseur.zones.v1';
+function lireZones() { try { return JSON.parse(localStorage.getItem(SAUVE)) || {}; } catch (e) { return {}; } }
+function ecrireZones(z) { try { localStorage.setItem(SAUVE, JSON.stringify(z)); } catch (e) { /* stockage indisponible : le record vit le temps de la session */ } }
+let ZONES_SAUVEES = lireZones();
+const MENU = { ouvert: false, i: 0, bilan: null };
+function enregistrer() {
+  const res = JEU.resultat; res.enregistre = true;
+  const avant = ZONES_SAUVEES[res.zone] || {};
+  const record = !avant.record || res.frappes < avant.record;
+  ZONES_SAUVEES[res.zone] = { argent: true, or: !!avant.or || res.or, record: record ? res.frappes : avant.record };
+  ecrireZones(ZONES_SAUVEES);
+  MENU.bilan = { ...res, record, ancien: avant.record || null, orNeuf: res.or && !avant.or };
+  ouvrirMenu(true);
+}
+const etoilesHtml = z => `<span class="zn-etoiles" role="img" aria-label="${z && z.or ? 'Étoiles d’argent et d’or' : z && z.argent ? 'Étoile d’argent' : 'Aucune étoile'}"><span class="et ${z && z.argent ? 'argent' : ''}">★</span><span class="et ${z && z.or ? 'or' : ''}">★</span></span>`;
+function majMenu() {
+  const b = MENU.bilan, zb = $('zn-bilan');
+  zb.hidden = !b;
+  if (b) {
+    const z = ZONES.find(x => x.id === b.zone), ecart = b.frappes - b.min;
+    zb.innerHTML = `<h3>${b.or ? 'Étoile d’or !' : 'Zone terminée : étoile d’argent'}</h3>
+      <p><span class="chiffre">${b.frappes}</span> frappes · minimum possible ${b.min}</p>
+      <p>${b.or ? 'Vous avez trouvé une route parfaite. Pas une frappe de trop.' : `Encore ${ecart} frappe${ecart > 1 ? 's' : ''} à économiser pour l’or. Comptes, bonds, {f} : tout est permis.`.replace(/\{(\w)\}/g, '<kbd>$1</kbd>')}${b.record && b.ancien ? ` Nouveau record (ancien : ${b.ancien}).` : ''}</p>
+      <button type="button" id="zn-copier">Copier mon score</button>`;
+    $('zn-copier').onclick = () => copierScore(z, b);
+  }
+  $('zn-liste').innerHTML = ZONES.map((z, i) => {
+    const sv = ZONES_SAUVEES[z.id];
+    return `<li class="${z.jouable ? '' : 'verrou'} ${i === MENU.i ? 'choisie' : ''}" data-i="${i}">
+      <span class="zn-num">${String(i + 1).padStart(2, '0')}</span>
+      <div><div class="zn-nom">${esc(z.nom)}</div><div class="zn-notions">${rendre(z.notions)}</div>
+      ${z.jouable ? `<div class="zn-record">${sv ? `Record : <b>${sv.record}</b> frappes <span>· minimum ${z.min}</span>` : `<span>Pas encore terminée · minimum ${z.min} frappes</span>`}</div>` : ''}</div>
+      <div class="zn-droite">${etoilesHtml(sv)}${z.jouable ? `<button type="button" data-jouer="${i}">${sv ? 'Rejouer' : 'Jouer'}</button>` : '<span class="bientot">À venir</span>'}</div></li>`;
+  }).join('');
+}
+function copierScore(z, b) {
+  const t = `Curseur · ${z.nom} : ${b.frappes} frappes ${b.or ? '★ or' : '★ argent'} (minimum ${b.min}). Ferez-vous mieux ?`;
+  const ok = () => { $('zn-copier').textContent = 'Score copié !'; }, ko = () => { $('zn-copier').textContent = t; };
+  try { navigator.clipboard.writeText(t).then(ok, ko); } catch (e) { ko(); }
+}
+function ouvrirMenu(ouvert) {
+  MENU.ouvert = ouvert; if (!ouvert) MENU.bilan = null; else MENU.i = Math.max(0, ZONES.findIndex(z => z.jouable));
+  $('btn-zones').setAttribute('aria-expanded', ouvert);
+  maj(); indicClavier(); $('ecran').focus({ preventScroll: true });
+}
+function menuTouche(k) {
+  if (k === 'j' || k === 'k') { const n = ZONES.length; MENU.i = (MENU.i + (k === 'j' ? 1 : n - 1)) % n; requestAnimationFrame(() => { const li = document.querySelector('.zn-liste li.choisie'); if (li) li.scrollIntoView({ block: 'nearest' }); }); return; }
+  if (k === '<CR>' || k === 'l' || k === ' ') { if (ZONES[MENU.i].jouable) jouerZone(MENU.i); return; }
+  if (k === '<Esc>' || k === 'q') ouvrirMenu(false);
+}
+function jouerZone() { MENU.ouvert = false; MENU.bilan = null; rejouer(); }
+$('zn-liste').addEventListener('click', e => { const b = e.target.closest('[data-jouer]'); if (b) jouerZone(+b.dataset.jouer); });
+$('zn-liste').addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { MENU.i = +li.dataset.i; } });
+$('btn-zones').addEventListener('click', e => { e.stopPropagation(); ouvrirMenu(!MENU.ouvert); });
+$('ouvrir-zones').addEventListener('click', () => ouvrirMenu(true));
+$('ecran').addEventListener('keydown', e => {
+  const k = keyTok(e); if (!k) return;
+  e.preventDefault(); envoyer(k);
+});
+
+/* ---- Clavier virtuel ---- */
+const RANGS = [
+  [['Échap', '<Esc>', 'spe large'], [':', ':'], ['!', '!'], ['~', '~'], ['.', '.'], ['⌫', '<BS>', 'spe large']],
+  [...'1234567890'].map(c => [c, c]),
+  [...'azertyuiop'].map(c => [c, c]),
+  [...'qsdfghjklm'].map(c => [c, c]),
+  [['⇧', '<Maj>', 'spe large'], ...[...'wxcvbn'].map(c => [c, c])],
+  [['espace', ' ', 'espace spe'], ['Entrée', '<CR>', 'spe large']]
+];
+const NOMS = { '<Esc>': 'Échap', '<BS>': 'Effacer', '<CR>': 'Entrée', ' ': 'Espace', '<Maj>': 'Majuscule (⇧ puis k pour parler)' };
+let majuscule = false;
+$('cl-touches').innerHTML = RANGS.map(r => `<div class="rang">${r.map(([l, k, c = '']) =>
+  `<button type="button" class="${c}" data-k="${esc(k)}" aria-label="${esc(NOMS[k] || l)}">${esc(l)}</button>`).join('')}</div>`).join('');
+function majClavier() {
+  document.querySelectorAll('#cl-touches button').forEach(b => {
+    const k = b.dataset.k;
+    if (/^[a-z]$/.test(k)) b.textContent = majuscule ? k.toUpperCase() : k;
+    if (k === '<Maj>') { b.classList.toggle('actif', majuscule); b.setAttribute('aria-pressed', majuscule); }
+    if (k === 'k') b.classList.toggle('cible', majuscule);
+  });
+}
+/* Les touches s’allument à mesure que Cursy les apprend ; une touche nouvelle pulse. */
+function apprises() {
+  const s = new Set(['h', 'j', 'k', 'l', '<Maj>', '<CR>']), aj = t => [...t].forEach(k => s.add(k));
+  if (JEU.chiffres) aj('123456789');
+  const enCombat = id => JEU.combat && JEU.combat.id === id;
+  if (JEU.cap.has('x')) aj('x');
+  if (!JEU.vivants.c1 || enCombat('c1')) { aj('fxu:q!'); s.add('<Esc>'); }
+  if (JEU.cap.has('w') || JEU.mode === 'enigme') aj('wb');
+  if (JEU.mode === 'enigme' || JEU.etoiles) aj('e');
+  if (!JEU.vivants.c2 || enCombat('c2')) aj('wdr');
+  return s;
+}
+let connues = null;
+function lumieresClavier() {
+  const s = apprises(), neuves = connues ? [...s].filter(k => !connues.has(k)) : [];
+  connues = s;
+  document.querySelectorAll('#cl-touches button').forEach(b => {
+    const k = b.dataset.k;
+    b.classList.toggle('vim', s.has(k));
+    if (neuves.includes(k)) { b.classList.remove('nouvelle'); void b.offsetWidth; b.classList.add('nouvelle'); }
+  });
+  if (neuves.length) msgClavier(neuves);
+}
+function msgClavier(neuves) {
+  const ind = $('cl-indic'); ind.innerHTML = rendre('Nouvelle touche : ' + neuves.map(k => touches({ '<Esc>': 'Échap', '<CR>': 'Entrée' }[k] || k)).join(' '));
+  ind.dataset.neuf = Date.now();
+}
+function indicClavier() {
+  const ind = $('cl-indic'); if (!ind || $('clavier').hidden) return;
+  lumieresClavier();
+  if (Date.now() - (+ind.dataset.neuf || 0) < 3500) return;
+  const ins = JEU.combat && JEU.combat.vim.mode === 'insert';
+  ind.innerHTML = rendre(MENU.ouvert ? '{j} {k} choisir · {Entrée} jouer · {Échap} fermer' : JEU.mode === 'dialogue' ? '{j} ou {Entrée} pour continuer' : ins ? '-- INSERTION -- · {Échap} pour sortir' : JEU.mode === 'combat' ? 'combat : {f} {x} {w} {d} {r}…' : JEU.mode === 'enigme' ? 'simulation : {w} {b} {e}' : '{hjkl} pour bouger · {K} pour parler');
+}
+$('cl-touches').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  let k = b.dataset.k;
+  if (k === '<Maj>') { majuscule = !majuscule; majClavier(); return; }
+  if (majuscule && /^[a-z]$/.test(k)) { k = k.toUpperCase(); majuscule = false; majClavier(); }
+  envoyer(k);
+});
+$('cl-touches').addEventListener('mousedown', e => e.preventDefault());
+function ouvrirClavier(ouvert) {
+  $('clavier').hidden = !ouvert; document.body.classList.toggle('clavier-ouvert', ouvert);
+  const b = $('btn-clavier'); b.setAttribute('aria-expanded', ouvert); b.querySelector('span').textContent = ouvert ? 'Fermer le clavier' : 'Ouvrir le clavier';
+  if (ouvert) { indicClavier(); $('ecran').scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); }
+}
+$('btn-clavier').addEventListener('click', () => ouvrirClavier($('clavier').hidden));
+$('cl-fermer').addEventListener('click', () => ouvrirClavier(false));
+function rejouer() { jeuReset(); connues = null; hero.x = 0; cam.x = -1; FXL.length = 0; baseCle = ''; maj(); indicClavier(); $('ecran').focus(); }
+$('reset').addEventListener('click', () => { MENU.ouvert = false; MENU.bilan = null; rejouer(); });
+
+function boucle(now) {
+  dessinerMonde(now);
+  if (JEU.mode === 'combat') dessinerCombat(now);
+  if (JEU.mode === 'enigme') dessinerEnigme(now);
+  if (JEU.mode === 'dialogue') { const n = dlgVisible(now), cle = DLG.cle + '|' + n; if (cle !== DLG.rendu) { DLG.rendu = cle; $('dlg-txt').innerHTML = rendre(texteDlg(), n); }
+    if (DLG.portrait && !MENU.ouvert) PORTRAIT.peindre($('dlg-portrait'), DLG.portrait, PORTRAIT.humeur(DLG.portrait, texteDlg()), now, DLG.holo, JEU.dlg.nom); }
+  requestAnimationFrame(boucle);
+}
+jeuReset(); ajuster(); maj();
+requestAnimationFrame(boucle);
+if (document.fonts) document.fonts.ready.then(() => { baseCle = ''; });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { ajuster(); hero.x = 0; hero.ex = 0; }, 120); });
+</script>
+</body>
+</html>

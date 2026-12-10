@@ -1,0 +1,59 @@
+/* Jetons et styles partagés par les pages du site Vimopolis (accueil, design). Le jeu et la planche de personnages
+   embarquent leurs propres styles : ces jetons en sont la référence commune. */
+:root {
+  --bg: #eef0f7; --surface: #f8f9fd; --fg: #0f1130; --muted: #4c5175; --rule: #d0d4e8;
+  --accent: #b80d86; --accent-2: #006d8c;
+  /* Écran du jeu : toujours sombre, dans les deux thèmes. */
+  --term: #05061a; --term-2: #0c0e2c; --term-fg: #e3eaff; --term-dim: #8f98c9;
+  /* Palette du jeu : une couleur, un seul sens. */
+  --g-cyan: #2ef2ff; --g-magenta: #ff2bd6; --g-violet: #a970ff; --g-lime: #b6ff3b;
+  --g-amber: #ffc23d; --g-red: #ff3b5c; --g-ice: #e6f2ff; --g-night: #05061a;
+  --g-corps: #1b1e52; --g-corps-hl: #2c3178; --g-fourrure: #3a3f86;
+  --f-d: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --f-b: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-m: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --neon-titre: 2px 0 0 rgba(184, 13, 134, .35);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #06071a; --surface: #0d0f2c; --fg: #e6ebff; --muted: #9aa2cc; --rule: #232861;
+    --accent: #ff4fe0; --accent-2: #2ef2ff;
+    --neon-titre: 0 0 6px rgba(46, 242, 255, .85), 0 0 24px rgba(46, 242, 255, .45), 3px 0 0 rgba(255, 43, 214, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #06071a; --surface: #0d0f2c; --fg: #e6ebff; --muted: #9aa2cc; --rule: #232861;
+  --accent: #ff4fe0; --accent-2: #2ef2ff;
+  --neon-titre: 0 0 6px rgba(46, 242, 255, .85), 0 0 24px rgba(46, 242, 255, .45), 3px 0 0 rgba(255, 43, 214, .6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-b); font-size: 16px; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--f-d); margin: 0; line-height: 1.08; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent-2); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, kbd { font-family: var(--f-m); }
+kbd { font-size: .82em; background: var(--surface); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--rule)); border-bottom-width: 3px; border-radius: 4px; padding: 0 .38em; white-space: nowrap; display: inline-block; line-height: 1.5; }
+kbd + kbd { margin-left: 2px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Navigation commune */
+.site-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.site-nav .wrap { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; min-height: 52px; }
+.site-nav .marque { font-family: var(--f-d); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; margin-right: auto; }
+.site-nav .marque i { display: inline-block; width: .5em; height: 1em; background: var(--accent); }
+.site-nav a.lien { font-family: var(--f-m); font-size: .82rem; color: var(--muted); text-decoration: none; padding: 12px 2px; }
+.site-nav a.lien:hover, .site-nav a.lien[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+
+.section { display: grid; gap: 20px; padding-block: 40px; }
+.section > h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); text-transform: uppercase; letter-spacing: .02em; }
+.section > h2::before { content: "// "; color: var(--accent); font-family: var(--f-m); font-weight: 400; }
+.intro { max-width: 68ch; font-size: 1.06rem; }
+.note { font-size: .9rem; color: var(--muted); max-width: 80ch; }
+.pied { border-top: 1px solid var(--rule); padding-block: 28px 48px; color: var(--muted); font-size: .9rem; }
