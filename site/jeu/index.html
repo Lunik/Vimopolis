@@ -99,7 +99,7 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 .journal.ins::before{content:"-- INSERTION -- ";color:var(--g-lime);font-weight:700}
 .voile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,6,26,.62);pointer-events:none;font-family:var(--f-d);font-size:16px;letter-spacing:.04em;z-index:5}
 .voile span{background:var(--term-2);color:var(--g-cyan);padding:10px 18px;border:1px solid var(--g-cyan);box-shadow:0 0 18px rgba(46,242,255,.35)}
-.ecran:focus .voile,.ecran:focus-within .voile{display:none}
+.ecran:focus .voile,.ecran:focus-within .voile,.ecran.accueil-ouvert .voile{display:none}
 
 .btn-zones{margin-left:auto;background:transparent;border:1px solid rgba(46,242,255,.45);color:var(--g-cyan);font-family:var(--f-m);font-size:11px;letter-spacing:.08em;padding:2px 10px;min-height:28px;cursor:pointer;text-transform:uppercase}
 .btn-zones:hover,.btn-zones:focus-visible{background:rgba(46,242,255,.12)}
@@ -139,6 +139,30 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 .zn-sauve button:hover,.zn-sauve button:focus-visible{background:rgba(46,242,255,.12)}
 .zn-sauve code{font-family:var(--f-m);font-size:12px;color:var(--term-fg);background:var(--term-2);padding:4px 8px;user-select:all;word-break:break-all}
 .zn-sauve input{flex:1 1 16rem;min-width:0;min-height:32px;background:var(--term-2);border:1px solid rgba(46,242,255,.35);color:var(--term-fg);font-family:var(--f-m);font-size:12px;padding:4px 8px;text-transform:uppercase}
+.calque.accueil{z-index:4;justify-content:center;align-items:center;text-align:center;font-family:var(--f-b);background:radial-gradient(ellipse at 50% 40%,rgba(46,242,255,.12),transparent 60%),var(--term)}
+.accueil>section{display:none;gap:14px;justify-items:center;width:min(100%,30rem)}
+.accueil[data-vue="splash"] .ac-splash,.accueil[data-vue="menu"] .ac-menu,.accueil[data-vue="code"] .ac-code{display:grid}
+.ac-splash{cursor:pointer}
+.ac-titre{margin:0;font-family:var(--f-d);font-size:clamp(2.2rem,8vw,3.6rem);color:var(--g-cyan);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 18px rgba(46,242,255,.6),0 0 42px rgba(255,43,214,.35);animation:glitch 4s infinite}
+.ac-accroche{margin:0;font-family:var(--f-m);font-size:13px;color:var(--term-dim);letter-spacing:.06em}
+.ac-touche{margin:18px 0 0;font-family:var(--f-m);font-size:12px;color:var(--g-lime);letter-spacing:.12em;text-transform:uppercase;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.ac-titre .bloc{display:inline-block;width:.42em;height:.78em;background:var(--g-magenta);vertical-align:-.04em;margin-left:.08em;box-shadow:0 0 14px var(--g-magenta);animation:clign 1.1s steps(1) infinite}
+.ac-menu h2,.ac-code h2{margin:0;font-family:var(--f-d);color:var(--g-cyan);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase}
+.ac-choix{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%}
+.ac-choix button{width:100%;display:grid;gap:2px;text-align:left;background:var(--term-2);border:1px solid rgba(46,242,255,.25);color:var(--term-fg);padding:12px 14px;cursor:pointer;font:inherit}
+.ac-choix li.choisie button{border-color:var(--g-cyan);box-shadow:0 0 14px rgba(46,242,255,.3)}
+.ac-choix b{font-family:var(--f-d);font-size:1rem;letter-spacing:.03em}
+.ac-choix span{font-size:12.5px;color:var(--term-dim)}
+.ac-code p{margin:0;font-size:13px;color:var(--term-dim)}
+.ac-code form{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.ac-code input{flex:1 1 16rem;min-width:0;min-height:36px;background:var(--term-2);border:1px solid rgba(46,242,255,.35);color:var(--term-fg);font-family:var(--f-m);font-size:13px;padding:4px 8px;text-transform:uppercase}
+.ac-code button{background:transparent;border:1px solid var(--g-cyan);color:var(--g-cyan);font-family:var(--f-m);font-size:12px;padding:4px 12px;min-height:36px;cursor:pointer}
+.ac-code button[type=submit]{background:var(--g-cyan);color:var(--g-void);font-weight:700}
+.ac-msg.ko{color:var(--g-amber)}
+.zones.enchainer .zn-liste,.zones.enchainer .zn-sauve,.zones.enchainer .zn-regle{display:none}
+.zn-bilan .zn-suite{background:var(--g-lime);color:var(--g-void);font-weight:700;border:0}
+@media (prefers-reduced-motion: reduce){.ac-titre,.ac-titre .bloc,.ac-touche{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .zn-sauve-msg.ok{color:var(--g-lime)}
 .zn-sauve-msg.ko{color:var(--g-amber)}
@@ -317,8 +341,28 @@ body.clavier-ouvert .voile{display:none}
             <div class="enig-scene"><canvas id="en-cv"></canvas></div>
             <p class="cb-msg" id="en-msg"></p>
           </div>
+          <div class="calque accueil" id="accueil" data-vue="splash">
+            <section class="ac-splash" id="ac-splash">
+              <h2 class="ac-titre">Curseur<span class="bloc" aria-hidden="true"></span></h2>
+              <p class="ac-accroche">Un RPG néon pour apprendre Vim</p>
+              <p class="ac-touche">Appuyez sur une touche</p>
+            </section>
+            <section class="ac-menu" aria-labelledby="ac-menu-titre">
+              <h2 id="ac-menu-titre">Bienvenue à Vimopolis</h2>
+              <ul class="ac-choix" id="ac-choix">
+                <li data-i="0"><button type="button" data-choix="nouvelle"><b>Nouvelle partie</b><span>Commencer l’aventure de Cursy à Petit-Octet.</span></button></li>
+                <li data-i="1"><button type="button" data-choix="continuer"><b>Continuer une partie</b><span>Reprendre avec votre code de progression.</span></button></li>
+              </ul>
+            </section>
+            <section class="ac-code" aria-labelledby="ac-code-titre">
+              <h2 id="ac-code-titre">Continuer une partie</h2>
+              <p>Collez le code de progression copié depuis le menu des zones (il commence par CRSR).</p>
+              <form id="ac-form"><label for="ac-saisie" class="sr">Code de progression</label><input id="ac-saisie" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="CRSR-…"><button type="submit">Valider</button><button type="button" id="ac-retour">Retour</button></form>
+              <p class="ac-msg" id="ac-msg" aria-live="polite"></p>
+            </section>
+          </div>
           <div class="calque zones" id="zones" hidden>
-            <div class="zn-haut"><b>Zones de Vimopolis</b><span class="zn-aide"><kbd>j</kbd><kbd>k</kbd> choisir · <kbd>Entrée</kbd> jouer · <kbd>Échap</kbd> fermer</span></div>
+            <div class="zn-haut"><b>Zones de Vimopolis</b><span class="zn-aide" id="zn-aide"></span></div>
             <div class="zn-bilan" id="zn-bilan" hidden></div>
             <ol class="zn-liste" id="zn-liste"></ol>
             <section class="zn-sauve" aria-labelledby="zn-sauve-titre">
@@ -2294,11 +2338,12 @@ function maj() {
   $('titre-zone').textContent = `Zone ${zi + 1}\u00a0: ${ZONES[zi].nom}`;
   $('grim').innerHTML = GRIM.map(g => { const cle = g[g.length - 1], ok = cle === 'toujours' || JEU.cap.has(cle); const touches = g.slice(0, g.length - 2); const nom = g[g.length - 2];
     return touches.map(t => `<kbd class="${ok ? '' : 'verrou'}">${t === 'rel' ? '12' : t}</kbd>`).join('') + `<span style="font-size:.85rem;color:var(--muted);margin:0 8px 0 2px">${ok ? nom : '???'}</span>`; }).join('');
-  $('scene').classList.toggle('calque-ouvert', JEU.mode === 'combat' || JEU.mode === 'enigme' || MENU.ouvert);
+  $('scene').classList.toggle('calque-ouvert', JEU.mode === 'combat' || JEU.mode === 'enigme' || MENU.ouvert || !!ACCUEIL.vue);
+  $('accueil').hidden = !ACCUEIL.vue; $('ecran').classList.toggle('accueil-ouvert', !!ACCUEIL.vue); if (ACCUEIL.vue) majAccueil();
   $('zones').hidden = !MENU.ouvert; if (MENU.ouvert) majMenu();
   $('combat').hidden = JEU.mode !== 'combat';
   $('enig').hidden = JEU.mode !== 'enigme';
-  $('dlg').hidden = JEU.mode !== 'dialogue' || MENU.ouvert;
+  $('dlg').hidden = JEU.mode !== 'dialogue' || MENU.ouvert || !!ACCUEIL.vue;
   if (JEU.mode === 'dialogue') {
     const cle = JEU.dlg.nom + '|' + JEU.dlg.i + '|' + texteDlg();
     if (cle !== DLG.cle) { DLG.cle = cle; DLG.t0 = performance.now(); }
@@ -2311,6 +2356,7 @@ function maj() {
   majCombat(); majEnigme();
 }
 function envoyer(k) {
+  if (ACCUEIL.vue) { accueilTouche(k); maj(); indicClavier(); return; }
   if (MENU.ouvert) { menuTouche(k); maj(); indicClavier(); return; }
   if (JEU.mode === 'dialogue' && dlgVisible(performance.now()) < longueurVisible(texteDlg()) && ['j', '<CR>', ' ', 'K'].includes(k)) { DLG.t0 = -1e9; return; }
   const avant = JEU.mode;
@@ -2331,10 +2377,12 @@ function lireProfil() { try { return JSON.parse(localStorage.getItem(PROFIL)) ||
 let PROFIL_SAUVE = lireProfil();
 function ecrireProfil() { try { localStorage.setItem(PROFIL, JSON.stringify(PROFIL_SAUVE)); } catch (e) { /* idem */ } }
 const profilCourant = () => ({ records: Object.fromEntries(Object.entries(ZONES_SAUVEES).map(([id, z]) => [id, z.record])), stats: PROFIL_SAUVE.stats, succes: PROFIL_SAUVE.succes });
-const MENU = { ouvert: false, i: 0, bilan: null };
+/* depart : sélection ouverte au lancement, sans zone en cours ; suite : index de la zone à enchaîner après le bilan. */
+const MENU = { ouvert: false, i: 0, bilan: null, depart: false, suite: null };
 function enregistrer() {
   const res = JEU.resultat; res.enregistre = true;
-  const avant = ZONES_SAUVEES[res.zone] || {};
+  const avant = ZONES_SAUVEES[res.zone] || {}, rejeu = !!avant.record;
+  const ici = ZONES.findIndex(z => z.id === res.zone), suiv = ZONES[ici + 1];
   const record = !avant.record || res.frappes < avant.record;
   ZONES_SAUVEES[res.zone] = { argent: true, or: !!avant.or || res.or, record: record ? res.frappes : avant.record };
   ecrireZones(ZONES_SAUVEES);
@@ -2342,12 +2390,17 @@ function enregistrer() {
   PROFIL_SAUVE.stats = { terminees: st.terminees + 1, frappes: st.frappes + res.frappes, defaites: st.defaites + (JEU.defaites || 0) };
   ecrireProfil();
   MENU.bilan = { ...res, record, ancien: avant.record || null, orNeuf: res.or && !avant.or };
-  ouvrirMenu(true);
+  /* Première victoire et une suite jouable : bilan seul, puis Entrée enchaîne. Rejeu ou dernière zone : sélection. */
+  ouvrirMenu(true, { suite: !rejeu && suiv && suiv.jouable ? ici + 1 : null });
 }
 /* Les étoiles se déduisent du record, comme dans le code de progression. */
 const etoilesHtml = (id, sv) => { const e = etoiles(id, sv ? sv.record : 0);
   return `<span class="zn-etoiles" role="img" aria-label="${e.or ? 'Étoiles d’argent et d’or' : e.argent ? 'Étoile d’argent' : 'Aucune étoile'}"><span class="et ${e.argent ? 'argent' : ''}">★</span><span class="et ${e.or ? 'or' : ''}">★</span></span>`; };
+const aideMenu = () => MENU.suite !== null ? '{Entrée} zone suivante · {Échap} toutes les zones'
+  : '{j} {k} choisir · {Entrée} jouer' + (MENU.depart ? '' : ' · {Échap} fermer');
 function majMenu() {
+  $('zones').classList.toggle('enchainer', MENU.suite !== null);
+  $('zn-aide').innerHTML = rendre(aideMenu());
   const b = MENU.bilan, zb = $('zn-bilan');
   zb.hidden = !b;
   if (b) {
@@ -2355,8 +2408,9 @@ function majMenu() {
     zb.innerHTML = `<h3>${b.or ? 'Étoile d’or !' : 'Zone terminée : étoile d’argent'}</h3>
       <p><span class="chiffre">${b.frappes}</span> frappes · minimum possible ${b.min}</p>
       <p>${b.or ? 'Vous avez trouvé une route parfaite. Pas une frappe de trop.' : `Encore ${ecart} frappe${ecart > 1 ? 's' : ''} à économiser pour l’or. ${REGLES[b.zone].conseil}`.replace(/\{(\w)\}/g, '<kbd>$1</kbd>')}${REGLES[b.zone].suite ? ' ' + REGLES[b.zone].suite : ''}${b.record && b.ancien ? ` Nouveau record (ancien : ${b.ancien}).` : ''}</p>
-      <button type="button" id="zn-copier">Copier mon score</button>`;
+      <div class="zn-sauve-ligne">${MENU.suite !== null ? `<button type="button" class="zn-suite" id="zn-suite">Zone suivante : ${esc(ZONES[MENU.suite].nom)} (Entrée)</button>` : ''}<button type="button" id="zn-copier">Copier mon score</button></div>`;
     $('zn-copier').onclick = () => copierScore(z, b);
+    if (MENU.suite !== null) $('zn-suite').onclick = () => jouerZone(MENU.suite);
   }
   $('zn-liste').innerHTML = ZONES.map((z, i) => {
     const sv = ZONES_SAUVEES[z.id];
@@ -2379,11 +2433,10 @@ $('zn-exporter').addEventListener('click', () => {
   copier(code, $('zn-exporter'), 'Code copié !');
   sauveMsg('Gardez ce code en lieu sûr : il restaure vos records, vos étoiles et vos stats sur n’importe quel navigateur.');
 });
-$('zn-restaurer').addEventListener('submit', e => {
-  e.preventDefault();
-  const lu = codeLire($('zn-saisie').value);
-  if (lu.erreur) return sauveMsg(lu.erreur, 'ko');
-  /* Fusion : on garde le meilleur des deux côtés, un vieux code ne fait jamais rien perdre. */
+/* Restaure un code en fusionnant : on garde le meilleur des deux côtés, un vieux code ne fait jamais rien perdre. */
+function restaurerCode(texte) {
+  const lu = codeLire(texte);
+  if (lu.erreur) return { ok: false, message: lu.erreur };
   for (const [id, rec] of Object.entries(lu.records)) {
     const av = ZONES_SAUVEES[id], meilleur = av && av.record ? Math.min(av.record, rec) : rec;
     ZONES_SAUVEES[id] = { argent: true, or: etoiles(id, meilleur).or, record: meilleur };
@@ -2391,36 +2444,96 @@ $('zn-restaurer').addEventListener('submit', e => {
   const a = PROFIL_SAUVE.stats || {}, b = lu.stats;
   PROFIL_SAUVE.stats = { terminees: Math.max(a.terminees || 0, b.terminees), frappes: Math.max(a.frappes || 0, b.frappes), defaites: Math.max(a.defaites || 0, b.defaites) };
   PROFIL_SAUVE.succes = ((PROFIL_SAUVE.succes || 0) | lu.succes) >>> 0;
+  PROFIL_SAUVE.commencee = true;
   ecrireZones(ZONES_SAUVEES); ecrireProfil();
   const n = Object.keys(lu.records).length;
-  $('zn-saisie').value = ''; majMenu();
-  sauveMsg(n ? `Progression restaurée : ${n} zone${n > 1 ? 's' : ''} terminée${n > 1 ? 's' : ''}.` : 'Code valide, mais il ne contient aucune zone terminée.', 'ok');
+  return { ok: true, message: n ? `Progression restaurée : ${n} zone${n > 1 ? 's' : ''} terminée${n > 1 ? 's' : ''}.` : 'Code valide, mais il ne contient aucune zone terminée.' };
+}
+$('zn-restaurer').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = restaurerCode($('zn-saisie').value);
+  if (r.ok) { $('zn-saisie').value = ''; majMenu(); }
+  sauveMsg(r.message, r.ok ? 'ok' : 'ko');
 });
 function copierScore(z, b) {
   const t = `Curseur · ${z.nom} : ${b.frappes} frappes ${b.or ? '★ or' : '★ argent'} (minimum ${b.min}). Ferez-vous mieux ?`;
   copier(t, $('zn-copier'), 'Score copié !');
 }
-function ouvrirMenu(ouvert) {
-  MENU.ouvert = ouvert;
+function ouvrirMenu(ouvert, { depart = false, suite = null } = {}) {
+  MENU.ouvert = ouvert; MENU.depart = ouvert && depart; MENU.suite = ouvert ? suite : null; ACCUEIL.vue = null;
   if (!ouvert) MENU.bilan = null;
   else {
     /* Après une zone terminée, le menu propose la suivante ; sinon, la zone en cours. */
     const ici = ZONES.findIndex(z => z.id === (MENU.bilan ? MENU.bilan.zone : JEU.zone)), suiv = ZONES[ici + 1];
     MENU.i = MENU.bilan && suiv && suiv.jouable ? ici + 1 : Math.max(0, ici);
+    /* Au lancement : la première zone jouable pas encore terminée. */
+    if (depart) { const libre = ZONES.findIndex(z => z.jouable && !ZONES_SAUVEES[z.id]); if (libre >= 0) MENU.i = libre; }
   }
   $('btn-zones').setAttribute('aria-expanded', ouvert);
   maj(); indicClavier(); $('ecran').focus({ preventScroll: true });
 }
 function menuTouche(k) {
+  if (MENU.suite !== null) {
+    if (k === '<CR>' || k === 'l' || k === ' ') return jouerZone(MENU.suite);
+    if (k === '<Esc>' || k === 'q') { MENU.suite = null; MENU.i = Math.min(MENU.i, ZONES.length - 1); }
+    return;
+  }
   if (k === 'j' || k === 'k') { const n = ZONES.length; MENU.i = (MENU.i + (k === 'j' ? 1 : n - 1)) % n; requestAnimationFrame(() => { const li = document.querySelector('.zn-liste li.choisie'); if (li) li.scrollIntoView({ block: 'nearest' }); }); return; }
   if (k === '<CR>' || k === 'l' || k === ' ') { if (ZONES[MENU.i].jouable) jouerZone(MENU.i); return; }
-  if (k === '<Esc>' || k === 'q') ouvrirMenu(false);
+  if ((k === '<Esc>' || k === 'q') && !MENU.depart) ouvrirMenu(false);
 }
-function jouerZone(i) { MENU.ouvert = false; MENU.bilan = null; rejouer(ZONES[i].id); }
+function jouerZone(i) { MENU.ouvert = false; MENU.bilan = null; MENU.depart = false; MENU.suite = null; $('btn-zones').setAttribute('aria-expanded', false); rejouer(ZONES[i].id); }
 $('zn-liste').addEventListener('click', e => { const b = e.target.closest('[data-jouer]'); if (b) jouerZone(+b.dataset.jouer); });
 $('zn-liste').addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { MENU.i = +li.dataset.i; } });
-$('btn-zones').addEventListener('click', e => { e.stopPropagation(); ouvrirMenu(!MENU.ouvert); });
+$('btn-zones').addEventListener('click', e => { e.stopPropagation(); if (!MENU.depart) ouvrirMenu(!MENU.ouvert); });
 $('ouvrir-zones').addEventListener('click', () => ouvrirMenu(true));
+/* ---- Accueil : splash, nouvelle partie ou continuer ---- */
+const ACCUEIL = { vue: 'splash', i: 0 };
+const partieExiste = () => Object.keys(ZONES_SAUVEES).length > 0 || !!PROFIL_SAUVE.commencee;
+function majAccueil() {
+  $('accueil').dataset.vue = ACCUEIL.vue;
+  document.querySelectorAll('#ac-choix li').forEach(li => li.classList.toggle('choisie', +li.dataset.i === ACCUEIL.i));
+}
+function quitterSplash() {
+  if (partieExiste()) ouvrirMenu(true, { depart: true });
+  else { ACCUEIL.vue = 'menu'; ACCUEIL.i = 0; maj(); indicClavier(); }
+}
+function choisirAccueil(choix) {
+  if (choix === 'nouvelle') {
+    PROFIL_SAUVE.commencee = true; ecrireProfil();
+    ACCUEIL.vue = null; rejouer('bas-tampon');
+  } else {
+    ACCUEIL.vue = 'code'; $('ac-msg').textContent = ''; $('ac-msg').className = 'ac-msg';
+    maj(); indicClavier(); $('ac-saisie').focus();
+  }
+}
+function retourAccueil() { ACCUEIL.vue = 'menu'; maj(); indicClavier(); $('ecran').focus({ preventScroll: true }); }
+function accueilTouche(k) {
+  if (ACCUEIL.vue === 'splash') return quitterSplash();
+  if (ACCUEIL.vue === 'menu') {
+    if (k === 'j' || k === 'k') ACCUEIL.i = 1 - ACCUEIL.i;
+    else if (k === '<CR>' || k === 'l' || k === ' ') choisirAccueil(ACCUEIL.i ? 'continuer' : 'nouvelle');
+    return;
+  }
+  if (ACCUEIL.vue === 'code') { if (k === '<Esc>') retourAccueil(); else $('ac-saisie').focus(); }
+}
+$('ac-splash').addEventListener('click', () => { if (ACCUEIL.vue === 'splash') { quitterSplash(); $('ecran').focus({ preventScroll: true }); } });
+$('ac-choix').addEventListener('click', e => { const b = e.target.closest('[data-choix]'); if (b) choisirAccueil(b.dataset.choix); });
+$('ac-choix').addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { ACCUEIL.i = +li.dataset.i; majAccueil(); } });
+$('ac-retour').addEventListener('click', retourAccueil);
+/* Le splash répond à une touche même avant que l’écran ait le focus, et le lui donne. */
+addEventListener('keydown', e => {
+  if (ACCUEIL.vue !== 'splash' || e.target.closest?.('input, textarea') || $('ecran').contains(e.target) || !keyTok(e)) return;
+  e.preventDefault(); $('ecran').focus({ preventScroll: true }); quitterSplash();
+});
+$('ac-saisie').addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); retourAccueil(); } });
+$('ac-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = restaurerCode($('ac-saisie').value);
+  if (!r.ok) { $('ac-msg').textContent = r.message; $('ac-msg').className = 'ac-msg ko'; return; }
+  $('ac-saisie').value = '';
+  ouvrirMenu(true, { depart: true }); sauveMsg(r.message, 'ok');
+});
 $('ecran').addEventListener('keydown', e => {
   if (e.target.closest('input, button')) return; /* la saisie du code de progression garde ses touches */
   const k = keyTok(e); if (!k) return;
@@ -2482,7 +2595,7 @@ function indicClavier() {
   lumieresClavier();
   if (Date.now() - (+ind.dataset.neuf || 0) < 3500) return;
   const ins = (JEU.combat && JEU.combat.vim.mode === 'insert') || (JEU.mode === 'monde' && !!JEU.ins);
-  ind.innerHTML = rendre(MENU.ouvert ? '{j} {k} choisir · {Entrée} jouer · {Échap} fermer' : JEU.mode === 'dialogue' ? '{j} ou {Entrée} pour continuer' : ins ? '-- INSERTION -- · {Échap} pour sortir' : JEU.mode === 'combat' ? 'combat : {f} {x} {w} {d} {r}…' : JEU.mode === 'enigme' ? 'simulation : {w} {b} {e}' : '{hjkl} pour bouger · {K} pour parler');
+  ind.innerHTML = rendre(ACCUEIL.vue === 'splash' ? 'Une touche pour commencer' : ACCUEIL.vue === 'menu' ? '{j} {k} choisir · {Entrée} valider' : ACCUEIL.vue === 'code' ? 'Collez votre code puis {Entrée}' : MENU.ouvert ? aideMenu() : JEU.mode === 'dialogue' ? '{j} ou {Entrée} pour continuer' : ins ? '-- INSERTION -- · {Échap} pour sortir' : JEU.mode === 'combat' ? 'combat : {f} {x} {w} {d} {r}…' : JEU.mode === 'enigme' ? 'simulation : {w} {b} {e}' : '{hjkl} pour bouger · {K} pour parler');
 }
 $('cl-touches').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -2500,14 +2613,14 @@ function ouvrirClavier(ouvert) {
 $('btn-clavier').addEventListener('click', () => ouvrirClavier($('clavier').hidden));
 $('cl-fermer').addEventListener('click', () => ouvrirClavier(false));
 function rejouer(zone) { jeuReset(zone || JEU.zone); connues = null; hero.x = 0; cam.x = -1; FXL.length = 0; baseCle = ''; maj(); indicClavier(); $('ecran').focus(); }
-$('reset').addEventListener('click', () => { MENU.ouvert = false; MENU.bilan = null; rejouer(JEU.zone); });
+$('reset').addEventListener('click', () => { ACCUEIL.vue = null; MENU.ouvert = false; MENU.bilan = null; MENU.depart = false; MENU.suite = null; rejouer(JEU.zone); });
 
 function boucle(now) {
   dessinerMonde(now);
   if (JEU.mode === 'combat') dessinerCombat(now);
   if (JEU.mode === 'enigme') dessinerEnigme(now);
   if (JEU.mode === 'dialogue') { const n = dlgVisible(now), cle = DLG.cle + '|' + n; if (cle !== DLG.rendu) { DLG.rendu = cle; $('dlg-txt').innerHTML = rendre(texteDlg(), n); }
-    if (DLG.portrait && !MENU.ouvert) PORTRAIT.peindre($('dlg-portrait'), DLG.portrait, PORTRAIT.humeur(DLG.portrait, texteDlg()), now, DLG.holo, JEU.dlg.nom); }
+    if (DLG.portrait && !MENU.ouvert && !ACCUEIL.vue) PORTRAIT.peindre($('dlg-portrait'), DLG.portrait, PORTRAIT.humeur(DLG.portrait, texteDlg()), now, DLG.holo, JEU.dlg.nom); }
   requestAnimationFrame(boucle);
 }
 jeuReset(); ajuster(); maj();
