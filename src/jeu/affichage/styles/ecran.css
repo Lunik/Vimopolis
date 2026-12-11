@@ -3,18 +3,18 @@
 
 .p-jeu .ecran {
   position: relative;
-  background: var(--term);
-  color: var(--term-fg);
+  background: var(--nuit-profonde);
+  color: var(--terminal-texte);
   border-radius: 6px;
   overflow: hidden;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 12.5px;
   cursor: pointer;
-  border: 1px solid rgba(46, 242, 255, 0.45);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.45);
   box-shadow:
-    0 0 0 1px rgba(255, 43, 214, 0.18),
-    0 0 32px rgba(46, 242, 255, 0.22),
-    0 0 70px rgba(255, 43, 214, 0.12);
+    0 0 0 1px rgb(var(--neon-magenta-rgb) / 0.18),
+    0 0 32px rgb(var(--neon-cyan-rgb) / 0.22),
+    0 0 70px rgb(var(--neon-magenta-rgb) / 0.12);
 }
 
 .p-jeu .ecran::after {
@@ -23,11 +23,11 @@
   inset: 0;
   pointer-events: none;
   z-index: 4;
-  background: repeating-linear-gradient(0deg, rgba(230, 242, 255, 0.035) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, rgb(var(--neon-glace-rgb) / 0.035) 0 1px, transparent 1px 3px);
 }
 
 .p-jeu .ecran:focus {
-  outline: 2px solid var(--g-magenta);
+  outline: 2px solid var(--neon-magenta);
   outline-offset: 3px;
 }
 
@@ -37,13 +37,13 @@
   gap: 6px 16px;
   flex-wrap: wrap;
   padding: 8px 14px;
-  background: var(--term-2);
-  color: var(--term-dim);
-  border-bottom: 1px solid rgba(46, 242, 255, 0.2);
+  background: var(--nuit-terminal);
+  color: var(--terminal-attenue);
+  border-bottom: 1px solid rgb(var(--neon-cyan-rgb) / 0.2);
 }
 
 .p-jeu .ecran-haut b {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-size: 11.5px;
@@ -58,7 +58,7 @@
 }
 
 .p-jeu .hud b {
-  color: var(--term-fg);
+  color: var(--terminal-texte);
 }
 
 .p-jeu .int {
@@ -71,17 +71,17 @@
 .p-jeu .int i {
   width: 7px;
   height: 11px;
-  background: var(--g-cyan);
-  box-shadow: 0 0 6px var(--g-cyan);
+  background: var(--neon-cyan);
+  box-shadow: 0 0 6px var(--neon-cyan);
 }
 
 .p-jeu .int i.vide {
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(46, 242, 255, 0.4);
+  box-shadow: inset 0 0 0 1px rgb(var(--neon-cyan-rgb) / 0.4);
 }
 
 .p-jeu .etoile {
-  color: var(--g-amber);
+  color: var(--neon-ambre);
 }
 
 .p-jeu .scene {
@@ -101,45 +101,45 @@
   display: flex;
   gap: 14px;
   padding: 0 14px 0 0;
-  background: var(--term-2);
-  color: var(--term-dim);
+  background: var(--nuit-terminal);
+  color: var(--terminal-attenue);
   font-variant-numeric: tabular-nums;
   align-items: stretch;
   flex-wrap: wrap;
   min-height: 28px;
-  border-top: 1px solid rgba(46, 242, 255, 0.2);
+  border-top: 1px solid rgb(var(--neon-cyan-rgb) / 0.2);
 }
 
 .p-jeu .ligne-mode .m {
-  color: var(--g-void);
-  background: var(--g-cyan);
+  color: var(--nuit-profonde);
+  background: var(--neon-cyan);
   font-weight: 700;
   padding: 5px 12px;
   letter-spacing: 0.06em;
-  box-shadow: 0 0 14px rgba(46, 242, 255, 0.5);
+  box-shadow: 0 0 14px rgb(var(--neon-cyan-rgb) / 0.5);
   clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   padding-right: 20px;
 }
 
 .p-jeu .ligne-mode .m[data-m='combat'] {
-  background: var(--g-magenta);
-  box-shadow: 0 0 14px rgba(255, 43, 214, 0.55);
+  background: var(--neon-magenta);
+  box-shadow: 0 0 14px rgb(var(--neon-magenta-rgb) / 0.55);
 }
 
 .p-jeu .ligne-mode .m[data-m='insert'] {
-  background: var(--g-lime);
+  background: var(--neon-lime);
 }
 
 .p-jeu .ligne-mode .m[data-m='enigme'] {
-  background: var(--g-violet);
+  background: var(--neon-violet);
 }
 
 .p-jeu .ligne-mode .m[data-m='dialogue'] {
-  background: var(--g-amber);
+  background: var(--neon-ambre);
 }
 
 .p-jeu .ligne-mode .pend {
-  color: var(--g-amber);
+  color: var(--neon-ambre);
   align-self: center;
 }
 
@@ -150,31 +150,31 @@
 
 .p-jeu .journal {
   padding: 6px 14px 10px;
-  background: var(--term-2);
+  background: var(--nuit-terminal);
   min-height: 30px;
-  color: var(--term-fg);
+  color: var(--terminal-texte);
 }
 
 .p-jeu .journal::before {
   content: '> ';
-  color: var(--g-magenta);
+  color: var(--neon-magenta);
 }
 
 .p-jeu .journal.ok {
-  color: var(--g-lime);
+  color: var(--neon-lime);
 }
 
 .p-jeu .journal.ko {
-  color: var(--g-red);
+  color: var(--neon-rouge);
 }
 
 .p-jeu .journal.ins {
-  color: var(--g-lime);
+  color: var(--neon-lime);
 }
 
 .p-jeu .journal.ins::before {
   content: '-- INSERTION -- ';
-  color: var(--g-lime);
+  color: var(--neon-lime);
   font-weight: 700;
 }
 
@@ -184,20 +184,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 6, 26, 0.62);
+  background: rgb(var(--nuit-profonde-rgb) / 0.62);
   pointer-events: none;
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 16px;
   letter-spacing: 0.04em;
   z-index: 5;
 }
 
 .p-jeu .voile span {
-  background: var(--term-2);
-  color: var(--g-cyan);
+  background: var(--nuit-terminal);
+  color: var(--neon-cyan);
   padding: 10px 18px;
-  border: 1px solid var(--g-cyan);
-  box-shadow: 0 0 18px rgba(46, 242, 255, 0.35);
+  border: 1px solid var(--neon-cyan);
+  box-shadow: 0 0 18px rgb(var(--neon-cyan-rgb) / 0.35);
 }
 
 .p-jeu .ecran:focus .voile,
@@ -208,9 +208,9 @@
 
 .p-jeu .ecran kbd,
 .p-jeu .clavier kbd {
-  background: var(--term-2);
-  color: var(--g-cyan);
-  border: 1px solid rgba(46, 242, 255, 0.55);
+  background: var(--nuit-terminal);
+  color: var(--neon-cyan);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.55);
   border-bottom-width: 2px;
   border-radius: 3px;
   font-size: 0.84em;
@@ -218,7 +218,7 @@
   padding: 0 0.36em;
   margin: 0 1px;
   line-height: 1.4;
-  box-shadow: 0 0 6px rgba(46, 242, 255, 0.2);
+  box-shadow: 0 0 6px rgb(var(--neon-cyan-rgb) / 0.2);
   vertical-align: 0.06em;
 }
 
@@ -230,7 +230,7 @@
 .p-jeu .calque {
   position: absolute;
   inset: 0;
-  background: var(--term);
+  background: var(--nuit-profonde);
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -240,7 +240,7 @@
 }
 
 .p-jeu .calque .lecon b {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
 }
 
 .p-jeu .monde {

@@ -6,6 +6,8 @@
    arc, ellipse, rect, roundRect), fill/stroke/fillRect/strokeRect, fillText, clip, globalAlpha,
    lueurs (shadowColor/shadowBlur, rendues par un filtre SVG), lineCap/lineJoin. */
 
+import { TOKENS } from '../../../design/tokens';
+
 export interface Noeud {
   t: string;
   a: Record<string, string | number | undefined>;
@@ -47,8 +49,8 @@ export const FLOU = typeof devicePixelRatio === 'number' ? 1 / Math.min(2, devic
 
 export class SvgCtx {
   private s: Etat = {
-    fillStyle: '#000',
-    strokeStyle: '#000',
+    fillStyle: TOKENS.nuit.noir,
+    strokeStyle: TOKENS.nuit.noir,
     lineWidth: 1,
     globalAlpha: 1,
     shadowColor: 'transparent',

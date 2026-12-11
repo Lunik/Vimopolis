@@ -1,82 +1,20 @@
 .p-concept {
-  --bg: #eef0f7;
-  --surface: #f8f9fd;
-  --fg: #0f1130;
-  --muted: #4c5175;
-  --rule: #d0d4e8;
-  --accent: #b80d86;
-  --accent-2: #006d8c;
-  --on: #f8f9fd;
-  --neon-titre: 2px 0 0 rgba(184, 13, 134, 0.35);
-  --lueur-carte: none;
-
-  --term: #05061a;
-  --term-2: #0c0e2c;
-  --term-fg: #e3eaff;
-  --term-dim: #8f98c9;
-
-  --g-void: #05061a;
-  --g-floor: #0b0d28;
-  --g-grid: #1a2168;
-  --g-street: #141944;
-  --g-bldg: #0c0f30;
-  --g-bldg2: #181d50;
-  --g-edge: #2b3496;
-  --g-cyan: #2ef2ff;
-  --g-magenta: #ff2bd6;
-  --g-violet: #a970ff;
-  --g-lime: #b6ff3b;
-  --g-amber: #ffc23d;
-  --g-red: #ff3b5c;
-  --g-ice: #e6f2ff;
-  --g-flux: #071f5c;
-  --g-flux2: #0d3db0;
-  --g-roof: #232a72;
-  --g-roof-hl: #3c47b0;
-  --g-roof2: #171c55;
-  --g-facade: #0e1240;
-  --g-window: #a9b8ff;
-  --f-d: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
-  --f-b: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-m: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .p-concept {
-    --bg: #06071a;
-    --surface: #0d0f2c;
-    --fg: #e6ebff;
-    --muted: #9aa2cc;
-    --rule: #232861;
-    --accent: #ff4fe0;
-    --accent-2: #2ef2ff;
-    --on: #06071a;
-    --neon-titre:
-      0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
-    --lueur-carte: 0 0 0 1px rgba(46, 242, 255, 0.08), 0 0 24px rgba(46, 242, 255, 0.06);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] .p-concept {
-  --bg: #06071a;
-  --surface: #0d0f2c;
-  --fg: #e6ebff;
-  --muted: #9aa2cc;
-  --rule: #232861;
-  --accent: #ff4fe0;
-  --accent-2: #2ef2ff;
-  --on: #06071a;
-  --neon-titre:
-    0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
-  --lueur-carte: 0 0 0 1px rgba(46, 242, 255, 0.08), 0 0 24px rgba(46, 242, 255, 0.06);
   color-scheme: dark;
 }
 .p-concept * {
   box-sizing: border-box;
 }
 .p-concept {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--f-b);
+  background: var(--ui-fond);
+  color: var(--ui-texte);
+  font-family: var(--police-texte);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -92,7 +30,7 @@
 .p-concept h1,
 .p-concept h2,
 .p-concept h3 {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   text-wrap: balance;
   margin: 0;
   line-height: 1.05;
@@ -102,13 +40,13 @@
 }
 .p-concept code,
 .p-concept kbd {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
 }
 .p-concept kbd {
   font-size: 0.82em;
-  background: var(--surface);
-  color: var(--accent-2);
-  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--rule));
+  background: var(--ui-surface);
+  color: var(--ui-accent-2);
+  border: 1px solid color-mix(in srgb, var(--ui-accent-2) 45%, var(--ui-filet));
   border-bottom-width: 3px;
   border-radius: 4px;
   padding: 0 0.38em;
@@ -125,30 +63,30 @@
   position: relative;
 }
 .p-concept .cmdline {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept .cmdline b {
-  color: var(--accent);
+  color: var(--ui-accent);
 }
 .p-concept h1 {
   font-size: clamp(3.2rem, 11vw, 7.4rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent-2);
-  text-shadow: var(--neon-titre);
+  color: var(--ui-accent-2);
+  text-shadow: var(--ui-neon-titre);
   animation: concept-glitch 5s infinite;
 }
 .p-concept h1 .bloc {
   display: inline-block;
   width: 0.42em;
   height: 0.78em;
-  background: var(--accent);
+  background: var(--ui-accent);
   vertical-align: -0.04em;
   margin-left: 0.08em;
-  box-shadow: 0 0 14px var(--accent);
+  box-shadow: 0 0 14px var(--ui-accent);
   animation: concept-clign 1.1s steps(1) infinite;
 }
 @keyframes concept-clign {
@@ -176,10 +114,10 @@
   }
 }
 .p-concept .accroche {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: clamp(1.1rem, 2.4vw, 1.45rem);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ui-accent);
   letter-spacing: 0.02em;
 }
 .p-concept .lead {
@@ -187,33 +125,45 @@
   font-size: 1.18rem;
 }
 .p-concept .lead strong {
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
 }
 .p-concept .lead em {
   font-style: normal;
-  color: var(--accent);
+  color: var(--ui-accent);
 }
 .p-concept .fiche {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
   font-size: 0.92rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept .fiche b {
   display: block;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
 }
 .p-concept .horizon {
   height: 110px;
   overflow: hidden;
   margin-top: -8px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--nuit-noir) 35%,
+    var(--nuit-noir) 70%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--nuit-noir) 35%,
+    var(--nuit-noir) 70%,
+    transparent
+  );
   pointer-events: none;
 }
 .p-concept .horizon div {
@@ -224,12 +174,12 @@
   background:
     repeating-linear-gradient(
       90deg,
-      color-mix(in srgb, var(--accent) 55%, transparent) 0 1px,
+      color-mix(in srgb, var(--ui-accent) 55%, transparent) 0 1px,
       transparent 1px 46px
     ),
     repeating-linear-gradient(
       0deg,
-      color-mix(in srgb, var(--accent-2) 50%, transparent) 0 1px,
+      color-mix(in srgb, var(--ui-accent-2) 50%, transparent) 0 1px,
       transparent 1px 30px
     );
   animation: concept-defile 2.4s linear infinite;
@@ -254,18 +204,18 @@
 }
 .p-concept .ecran {
   position: relative;
-  background: var(--term);
-  color: var(--term-fg);
+  background: var(--nuit-profonde);
+  color: var(--terminal-texte);
   border-radius: 6px;
   overflow: hidden;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 12.5px;
   cursor: pointer;
-  border: 1px solid rgba(46, 242, 255, 0.45);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.45);
   box-shadow:
-    0 0 0 1px rgba(255, 43, 214, 0.18),
-    0 0 32px rgba(46, 242, 255, 0.22),
-    0 0 70px rgba(255, 43, 214, 0.12);
+    0 0 0 1px rgb(var(--neon-magenta-rgb) / 0.18),
+    0 0 32px rgb(var(--neon-cyan-rgb) / 0.22),
+    0 0 70px rgb(var(--neon-magenta-rgb) / 0.12);
 }
 .p-concept .ecran::after {
   content: '';
@@ -273,10 +223,10 @@
   inset: 0;
   pointer-events: none;
   z-index: 4;
-  background: repeating-linear-gradient(0deg, rgba(230, 242, 255, 0.035) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, rgb(var(--neon-glace-rgb) / 0.035) 0 1px, transparent 1px 3px);
 }
 .p-concept .ecran:focus {
-  outline: 2px solid var(--g-magenta);
+  outline: 2px solid var(--neon-magenta);
   outline-offset: 3px;
 }
 .p-concept .ecran-haut {
@@ -285,12 +235,12 @@
   gap: 6px 16px;
   flex-wrap: wrap;
   padding: 8px 14px;
-  background: var(--term-2);
-  color: var(--term-dim);
-  border-bottom: 1px solid rgba(46, 242, 255, 0.2);
+  background: var(--nuit-terminal);
+  color: var(--terminal-attenue);
+  border-bottom: 1px solid rgb(var(--neon-cyan-rgb) / 0.2);
 }
 .p-concept .ecran-haut b {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-size: 11.5px;
@@ -303,7 +253,7 @@
   align-items: center;
 }
 .p-concept .hud b {
-  color: var(--term-fg);
+  color: var(--terminal-texte);
 }
 .p-concept .int {
   display: inline-flex;
@@ -314,15 +264,15 @@
 .p-concept .int i {
   width: 7px;
   height: 11px;
-  background: var(--g-cyan);
-  box-shadow: 0 0 6px var(--g-cyan);
+  background: var(--neon-cyan);
+  box-shadow: 0 0 6px var(--neon-cyan);
 }
 .p-concept .int i.vide {
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(46, 242, 255, 0.4);
+  box-shadow: inset 0 0 0 1px rgb(var(--neon-cyan-rgb) / 0.4);
 }
 .p-concept .etoile {
-  color: var(--g-amber);
+  color: var(--neon-ambre);
 }
 .p-concept .scene {
   position: relative;
@@ -339,39 +289,39 @@
   display: flex;
   gap: 14px;
   padding: 0 14px 0 0;
-  background: var(--term-2);
-  color: var(--term-dim);
+  background: var(--nuit-terminal);
+  color: var(--terminal-attenue);
   font-variant-numeric: tabular-nums;
   align-items: stretch;
   flex-wrap: wrap;
   min-height: 28px;
-  border-top: 1px solid rgba(46, 242, 255, 0.2);
+  border-top: 1px solid rgb(var(--neon-cyan-rgb) / 0.2);
 }
 .p-concept .ligne-mode .m {
-  color: var(--g-void);
-  background: var(--g-cyan);
+  color: var(--nuit-profonde);
+  background: var(--neon-cyan);
   font-weight: 700;
   padding: 5px 12px;
   letter-spacing: 0.06em;
-  box-shadow: 0 0 14px rgba(46, 242, 255, 0.5);
+  box-shadow: 0 0 14px rgb(var(--neon-cyan-rgb) / 0.5);
   clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   padding-right: 20px;
 }
 .p-concept .ligne-mode .m[data-m='combat'] {
-  background: var(--g-magenta);
-  box-shadow: 0 0 14px rgba(255, 43, 214, 0.55);
+  background: var(--neon-magenta);
+  box-shadow: 0 0 14px rgb(var(--neon-magenta-rgb) / 0.55);
 }
 .p-concept .ligne-mode .m[data-m='insert'] {
-  background: var(--g-lime);
+  background: var(--neon-lime);
 }
 .p-concept .ligne-mode .m[data-m='enigme'] {
-  background: var(--g-violet);
+  background: var(--neon-violet);
 }
 .p-concept .ligne-mode .m[data-m='dialogue'] {
-  background: var(--g-amber);
+  background: var(--neon-ambre);
 }
 .p-concept .ligne-mode .pend {
-  color: var(--g-amber);
+  color: var(--neon-ambre);
   align-self: center;
 }
 .p-concept .ligne-mode .droite {
@@ -380,19 +330,19 @@
 }
 .p-concept .journal {
   padding: 6px 14px 10px;
-  background: var(--term-2);
+  background: var(--nuit-terminal);
   min-height: 30px;
-  color: var(--term-fg);
+  color: var(--terminal-texte);
 }
 .p-concept .journal::before {
   content: '> ';
-  color: var(--g-magenta);
+  color: var(--neon-magenta);
 }
 .p-concept .journal.ok {
-  color: var(--g-lime);
+  color: var(--neon-lime);
 }
 .p-concept .journal.ko {
-  color: var(--g-red);
+  color: var(--neon-rouge);
 }
 .p-concept .voile {
   position: absolute;
@@ -400,19 +350,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 6, 26, 0.62);
+  background: rgb(var(--nuit-profonde-rgb) / 0.62);
   pointer-events: none;
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 16px;
   letter-spacing: 0.04em;
   z-index: 5;
 }
 .p-concept .voile span {
-  background: var(--term-2);
-  color: var(--g-cyan);
+  background: var(--nuit-terminal);
+  color: var(--neon-cyan);
   padding: 10px 18px;
-  border: 1px solid var(--g-cyan);
-  box-shadow: 0 0 18px rgba(46, 242, 255, 0.35);
+  border: 1px solid var(--neon-cyan);
+  box-shadow: 0 0 18px rgb(var(--neon-cyan-rgb) / 0.35);
 }
 .p-concept .ecran:focus .voile {
   display: none;
@@ -420,9 +370,9 @@
 .p-concept .btn-zones {
   margin-left: auto;
   background: transparent;
-  border: 1px solid rgba(46, 242, 255, 0.45);
-  color: var(--g-cyan);
-  font-family: var(--f-m);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.45);
+  color: var(--neon-cyan);
+  font-family: var(--police-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   padding: 2px 10px;
@@ -432,11 +382,11 @@
 }
 .p-concept .btn-zones:hover,
 .p-concept .btn-zones:focus-visible {
-  background: rgba(46, 242, 255, 0.12);
+  background: rgb(var(--neon-cyan-rgb) / 0.12);
 }
 .p-concept .calque.zones {
   z-index: 3;
-  font-family: var(--f-b);
+  font-family: var(--police-texte);
   gap: 12px;
 }
 .p-concept .zn-haut {
@@ -447,30 +397,30 @@
   flex-wrap: wrap;
 }
 .p-concept .zn-haut b {
-  font-family: var(--f-d);
-  color: var(--g-cyan);
+  font-family: var(--police-titre);
+  color: var(--neon-cyan);
   font-size: 1.15rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(46, 242, 255, 0.5);
+  text-shadow: 0 0 12px rgb(var(--neon-cyan-rgb) / 0.5);
 }
 .p-concept .zn-aide {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 11px;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
 }
 .p-concept .zn-bilan {
-  border: 1px solid var(--g-lime);
-  background: rgba(182, 255, 59, 0.07);
+  border: 1px solid var(--neon-lime);
+  background: rgb(var(--neon-lime-rgb) / 0.07);
   padding: 12px 14px;
   display: grid;
   gap: 6px;
-  box-shadow: 0 0 18px rgba(182, 255, 59, 0.18);
+  box-shadow: 0 0 18px rgb(var(--neon-lime-rgb) / 0.18);
 }
 .p-concept .zn-bilan h3 {
   margin: 0;
-  font-family: var(--f-d);
-  color: var(--g-lime);
+  font-family: var(--police-titre);
+  color: var(--neon-lime);
   font-size: 1.1rem;
   letter-spacing: 0.04em;
 }
@@ -479,17 +429,17 @@
   font-size: 14px;
 }
 .p-concept .zn-bilan .chiffre {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 1.6rem;
-  color: var(--term-fg);
+  color: var(--terminal-texte);
   font-weight: 700;
 }
 .p-concept .zn-bilan button {
   justify-self: start;
   background: transparent;
-  border: 1px solid var(--g-lime);
-  color: var(--g-lime);
-  font-family: var(--f-m);
+  border: 1px solid var(--neon-lime);
+  color: var(--neon-lime);
+  font-family: var(--police-mono);
   font-size: 12px;
   padding: 4px 12px;
   min-height: 32px;
@@ -507,43 +457,43 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 4px 12px;
   align-items: center;
-  border: 1px solid rgba(46, 242, 255, 0.25);
-  background: var(--term-2);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.25);
+  background: var(--nuit-terminal);
   padding: 10px 12px;
 }
 .p-concept .zn-liste li.choisie {
-  border-color: var(--g-cyan);
-  box-shadow: 0 0 14px rgba(46, 242, 255, 0.3);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 14px rgb(var(--neon-cyan-rgb) / 0.3);
 }
 .p-concept .zn-liste li.verrou {
   opacity: 0.55;
 }
 .p-concept .zn-num {
-  font-family: var(--f-m);
-  color: var(--term-dim);
+  font-family: var(--police-mono);
+  color: var(--terminal-attenue);
   font-size: 1.3rem;
   font-weight: 700;
 }
 .p-concept .zn-nom {
-  font-family: var(--f-d);
-  color: var(--term-fg);
+  font-family: var(--police-titre);
+  color: var(--terminal-texte);
   font-size: 1rem;
   letter-spacing: 0.03em;
 }
 .p-concept .zn-notions {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 11px;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
   margin-top: 2px;
 }
 .p-concept .zn-record {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 12px;
-  color: var(--term-fg);
+  color: var(--terminal-texte);
   margin-top: 4px;
 }
 .p-concept .zn-record span {
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
 }
 .p-concept .zn-droite {
   display: grid;
@@ -551,10 +501,10 @@
   gap: 6px;
 }
 .p-concept .zn-droite button {
-  background: var(--g-cyan);
-  color: var(--g-void);
+  background: var(--neon-cyan);
+  color: var(--nuit-profonde);
   border: 0;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-weight: 700;
   font-size: 12px;
   padding: 4px 12px;
@@ -563,9 +513,9 @@
   letter-spacing: 0.04em;
 }
 .p-concept .zn-droite .bientot {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 11px;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -577,21 +527,21 @@
 }
 .p-concept .et {
   color: transparent;
-  -webkit-text-stroke: 1px var(--term-dim);
+  -webkit-text-stroke: 1px var(--terminal-attenue);
 }
 .p-concept .et.argent {
-  color: var(--g-ice);
+  color: var(--neon-glace);
   -webkit-text-stroke: 0;
-  text-shadow: 0 0 8px rgba(230, 242, 255, 0.7);
+  text-shadow: 0 0 8px rgb(var(--neon-glace-rgb) / 0.7);
 }
 .p-concept .et.or {
-  color: var(--g-amber);
+  color: var(--neon-ambre);
   -webkit-text-stroke: 0;
-  text-shadow: 0 0 10px rgba(255, 194, 61, 0.8);
+  text-shadow: 0 0 10px rgb(var(--neon-ambre-rgb) / 0.8);
 }
 .p-concept .zn-regle {
   font-size: 12.5px;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
   margin: 0;
 }
 .p-concept .zn-regle .et {
@@ -617,23 +567,23 @@
   left: 12px;
   right: 12px;
   bottom: 12px;
-  background: rgba(5, 6, 26, 0.93);
-  border: 1px solid var(--g-cyan);
+  background: rgb(var(--nuit-profonde-rgb) / 0.93);
+  border: 1px solid var(--neon-cyan);
   padding: 12px 16px 14px;
-  font-family: var(--f-b);
+  font-family: var(--police-texte);
   font-size: 15px;
   line-height: 1.45;
   z-index: 3;
-  box-shadow: 0 0 22px rgba(46, 242, 255, 0.3);
+  box-shadow: 0 0 22px rgb(var(--neon-cyan-rgb) / 0.3);
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
 }
 .p-concept .dlg b {
   display: block;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--g-magenta);
+  color: var(--neon-magenta);
   margin-bottom: 4px;
 }
 .p-concept .dlg p {
@@ -666,18 +616,18 @@
   position: absolute;
   right: 12px;
   bottom: 6px;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 11px;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
 }
 .p-concept [hidden] {
   display: none !important;
 }
 .p-concept .ecran kbd,
 .p-concept .clavier kbd {
-  background: var(--term-2);
-  color: var(--g-cyan);
-  border: 1px solid rgba(46, 242, 255, 0.55);
+  background: var(--nuit-terminal);
+  color: var(--neon-cyan);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.55);
   border-bottom-width: 2px;
   border-radius: 3px;
   font-size: 0.84em;
@@ -685,7 +635,7 @@
   padding: 0 0.36em;
   margin: 0 1px;
   line-height: 1.4;
-  box-shadow: 0 0 6px rgba(46, 242, 255, 0.2);
+  box-shadow: 0 0 6px rgb(var(--neon-cyan-rgb) / 0.2);
   vertical-align: 0.06em;
 }
 .p-concept .ecran kbd + kbd,
@@ -695,7 +645,7 @@
 .p-concept .calque {
   position: absolute;
   inset: 0;
-  background: var(--term);
+  background: var(--nuit-profonde);
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -716,16 +666,16 @@
   min-width: 0;
 }
 .p-concept .cb-info b {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.35rem;
-  color: var(--g-magenta);
-  text-shadow: 0 0 12px rgba(255, 43, 214, 0.6);
+  color: var(--neon-magenta);
+  text-shadow: 0 0 12px rgb(var(--neon-magenta-rgb) / 0.6);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .p-concept .cb-info .lecon {
-  color: var(--term-dim);
-  font-family: var(--f-b);
+  color: var(--terminal-attenue);
+  font-family: var(--police-texte);
   font-size: 13px;
   max-width: 44ch;
 }
@@ -733,74 +683,74 @@
   display: inline-block;
   width: 130px;
   height: 8px;
-  background: var(--term-2);
+  background: var(--nuit-terminal);
   overflow: hidden;
   vertical-align: middle;
   margin: 0 6px;
-  border: 1px solid rgba(143, 152, 201, 0.3);
+  border: 1px solid rgb(var(--terminal-attenue-rgb) / 0.3);
 }
 .p-concept .barre i {
   display: block;
   height: 100%;
-  background: var(--g-cyan);
-  box-shadow: 0 0 8px var(--g-cyan);
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
 }
 .p-concept .barre.m i {
-  background: var(--g-magenta);
-  box-shadow: 0 0 8px var(--g-magenta);
+  background: var(--neon-magenta);
+  box-shadow: 0 0 8px var(--neon-magenta);
 }
 .p-concept .barre.p i {
-  background: var(--g-amber);
-  box-shadow: 0 0 8px var(--g-amber);
+  background: var(--neon-ambre);
+  box-shadow: 0 0 8px var(--neon-ambre);
 }
 .p-concept .etiq {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
 }
 .p-concept .buf {
   margin: 2px 0 0;
   padding: 8px 10px;
-  background: var(--term-2);
+  background: var(--nuit-terminal);
   overflow-x: auto;
   white-space: pre;
   font: inherit;
   font-size: 15px;
   line-height: 1.6;
-  border-left: 2px solid var(--g-cyan);
+  border-left: 2px solid var(--neon-cyan);
 }
 .p-concept .buf.corrompu {
-  border-left-color: var(--g-magenta);
+  border-left-color: var(--neon-magenta);
 }
 .p-concept .cur {
-  background: var(--g-cyan);
-  color: var(--g-void);
-  box-shadow: 0 0 8px var(--g-cyan);
+  background: var(--neon-cyan);
+  color: var(--nuit-profonde);
+  box-shadow: 0 0 8px var(--neon-cyan);
 }
 .p-concept .cur.ins {
   background: transparent;
   color: inherit;
-  box-shadow: inset 2px 0 0 var(--g-lime);
+  box-shadow: inset 2px 0 0 var(--neon-lime);
 }
 .p-concept .sup {
-  color: var(--g-magenta);
+  color: var(--neon-magenta);
   text-decoration: line-through;
 }
 .p-concept .aecrire {
-  color: var(--g-lime);
+  color: var(--neon-lime);
   text-decoration: underline;
 }
 .p-concept .cb-msg {
-  font-family: var(--f-m);
-  color: var(--term-fg);
+  font-family: var(--police-mono);
+  color: var(--terminal-texte);
   min-height: 1.5em;
 }
 .p-concept .cb-msg.ok {
-  color: var(--g-lime);
+  color: var(--neon-lime);
 }
 .p-concept .cb-msg.ko {
-  color: var(--g-red);
+  color: var(--neon-rouge);
 }
 .p-concept .enig-haut {
   display: flex;
@@ -810,10 +760,10 @@
   align-items: baseline;
 }
 .p-concept .enig-haut b {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.35rem;
-  color: var(--g-violet);
-  text-shadow: 0 0 12px rgba(169, 112, 255, 0.6);
+  color: var(--neon-violet);
+  text-shadow: 0 0 12px rgb(var(--neon-violet-rgb) / 0.6);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -822,36 +772,36 @@
   justify-content: center;
 }
 .p-concept .calque .lecon b {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
 }
 .p-concept .cote {
   display: grid;
   gap: 16px;
 }
 .p-concept .carte-info {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-filet);
   padding: 14px 16px;
   display: grid;
   gap: 8px;
-  box-shadow: var(--lueur-carte);
+  box-shadow: var(--ui-lueur-carte);
 }
 .p-concept .carte-info h3 {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept .carte-info h3::before {
   content: '// ';
-  color: var(--accent);
+  color: var(--ui-accent);
 }
 .p-concept .quete {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
   line-height: 1.25;
 }
 .p-concept .grim {
@@ -878,23 +828,23 @@
 }
 .p-concept button {
   font: inherit;
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-size: 0.88rem;
   padding: 8px 14px;
   min-height: 44px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--ui-accent);
   background: transparent;
-  color: var(--accent);
+  color: var(--ui-accent);
   cursor: pointer;
 }
 .p-concept button:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
 }
 .p-concept button:focus-visible {
-  outline: 2px solid var(--accent-2);
+  outline: 2px solid var(--ui-accent-2);
   outline-offset: 2px;
 }
 .p-concept .section {
@@ -909,8 +859,8 @@
 }
 .p-concept .section > h2::before {
   content: '// ';
-  color: var(--accent);
-  font-family: var(--f-m);
+  color: var(--ui-accent);
+  font-family: var(--police-mono);
   font-weight: 400;
 }
 .p-concept .intro {
@@ -918,7 +868,7 @@
   font-size: 1.08rem;
 }
 .p-concept .intro strong {
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
 }
 .p-concept .deux {
   display: grid;
@@ -950,31 +900,31 @@
   }
 }
 .p-concept .boucle li {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-filet);
   padding: 14px 16px;
   display: grid;
   gap: 6px;
   align-content: start;
   counter-increment: etape;
-  box-shadow: var(--lueur-carte);
+  box-shadow: var(--ui-lueur-carte);
 }
 .p-concept .boucle li::before {
   content: '0' counter(etape);
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-weight: 700;
   font-size: 0.85rem;
-  color: var(--accent);
+  color: var(--ui-accent);
 }
 .p-concept .boucle b {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.15rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 .p-concept .boucle p {
   font-size: 0.92rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept .bloc-texte {
   display: grid;
@@ -994,7 +944,7 @@
   align-content: start;
 }
 .p-concept .bloc-texte li::marker {
-  color: var(--accent);
+  color: var(--ui-accent);
   content: '▸  ';
 }
 .p-concept .grille {
@@ -1003,50 +953,50 @@
   gap: 12px;
 }
 .p-concept .carte {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-filet);
   padding: 14px 16px;
   display: grid;
   gap: 6px;
   align-content: start;
-  box-shadow: var(--lueur-carte);
-  border-top: 2px solid var(--trait, var(--accent-2));
+  box-shadow: var(--ui-lueur-carte);
+  border-top: 2px solid var(--trait, var(--ui-accent-2));
 }
 .p-concept .carte b {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.12rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 .p-concept .carte .cmd {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.82rem;
-  color: var(--accent);
+  color: var(--ui-accent);
 }
 .p-concept .carte p {
   font-size: 0.92rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept .carte .ex {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.82rem;
-  color: var(--fg);
+  color: var(--ui-texte);
 }
 .p-concept .carte .role {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.74rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
 }
 .p-concept .carte.glitch {
-  --trait: var(--accent);
+  --trait: var(--ui-accent);
 }
 .p-concept .carte.allie {
-  --trait: #8a4fe0;
+  --trait: var(--concept-allie);
 }
 .p-concept .carte.ennemi {
-  --trait: #e0284a;
+  --trait: var(--concept-ennemi);
 }
 .p-concept .nuancier {
   display: grid;
@@ -1054,8 +1004,8 @@
   gap: 12px;
 }
 .p-concept .teinte {
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  border: 1px solid var(--ui-filet);
+  background: var(--ui-surface);
   display: grid;
   grid-template-rows: auto 1fr;
 }
@@ -1063,7 +1013,7 @@
   display: block;
   height: 64px;
   background: var(--c);
-  box-shadow: inset 0 -1px 0 var(--rule);
+  box-shadow: inset 0 -1px 0 var(--ui-filet);
 }
 .p-concept .teinte div {
   padding: 10px 12px;
@@ -1072,22 +1022,22 @@
   align-content: start;
 }
 .p-concept .teinte b {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .p-concept .teinte span {
   font-size: 0.86rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept .teinte code {
   font-size: 0.74rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept .tableau {
   overflow-x: auto;
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  border: 1px solid var(--ui-filet);
+  background: var(--ui-surface);
 }
 .p-concept table {
   border-collapse: collapse;
@@ -1100,31 +1050,31 @@
   text-align: left;
   vertical-align: top;
   padding: 11px 14px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--ui-filet);
 }
 .p-concept tr:last-child td {
   border-bottom: 0;
 }
 .p-concept thead th {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 .p-concept td:first-child {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-weight: 700;
   font-size: 1.02rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 .p-concept tr.ici td:first-child {
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
 }
 .p-concept .note {
   font-size: 0.88rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
   max-width: 80ch;
 }
 .p-concept .colonne-jeu {
@@ -1154,14 +1104,14 @@
   right: 0;
   bottom: 0;
   z-index: 50;
-  background: rgba(5, 6, 26, 0.97);
-  border-top: 1px solid rgba(46, 242, 255, 0.5);
-  box-shadow: 0 -10px 30px rgba(46, 242, 255, 0.16);
+  background: rgb(var(--nuit-profonde-rgb) / 0.97);
+  border-top: 1px solid rgb(var(--neon-cyan-rgb) / 0.5);
+  box-shadow: 0 -10px 30px rgb(var(--neon-cyan-rgb) / 0.16);
   padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px))
     max(6px, env(safe-area-inset-left, 0px));
   display: grid;
   gap: 6px;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
 }
 .p-concept .clavier {
   grid-template-columns: minmax(0, 1fr);
@@ -1176,16 +1126,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .p-concept .clavier .entete b {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
 }
 .p-concept .clavier .entete .indic {
-  color: var(--g-amber);
+  color: var(--neon-ambre);
   letter-spacing: 0.02em;
   text-transform: none;
   font-size: 12px;
@@ -1211,10 +1161,10 @@
   max-width: 58px;
   min-height: 44px;
   padding: 0;
-  border: 1px solid rgba(46, 242, 255, 0.28);
-  background: var(--term-2);
-  color: var(--term-fg);
-  font-family: var(--f-m);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.28);
+  background: var(--nuit-terminal);
+  color: var(--terminal-texte);
+  font-family: var(--police-mono);
   font-size: 17px;
   font-weight: 700;
   text-transform: none;
@@ -1225,7 +1175,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .p-concept .clavier button:hover {
-  background: var(--term-2);
+  background: var(--nuit-terminal);
 }
 .p-concept .clavier button.large {
   flex-grow: 1.6;
@@ -1236,24 +1186,24 @@
   max-width: none;
 }
 .p-concept .clavier button.spe {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
   font-size: 13px;
 }
 .p-concept .clavier button.vim {
-  border-color: rgba(46, 242, 255, 0.8);
-  color: var(--g-cyan);
-  box-shadow: inset 0 -2px 0 rgba(46, 242, 255, 0.5);
+  border-color: rgb(var(--neon-cyan-rgb) / 0.8);
+  color: var(--neon-cyan);
+  box-shadow: inset 0 -2px 0 rgb(var(--neon-cyan-rgb) / 0.5);
 }
 .p-concept .clavier button:not(.vim):not(.actif) {
-  color: var(--term-dim);
-  border-color: rgba(143, 152, 201, 0.18);
+  color: var(--terminal-attenue);
+  border-color: rgb(var(--terminal-attenue-rgb) / 0.18);
 }
 .p-concept .clavier button.vim {
-  background: rgba(46, 242, 255, 0.08);
-  text-shadow: 0 0 8px rgba(46, 242, 255, 0.55);
+  background: rgb(var(--neon-cyan-rgb) / 0.08);
+  text-shadow: 0 0 8px rgb(var(--neon-cyan-rgb) / 0.55);
 }
 .p-concept .clavier button.cible {
-  outline: 2px solid var(--g-amber);
+  outline: 2px solid var(--neon-ambre);
   outline-offset: -2px;
 }
 .p-concept .clavier button.nouvelle {
@@ -1261,27 +1211,27 @@
 }
 @keyframes concept-neuve {
   0% {
-    background: var(--g-lime);
-    color: var(--g-void);
-    box-shadow: 0 0 20px var(--g-lime);
+    background: var(--neon-lime);
+    color: var(--nuit-profonde);
+    box-shadow: 0 0 20px var(--neon-lime);
   }
   100% {
-    background: rgba(46, 242, 255, 0.08);
+    background: rgb(var(--neon-cyan-rgb) / 0.08);
     box-shadow: 0 0 0 transparent;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .p-concept .clavier button.nouvelle {
     animation: none;
-    border-color: var(--g-lime);
-    color: var(--g-lime);
+    border-color: var(--neon-lime);
+    color: var(--neon-lime);
   }
 }
 .p-concept .clavier button.actif,
 .p-concept .clavier button:active {
-  background: var(--g-cyan);
-  color: var(--g-void);
-  box-shadow: 0 0 14px rgba(46, 242, 255, 0.6);
+  background: var(--neon-cyan);
+  color: var(--nuit-profonde);
+  box-shadow: 0 0 14px rgb(var(--neon-cyan-rgb) / 0.6);
 }
 .p-concept .clavier .fermer {
   min-height: 36px;
@@ -1289,8 +1239,8 @@
   flex: none;
   padding: 0 12px;
   font-size: 12px;
-  color: var(--term-dim);
-  border-color: rgba(143, 152, 201, 0.35);
+  color: var(--terminal-attenue);
+  border-color: rgb(var(--terminal-attenue-rgb) / 0.35);
 }
 .p-concept.clavier-ouvert .page {
   padding-bottom: 340px;
@@ -1360,21 +1310,21 @@
   gap: 12px;
 }
 .p-concept .btn {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-size: 0.95rem;
   padding: 12px 20px;
   min-height: 44px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid var(--ui-accent);
+  color: var(--ui-accent);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
 }
 .p-concept .btn.plein {
-  background: var(--accent-2);
-  border-color: var(--accent-2);
-  color: var(--bg);
+  background: var(--ui-accent-2);
+  border-color: var(--ui-accent-2);
+  color: var(--ui-fond);
 }

@@ -5,6 +5,7 @@ import { hash } from '../../../commun/hash';
 import { RM } from '../../../commun/mouvement';
 import { eteindre, lueur } from './outils';
 import { COULEURS_VILLE } from './palette';
+import { TOKENS } from '../../../design/tokens';
 
 /* Le motif de chaque glitch, ligne par ligne (1 = pixel allumé). */
 const MOTIFS_GLITCHS: Record<string, string[]> = {
@@ -38,7 +39,7 @@ export function dessinerGlitch(g, x, y, s, now, phase, id) {
     dx = RM ? px * 0.25 : ((hash(tick, phase | 0) % 3) - 1) * px * 0.3 + px * 0.2;
   (
     [
-      ['#7a1d6b', -dx, 0.9],
+      [TOKENS.perso.magentaSombre, -dx, 0.9],
       [COULEURS_VILLE.magenta, dx, 1]
     ] as [string, number, number][]
   ).forEach(([col, off, a]) => {
@@ -56,8 +57,8 @@ export function dessinerGlitch(g, x, y, s, now, phase, id) {
 
   g.globalAlpha = 1;
   const [ey, xs] = YEUX_GLITCHS[id];
-  g.fillStyle = '#e6f2ff';
-  lueur(g, '#e6f2ff', s * 0.1);
+  g.fillStyle = TOKENS.neon.glace;
+  lueur(g, TOKENS.neon.glace, s * 0.1);
   xs.forEach(j => g.fillRect(ox + j * px + px * 0.2 + dx, oy + ey * px + px * 0.2, px * 0.6, px * 0.6));
   eteindre(g);
 }

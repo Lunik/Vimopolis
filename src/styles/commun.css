@@ -1,58 +1,12 @@
 .p-commun {
-  --bg: #eef0f7;
-  --surface: #f8f9fd;
-  --fg: #0f1130;
-  --muted: #4c5175;
-  --rule: #d0d4e8;
-  --accent: #b80d86;
-  --accent-2: #006d8c;
-
-  --term: #05061a;
-  --term-2: #0c0e2c;
-  --term-fg: #e3eaff;
-  --term-dim: #8f98c9;
-
-  --g-cyan: #2ef2ff;
-  --g-magenta: #ff2bd6;
-  --g-violet: #a970ff;
-  --g-lime: #b6ff3b;
-  --g-amber: #ffc23d;
-  --g-red: #ff3b5c;
-  --g-ice: #e6f2ff;
-  --g-night: #05061a;
-  --g-corps: #1b1e52;
-  --g-corps-hl: #2c3178;
-  --g-fourrure: #3a3f86;
-  --f-d: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
-  --f-b: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-m: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --neon-titre: 2px 0 0 rgba(184, 13, 134, 0.35);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .p-commun {
-    --bg: #06071a;
-    --surface: #0d0f2c;
-    --fg: #e6ebff;
-    --muted: #9aa2cc;
-    --rule: #232861;
-    --accent: #ff4fe0;
-    --accent-2: #2ef2ff;
-    --neon-titre:
-      0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] .p-commun {
-  --bg: #06071a;
-  --surface: #0d0f2c;
-  --fg: #e6ebff;
-  --muted: #9aa2cc;
-  --rule: #232861;
-  --accent: #ff4fe0;
-  --accent-2: #2ef2ff;
-  --neon-titre:
-    0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
   color-scheme: dark;
 }
 .p-commun * {
@@ -63,16 +17,16 @@ html {
 }
 .p-commun {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--f-b);
+  background: var(--ui-fond);
+  color: var(--ui-texte);
+  font-family: var(--police-texte);
   font-size: 16px;
   line-height: 1.55;
 }
 .p-commun h1,
 .p-commun h2,
 .p-commun h3 {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   margin: 0;
   line-height: 1.08;
   text-wrap: balance;
@@ -81,22 +35,22 @@ html {
   margin: 0;
 }
 .p-commun a {
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
 }
 .p-commun a:focus-visible,
 .p-commun button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 .p-commun code,
 .p-commun kbd {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
 }
 .p-commun kbd {
   font-size: 0.82em;
-  background: var(--surface);
-  color: var(--accent-2);
-  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--rule));
+  background: var(--ui-surface);
+  color: var(--ui-accent-2);
+  border: 1px solid color-mix(in srgb, var(--ui-accent-2) 45%, var(--ui-filet));
   border-bottom-width: 3px;
   border-radius: 4px;
   padding: 0 0.38em;
@@ -117,9 +71,9 @@ html {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--ui-fond) 88%, transparent);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--ui-filet);
 }
 .p-commun .site-nav .wrap {
   display: flex;
@@ -129,11 +83,11 @@ html {
   min-height: 52px;
 }
 .p-commun .site-nav .marque {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
   text-decoration: none;
   display: inline-flex;
   gap: 8px;
@@ -144,19 +98,19 @@ html {
   display: inline-block;
   width: 0.5em;
   height: 1em;
-  background: var(--accent);
+  background: var(--ui-accent);
 }
 .p-commun .site-nav a.lien {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
   text-decoration: none;
   padding: 12px 2px;
 }
 .p-commun .site-nav a.lien:hover,
 .p-commun .site-nav a.lien[aria-current='page'] {
-  color: var(--fg);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--ui-texte);
+  box-shadow: inset 0 -2px 0 var(--ui-accent);
 }
 .p-commun .section {
   display: grid;
@@ -170,8 +124,8 @@ html {
 }
 .p-commun .section > h2::before {
   content: '// ';
-  color: var(--accent);
-  font-family: var(--f-m);
+  color: var(--ui-accent);
+  font-family: var(--police-mono);
   font-weight: 400;
 }
 .p-commun .intro {
@@ -180,12 +134,12 @@ html {
 }
 .p-commun .note {
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
   max-width: 80ch;
 }
 .p-commun .pied {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--ui-filet);
   padding-block: 28px 48px;
-  color: var(--muted);
+  color: var(--ui-attenue);
   font-size: 0.9rem;
 }

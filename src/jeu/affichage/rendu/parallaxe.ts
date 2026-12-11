@@ -9,6 +9,7 @@ import { ctxBas, tailleCase } from './toiles';
 import { peindreFondLointain } from '../../assets/ville/fond-lointain';
 import { eteindre, lueur, rectArrondi } from '../../assets/ville/outils';
 import { COULEURS_VILLE } from '../../assets/ville/palette';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 const modulo = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -104,8 +105,8 @@ export function dessinerPremierPlan(g: CanvasRenderingContext2D, now: number, VW
     Math.max(VW, VH) * 0.72
   );
 
-  v.addColorStop(0, 'rgba(5,6,26,0)');
-  v.addColorStop(1, 'rgba(5,6,26,.6)');
+  v.addColorStop(0, alpha(TOKENS.nuit.profonde, 0));
+  v.addColorStop(1, alpha(TOKENS.nuit.profonde, 0.6));
   g.fillStyle = v;
   g.fillRect(0, 0, VW, VH);
 }

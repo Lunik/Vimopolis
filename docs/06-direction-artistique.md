@@ -8,6 +8,8 @@ Une synthwave de terminal : la nuit d’une ville-écran, des néons qui tracent
 
 ## Palette : une couleur, un seul sens
 
+Les valeurs font foi dans les jetons de design (`design/tokens/couleurs.tokens.json`) ; le site et les dessins en sont tirés.
+
 | Couleur | Valeur | Sens, et seulement celui-là |
 |---|---|---|
 | Cyan | `#2ef2ff` | Cursy, le curseur, le mode Normal, ce qu’on contrôle |

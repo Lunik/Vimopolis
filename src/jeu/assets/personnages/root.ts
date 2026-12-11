@@ -18,6 +18,7 @@ import {
   sansLueur
 } from './pinceau';
 import { visage } from './visage';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export const ROOT: Perso = {
   nom: 'Root',
@@ -39,9 +40,9 @@ export const ROOT: Perso = {
     ]
   ],
   palette: [
-    ['#a970ff', 'violet'],
-    ['#1b1e52', 'corps'],
-    ['#e6f2ff', 'glace']
+    [TOKENS.neon.violet, 'violet'],
+    [TOKENS.perso.corps, 'corps'],
+    [TOKENS.neon.glace, 'glace']
   ],
   expr: 'joie',
   ligne: 'Conseil de vieux briscard : un nombre devant une commande la répète. {6l}, et tu es chez elle.',
@@ -49,7 +50,7 @@ export const ROOT: Perso = {
     bras(21, 74, 7, 11, 0.5);
     corps(() => ellipse(52, 63, 34, 32), COULEURS.violet, [40, 46, 26, 22]);
     if (enDetail()) {
-      remplir('rgba(138,90,60,.45)');
+      remplir(alpha(TOKENS.perso.cigare, 0.45));
       ellipse(40, 75, 4, 3, 0.3);
       ctx.fill();
       ellipse(43, 78, 1.6, 1.4);
@@ -58,7 +59,7 @@ export const ROOT: Perso = {
 
     visage(52, 40, e, { ecran: false });
     if (enDetail()) {
-      remplir('rgba(230,242,255,.3)');
+      remplir(alpha(TOKENS.neon.glace, 0.3));
       for (let i = 0; i < 12; i++) ctx.fillRect(42 + ((i * 37) % 20), 57.5 + ((i * 13) % 3), 0.9, 0.9);
     }
 
@@ -88,7 +89,7 @@ export const ROOT: Perso = {
     ctx.fill();
     ctx.stroke();
     if (enDetail()) {
-      contour('rgba(169,112,255,.7)', 1.2);
+      contour(alpha(TOKENS.neon.violet, 0.7), 1.2);
       ctx.beginPath();
       ctx.moveTo(82, 57);
       ctx.bezierCurveTo(90, 66, 70, 70, 76, 80);
@@ -129,7 +130,7 @@ export const ROOT: Perso = {
     }
 
     fumee(74, 67, 22, 0);
-    fumee(80, 67, 18, 0.45, '230,242,255', 0.35);
+    fumee(80, 67, 18, 0.45, TOKENS.neon.glace, 0.35);
     /* Néko-chan flotte près de lui, en grand comme sur la carte. */
     if (!opts.sil && opts.compagne !== false) {
       const [nx, nk] = opts.mini ? [70, 0.36] : [76, 0.3];

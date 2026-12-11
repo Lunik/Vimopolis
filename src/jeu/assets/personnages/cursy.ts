@@ -17,6 +17,7 @@ import {
   sansLueur
 } from './pinceau';
 import { visage } from './visage';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export const CURSY: Perso = {
   nom: 'Cursy',
@@ -34,8 +35,8 @@ export const CURSY: Perso = {
     ]
   ],
   palette: [
-    ['#2ef2ff', 'cyan'],
-    ['#05061a', 'nuit']
+    [TOKENS.neon.cyan, 'cyan'],
+    [TOKENS.nuit.profonde, 'nuit']
   ],
   expr: 'neutre',
   ligne: '*clignote* Pas de flèches ? Pas grave. J’ai {h}{j}{k}{l}.',
@@ -66,13 +67,13 @@ export const CURSY: Perso = {
       ctx.save();
       chemin();
       ctx.clip();
-      remplir('rgba(5,6,26,.12)');
+      remplir(alpha(TOKENS.nuit.profonde, 0.12));
       for (let y = 27 + dy; y < 88 + dy; y += 4) ctx.fillRect(34, y, 32, 1.3);
-      remplir('rgba(230,242,255,.42)');
+      remplir(alpha(TOKENS.neon.glace, 0.42));
       rectArrondi(37, 28 + dy, 4, 54, 2);
       ctx.fill();
       ctx.restore();
-      contour('rgba(5,6,26,.35)', 1.2);
+      contour(alpha(TOKENS.nuit.profonde, 0.35), 1.2);
       rectArrondi(37.5, 27.5 + dy, 25, 57, 5);
       ctx.stroke();
     }
@@ -108,7 +109,7 @@ export const CURSY: Perso = {
         ctx.fill();
         ctx.stroke();
         sansLueur();
-        contour('rgba(46,242,255,.4)', 1);
+        contour(alpha(TOKENS.neon.cyan, 0.4), 1);
         ligne([
           [-4, 4],
           [4, 4]

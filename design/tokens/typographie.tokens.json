@@ -1,0 +1,22 @@
+{
+  "$description": "Les trois familles du site.",
+  "police": {
+    "$type": "fontFamily",
+    "titre": {
+      "$value": ["Chakra Petch", "Segoe UI", "system-ui", "sans-serif"],
+      "$description": "Titres, boutons, étiquettes."
+    },
+    "texte": {
+      "$value": ["Atkinson Hyperlegible", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      "$description": "Le texte courant, très lisible."
+    },
+    "mono": {
+      "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+      "$description": "Le code, les touches, le terminal."
+    },
+    "dessin": {
+      "$value": ["JetBrains Mono", "monospace"],
+      "$description": "Les lettres dessinées dans la ville et sur les personnages (canvas et SVG)."
+    }
+  }
+}

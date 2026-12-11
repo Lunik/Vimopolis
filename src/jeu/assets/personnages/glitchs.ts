@@ -5,6 +5,7 @@ import { mot } from './formes';
 import type { Perso } from './types';
 import { COULEURS, MAGENTA_SOMBRE } from './palette';
 import { ctx, enDetail, lueur, opts, remplir, sansLueur } from './pinceau';
+import { TOKENS } from '../../../design/tokens';
 
 export const GLITCHS: Perso = {
   nom: 'Les glitchs',
@@ -23,9 +24,9 @@ export const GLITCHS: Perso = {
     ]
   ],
   palette: [
-    ['#ff2bd6', 'magenta'],
-    ['#7a1d6b', 'magenta sombre'],
-    ['#e6f2ff', 'glace']
+    [TOKENS.neon.magenta, 'magenta'],
+    [TOKENS.perso.magentaSombre, 'magenta sombre'],
+    [TOKENS.neon.glace, 'glace']
   ],
   expr: 'neutre',
   ligne: 'Le pont pont est est soljde soljde…',

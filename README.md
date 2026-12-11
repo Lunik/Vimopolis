@@ -13,6 +13,7 @@
 | [`src/jeu/assets/`](src/jeu/assets/) | Les dessins du jeu : les personnages, et les tuiles, glitchs et décors de la ville. |
 | [`src/jeu/affichage/`](src/jeu/affichage/) | L’affichage du jeu : composants React, état de l’interface, rendu canvas, calques SVG, styles. |
 | [`src/pages/`](src/pages/) | Les pages annexes : accueil, concept, design, planche de personnages. |
+| [`design/`](design/) | Les jetons de design au format DTCG (couleurs, thèmes, polices) et le script qui en dérive tout le style du site. |
 | [`public/`](public/) | Les icônes de l’application, générées depuis `public/icone.svg`. |
 | [`docs/`](docs/) | Le dossier de conception en Markdown : pitch, univers, personnages, gameplay, zones, direction artistique, écriture, technique, feuille de route. |
 | [`tests/`](tests/) | Les tests de complétion des niveaux, lancés par la CI avant chaque publication. |
@@ -27,6 +28,7 @@ npm ci
 npm run dev        # serveur de développement, http://localhost:5173/Vimopolis/
 npm run build      # construit dist/
 npm run preview    # sert dist/ comme en ligne
+npm run tokens     # régénère les styles après un changement dans design/tokens/
 ```
 
 ## Tester

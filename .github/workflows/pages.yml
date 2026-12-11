@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - name: Dépendances
         run: npm ci
+      - name: Styles à jour des jetons de design
+        run: npm run tokens:check
       - name: Types
         run: npm run typecheck
       - name: Tests de complétion des niveaux

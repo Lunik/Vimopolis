@@ -1,0 +1,74 @@
+{
+  "$description": "Le thème clair des pages (le jeu, lui, reste toujours sombre).",
+  "ui": {
+    "$description": "Les couleurs de l’interface des pages, selon le thème.",
+    "fond": {
+      "$type": "color",
+      "$value": "{jour.fond}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{jour.surface}"
+    },
+    "texte": {
+      "$type": "color",
+      "$value": "{jour.texte}"
+    },
+    "attenue": {
+      "$type": "color",
+      "$value": "{jour.attenue}"
+    },
+    "filet": {
+      "$type": "color",
+      "$value": "{jour.filet}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{jour.accent}"
+    },
+    "accent-2": {
+      "$type": "color",
+      "$value": "{jour.accent-2}"
+    },
+    "sur-accent": {
+      "$type": "color",
+      "$value": "{jour.surface}",
+      "$description": "Le texte posé sur un aplat d’accent."
+    },
+    "neon-titre": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0.7216, 0.051, 0.5255],
+            "hex": "#b80d86",
+            "alpha": 0.35
+          },
+          "offsetX": {
+            "value": 2,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "L’ombre néon des grands titres."
+    },
+    "lueur-carte": {
+      "$type": "shadow",
+      "$value": [],
+      "$description": "Le halo des cartes ; aucun en thème clair."
+    }
+  }
+}

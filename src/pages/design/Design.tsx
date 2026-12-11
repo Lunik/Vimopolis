@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { usePage } from '../../commun/page';
 import { Nav } from '../../commun/Nav';
+import { TOKENS, alpha } from '../../design/tokens';
 import './design.css';
 
 export default function Design() {
@@ -39,74 +40,74 @@ export default function Design() {
           </p>
           <div className="nuancier">
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-cyan)' }}></i>
+              <i style={{ '--c': 'var(--neon-cyan)' }}></i>
               <div>
                 <b>Cyan</b>
                 <span>vous : Cursy, votre curseur, votre intégrité, les touches</span>
-                <code>#2ef2ff</code>
+                <code>{TOKENS.neon.cyan}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-magenta)' }}></i>
+              <i style={{ '--c': 'var(--neon-magenta)' }}></i>
               <div>
                 <b>Magenta</b>
                 <span>les glitchs et la corruption</span>
-                <code>#ff2bd6</code>
+                <code>{TOKENS.neon.magenta}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-amber)' }}></i>
+              <i style={{ '--c': 'var(--neon-ambre)' }}></i>
               <div>
                 <b>Ambre</b>
                 <span>ce qui s’active : portes, indices, délai, étoile d’or</span>
-                <code>#ffc23d</code>
+                <code>{TOKENS.neon.ambre}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-violet)' }}></i>
+              <i style={{ '--c': 'var(--neon-violet)' }}></i>
               <div>
                 <b>Violet</b>
                 <span>les alliés et les simulateurs</span>
-                <code>#a970ff</code>
+                <code>{TOKENS.neon.violet}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-lime)' }}></i>
+              <i style={{ '--c': 'var(--neon-lime)' }}></i>
               <div>
                 <b>Lime</b>
                 <span>la réussite, le mode Insertion, une touche gagnée</span>
-                <code>#b6ff3b</code>
+                <code>{TOKENS.neon.lime}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-red)' }}></i>
+              <i style={{ '--c': 'var(--neon-rouge)' }}></i>
               <div>
                 <b>Rouge</b>
                 <span>la Famiglia Puntatore et les dégâts</span>
-                <code>#ff3b5c</code>
+                <code>{TOKENS.neon.rouge}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-ice)' }}></i>
+              <i style={{ '--c': 'var(--neon-glace)' }}></i>
               <div>
                 <b>Glace</b>
                 <span>yeux et accessoires des personnages, étoile d’argent</span>
-                <code>#e6f2ff</code>
+                <code>{TOKENS.neon.glace}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-night)' }}></i>
+              <i style={{ '--c': 'var(--nuit-profonde)' }}></i>
               <div>
                 <b>Nuit</b>
                 <span>le fond de l’écran, toujours sombre</span>
-                <code>#05061a</code>
+                <code>{TOKENS.nuit.profonde}</code>
               </div>
             </div>
           </div>
           <p className="note">
             L’ambre et le lime appartiennent à l’interface : aucun personnage ne les porte. Les corps des
-            personnages utilisent trois bleus de structure : corps <code>#1b1e52</code>, corps clair{' '}
-            <code>#2c3178</code>, fourrure <code>#3a3f86</code>.
+            personnages utilisent trois bleus de structure : corps <code>{TOKENS.perso.corps}</code>, corps
+            clair <code>{TOKENS.perso.corpsClair}</code>, fourrure <code>{TOKENS.perso.fourrure}</code>.
           </p>
         </section>
 
@@ -118,7 +119,7 @@ export default function Design() {
               <span
                 className="grand"
                 style={{
-                  fontFamily: 'var(--f-d)',
+                  fontFamily: 'var(--police-titre)',
                   fontWeight: '700',
                   textTransform: 'uppercase',
                   letterSpacing: '.04em'
@@ -132,7 +133,7 @@ export default function Design() {
             </div>
             <div className="specimen">
               <span className="nom">Atkinson Hyperlegible · texte</span>
-              <span className="grand" style={{ fontFamily: 'var(--f-b)' }}>
+              <span className="grand" style={{ fontFamily: 'var(--police-texte)' }}>
                 Un petit curseur clignote encore.
               </span>
               <p className="legende">
@@ -142,7 +143,7 @@ export default function Design() {
             </div>
             <div className="specimen">
               <span className="nom">JetBrains Mono · interface</span>
-              <span className="grand" style={{ fontFamily: 'var(--f-m)' }}>
+              <span className="grand" style={{ fontFamily: 'var(--police-mono)' }}>
                 o_o ^_^ -u-
               </span>
               <p className="legende">
@@ -190,19 +191,32 @@ export default function Design() {
             couleur de qui parle. Une transmission à distance passe en pointillés.
           </p>
           <div className="ecran">
-            <div className="dlg" style={{ '--c': 'var(--g-violet)' }}>
+            <div className="dlg" style={{ '--c': 'var(--neon-violet)' }}>
               <svg viewBox="0 0 100 100" aria-hidden="true">
-                <ellipse cx="52" cy="63" rx="34" ry="32" fill="#1b1e52" stroke="#a970ff" strokeWidth="2.2" />
-                <path d="M26 48 A30 30 0 0 1 78 48" fill="none" stroke="#a970ff" strokeWidth="3.4" />
-                <circle cx="45" cy="46.7" r="5.8" fill="none" stroke="#e6f2ff" strokeWidth="1.5" />
-                <circle cx="59" cy="46.7" r="5.8" fill="none" stroke="#e6f2ff" strokeWidth="1.5" />
+                <ellipse
+                  cx="52"
+                  cy="63"
+                  rx="34"
+                  ry="32"
+                  fill={TOKENS.perso.corps}
+                  stroke={TOKENS.neon.violet}
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M26 48 A30 30 0 0 1 78 48"
+                  fill="none"
+                  stroke={TOKENS.neon.violet}
+                  strokeWidth="3.4"
+                />
+                <circle cx="45" cy="46.7" r="5.8" fill="none" stroke={TOKENS.neon.glace} strokeWidth="1.5" />
+                <circle cx="59" cy="46.7" r="5.8" fill="none" stroke={TOKENS.neon.glace} strokeWidth="1.5" />
                 <text
                   x="45"
                   y="49.5"
                   fontFamily="monospace"
                   fontSize="9"
                   fontWeight="700"
-                  fill="#e6f2ff"
+                  fill={TOKENS.neon.glace}
                   textAnchor="middle"
                 >
                   ^
@@ -213,7 +227,7 @@ export default function Design() {
                   fontFamily="monospace"
                   fontSize="9"
                   fontWeight="700"
-                  fill="#e6f2ff"
+                  fill={TOKENS.neon.glace}
                   textAnchor="middle"
                 >
                   ^
@@ -225,25 +239,33 @@ export default function Design() {
                 <kbd>j</kbd> ou <kbd>Entrée</kbd> ▾
               </span>
             </div>
-            <div className="dlg holo" style={{ '--c': 'var(--g-red)' }}>
+            <div className="dlg holo" style={{ '--c': 'var(--neon-rouge)' }}>
               <svg viewBox="0 0 100 100" aria-hidden="true">
-                <path d="M10 6 L90 6 L60 97 L40 97 Z" fill="rgba(255,59,92,.1)" />
+                <path d="M10 6 L90 6 L60 97 L40 97 Z" fill={alpha(TOKENS.neon.rouge, 0.1)} />
                 <path
                   d="M28 12 L28 88 L45 74 L56 97 L68 92 L57 70 L82 70 Z"
-                  fill="rgba(255,59,92,.35)"
-                  stroke="#ff3b5c"
+                  fill={alpha(TOKENS.neon.rouge, 0.35)}
+                  stroke={TOKENS.neon.rouge}
                   strokeWidth="2.4"
                   strokeLinejoin="round"
                   opacity=".8"
                 />
-                <ellipse cx="50" cy="97" rx="13" ry="2.4" fill="#1b1e52" stroke="#ff3b5c" strokeWidth="1.2" />
+                <ellipse
+                  cx="50"
+                  cy="97"
+                  rx="13"
+                  ry="2.4"
+                  fill={TOKENS.perso.corps}
+                  stroke={TOKENS.neon.rouge}
+                  strokeWidth="1.2"
+                />
               </svg>
               <b>Don Puntatore · holo</b>Buonasera, Vimopolis. Ici, c’est Don Puntatore qui parle, capisce ?
               <span className="suite">
                 <kbd>j</kbd> ou <kbd>Entrée</kbd> ▾
               </span>
             </div>
-            <div className="dlg" style={{ '--c': 'var(--g-cyan)' }}>
+            <div className="dlg" style={{ '--c': 'var(--neon-cyan)' }}>
               <svg viewBox="0 0 100 100" aria-hidden="true">
                 <rect
                   x="12"
@@ -251,18 +273,18 @@ export default function Design() {
                   width="76"
                   height="50"
                   rx="7"
-                  fill="#0c0e2c"
-                  stroke="#2ef2ff"
+                  fill={TOKENS.nuit.terminal}
+                  stroke={TOKENS.neon.cyan}
                   strokeWidth="2.4"
                 />
-                <rect x="17" y="33" width="66" height="37" rx="3" fill="#071430" />
+                <rect x="17" y="33" width="66" height="37" rx="3" fill={TOKENS.perso.ecran} />
                 <text
                   x="50"
                   y="57"
                   fontFamily="monospace"
                   fontSize="18"
                   fontWeight="700"
-                  fill="#2ef2ff"
+                  fill={TOKENS.neon.cyan}
                   textAnchor="middle"
                 >
                   &gt;_
@@ -309,19 +331,19 @@ export default function Design() {
               Le HUD : niveau, intégrité en segments cyan, expérience et compteur de frappes de la zone. Lire
               un dialogue ne coûte aucune frappe.
             </p>
-            <div className="ligne-mode" style={{ '--c': 'var(--g-cyan)' }}>
+            <div className="ligne-mode" style={{ '--c': 'var(--neon-cyan)' }}>
               <span className="m">NORMAL</span>
               <span className="pos">12,7</span>
             </div>
-            <div className="ligne-mode" style={{ '--c': 'var(--g-magenta)' }}>
+            <div className="ligne-mode" style={{ '--c': 'var(--neon-magenta)' }}>
               <span className="m">COMBAT</span>
               <span className="pos">6 frappes sur 6</span>
             </div>
-            <div className="ligne-mode" style={{ '--c': 'var(--g-lime)' }}>
+            <div className="ligne-mode" style={{ '--c': 'var(--neon-lime)' }}>
               <span className="m">INSERTION</span>
               <span className="pos">1,4</span>
             </div>
-            <div className="ligne-mode" style={{ '--c': 'var(--g-amber)' }}>
+            <div className="ligne-mode" style={{ '--c': 'var(--neon-ambre)' }}>
               <span className="m">CANAL</span>
               <span className="pos">dialogue</span>
             </div>

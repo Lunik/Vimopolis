@@ -5,9 +5,9 @@
 }
 
 .p-jeu {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--f-b);
+  background: var(--ui-fond);
+  color: var(--ui-texte);
+  font-family: var(--police-texte);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -25,7 +25,7 @@
 .p-jeu h1,
 .p-jeu h2,
 .p-jeu h3 {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   text-wrap: balance;
   margin: 0;
   line-height: 1.05;
@@ -37,14 +37,14 @@
 
 .p-jeu code,
 .p-jeu kbd {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
 }
 
 .p-jeu kbd {
   font-size: 0.82em;
-  background: var(--surface);
-  color: var(--accent-2);
-  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--rule));
+  background: var(--ui-surface);
+  color: var(--ui-accent-2);
+  border: 1px solid color-mix(in srgb, var(--ui-accent-2) 45%, var(--ui-filet));
   border-bottom-width: 3px;
   border-radius: 4px;
   padding: 0 0.38em;
@@ -58,8 +58,8 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent-2);
-  text-shadow: var(--neon-titre);
+  color: var(--ui-accent-2);
+  text-shadow: var(--ui-neon-titre);
   animation: jeu-glitch 5s infinite;
 }
 
@@ -67,10 +67,10 @@
   display: inline-block;
   width: 0.42em;
   height: 0.78em;
-  background: var(--accent);
+  background: var(--ui-accent);
   vertical-align: -0.04em;
   margin-left: 0.08em;
-  box-shadow: 0 0 14px var(--accent);
+  box-shadow: 0 0 14px var(--ui-accent);
   animation: jeu-clign 1.1s steps(1) infinite;
 }
 

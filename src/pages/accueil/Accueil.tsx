@@ -59,7 +59,7 @@ export default function Accueil() {
         <section className="section" aria-labelledby="h-explorer">
           <h2 id="h-explorer">Explorer</h2>
           <div className="cartes">
-            <Link to="/jeu/" className="carte" style={{ '--c': 'var(--g-cyan)' }}>
+            <Link to="/jeu/" className="carte" style={{ '--c': 'var(--neon-cyan)' }}>
               <span className="role">Démo jouable</span>
               <b>Le jeu</b>
               <p>
@@ -69,7 +69,7 @@ export default function Accueil() {
               </p>
               <span className="aller">jouer →</span>
             </Link>
-            <Link to="/personnages/" className="carte" style={{ '--c': 'var(--g-violet)' }}>
+            <Link to="/personnages/" className="carte" style={{ '--c': 'var(--neon-violet)' }}>
               <span className="role">Character design</span>
               <b>Les personnages</b>
               <p>
@@ -78,7 +78,7 @@ export default function Accueil() {
               </p>
               <span className="aller">voir la planche →</span>
             </Link>
-            <Link to="/design/" className="carte" style={{ '--c': 'var(--g-magenta)' }}>
+            <Link to="/design/" className="carte" style={{ '--c': 'var(--neon-magenta)' }}>
               <span className="role">Identité visuelle</span>
               <b>Le design</b>
               <p>
@@ -87,7 +87,7 @@ export default function Accueil() {
               </p>
               <span className="aller">voir le design →</span>
             </Link>
-            <Link to="/concept/" className="carte" style={{ '--c': 'var(--g-amber)' }}>
+            <Link to="/concept/" className="carte" style={{ '--c': 'var(--neon-ambre)' }}>
               <span className="role">Dossier de conception</span>
               <b>Le concept</b>
               <p>

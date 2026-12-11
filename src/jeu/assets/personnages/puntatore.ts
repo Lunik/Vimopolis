@@ -6,6 +6,7 @@ import type { Perso } from './types';
 import { COULEURS, ROUGE_SOMBRE } from './palette';
 import { contour, ctx, enDetail, ligne, lueur, opts, polygone, remplir, sansLueur } from './pinceau';
 import { visage } from './visage';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export const PUNTATORE: Perso = {
   nom: 'Don Puntatore',
@@ -25,18 +26,18 @@ export const PUNTATORE: Perso = {
     ]
   ],
   palette: [
-    ['#ff3b5c', 'rouge'],
-    ['#1a0f2e', 'costume'],
-    ['#2a1530', 'feutre'],
-    ['#3a0f1f', 'sbires']
+    [TOKENS.neon.rouge, 'rouge'],
+    [TOKENS.perso.costume, 'costume'],
+    [TOKENS.perso.feutre, 'feutre'],
+    [TOKENS.perso.rougeSombre, 'sbires']
   ],
   expr: 'suffisant',
   ligne: 'Les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Capisce ?',
   dessin(e) {
     const fleche = () => polygone(FLECHE),
-      FEUTRE = '#2a1530';
+      FEUTRE = TOKENS.perso.feutre;
     if (!opts.sil) {
-      remplir('rgba(0,0,0,.5)');
+      remplir(alpha(TOKENS.nuit.noir, 0.5));
       polygone(FLECHE.map(([x, y]) => [x + (y - 12) * 0.28 + 2, 92.5 + (y - 12) * 0.055]));
       ctx.fill();
     }
@@ -52,7 +53,7 @@ export const PUNTATORE: Perso = {
         remplir(ROUGE_SOMBRE);
         fleche();
         ctx.fill();
-        contour('rgba(255,59,92,.55)', 4);
+        contour(alpha(TOKENS.neon.rouge, 0.55), 4);
         fleche();
         ctx.stroke();
         remplir(COULEURS.glace);
@@ -141,7 +142,7 @@ export const PUNTATORE: Perso = {
     calotte();
     ctx.stroke();
     if (enDetail()) {
-      contour('rgba(255,59,92,.45)', 1);
+      contour(alpha(TOKENS.neon.rouge, 0.45), 1);
       ligne([
         [-5.5, -10.6],
         [-4.6, -6.5]

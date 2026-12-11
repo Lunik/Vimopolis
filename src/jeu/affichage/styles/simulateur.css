@@ -9,10 +9,10 @@
 }
 
 .p-jeu .enig-haut b {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.35rem;
-  color: var(--g-violet);
-  text-shadow: 0 0 12px rgba(169, 112, 255, 0.6);
+  color: var(--neon-violet);
+  text-shadow: 0 0 12px rgb(var(--neon-violet-rgb) / 0.6);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }

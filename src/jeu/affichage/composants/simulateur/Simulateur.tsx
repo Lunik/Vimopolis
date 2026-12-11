@@ -45,7 +45,7 @@ export function Simulateur({ toile }: { toile: RefObject<HTMLCanvasElement | nul
       </div>
       <p
         className="lecon"
-        style={{ fontFamily: 'var(--f-b)', fontSize: 14, color: 'var(--term-dim)' }}
+        style={{ fontFamily: 'var(--police-texte)', fontSize: 14, color: 'var(--terminal-attenue)' }}
         id="en-lecon"
       >
         Récupérez les deux clés, puis atteignez la sortie. Ici, <kbd>w</kbd> saute à la plateforme suivante,{' '}

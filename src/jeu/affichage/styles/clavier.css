@@ -27,14 +27,14 @@
   right: 0;
   bottom: 0;
   z-index: 50;
-  background: rgba(5, 6, 26, 0.97);
-  border-top: 1px solid rgba(46, 242, 255, 0.5);
-  box-shadow: 0 -10px 30px rgba(46, 242, 255, 0.16);
+  background: rgb(var(--nuit-profonde-rgb) / 0.97);
+  border-top: 1px solid rgb(var(--neon-cyan-rgb) / 0.5);
+  box-shadow: 0 -10px 30px rgb(var(--neon-cyan-rgb) / 0.16);
   padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px))
     max(6px, env(safe-area-inset-left, 0px));
   display: grid;
   gap: 6px;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
 }
 
 .p-jeu .clavier {
@@ -52,18 +52,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .p-jeu .clavier .entete b {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
 }
 
 .p-jeu .clavier .entete .indic {
-  color: var(--g-amber);
+  color: var(--neon-ambre);
   letter-spacing: 0.02em;
   text-transform: none;
   font-size: 12px;
@@ -92,10 +92,10 @@
   max-width: 58px;
   min-height: 44px;
   padding: 0;
-  border: 1px solid rgba(46, 242, 255, 0.28);
-  background: var(--term-2);
-  color: var(--term-fg);
-  font-family: var(--f-m);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.28);
+  background: var(--nuit-terminal);
+  color: var(--terminal-texte);
+  font-family: var(--police-mono);
   font-size: 17px;
   font-weight: 700;
   text-transform: none;
@@ -107,7 +107,7 @@
 }
 
 .p-jeu .clavier button:hover {
-  background: var(--term-2);
+  background: var(--nuit-terminal);
 }
 
 .p-jeu .clavier button.large {
@@ -121,28 +121,28 @@
 }
 
 .p-jeu .clavier button.spe {
-  color: var(--g-cyan);
+  color: var(--neon-cyan);
   font-size: 13px;
 }
 
 .p-jeu .clavier button.vim {
-  border-color: rgba(46, 242, 255, 0.8);
-  color: var(--g-cyan);
-  box-shadow: inset 0 -2px 0 rgba(46, 242, 255, 0.5);
+  border-color: rgb(var(--neon-cyan-rgb) / 0.8);
+  color: var(--neon-cyan);
+  box-shadow: inset 0 -2px 0 rgb(var(--neon-cyan-rgb) / 0.5);
 }
 
 .p-jeu .clavier button:not(.vim):not(.actif) {
-  color: var(--term-dim);
-  border-color: rgba(143, 152, 201, 0.18);
+  color: var(--terminal-attenue);
+  border-color: rgb(var(--terminal-attenue-rgb) / 0.18);
 }
 
 .p-jeu .clavier button.vim {
-  background: rgba(46, 242, 255, 0.08);
-  text-shadow: 0 0 8px rgba(46, 242, 255, 0.55);
+  background: rgb(var(--neon-cyan-rgb) / 0.08);
+  text-shadow: 0 0 8px rgb(var(--neon-cyan-rgb) / 0.55);
 }
 
 .p-jeu .clavier button.cible {
-  outline: 2px solid var(--g-amber);
+  outline: 2px solid var(--neon-ambre);
   outline-offset: -2px;
 }
 
@@ -152,12 +152,12 @@
 
 @keyframes jeu-neuve {
   0% {
-    background: var(--g-lime);
-    color: var(--g-void);
-    box-shadow: 0 0 20px var(--g-lime);
+    background: var(--neon-lime);
+    color: var(--nuit-profonde);
+    box-shadow: 0 0 20px var(--neon-lime);
   }
   100% {
-    background: rgba(46, 242, 255, 0.08);
+    background: rgb(var(--neon-cyan-rgb) / 0.08);
     box-shadow: 0 0 0 transparent;
   }
 }
@@ -165,16 +165,16 @@
 @media (prefers-reduced-motion: reduce) {
   .p-jeu .clavier button.nouvelle {
     animation: none;
-    border-color: var(--g-lime);
-    color: var(--g-lime);
+    border-color: var(--neon-lime);
+    color: var(--neon-lime);
   }
 }
 
 .p-jeu .clavier button.actif,
 .p-jeu .clavier button:active {
-  background: var(--g-cyan);
-  color: var(--g-void);
-  box-shadow: 0 0 14px rgba(46, 242, 255, 0.6);
+  background: var(--neon-cyan);
+  color: var(--nuit-profonde);
+  box-shadow: 0 0 14px rgb(var(--neon-cyan-rgb) / 0.6);
 }
 
 .p-jeu .clavier .fermer {
@@ -183,8 +183,8 @@
   flex: none;
   padding: 0 12px;
   font-size: 12px;
-  color: var(--term-dim);
-  border-color: rgba(143, 152, 201, 0.35);
+  color: var(--terminal-attenue);
+  border-color: rgb(var(--terminal-attenue-rgb) / 0.35);
 }
 
 .p-jeu.clavier-ouvert .page {

@@ -25,7 +25,7 @@ export function Grimoire() {
                 {t === 'rel' ? '12' : t}
               </kbd>
             ))}
-            <span style={{ fontSize: '.85rem', color: 'var(--muted)', margin: '0 8px 0 2px' }}>
+            <span style={{ fontSize: '.85rem', color: 'var(--ui-attenue)', margin: '0 8px 0 2px' }}>
               {installee ? nom : '???'}
             </span>
           </span>

@@ -4,6 +4,7 @@ import { rendreNoeuds } from '../svg/noeuds';
 import { PERSOS } from '../../assets/personnages';
 import { scene, type OptionsScene } from '../../assets/personnages/scene';
 import { RM } from '../../../commun/mouvement';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export interface PropsPerso extends Omit<OptionsScene, 't'> {
   id: string;
@@ -17,9 +18,6 @@ export interface PropsPerso extends Omit<OptionsScene, 't'> {
   titre?: string;
 }
 
-const teinte = (h: string, a: number) =>
-  `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
-
 /* Un personnage de Vimopolis en SVG, dans une surface de 100 × 100. */
 export function Perso({ id, t, holo, tuile, className, style, titre, ...opts }: PropsPerso) {
   const prefixe = useId().replace(/:/g, '') + '-';
@@ -31,14 +29,14 @@ export function Perso({ id, t, holo, tuile, className, style, titre, ...opts }: 
   const aria = titre ? { role: 'img', 'aria-label': titre } : { 'aria-hidden': true };
   const fond = tuile ? (
     <>
-      <rect width="100" height="100" fill="#10123a" />
+      <rect width="100" height="100" fill={TOKENS.perso.portrait} />
       <rect
         x=".75"
         y=".75"
         width="98.5"
         height="98.5"
         fill="none"
-        stroke="rgba(46,242,255,.12)"
+        stroke={alpha(TOKENS.neon.cyan, 0.12)}
         strokeWidth="1.5"
       />
     </>
@@ -57,18 +55,24 @@ export function Perso({ id, t, holo, tuile, className, style, titre, ...opts }: 
   const c = PERSOS[id].c,
     tic = Math.floor(t / 110) + id.length * 3,
     saute = !RM && (tic % 11 === 0 || tic % 17 === 0);
-  const alpha = RM ? 0.8 : 0.7 + 0.08 * Math.sin(t / 70) + (tic % 23 === 0 ? -0.25 : 0);
+  const opacite = RM ? 0.8 : 0.7 + 0.08 * Math.sin(t / 70) + (tic % 23 === 0 ? -0.25 : 0);
   const lignes: JSX.Element[] = [];
   for (let y = 0; y < 100; y += 2.6)
-    lignes.push(<rect key={y} x="0" y={y} width="100" height="1" fill="rgba(5,6,26,.5)" />);
+    lignes.push(<rect key={y} x="0" y={y} width="100" height="1" fill={alpha(TOKENS.nuit.profonde, 0.5)} />);
   const projete = (
     <>
       <use href={`#${prefixe}corps`} />
       <g mask={`url(#${prefixe}masque)`}>
-        <rect width="100" height="100" fill={teinte(c, 0.4)} />
+        <rect width="100" height="100" fill={alpha(c, 0.4)} />
         {lignes}
         {!RM && (
-          <rect x="0" y={((t / 16) % 130) - 15} width="100" height="5" fill={teinte('#e6f2ff', 0.22)} />
+          <rect
+            x="0"
+            y={((t / 16) % 130) - 15}
+            width="100"
+            height="5"
+            fill={alpha(TOKENS.neon.glace, 0.22)}
+          />
         )}
       </g>
     </>
@@ -103,10 +107,10 @@ export function Perso({ id, t, holo, tuile, className, style, titre, ...opts }: 
         </clipPath>
       </defs>
       {fond}
-      <path d="M40 97L60 97L90 6L10 6Z" fill={teinte(c, 0.1)} />
-      <ellipse cx="50" cy="97" rx="13" ry="2.4" fill="#1b1e52" stroke={c} strokeWidth="1.2" />
-      <ellipse cx="50" cy="96.6" rx="7" ry="1.2" fill={teinte(c, 0.5)} />
-      <g opacity={alpha}>
+      <path d="M40 97L60 97L90 6L10 6Z" fill={alpha(c, 0.1)} />
+      <ellipse cx="50" cy="97" rx="13" ry="2.4" fill={TOKENS.perso.corps} stroke={c} strokeWidth="1.2" />
+      <ellipse cx="50" cy="96.6" rx="7" ry="1.2" fill={alpha(c, 0.5)} />
+      <g opacity={opacite}>
         {!saute ? (
           projete
         ) : (

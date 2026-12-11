@@ -1,23 +1,25 @@
 /* Les couleurs de la troupe. Le contour dit le rôle : cyan pour Cursy, violet pour les alliés,
    rouge pour la Famiglia, magenta pour les glitchs. */
 
+import { TOKENS } from '../../../design/tokens';
+
 export const COULEURS = {
-  nuit: '#05061a',
-  term: '#0c0e2c',
-  corps: '#1b1e52',
-  corpsHl: '#2c3178',
-  fourrure: '#3a3f86',
-  cyan: '#2ef2ff',
-  magenta: '#ff2bd6',
-  violet: '#a970ff',
-  lime: '#b6ff3b',
-  ambre: '#ffc23d',
-  rouge: '#ff3b5c',
-  glace: '#e6f2ff',
-  costume: '#1a0f2e',
-  cigare: '#8a5a3c'
+  nuit: TOKENS.nuit.profonde,
+  term: TOKENS.nuit.terminal,
+  corps: TOKENS.perso.corps,
+  corpsHl: TOKENS.perso.corpsClair,
+  fourrure: TOKENS.perso.fourrure,
+  cyan: TOKENS.neon.cyan,
+  magenta: TOKENS.neon.magenta,
+  violet: TOKENS.neon.violet,
+  lime: TOKENS.neon.lime,
+  ambre: TOKENS.neon.ambre,
+  rouge: TOKENS.neon.rouge,
+  glace: TOKENS.neon.glace,
+  costume: TOKENS.perso.costume,
+  cigare: TOKENS.perso.cigare
 };
 
 /* Les ombres des méchants : le rouge de la Famiglia et le magenta des glitchs, assombris. */
-export const ROUGE_SOMBRE = '#3a0f1f';
-export const MAGENTA_SOMBRE = '#7a1d6b';
+export const ROUGE_SOMBRE = TOKENS.perso.rougeSombre;
+export const MAGENTA_SOMBRE = TOKENS.perso.magentaSombre;

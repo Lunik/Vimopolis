@@ -6,6 +6,7 @@ import type { Perso } from './types';
 import { COULEURS } from './palette';
 import { contour, ctx, ellipse, enDetail, ligne, lueur, opts, polygone, remplir, sansLueur } from './pinceau';
 import { visage } from './visage';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export const NEKO: Perso = {
   nom: 'Néko-chan',
@@ -24,15 +25,15 @@ export const NEKO: Perso = {
     ]
   ],
   palette: [
-    ['#e6f2ff', 'glace'],
-    ['#a970ff', 'violet']
+    [TOKENS.neon.glace, 'glace'],
+    [TOKENS.neon.violet, 'violet']
   ],
   expr: 'joie',
   ligne: 'Ganbatte, Cursy ! Root-senpai compte sur toi <3',
   dessin(e) {
     const a0 = RM ? 0.82 : 0.74 + 0.1 * Math.sin(opts.t / 260);
     if (enDetail() || opts.seule) {
-      remplir('rgba(169,112,255,.12)');
+      remplir(alpha(TOKENS.neon.violet, 0.12));
       polygone([
         [40, 96],
         [60, 96],
@@ -50,7 +51,7 @@ export const NEKO: Perso = {
 
     ctx.globalAlpha = a0;
     lueur(COULEURS.violet, 8);
-    remplir('rgba(230,242,255,.72)');
+    remplir(alpha(TOKENS.neon.glace, 0.72));
     contour(COULEURS.violet, 1.8);
     const couette = s => {
       ctx.beginPath();
@@ -142,7 +143,7 @@ export const NEKO: Perso = {
       ctx.fill();
       ellipse(57, 25, 1.6, 1.6);
       ctx.fill();
-      remplir('rgba(169,112,255,.35)');
+      remplir(alpha(TOKENS.neon.violet, 0.35));
       ellipse(40.5, 46, 3, 1.5);
       ctx.fill();
       ellipse(59.5, 46, 3, 1.5);
@@ -158,7 +159,7 @@ export const NEKO: Perso = {
     });
 
     if (enDetail()) {
-      remplir('rgba(6,7,26,.2)');
+      remplir(alpha(TOKENS.nuit.fond, 0.2));
       for (let y = 56; y < 90; y += 3.5) ctx.fillRect(28, y, 44, 1);
       mot('<3', 77, 28, 7, COULEURS.violet, a0);
       (

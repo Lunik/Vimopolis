@@ -5,6 +5,7 @@ import { RM } from '../../commun/mouvement';
 import { PERSOS } from '../../jeu/assets/personnages';
 import { Perso, type PropsPerso } from '../../jeu/affichage/personnages/Perso';
 import { useImage } from '../../jeu/affichage/rendu/boucle';
+import { TOKENS, alpha } from '../../design/tokens';
 import './personnages.css';
 
 const ORDRE = ['cursy', 'root', 'kea', 'ping', 'puntatore', 'neko', 'glitchs'];
@@ -100,14 +101,14 @@ function Fond() {
       c.height = H * dpr;
       const g = c.getContext('2d')!;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.fillStyle = '#06071a';
+      g.fillStyle = TOKENS.nuit.fond;
       g.fillRect(0, 0, W, H);
       const T = 44;
       let s = 7;
       const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
       for (let x = 0; x < W; x += T)
         for (let y = 0; y < H; y += T) {
-          g.fillStyle = (x / T + y / T) % 2 ? '#0b0d2a' : '#0d0f30';
+          g.fillStyle = (x / T + y / T) % 2 ? TOKENS.planche.case : TOKENS.planche.caseAlt;
           g.fillRect(x, y, T, T);
         }
       for (let i = 0; i < 9; i++) {
@@ -115,17 +116,17 @@ function Fond() {
           bw = T * (2 + Math.floor(rnd() * 3)),
           bh = T * (1 + Math.floor(rnd() * 2)),
           by = Math.floor((rnd() * (H * 0.55)) / T) * T;
-        g.fillStyle = '#1a1d4a';
+        g.fillStyle = TOKENS.planche.decor;
         g.fillRect(bx, by, bw, bh);
-        g.fillStyle = '#262a63';
+        g.fillStyle = TOKENS.planche.decorClair;
         g.fillRect(bx, by, bw, 8);
-        g.fillStyle = 'rgba(230,242,255,.28)';
+        g.fillStyle = alpha(TOKENS.neon.glace, 0.28);
         for (let wx = bx + 8; wx < bx + bw - 8; wx += 12)
           for (let wy = by + 16; wy < by + bh - 6; wy += 12) if (rnd() > 0.35) g.fillRect(wx, wy, 5, 4);
       }
-      g.fillStyle = 'rgba(46,242,255,.18)';
+      g.fillStyle = alpha(TOKENS.neon.cyan, 0.18);
       g.fillRect(W * 0.62, 0, T * 2.2, H);
-      g.fillStyle = 'rgba(5,6,26,.55)';
+      g.fillStyle = alpha(TOKENS.nuit.profonde, 0.55);
       g.fillRect(0, 0, W, H);
     };
     const ro = new ResizeObserver(peindre);
@@ -158,7 +159,7 @@ function Apercu() {
   const p = PERSOS[choix];
   return (
     <>
-      <div className={'apercu' + (holo ? ' holo' : '')} ref={ref} style={{ '--accent': p.c }}>
+      <div className={'apercu' + (holo ? ' holo' : '')} ref={ref} style={{ '--couleur-perso': p.c }}>
         <Fond />
         <Perso
           className="portrait"

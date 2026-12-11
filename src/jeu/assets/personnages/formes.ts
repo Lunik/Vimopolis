@@ -4,6 +4,7 @@
 import { RM } from '../../../commun/mouvement';
 import { COULEURS } from './palette';
 import { contour, ctx, ellipse, enDetail, ligne, lueur, opts, remplir, sansLueur } from './pinceau';
+import { TOKENS } from '../../../design/tokens';
 
 /* Le corps à contour néon */
 export function corps(chemin, role, lumiere?: [number, number, number, number]) {
@@ -32,7 +33,7 @@ export function corps(chemin, role, lumiere?: [number, number, number, number]) 
 export function mot(t, x, y, px, c, a = 1) {
   if (!enDetail()) return;
   ctx.globalAlpha = a;
-  ctx.font = `700 ${px}px "JetBrains Mono",monospace`;
+  ctx.font = `700 ${px}px ${TOKENS.police.dessin}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   remplir(c);
@@ -67,7 +68,7 @@ export const FLECHE = [
 ];
 
 /* Fumée organique : une volute qui ondule, s’élargit et s’efface en montant. */
-export function fumee(x, y, haut, phase, c = '230,242,255', a0 = 0.5) {
+export function fumee(x, y, haut, phase, c = TOKENS.neon.glace, a0 = 0.5) {
   if (!enDetail()) return;
   const t = RM ? 0 : opts.t,
     n = 16,
@@ -79,7 +80,7 @@ export function fumee(x, y, haut, phase, c = '230,242,255', a0 = 0.5) {
       [x0, y0] = p(s0),
       [x1, y1] = p((i + 1) / n);
     ctx.globalAlpha = a1 * a0 * (1 - s0) * Math.min(1, s0 * 4 + 0.3);
-    contour(`rgb(${c})`, 1.7 - s0 * 0.9);
+    contour(c, 1.7 - s0 * 0.9);
     ligne([
       [x0, y0],
       [x1, y1]

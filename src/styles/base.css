@@ -7,7 +7,7 @@ html {
 }
 body {
   margin: 0;
-  background: #06071a;
+  background: var(--nuit-fond);
 }
 [hidden] {
   display: none !important;

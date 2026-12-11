@@ -3,6 +3,7 @@
 import { RM } from '../../../commun/mouvement';
 import { PERSOS } from './index';
 import { OptionsDessin, brancher, clignote, ctx, ellipse, opts } from './pinceau';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export interface OptionsScene extends OptionsDessin {
   expr?: string;
@@ -18,7 +19,7 @@ export function scene(contexte: any, id: string, o: OptionsScene) {
   brancher(contexte, o, o.k ?? 1);
   const phase = o.phase ?? id.length;
   if (o.ombre !== false && !o.sil && !['glitchs', 'neko', 'puntatore', 'systeme'].includes(id)) {
-    ctx.fillStyle = 'rgba(0,0,0,.45)';
+    ctx.fillStyle = alpha(TOKENS.nuit.noir, 0.45);
     ellipse(50, 95, 27, 4);
     ctx.fill();
   }

@@ -1,17 +1,5 @@
 .p-personnages {
   color-scheme: dark;
-  --nuit: #06071a;
-  --term: #0c0e2c;
-  --term2: #141640;
-  --ink: #e6f2ff;
-  --dim: #9aa2cc;
-  --rule: #232861;
-  --cyan: #2ef2ff;
-  --violet: #a970ff;
-  --rouge: #ff3b5c;
-  --magenta: #ff2bd6;
-  --lime: #b6ff3b;
-  --ambre: #ffc23d;
 }
 .p-personnages * {
   box-sizing: border-box;
@@ -19,12 +7,9 @@
 }
 .p-personnages {
   margin: 0;
-  background: var(--nuit);
-  color: var(--ink);
-  font:
-    16px/1.55 'Atkinson Hyperlegible',
-    system-ui,
-    sans-serif;
+  background: var(--nuit-fond);
+  color: var(--neon-glace);
+  font: 16px/1.55 var(--police-texte);
   overflow-x: clip;
 }
 .p-personnages .band {
@@ -39,7 +24,7 @@
 .p-personnages h1,
 .p-personnages h2,
 .p-personnages h3 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--police-titre);
   line-height: 1.05;
   letter-spacing: -0.01em;
   margin: 0;
@@ -61,25 +46,21 @@
 }
 .p-personnages .tete p {
   margin: 6px 0 0;
-  color: var(--dim);
+  color: var(--nuit-attenue);
   max-width: 60ch;
 }
 .p-personnages code {
-  font:
-    700 0.9em 'JetBrains Mono',
-    monospace;
-  color: var(--ink);
-  background: var(--term2);
+  font: 700 0.9em var(--police-mono);
+  color: var(--neon-glace);
+  background: var(--planche-cadre);
   padding: 0 0.3em;
   white-space: nowrap;
 }
 .p-personnages kbd {
-  font:
-    700 0.84em 'JetBrains Mono',
-    monospace;
-  background: var(--term2);
-  color: var(--cyan);
-  border: 1px solid rgba(46, 242, 255, 0.55);
+  font: 700 0.84em var(--police-mono);
+  background: var(--planche-cadre);
+  color: var(--neon-cyan);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.55);
   border-bottom-width: 2px;
   border-radius: 3px;
   padding: 0 0.35em;
@@ -87,13 +68,13 @@
 }
 .p-personnages .apercu {
   position: relative;
-  border: 1px solid rgba(46, 242, 255, 0.45);
+  border: 1px solid rgb(var(--neon-cyan-rgb) / 0.45);
   border-radius: 6px;
   overflow: hidden;
   height: clamp(380px, 46vw, 500px);
   box-shadow:
-    0 0 0 1px rgba(255, 43, 214, 0.15),
-    0 0 40px rgba(46, 242, 255, 0.18);
+    0 0 0 1px rgb(var(--neon-magenta-rgb) / 0.15),
+    0 0 40px rgb(var(--neon-cyan-rgb) / 0.18);
 }
 .p-personnages .apercu > canvas.fond {
   position: absolute;
@@ -115,21 +96,19 @@
   right: 12px;
   bottom: 12px;
   z-index: 3;
-  background: rgba(5, 6, 26, 0.94);
-  border: 1px solid var(--accent, var(--cyan));
+  background: rgb(var(--nuit-profonde-rgb) / 0.94);
+  border: 1px solid var(--couleur-perso, var(--neon-cyan));
   padding: 12px 16px 14px calc(clamp(170px, 26vw, 290px) + clamp(8px, 3vw, 40px) - 4px);
   min-height: 112px;
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-  box-shadow: 0 0 22px rgba(46, 242, 255, 0.25);
+  box-shadow: 0 0 22px rgb(var(--neon-cyan-rgb) / 0.25);
 }
 .p-personnages .dlg b {
   display: block;
-  font:
-    700 12px 'JetBrains Mono',
-    monospace;
+  font: 700 12px var(--police-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent, var(--cyan));
+  color: var(--couleur-perso, var(--neon-cyan));
   margin-bottom: 4px;
 }
 .p-personnages .dlg p {
@@ -141,10 +120,8 @@
   position: absolute;
   right: 12px;
   bottom: 6px;
-  font:
-    11px 'JetBrains Mono',
-    monospace;
-  color: var(--dim);
+  font: 11px var(--police-mono);
+  color: var(--nuit-attenue);
 }
 .p-personnages .commandes {
   display: flex;
@@ -159,12 +136,10 @@
   gap: 6px;
 }
 .p-personnages .groupe button {
-  font:
-    700 13px 'JetBrains Mono',
-    monospace;
-  background: var(--term);
-  color: var(--ink);
-  border: 1px solid var(--rule);
+  font: 700 13px var(--police-mono);
+  background: var(--nuit-terminal);
+  color: var(--neon-glace);
+  border: 1px solid var(--nuit-filet);
   padding: 8px 12px;
   min-height: 44px;
   cursor: pointer;
@@ -177,12 +152,12 @@
   height: 28px;
 }
 .p-personnages .groupe button[aria-pressed='true'] {
-  border-color: var(--cyan);
-  color: var(--cyan);
-  box-shadow: 0 0 12px rgba(46, 242, 255, 0.35);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgb(var(--neon-cyan-rgb) / 0.35);
 }
 .p-personnages .groupe button:focus-visible {
-  outline: 2px solid var(--magenta);
+  outline: 2px solid var(--neon-magenta);
   outline-offset: 2px;
 }
 .p-personnages .regles {
@@ -191,7 +166,7 @@
   gap: 14px;
 }
 .p-personnages .regle {
-  border-top: 2px solid var(--violet);
+  border-top: 2px solid var(--neon-violet);
   padding-top: 12px;
 }
 .p-personnages .regle h3 {
@@ -200,7 +175,7 @@
 }
 .p-personnages .regle p {
   margin: 0;
-  color: var(--dim);
+  color: var(--nuit-attenue);
   font-size: 15px;
 }
 .p-personnages .fiches {
@@ -211,8 +186,8 @@
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr) 300px;
   gap: 20px;
-  background: var(--term);
-  border: 1px solid var(--rule);
+  background: var(--nuit-terminal);
+  border: 1px solid var(--nuit-filet);
   border-left: 3px solid var(--c);
   padding: 18px;
 }
@@ -230,10 +205,8 @@
   color: var(--c);
 }
 .p-personnages .role {
-  font:
-    13px 'JetBrains Mono',
-    monospace;
-  color: var(--dim);
+  font: 13px var(--police-mono);
+  color: var(--nuit-attenue);
   margin: 4px 0 10px;
 }
 .p-personnages .fiche p {
@@ -242,13 +215,13 @@
 .p-personnages .fiche ul {
   margin: 0 0 12px;
   padding-left: 18px;
-  color: var(--dim);
+  color: var(--nuit-attenue);
 }
 .p-personnages .fiche li {
   margin: 2px 0;
 }
 .p-personnages .fiche li b {
-  color: var(--ink);
+  color: var(--neon-glace);
   font-weight: 700;
 }
 .p-personnages .palette {
@@ -260,15 +233,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font:
-    12px 'JetBrains Mono',
-    monospace;
-  color: var(--dim);
+  font: 12px var(--police-mono);
+  color: var(--nuit-attenue);
 }
 .p-personnages .palette i {
   width: 16px;
   height: 16px;
-  border: 1px solid rgba(230, 242, 255, 0.25);
+  border: 1px solid rgb(var(--neon-glace-rgb) / 0.25);
   display: inline-block;
 }
 .p-personnages .echelles {
@@ -281,10 +252,8 @@
   display: grid;
   justify-items: center;
   gap: 6px;
-  font:
-    12px 'JetBrains Mono',
-    monospace;
-  color: var(--dim);
+  font: 12px var(--police-mono);
+  color: var(--nuit-attenue);
   text-align: center;
 }
 .p-personnages .tuile {
@@ -300,7 +269,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--nuit-filet);
   padding-top: 10px;
 }
 .p-personnages .expr .vivant {
@@ -316,16 +285,14 @@
   margin-top: 14px;
 }
 .p-personnages .holo-carte {
-  background: var(--term);
+  background: var(--nuit-terminal);
   border: 1px dashed var(--c);
   display: grid;
   justify-items: center;
   gap: 6px;
   padding: 12px 8px 10px;
-  font:
-    12px 'JetBrains Mono',
-    monospace;
-  color: var(--dim);
+  font: 12px var(--police-mono);
+  color: var(--nuit-attenue);
   text-align: center;
 }
 .p-personnages .holo-carte .vivant {
@@ -349,8 +316,8 @@
   place-items: center;
   width: 96px;
   height: 96px;
-  background: var(--term2);
-  border: 1px solid var(--rule);
+  background: var(--planche-cadre);
+  border: 1px solid var(--nuit-filet);
 }
 .p-personnages .dlg::before {
   content: '';
@@ -362,7 +329,7 @@
   background: linear-gradient(
     to bottom left,
     transparent calc(50% - 0.75px),
-    var(--accent, var(--cyan)) calc(50% - 0.75px) calc(50% + 0.75px),
+    var(--couleur-perso, var(--neon-cyan)) calc(50% - 0.75px) calc(50% + 0.75px),
     transparent calc(50% + 0.75px)
   );
   pointer-events: none;
@@ -372,8 +339,8 @@
   gap: 10px;
 }
 .p-personnages .rang {
-  border: 1px solid var(--rule);
-  background: var(--term);
+  border: 1px solid var(--nuit-filet);
+  background: var(--nuit-terminal);
   overflow-x: auto;
 }
 .p-personnages .rang-ligne {
@@ -387,7 +354,7 @@
   overflow: visible;
 }
 .p-personnages .legende {
-  color: var(--dim);
+  color: var(--nuit-attenue);
   font-size: 14px;
   margin: 0;
 }
@@ -441,7 +408,8 @@
   }
 }
 .p-personnages .p-personnages .rang-ligne.carte {
-  background: repeating-linear-gradient(90deg, #10123a 0 44px, #0e1034 44px 88px) 0 8px/100% 44px no-repeat;
+  background: repeating-linear-gradient(90deg, var(--perso-portrait) 0 44px, var(--planche-fond) 44px 88px) 0
+    8px/100% 44px no-repeat;
 }
 .p-personnages .p-personnages svg {
   overflow: visible;

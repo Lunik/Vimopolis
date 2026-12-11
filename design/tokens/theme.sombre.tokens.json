@@ -1,0 +1,171 @@
+{
+  "$description": "Le thème sombre des pages : choisi par le système, ou forcé par data-theme=\"dark\".",
+  "ui": {
+    "$description": "Les couleurs de l’interface des pages, selon le thème.",
+    "fond": {
+      "$type": "color",
+      "$value": "{nuit.fond}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{nuit.surface}"
+    },
+    "texte": {
+      "$type": "color",
+      "$value": "{nuit.texte}"
+    },
+    "attenue": {
+      "$type": "color",
+      "$value": "{nuit.attenue}"
+    },
+    "filet": {
+      "$type": "color",
+      "$value": "{nuit.filet}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{neon.rose}"
+    },
+    "accent-2": {
+      "$type": "color",
+      "$value": "{neon.cyan}"
+    },
+    "sur-accent": {
+      "$type": "color",
+      "$value": "{nuit.fond}",
+      "$description": "Le texte posé sur un aplat d’accent."
+    },
+    "neon-titre": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0.1804, 0.949, 1.0],
+            "hex": "#2ef2ff",
+            "alpha": 0.85
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0.1804, 0.949, 1.0],
+            "hex": "#2ef2ff",
+            "alpha": 0.45
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1.0, 0.1686, 0.8392],
+            "hex": "#ff2bd6",
+            "alpha": 0.6
+          },
+          "offsetX": {
+            "value": 3,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "L’ombre néon des grands titres."
+    },
+    "lueur-carte": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0.1804, 0.949, 1.0],
+            "hex": "#2ef2ff",
+            "alpha": 0.08
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0.1804, 0.949, 1.0],
+            "hex": "#2ef2ff",
+            "alpha": 0.06
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Le halo des cartes ; aucun en thème clair."
+    }
+  }
+}

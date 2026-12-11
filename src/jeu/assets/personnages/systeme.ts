@@ -16,6 +16,7 @@ import {
   remplir,
   sansLueur
 } from './pinceau';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export const SYSTEME: Perso = {
   nom: 'Système',
@@ -34,16 +35,16 @@ export const SYSTEME: Perso = {
     ctx.stroke();
     sansLueur();
     const dalle = () => rectArrondi(17, 17, 66, 37, 3);
-    remplir('#071430');
+    remplir(TOKENS.perso.ecran);
     dalle();
     ctx.fill();
     ctx.save();
     dalle();
     ctx.clip();
-    remplir('rgba(46,242,255,.08)');
+    remplir(alpha(TOKENS.neon.cyan, 0.08));
     for (let y = 18; y < 54; y += 3) ctx.fillRect(17, y, 66, 1.2);
     if (enDetail()) {
-      remplir('rgba(230,242,255,.06)');
+      remplir(alpha(TOKENS.neon.glace, 0.06));
       polygone([
         [17, 17],
         [42, 17],
@@ -57,7 +58,7 @@ export const SYSTEME: Perso = {
     ctx.restore();
     const vis = RM || Math.floor(opts.t / 530) % 2 === 0,
       txt = glyphe.endsWith('_') && !vis ? glyphe.slice(0, -1) + ' ' : glyphe;
-    ctx.font = `700 ${glyphe.length > 2 ? 14 : 18}px "JetBrains Mono",monospace`;
+    ctx.font = `700 ${glyphe.length > 2 ? 14 : 18}px ${TOKENS.police.dessin}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     remplir(COULEURS.cyan);
@@ -65,7 +66,7 @@ export const SYSTEME: Perso = {
     ctx.fillText(txt, 50, 36);
     sansLueur();
     if (enDetail()) {
-      remplir('rgba(46,242,255,.35)');
+      remplir(alpha(TOKENS.neon.cyan, 0.35));
       rectArrondi(44, 56.8, 12, 2, 1);
       ctx.fill();
     }

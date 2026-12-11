@@ -6,32 +6,32 @@
 }
 
 .p-jeu .carte-info {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-filet);
   padding: 14px 16px;
   display: grid;
   gap: 8px;
-  box-shadow: var(--lueur-carte);
+  box-shadow: var(--ui-lueur-carte);
 }
 
 .p-jeu .carte-info h3 {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 
 .p-jeu .carte-info h3::before {
   content: '// ';
-  color: var(--accent);
+  color: var(--ui-accent);
 }
 
 .p-jeu .quete {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
   line-height: 1.25;
 }
 

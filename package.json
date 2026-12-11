@@ -11,9 +11,11 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 8931",
     "typecheck": "tsc -b",
+    "tokens": "tsx design/generer.ts",
+    "tokens:check": "tsx design/generer.ts --verifier",
     "test": "./tests/lancer.sh",
-    "format": "prettier --write src tests *.ts",
-    "format:check": "prettier --check src tests *.ts"
+    "format": "prettier --write src tests design *.ts",
+    "format:check": "prettier --check src tests design *.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",

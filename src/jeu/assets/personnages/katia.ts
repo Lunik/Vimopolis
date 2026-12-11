@@ -18,6 +18,7 @@ import {
   sansLueur
 } from './pinceau';
 import { visage } from './visage';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export const KATIA: Perso = {
   nom: 'Camarade Katia',
@@ -37,9 +38,9 @@ export const KATIA: Perso = {
     ['Sur le portrait', 'salopette, ceinture à outils, bottes, étincelles']
   ],
   palette: [
-    ['#a970ff', 'violet'],
-    ['#3a3f86', 'fourrure'],
-    ['#e6f2ff', 'glace']
+    [TOKENS.neon.violet, 'violet'],
+    [TOKENS.perso.fourrure, 'fourrure'],
+    [TOKENS.neon.glace, 'glace']
   ],
   expr: 'joie',
   ligne: 'Davaï, Cursy, entre ! Ici, on répare tout avec un marteau et du ruban adhésif.',
@@ -67,10 +68,10 @@ export const KATIA: Perso = {
       ctx.save();
       tronc();
       ctx.clip();
-      remplir('#22265e');
+      remplir(TOKENS.perso.tablier);
       ctx.fillRect(28, 64, 44, 28);
       ctx.restore();
-      contour('rgba(169,112,255,.6)', 1.4);
+      contour(alpha(TOKENS.neon.violet, 0.6), 1.4);
       ligne([
         [40, 58],
         [39, 65]
@@ -147,7 +148,7 @@ export const KATIA: Perso = {
     ctx.fill();
     ctx.stroke();
     if (enDetail()) {
-      contour('rgba(230,242,255,.4)', 1);
+      contour(alpha(TOKENS.neon.glace, 0.4), 1);
       ligne([
         [31.5, 58],
         [30.5, 66]
@@ -177,7 +178,7 @@ export const KATIA: Perso = {
     calotte();
     ctx.stroke();
     if (enDetail()) {
-      contour('rgba(169,112,255,.45)', 1);
+      contour(alpha(TOKENS.neon.violet, 0.45), 1);
       ctx.beginPath();
       ctx.moveTo(50, 21);
       ctx.quadraticCurveTo(48.5, 27, 50, 33);
@@ -190,7 +191,7 @@ export const KATIA: Perso = {
     ctx.fill();
     ctx.stroke();
     if (enDetail()) {
-      contour('rgba(230,242,255,.25)', 1);
+      contour(alpha(TOKENS.neon.glace, 0.25), 1);
       for (let i = 0; i < 9; i++) {
         const x = 30.5 + i * 4.6;
         ligne([

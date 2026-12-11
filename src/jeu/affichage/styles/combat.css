@@ -15,17 +15,17 @@
 }
 
 .p-jeu .cb-info b {
-  font-family: var(--f-d);
+  font-family: var(--police-titre);
   font-size: 1.35rem;
-  color: var(--g-magenta);
-  text-shadow: 0 0 12px rgba(255, 43, 214, 0.6);
+  color: var(--neon-magenta);
+  text-shadow: 0 0 12px rgb(var(--neon-magenta-rgb) / 0.6);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .p-jeu .cb-info .lecon {
-  color: var(--term-dim);
-  font-family: var(--f-b);
+  color: var(--terminal-attenue);
+  font-family: var(--police-texte);
   font-size: 13px;
   max-width: 44ch;
 }
@@ -34,85 +34,85 @@
   display: inline-block;
   width: 130px;
   height: 8px;
-  background: var(--term-2);
+  background: var(--nuit-terminal);
   overflow: hidden;
   vertical-align: middle;
   margin: 0 6px;
-  border: 1px solid rgba(143, 152, 201, 0.3);
+  border: 1px solid rgb(var(--terminal-attenue-rgb) / 0.3);
 }
 
 .p-jeu .barre i {
   display: block;
   height: 100%;
-  background: var(--g-cyan);
-  box-shadow: 0 0 8px var(--g-cyan);
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
 }
 
 .p-jeu .barre.m i {
-  background: var(--g-magenta);
-  box-shadow: 0 0 8px var(--g-magenta);
+  background: var(--neon-magenta);
+  box-shadow: 0 0 8px var(--neon-magenta);
 }
 
 .p-jeu .barre.p i {
-  background: var(--g-amber);
-  box-shadow: 0 0 8px var(--g-amber);
+  background: var(--neon-ambre);
+  box-shadow: 0 0 8px var(--neon-ambre);
 }
 
 .p-jeu .etiq {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--term-dim);
+  color: var(--terminal-attenue);
 }
 
 .p-jeu .buf {
   margin: 2px 0 0;
   padding: 8px 10px;
-  background: var(--term-2);
+  background: var(--nuit-terminal);
   overflow-x: auto;
   white-space: pre;
   font: inherit;
   font-size: 15px;
   line-height: 1.6;
-  border-left: 2px solid var(--g-cyan);
+  border-left: 2px solid var(--neon-cyan);
 }
 
 .p-jeu .buf.corrompu {
-  border-left-color: var(--g-magenta);
+  border-left-color: var(--neon-magenta);
 }
 
 .p-jeu .cur {
-  background: var(--g-cyan);
-  color: var(--g-void);
-  box-shadow: 0 0 8px var(--g-cyan);
+  background: var(--neon-cyan);
+  color: var(--nuit-profonde);
+  box-shadow: 0 0 8px var(--neon-cyan);
 }
 
 .p-jeu .cur.ins {
   background: transparent;
   color: inherit;
-  box-shadow: inset 2px 0 0 var(--g-lime);
+  box-shadow: inset 2px 0 0 var(--neon-lime);
 }
 
 .p-jeu .sup {
-  color: var(--g-magenta);
+  color: var(--neon-magenta);
   text-decoration: line-through;
 }
 
 .p-jeu .aecrire {
-  color: var(--g-lime);
+  color: var(--neon-lime);
   text-decoration: underline;
 }
 
 .p-jeu .cb-msg {
-  font-family: var(--f-m);
-  color: var(--term-fg);
+  font-family: var(--police-mono);
+  color: var(--terminal-texte);
   min-height: 1.5em;
 }
 
 .p-jeu .cb-msg.ok {
-  color: var(--g-lime);
+  color: var(--neon-lime);
 }
 
 .p-jeu .cb-msg.ko {
-  color: var(--g-red);
+  color: var(--neon-rouge);
 }

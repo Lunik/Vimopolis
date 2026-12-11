@@ -17,6 +17,7 @@ import {
   sansLueur
 } from './pinceau';
 import { visage } from './visage';
+import { TOKENS, alpha } from '../../../design/tokens';
 
 export const PING: Perso = {
   nom: 'Ping',
@@ -38,9 +39,9 @@ export const PING: Perso = {
     ]
   ],
   palette: [
-    ['#a970ff', 'violet'],
-    ['#2c3178', 'sac'],
-    ['#e6f2ff', 'glace']
+    [TOKENS.neon.violet, 'violet'],
+    [TOKENS.perso.corpsClair, 'sac'],
+    [TOKENS.neon.glace, 'glace']
   ],
   expr: 'joie',
   ligne:
@@ -53,7 +54,7 @@ export const PING: Perso = {
     ctx.fill();
     ctx.stroke();
     if (enDetail()) {
-      contour('rgba(169,112,255,.5)', 1);
+      contour(alpha(TOKENS.neon.violet, 0.5), 1);
       ligne([
         [33, 42],
         [69, 42]

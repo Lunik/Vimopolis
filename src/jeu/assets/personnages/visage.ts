@@ -2,6 +2,7 @@
 
 import { COULEURS } from './palette';
 import { contour, ctx, lueur, opts, rectArrondi, remplir, sansLueur } from './pinceau';
+import { TOKENS } from '../../../design/tokens';
 
 /* Grille de visage commune : même écran 26 × 16, yeux au même tiers, même police pour toute la troupe.
    Les visages sont en pur ASCII. */
@@ -38,7 +39,7 @@ export function visage(cx, top, e, o: any = {}) {
   ctx.clip();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = `700 ${px}px "JetBrains Mono",monospace`;
+  ctx.font = `700 ${px}px ${TOKENS.police.dessin}`;
   ctx.globalAlpha *= o.a || 1;
   remplir(c);
   if (!o.sombre) lueur(c, 5);
@@ -47,7 +48,7 @@ export function visage(cx, top, e, o: any = {}) {
   if (!opts.mini || e === 'surprise')
     ctx.fillText(m, cx, (opts.mini ? top + h * 0.86 : top + h * 0.8) - (m === '_' ? px * 0.3 : 0));
   if (e === 'colere') {
-    ctx.font = `700 ${px * 0.8}px "JetBrains Mono",monospace`;
+    ctx.font = `700 ${px * 0.8}px ${TOKENS.police.dessin}`;
     ctx.fillText('\\', cx - ec, ey - px * 0.52);
     ctx.fillText('/', cx + ec, ey - px * 0.52);
   }

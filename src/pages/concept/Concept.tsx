@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { usePage } from '../../commun/page';
 import { Nav } from '../../commun/Nav';
+import { TOKENS } from '../../design/tokens';
 import './concept.css';
 
 export default function Concept() {
@@ -478,51 +479,51 @@ export default function Concept() {
           </p>
           <div className="nuancier">
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-cyan)' }}></i>
+              <i style={{ '--c': 'var(--neon-cyan)' }}></i>
               <div>
                 <b>Cyan</b>
                 <span>vous, votre curseur, votre intégrité</span>
-                <code>#2ef2ff</code>
+                <code>{TOKENS.neon.cyan}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-magenta)' }}></i>
+              <i style={{ '--c': 'var(--neon-magenta)' }}></i>
               <div>
                 <b>Magenta</b>
                 <span>les glitchs et la corruption</span>
-                <code>#ff2bd6</code>
+                <code>{TOKENS.neon.magenta}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-amber)' }}></i>
+              <i style={{ '--c': 'var(--neon-ambre)' }}></i>
               <div>
                 <b>Ambre</b>
                 <span>ce qui s’active&nbsp;: portes, clés, délai</span>
-                <code>#ffc23d</code>
+                <code>{TOKENS.neon.ambre}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-violet)' }}></i>
+              <i style={{ '--c': 'var(--neon-violet)' }}></i>
               <div>
                 <b>Violet</b>
                 <span>les alliés et les simulateurs</span>
-                <code>#a970ff</code>
+                <code>{TOKENS.neon.violet}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-lime)' }}></i>
+              <i style={{ '--c': 'var(--neon-lime)' }}></i>
               <div>
                 <b>Lime</b>
                 <span>la réussite, le mode Insertion</span>
-                <code>#b6ff3b</code>
+                <code>{TOKENS.neon.lime}</code>
               </div>
             </div>
             <div className="teinte">
-              <i style={{ '--c': 'var(--g-red)' }}></i>
+              <i style={{ '--c': 'var(--neon-rouge)' }}></i>
               <div>
                 <b>Rouge</b>
                 <span>la Famiglia Puntatore et les dégâts</span>
-                <code>#ff3b5c</code>
+                <code>{TOKENS.neon.rouge}</code>
               </div>
             </div>
           </div>

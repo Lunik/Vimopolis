@@ -12,8 +12,25 @@ Le site est une application React 19 écrite en TypeScript, construite par Vite 
 | `src/jeu/assets/` | les dessins : personnages, tuiles et glitchs de la ville |
 | `src/jeu/affichage/` | l’affichage du jeu : composants, état de l’interface, rendu, styles |
 | `src/commun/` | ce que les pages partagent : navigation, titre de page, petits outils |
-| `src/styles/` | styles globaux, navigation, jetons partagés par l’accueil et le design |
+| `src/styles/` | styles globaux, navigation, styles partagés par l’accueil et le design |
+| `design/` | les jetons de design (DTCG) et leur générateur ; `src/design/` reçoit ce qui en est tiré |
 | `public/icone.svg` | l’icône d’où `npx pwa-assets-generator` tire favicon et icônes d’application |
+
+## Le style : des jetons de design
+
+Toutes les couleurs et les polices du site viennent de jetons au format DTCG, dans `design/tokens/` :
+
+- `couleurs.tokens.json` : la palette, en groupes (`neon`, `nuit`, `jour`, `terminal`, `ville`, `perso`, `planche`, `concept`) ;
+- `theme.clair.tokens.json` et `theme.sombre.tokens.json` : les couleurs d’interface des pages (`ui.fond`, `ui.texte`, `ui.accent`…), qui renvoient à la palette par alias, et les ombres néon ;
+- `typographie.tokens.json` : les familles de polices (titre, texte, mono, et celle des lettres dessinées).
+
+`npm run tokens` (`design/generer.ts`) en tire :
+
+- `src/design/tokens.css` : une variable par jeton (`--neon-cyan`, `--ui-fond`, `--police-mono`…), le thème clair par défaut, le sombre selon le système ou `data-theme="dark"`. Chaque couleur a sa variante `-rgb` pour les transparences : `rgb(var(--neon-cyan-rgb) / 0.4)` ;
+- `src/design/tokens.ts` : les mêmes valeurs pour les dessins (`TOKENS.ville.toit`), et `alpha(couleur, opacite)` pour une couleur transparente ;
+- `public/favicon.svg` et `public/icone.svg`, depuis les modèles de `design/icones/`.
+
+La couleur du navigateur (`index.html`, manifeste de l’application) et le fond des icônes viennent aussi de `TOKENS`. Aucune couleur n’est écrite en dur ailleurs : pour en changer une, on modifie le jeton puis on relance `npm run tokens`. La CI échoue si les fichiers générés ne sont plus à jour (`npm run tokens:check`). Les tailles, marges et espacements, eux, restent dans les feuilles de style de chaque page.
 
 ## Le jeu
 

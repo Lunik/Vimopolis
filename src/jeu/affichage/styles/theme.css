@@ -1,76 +1,11 @@
-/* Les couleurs du jeu, en thème clair et en thème sombre. Les --g-* sont la palette de la ville (voir assets/ville/palette.ts). */
-
-.p-jeu {
-  --bg: #eef0f7;
-  --surface: #f8f9fd;
-  --fg: #0f1130;
-  --muted: #4c5175;
-  --rule: #d0d4e8;
-  --accent: #b80d86;
-  --accent-2: #006d8c;
-  --on: #f8f9fd;
-  --neon-titre: 2px 0 0 rgba(184, 13, 134, 0.35);
-  --lueur-carte: none;
-
-  --term: #05061a;
-  --term-2: #0c0e2c;
-  --term-fg: #e3eaff;
-  --term-dim: #8f98c9;
-
-  --g-void: #05061a;
-  --g-floor: #0b0d28;
-  --g-grid: #1a2168;
-  --g-street: #141944;
-  --g-bldg: #0c0f30;
-  --g-bldg2: #181d50;
-  --g-edge: #2b3496;
-  --g-cyan: #2ef2ff;
-  --g-magenta: #ff2bd6;
-  --g-violet: #a970ff;
-  --g-lime: #b6ff3b;
-  --g-amber: #ffc23d;
-  --g-red: #ff3b5c;
-  --g-ice: #e6f2ff;
-  --g-flux: #071f5c;
-  --g-flux2: #0d3db0;
-  --g-roof: #232a72;
-  --g-roof-hl: #3c47b0;
-  --g-roof2: #171c55;
-  --g-facade: #0e1240;
-  --g-window: #a9b8ff;
-  --f-d: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
-  --f-b: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-m: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-}
+/* Le schéma de couleurs du jeu suit le thème. Les couleurs elles-mêmes viennent des jetons (design/tokens). */
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .p-jeu {
-    --bg: #06071a;
-    --surface: #0d0f2c;
-    --fg: #e6ebff;
-    --muted: #9aa2cc;
-    --rule: #232861;
-    --accent: #ff4fe0;
-    --accent-2: #2ef2ff;
-    --on: #06071a;
-    --neon-titre:
-      0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
-    --lueur-carte: 0 0 0 1px rgba(46, 242, 255, 0.08), 0 0 24px rgba(46, 242, 255, 0.06);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] .p-jeu {
-  --bg: #06071a;
-  --surface: #0d0f2c;
-  --fg: #e6ebff;
-  --muted: #9aa2cc;
-  --rule: #232861;
-  --accent: #ff4fe0;
-  --accent-2: #2ef2ff;
-  --on: #06071a;
-  --neon-titre:
-    0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
-  --lueur-carte: 0 0 0 1px rgba(46, 242, 255, 0.08), 0 0 24px rgba(46, 242, 255, 0.06);
   color-scheme: dark;
 }

@@ -18,16 +18,16 @@
 }
 
 .p-jeu .titre-jeu p {
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--ui-attenue);
 }
 
 .p-jeu .titre-jeu a {
   margin-left: auto;
-  font-family: var(--f-m);
+  font-family: var(--police-mono);
   font-size: 0.9rem;
-  color: var(--accent-2);
+  color: var(--ui-accent-2);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
