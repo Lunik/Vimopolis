@@ -9,7 +9,8 @@
 | Chemin | Rôle |
 |---|---|
 | [`site/`](site/) | Le site publié sur GitHub Pages : accueil, jeu, planche de personnages, design. Pur HTML, CSS et JavaScript, sans dépendance ni étape de build. |
-| [`site/jeu/`](site/jeu/index.html) | La démo jouable : zone 1, Petit-Octet. Le moteur de jeu vit dans `<script id="moteur">`, sans accès au DOM, pour être testé dans Node. |
+| [`site/jeu/`](site/jeu/index.html) | La démo jouable, seule sur sa page : zone 1, Petit-Octet. Le moteur de jeu vit dans `<script id="moteur">`, sans accès au DOM, pour être testé dans Node. |
+| [`site/concept/`](site/concept/index.html) | Le concept en une page : lore, boucle de jeu, glitchs, simulateurs, quartiers, direction artistique et suite. |
 | [`site/personnages/`](site/personnages/index.html) | La planche de character design : portraits, sprites de carte, silhouettes, expressions, versions holo. |
 | [`site/design/`](site/design/index.html) | L’identité visuelle : palette, typographies, touches, dialogues, interface, accessibilité. |
 | [`docs/`](docs/) | Le dossier de conception en Markdown : pitch, univers, personnages, gameplay, zones, direction artistique, écriture, technique, feuille de route. |

@@ -1,6 +1,6 @@
 # Dossier de conception de Curseur
 
-Le concept complet du jeu, chapitre par chapitre. Les pages HTML du site ([design](../site/design/index.html), [personnages](../site/personnages/index.html)) en sont la version illustrée.
+Le concept complet du jeu, chapitre par chapitre. Les pages HTML du site ([concept](../site/concept/index.html), [design](../site/design/index.html), [personnages](../site/personnages/index.html)) en sont la version illustrée.
 
 | # | Chapitre | En une phrase |
 |---|---|---|

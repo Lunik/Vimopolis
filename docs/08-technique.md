@@ -7,7 +7,8 @@ Le site est du HTML, du CSS et du JavaScript sans dépendance ni étape de build
 | Page | Contenu |
 |---|---|
 | `site/index.html` | accueil |
-| `site/jeu/index.html` | le jeu, tout en un fichier |
+| `site/jeu/index.html` | le jeu, tout en un fichier, sans autre contenu |
+| `site/concept/index.html` | le concept illustré en une page |
 | `site/personnages/index.html` | la planche de personnages |
 | `site/design/index.html` | le design système |
 | `site/commun.css` | jetons et styles partagés par l’accueil et le design |

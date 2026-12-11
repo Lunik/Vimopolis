@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Concept de Curseur</title>
+<meta name="description" content="Le concept de Curseur, RPG néon pour apprendre Vim : lore, boucle de jeu, glitchs, simulateurs, quartiers de Vimopolis et direction artistique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Mise en page : en-tête néon avec horizon en grille, démo jouable (écran du jeu + panneau de mission), puis le dossier de conception. */
+:root{
+  --bg:#eef0f7; --surface:#f8f9fd; --fg:#0f1130; --muted:#4c5175; --rule:#d0d4e8;
+  --accent:#b80d86; --accent-2:#006d8c; --on:#f8f9fd;
+  --neon-titre:2px 0 0 rgba(184,13,134,.35);
+  --lueur-carte:none;
+  /* écran du jeu : toujours sombre */
+  --term:#05061a; --term-2:#0c0e2c; --term-fg:#e3eaff; --term-dim:#8f98c9;
+  /* palette du jeu (identique dans les deux thèmes) */
+  --g-void:#05061a; --g-floor:#0b0d28; --g-grid:#1a2168; --g-street:#141944; --g-bldg:#0c0f30; --g-bldg2:#181d50; --g-edge:#2b3496;
+  --g-cyan:#2ef2ff; --g-magenta:#ff2bd6; --g-violet:#a970ff; --g-lime:#b6ff3b; --g-amber:#ffc23d; --g-red:#ff3b5c; --g-ice:#e6f2ff;
+  --g-flux:#071f5c; --g-flux2:#0d3db0;
+  --g-roof:#232a72; --g-roof-hl:#3c47b0; --g-roof2:#171c55; --g-facade:#0e1240; --g-window:#a9b8ff;
+  --f-d:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --f-b:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#06071a; --surface:#0d0f2c; --fg:#e6ebff; --muted:#9aa2cc; --rule:#232861;
+  --accent:#ff4fe0; --accent-2:#2ef2ff; --on:#06071a;
+  --neon-titre:0 0 6px rgba(46,242,255,.85),0 0 24px rgba(46,242,255,.45),3px 0 0 rgba(255,43,214,.6);
+  --lueur-carte:0 0 0 1px rgba(46,242,255,.08),0 0 24px rgba(46,242,255,.06);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06071a; --surface:#0d0f2c; --fg:#e6ebff; --muted:#9aa2cc; --rule:#232861;
+  --accent:#ff4fe0; --accent-2:#2ef2ff; --on:#06071a;
+  --neon-titre:0 0 6px rgba(46,242,255,.85),0 0 24px rgba(46,242,255,.45),3px 0 0 rgba(255,43,214,.6);
+  --lueur-carte:0 0 0 1px rgba(46,242,255,.08),0 0 24px rgba(46,242,255,.06);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-b);font-size:16px;line-height:1.55}
+.page{max-width:1180px;margin:0 auto;padding-block:40px 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:72px}
+h1,h2,h3{font-family:var(--f-d);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0}
+code,kbd{font-family:var(--f-m)}
+kbd{font-size:.82em;background:var(--surface);color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent-2) 45%,var(--rule));border-bottom-width:3px;border-radius:4px;padding:0 .38em;white-space:nowrap;display:inline-block;line-height:1.5}
+.coupe{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+
+/* En-tête */
+.hero{display:grid;gap:18px;position:relative}
+.cmdline{font-family:var(--f-m);font-size:.9rem;color:var(--muted)}
+.cmdline b{color:var(--accent)}
+h1{font-size:clamp(3.2rem,11vw,7.4rem);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);text-shadow:var(--neon-titre);animation:glitch 5s infinite}
+h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);vertical-align:-.04em;margin-left:.08em;box-shadow:0 0 14px var(--accent);animation:clign 1.1s steps(1) infinite}
+@keyframes clign{50%{opacity:0}}
+@keyframes glitch{0%,90%,100%{transform:none}91%{transform:translateX(-3px) skewX(-8deg)}93%{transform:translateX(3px)}95%{transform:translateX(-1px) skewX(4deg)}96%{transform:none}}
+.accroche{font-family:var(--f-d);font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:600;color:var(--accent);letter-spacing:.02em}
+.lead{max-width:64ch;font-size:1.18rem}
+.lead strong{color:var(--accent-2)}
+.lead em{font-style:normal;color:var(--accent)}
+.fiche{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.92rem;color:var(--muted)}
+.fiche b{display:block;font-family:var(--f-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+.horizon{height:110px;overflow:hidden;margin-top:-8px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent);pointer-events:none}
+.horizon div{height:260px;margin:0 -40%;transform:perspective(260px) rotateX(62deg);transform-origin:50% 0;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,transparent) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent-2) 50%,transparent) 0 1px,transparent 1px 30px);
+  animation:defile 2.4s linear infinite}
+@keyframes defile{to{background-position:0 0,0 30px}}
+
+/* Démo */
+.jouer{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+@media (max-width:980px){.jouer{grid-template-columns:minmax(0,1fr)}}
+.ecran{position:relative;background:var(--term);color:var(--term-fg);border-radius:6px;overflow:hidden;font-family:var(--f-m);font-size:12.5px;cursor:pointer;border:1px solid rgba(46,242,255,.45);box-shadow:0 0 0 1px rgba(255,43,214,.18),0 0 32px rgba(46,242,255,.22),0 0 70px rgba(255,43,214,.12)}
+.ecran::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(0deg,rgba(230,242,255,.035) 0 1px,transparent 1px 3px)}
+.ecran:focus{outline:2px solid var(--g-magenta);outline-offset:3px}
+.ecran-haut{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding:8px 14px;background:var(--term-2);color:var(--term-dim);border-bottom:1px solid rgba(46,242,255,.2)}
+.ecran-haut b{color:var(--g-cyan);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.hud{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums;align-items:center}
+.hud b{color:var(--term-fg)}
+.int{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}
+.int i{width:7px;height:11px;background:var(--g-cyan);box-shadow:0 0 6px var(--g-cyan)}
+.int i.vide{background:transparent;box-shadow:inset 0 0 0 1px rgba(46,242,255,.4)}
+.etoile{color:var(--g-amber)}
+.scene{position:relative;display:flex;justify-content:center;align-items:center;min-height:340px;overflow:hidden}
+.scene canvas{display:block}
+.ligne-mode{display:flex;gap:14px;padding:0 14px 0 0;background:var(--term-2);color:var(--term-dim);font-variant-numeric:tabular-nums;align-items:stretch;flex-wrap:wrap;min-height:28px;border-top:1px solid rgba(46,242,255,.2)}
+.ligne-mode .m{color:var(--g-void);background:var(--g-cyan);font-weight:700;padding:5px 12px;letter-spacing:.06em;box-shadow:0 0 14px rgba(46,242,255,.5);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:20px}
+.ligne-mode .m[data-m="combat"]{background:var(--g-magenta);box-shadow:0 0 14px rgba(255,43,214,.55)}
+.ligne-mode .m[data-m="insert"]{background:var(--g-lime)}
+.ligne-mode .m[data-m="enigme"]{background:var(--g-violet)}
+.ligne-mode .m[data-m="dialogue"]{background:var(--g-amber)}
+.ligne-mode .pend{color:var(--g-amber);align-self:center}
+.ligne-mode .droite{margin-left:auto;align-self:center}
+.journal{padding:6px 14px 10px;background:var(--term-2);min-height:30px;color:var(--term-fg)}
+.journal::before{content:"> ";color:var(--g-magenta)}
+.journal.ok{color:var(--g-lime)} .journal.ko{color:var(--g-red)}
+.voile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,6,26,.62);pointer-events:none;font-family:var(--f-d);font-size:16px;letter-spacing:.04em;z-index:5}
+.voile span{background:var(--term-2);color:var(--g-cyan);padding:10px 18px;border:1px solid var(--g-cyan);box-shadow:0 0 18px rgba(46,242,255,.35)}
+.ecran:focus .voile{display:none}
+
+.btn-zones{margin-left:auto;background:transparent;border:1px solid rgba(46,242,255,.45);color:var(--g-cyan);font-family:var(--f-m);font-size:11px;letter-spacing:.08em;padding:2px 10px;min-height:28px;cursor:pointer;text-transform:uppercase}
+.btn-zones:hover,.btn-zones:focus-visible{background:rgba(46,242,255,.12)}
+.calque.zones{z-index:3;font-family:var(--f-b);gap:12px}
+.zn-haut{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap}
+.zn-haut b{font-family:var(--f-d);color:var(--g-cyan);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 12px rgba(46,242,255,.5)}
+.zn-aide{font-family:var(--f-m);font-size:11px;color:var(--term-dim)}
+.zn-bilan{border:1px solid var(--g-lime);background:rgba(182,255,59,.07);padding:12px 14px;display:grid;gap:6px;box-shadow:0 0 18px rgba(182,255,59,.18)}
+.zn-bilan h3{margin:0;font-family:var(--f-d);color:var(--g-lime);font-size:1.1rem;letter-spacing:.04em}
+.zn-bilan p{margin:0;font-size:14px}
+.zn-bilan .chiffre{font-family:var(--f-m);font-size:1.6rem;color:var(--term-fg);font-weight:700}
+.zn-bilan button{justify-self:start;background:transparent;border:1px solid var(--g-lime);color:var(--g-lime);font-family:var(--f-m);font-size:12px;padding:4px 12px;min-height:32px;cursor:pointer}
+.zn-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zn-liste li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid rgba(46,242,255,.25);background:var(--term-2);padding:10px 12px}
+.zn-liste li.choisie{border-color:var(--g-cyan);box-shadow:0 0 14px rgba(46,242,255,.3)}
+.zn-liste li.verrou{opacity:.55}
+.zn-num{font-family:var(--f-m);color:var(--term-dim);font-size:1.3rem;font-weight:700}
+.zn-nom{font-family:var(--f-d);color:var(--term-fg);font-size:1rem;letter-spacing:.03em}
+.zn-notions{font-family:var(--f-m);font-size:11px;color:var(--term-dim);margin-top:2px}
+.zn-record{font-family:var(--f-m);font-size:12px;color:var(--term-fg);margin-top:4px}
+.zn-record span{color:var(--term-dim)}
+.zn-droite{display:grid;justify-items:end;gap:6px}
+.zn-droite button{background:var(--g-cyan);color:var(--g-void);border:0;font-family:var(--f-m);font-weight:700;font-size:12px;padding:4px 12px;min-height:32px;cursor:pointer;letter-spacing:.04em}
+.zn-droite .bientot{font-family:var(--f-m);font-size:11px;color:var(--term-dim);text-transform:uppercase;letter-spacing:.08em}
+.zn-etoiles{display:inline-flex;gap:4px;font-size:20px;line-height:1}
+.et{color:transparent;-webkit-text-stroke:1px var(--term-dim)}
+.et.argent{color:var(--g-ice);-webkit-text-stroke:0;text-shadow:0 0 8px rgba(230,242,255,.7)}
+.et.or{color:var(--g-amber);-webkit-text-stroke:0;text-shadow:0 0 10px rgba(255,194,61,.8)}
+.zn-regle{font-size:12.5px;color:var(--term-dim);margin:0}
+.zn-regle .et{font-size:14px}
+.boutons-zone{display:grid;gap:8px}
+@media (max-width:600px){.zn-liste li{grid-template-columns:minmax(0,1fr) auto}.zn-num{display:none}.zn-aide{display:none}}
+.dlg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(5,6,26,.93);border:1px solid var(--g-cyan);padding:12px 16px 14px;font-family:var(--f-b);font-size:15px;line-height:1.45;z-index:3;box-shadow:0 0 22px rgba(46,242,255,.3);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.dlg b{display:block;font-family:var(--f-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g-magenta);margin-bottom:4px}
+.dlg p{min-height:2.9em}
+.dlg-portrait{display:none;position:absolute;left:10px;bottom:6px;width:150px;height:150px;pointer-events:none}
+.dlg.avec-portrait{padding-left:172px;min-height:118px;clip-path:none}
+.dlg:not(.avec-portrait) .dlg-portrait{display:none!important}
+.dlg.avec-portrait .dlg-portrait{display:block}
+.dlg.holo{border-style:dashed}
+.dlg .suite{position:absolute;right:12px;bottom:6px;font-family:var(--f-m);font-size:11px;color:var(--term-dim)}
+[hidden]{display:none!important}
+.ecran kbd,.clavier kbd{background:var(--term-2);color:var(--g-cyan);border:1px solid rgba(46,242,255,.55);border-bottom-width:2px;border-radius:3px;font-size:.84em;font-weight:700;padding:0 .36em;margin:0 1px;line-height:1.4;box-shadow:0 0 6px rgba(46,242,255,.2);vertical-align:.06em}
+.ecran kbd + kbd,.clavier kbd + kbd{margin-left:2px}
+.calque{position:absolute;inset:0;background:var(--term);z-index:2;display:flex;flex-direction:column;gap:10px;padding:14px 16px;overflow:auto}
+.cb-haut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cb-info{display:grid;gap:4px;font-variant-numeric:tabular-nums;min-width:0}
+.cb-info b{font-family:var(--f-d);font-size:1.35rem;color:var(--g-magenta);text-shadow:0 0 12px rgba(255,43,214,.6);text-transform:uppercase;letter-spacing:.04em}
+.cb-info .lecon{color:var(--term-dim);font-family:var(--f-b);font-size:13px;max-width:44ch}
+.barre{display:inline-block;width:130px;height:8px;background:var(--term-2);overflow:hidden;vertical-align:middle;margin:0 6px;border:1px solid rgba(143,152,201,.3)}
+.barre i{display:block;height:100%;background:var(--g-cyan);box-shadow:0 0 8px var(--g-cyan)}
+.barre.m i{background:var(--g-magenta);box-shadow:0 0 8px var(--g-magenta)}
+.barre.p i{background:var(--g-amber);box-shadow:0 0 8px var(--g-amber)}
+.etiq{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--term-dim)}
+.buf{margin:2px 0 0;padding:8px 10px;background:var(--term-2);overflow-x:auto;white-space:pre;font:inherit;font-size:15px;line-height:1.6;border-left:2px solid var(--g-cyan)}
+.buf.corrompu{border-left-color:var(--g-magenta)}
+.cur{background:var(--g-cyan);color:var(--g-void);box-shadow:0 0 8px var(--g-cyan)}
+.cur.ins{background:transparent;color:inherit;box-shadow:inset 2px 0 0 var(--g-lime)}
+.sup{color:var(--g-magenta);text-decoration:line-through}
+.aecrire{color:var(--g-lime);text-decoration:underline}
+.cb-msg{font-family:var(--f-m);color:var(--term-fg);min-height:1.5em}
+.cb-msg.ok{color:var(--g-lime)} .cb-msg.ko{color:var(--g-red)}
+.enig-haut{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:baseline}
+.enig-haut b{font-family:var(--f-d);font-size:1.35rem;color:var(--g-violet);text-shadow:0 0 12px rgba(169,112,255,.6);text-transform:uppercase;letter-spacing:.04em}
+.enig-scene{display:flex;justify-content:center}
+.calque .lecon b{color:var(--g-cyan)}
+
+.cote{display:grid;gap:16px}
+.carte-info{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:grid;gap:8px;box-shadow:var(--lueur-carte)}
+.carte-info h3{font-family:var(--f-m);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.carte-info h3::before{content:"// ";color:var(--accent)}
+.quete{font-family:var(--f-d);font-size:1.18rem;font-weight:600;color:var(--accent-2);line-height:1.25}
+.grim{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.grim kbd.verrou{opacity:.35}
+.controles{display:grid;gap:6px;font-size:.9rem}
+.controles div{display:flex;gap:8px;align-items:baseline}
+.controles div span:first-child{min-width:62px}
+button{font:inherit;font-family:var(--f-d);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.88rem;padding:8px 14px;min-height:44px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Dossier */
+.section{display:grid;gap:24px}
+.section > h2{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.section > h2::before{content:"// ";color:var(--accent);font-family:var(--f-m);font-weight:400}
+.intro{max-width:66ch;font-size:1.08rem}
+.intro strong{color:var(--accent-2)}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:820px){.deux{grid-template-columns:minmax(0,1fr)}}
+.boucle{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:etape}
+@media (max-width:900px){.boucle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.boucle{grid-template-columns:minmax(0,1fr)}}
+.boucle li{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:grid;gap:6px;align-content:start;counter-increment:etape;box-shadow:var(--lueur-carte)}
+.boucle li::before{content:"0" counter(etape);font-family:var(--f-m);font-weight:700;font-size:.85rem;color:var(--accent)}
+.boucle b{font-family:var(--f-d);font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+.boucle p{font-size:.92rem;color:var(--muted)}
+.bloc-texte{display:grid;gap:12px;align-content:start}
+.bloc-texte h3{font-size:1.35rem;text-transform:uppercase;letter-spacing:.03em}
+.bloc-texte ul{margin:0;padding-left:1.1em;display:grid;gap:6px;align-content:start}
+.bloc-texte li::marker{color:var(--accent);content:"▸  "}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:grid;gap:6px;align-content:start;box-shadow:var(--lueur-carte);border-top:2px solid var(--trait,var(--accent-2))}
+.carte b{font-family:var(--f-d);font-size:1.12rem;text-transform:uppercase;letter-spacing:.03em}
+.carte .cmd{font-family:var(--f-m);font-size:.82rem;color:var(--accent)}
+.carte p{font-size:.92rem;color:var(--muted)}
+.carte .ex{font-family:var(--f-m);font-size:.82rem;color:var(--fg)}
+.carte .role{font-family:var(--f-m);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.carte.glitch{--trait:var(--accent)}
+.carte.allie{--trait:#8a4fe0}
+.carte.ennemi{--trait:#e0284a}
+.nuancier{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.teinte{border:1px solid var(--rule);background:var(--surface);display:grid;grid-template-rows:auto 1fr}
+.teinte i{display:block;height:64px;background:var(--c);box-shadow:inset 0 -1px 0 var(--rule)}
+.teinte div{padding:10px 12px;display:grid;gap:2px;align-content:start}
+.teinte b{font-family:var(--f-d);text-transform:uppercase;letter-spacing:.04em}
+.teinte span{font-size:.86rem;color:var(--muted)}
+.teinte code{font-size:.74rem;color:var(--muted)}
+.tableau{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+thead th{font-family:var(--f-m);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+td:first-child{font-family:var(--f-d);font-weight:700;font-size:1.02rem;text-transform:uppercase;letter-spacing:.02em}
+tr.ici td:first-child{color:var(--accent-2)}
+.note{font-size:.88rem;color:var(--muted);max-width:80ch}
+/* Clavier virtuel (mobile) : toujours aux couleurs de l’écran du jeu */
+.colonne-jeu{min-width:0}
+.btn-clavier{display:none;margin-top:12px;width:100%;gap:10px;align-items:center;justify-content:center}
+.btn-clavier svg{width:22px;height:22px;flex:none}
+@media (pointer:coarse),(max-width:980px){.btn-clavier{display:flex}}
+.clavier{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,6,26,.97);border-top:1px solid rgba(46,242,255,.5);box-shadow:0 -10px 30px rgba(46,242,255,.16);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));display:grid;gap:6px;font-family:var(--f-m)}
+.clavier{grid-template-columns:minmax(0,1fr)}
+.clavier > *{width:100%;max-width:640px;margin:0 auto;min-width:0}
+.clavier .entete{display:flex;justify-content:space-between;align-items:center;color:var(--term-dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.clavier .entete b{color:var(--g-cyan)}
+.clavier .entete .indic{color:var(--g-amber);letter-spacing:.02em;text-transform:none;font-size:12px;flex:1;min-width:0;margin:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clavier .touches{display:grid;gap:6px}
+.clavier .rang{display:flex;gap:5px;justify-content:center}
+.clavier button{flex:1 1 0;min-width:0;max-width:58px;min-height:44px;padding:0;border:1px solid rgba(46,242,255,.28);background:var(--term-2);color:var(--term-fg);font-family:var(--f-m);font-size:17px;font-weight:700;text-transform:none;letter-spacing:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.clavier button:hover{background:var(--term-2)}
+.clavier button.large{flex-grow:1.6;max-width:none}
+.clavier button.espace{flex-grow:5;max-width:none}
+.clavier button.spe{color:var(--g-cyan);font-size:13px}
+.clavier button.vim{border-color:rgba(46,242,255,.8);color:var(--g-cyan);box-shadow:inset 0 -2px 0 rgba(46,242,255,.5)}
+.clavier button:not(.vim):not(.actif){color:var(--term-dim);border-color:rgba(143,152,201,.18)}
+.clavier button.vim{background:rgba(46,242,255,.08);text-shadow:0 0 8px rgba(46,242,255,.55)}
+.clavier button.cible{outline:2px solid var(--g-amber);outline-offset:-2px}
+.clavier button.nouvelle{animation:neuve 1s ease-out 3}
+@keyframes neuve{0%{background:var(--g-lime);color:var(--g-void);box-shadow:0 0 20px var(--g-lime)}100%{background:rgba(46,242,255,.08);box-shadow:0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.clavier button.nouvelle{animation:none;border-color:var(--g-lime);color:var(--g-lime)}}
+.clavier button.actif,.clavier button:active{background:var(--g-cyan);color:var(--g-void);box-shadow:0 0 14px rgba(46,242,255,.6)}
+.clavier .fermer{min-height:36px;max-width:none;flex:none;padding:0 12px;font-size:12px;color:var(--term-dim);border-color:rgba(143,152,201,.35)}
+body.clavier-ouvert .page{padding-bottom:340px}
+body.clavier-ouvert .voile{display:none}
+@media (max-width:600px){.dlg-portrait{width:80px;height:80px;left:4px;bottom:22px}.dlg.avec-portrait{padding-left:90px;min-height:110px}}
+@media (max-width:600px){.scene{min-height:0}.scene.calque-ouvert{min-height:340px}#cb-cv{width:72px!important;height:48px!important}.cb-haut{flex-wrap:nowrap;gap:10px;align-items:flex-start}.cb-info{font-size:11.5px}.cb-info b{font-size:1.05rem}.barre{width:72px}body.clavier-ouvert .cb-info .lecon,body.clavier-ouvert #en-lecon{display:none}.clavier button{min-height:42px}.clavier .touches,.clavier{gap:5px}}
+@media (prefers-reduced-motion: reduce){h1,h1 .bloc,.horizon div{animation:none}}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:var(--f-d);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem;padding:12px 20px;min-height:44px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;display:inline-flex;align-items:center}
+.btn.plein{background:var(--accent-2);border-color:var(--accent-2);color:var(--bg)}
+</style>
+</head>
+<body>
+<nav class="vp-nav" aria-label="Navigation du site"><a class="vp-marque" href="../"><i aria-hidden="true"></i>Vimopolis</a><a href="../jeu/">Jouer</a><a href="../personnages/">Personnages</a><a href="../design/">Design</a><a href="../concept/" aria-current="page">Concept</a></nav>
+<style>.vp-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));min-height:48px;background:#05061a;border-bottom:1px solid rgba(46,242,255,.25);font:13px "JetBrains Mono",ui-monospace,monospace;position:relative;z-index:30}.vp-nav a{color:#8f98c9;text-decoration:none;padding:12px 2px}.vp-nav a:hover,.vp-nav a[aria-current]{color:#e3eaff;box-shadow:inset 0 -2px 0 #ff2bd6}.vp-nav .vp-marque{margin-right:auto;color:#2ef2ff;font:700 15px "Chakra Petch",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center;box-shadow:none}.vp-nav .vp-marque i{width:.5em;height:1em;background:#ff2bd6;display:inline-block}</style>
+
+<main class="page">
+  <header class="hero">
+    <p class="cmdline"><b>:</b>e ~/vimopolis/curseur.vim</p>
+    <h1>Curseur<span class="bloc" aria-hidden="true"></span></h1>
+    <p class="accroche">La ville est un terminal. Don Puntatore veut vous imposer la souris.</p>
+    <p class="lead">Un RPG néon où l’on apprend Vim en jouant. Vimopolis est une ville-terminal&nbsp;: chaque rue est une ligne, chaque tour un fichier. La <em>Famiglia Puntatore</em> a mis la main sur le réseau, confisqué les flèches et lâché des <em>glitchs</em>, des fautes de frappe vivantes qui rongent les mots et coupent les rues. Vous incarnez <strong>Cursy</strong>, un petit curseur, le dernier programme qui clignote encore. Vous traversez la ville avec les touches de Vim, vous déboguez les glitchs en corrigeant leurs mots, et des simulateurs cachés vous proposent des énigmes facultatives qui installent de nouvelles routines.</p>
+    <div class="fiche">
+      <div><b>Genre</b>RPG d’aventure vu de dessus, cyberpunk</div>
+      <div><b>Public</b>débutants complets à intermédiaires</div>
+      <div><b>Durée</b>6 quartiers, 8 à 10 heures</div>
+      <div><b>Support</b>navigateur, clavier physique</div>
+    </div>
+    <div class="actions"><a class="btn plein" href="../jeu/">▶ Jouer à Petit-Octet</a><a class="btn" href="https://github.com/Lunik/Vimopolis/tree/main/docs">Dossier complet (Markdown)</a></div>
+    <div class="horizon" aria-hidden="true"><div></div></div>
+  </header>
+
+  <!-- ============ DÉMO ============ -->
+  <section class="section" aria-labelledby="h-demo">
+    <h2 id="h-demo">La démo</h2>
+    <p class="intro">La démo couvre le premier chapitre, environ 10 minutes&nbsp;: la planque de Petit-Octet, deux glitchs à déboguer, un simulateur à énigme et la traversée du flux de données jusqu’à la tour Puntatore. Les combats utilisent une vraie petite émulation de Vim (<kbd>f</kbd>, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>w</kbd>, <kbd>i</kbd>, <kbd>u</kbd>, <kbd>.</kbd>…).</p>
+    <p><a class="btn" href="../jeu/">▶ Jouer la zone 1</a></p>
+  </section>
+
+  <!-- ============ LORE ============ -->
+  <section class="section" aria-labelledby="h-histoire">
+    <h2 id="h-histoire">Le lore</h2>
+    <div class="deux">
+      <p class="intro">Vimopolis a été bâtie dans un terminal. Ses habitants sont des programmes, ses rues des lignes, ses gratte-ciel des fichiers ouverts. Pendant des décennies, on s’y est déplacé au clavier, vite et sans quitter la rangée de repos. Puis la <strong>Famiglia Puntatore</strong>, un clan qui ne jure que par le clic, a mis la main sur le réseau. Son parrain, Don Puntatore, a confisqué les flèches, promis une souris dans chaque main (moyennant un petit pourcentage), et lâché des <strong>glitchs</strong> pour que personne ne puisse se passer de sa protection.</p>
+      <p class="intro">Vous incarnez <strong>Cursy</strong>, un petit curseur lumineux que la Famiglia n’a pas réussi à effacer. Chaque quartier est tenu par une résistance qui garde une part de l’art de Vim. Vous installez leurs routines, vous déboguez les rues et vous remontez jusqu’à la Spire de Commande, où Don Puntatore vous attend. Le ton est nerveux et plein d’humour de développeur, jamais scolaire&nbsp;: on se moque de la souris, pas du joueur.</p>
+    </div>
+    <div class="grille">
+      <div class="carte"><span class="role">Vous</span><b>Cursy, le curseur</b><p>Un petit bloc cyan qui clignote. Cursy ne parle pas, il agit&nbsp;: chaque touche tapée est un geste dans la ville.</p><span class="ex">«&nbsp;Un petit curseur clignote encore. Il n’a aucune intention de s’éteindre.&nbsp;»</span></div>
+      <div class="carte allie"><span class="role">Allié</span><b>Root</b><p>L’admin légendaire de Petit-Octet et chef de la résistance. Sweat à capuche taché de sauce, queue de cheval, bol de nouilles toujours à portée de main, et Néko-chan, sa waifu holographique, qui flotte à côté de lui. On sourit en le voyant, puis on le voit coder&nbsp;: personne ne tape plus vite, ni plus juste.</p><span class="ex">«&nbsp;Néko-chan dit que je devrais dormir. Néko-chan a toujours raison.&nbsp;»</span></div>
+      <div class="carte allie"><span class="role">Alliée</span><b>Camarade Katia</b><p>Bricoleuse de l’atelier de patchs, chapka vissée sur la tête et clé à molette à la main. Son matériel est moche, lourd et indestructible, et elle répare tout avec un marteau, du ruban adhésif et beaucoup de conviction. C’est elle qui installe vos modules.</p><span class="ex">«&nbsp;Ce qui est simple ne casse pas. Vim, c’est pareil, camarade.&nbsp;»</span></div>
+      <div class="carte allie"><span class="role">Allié</span><b>Ping, farmeur</b><p>Farmeur de paquets, il récolte le flux de données jour et nuit et connaît chaque relais. Il parle en jargon de MMO et répond toujours, avec un peu de latence.</p><span class="ex">«&nbsp;Vim, c’est du farm optimisé.&nbsp;»</span></div>
+      <div class="carte ennemi"><span class="role">Antagoniste</span><b>Don Puntatore</b><p>Parrain de la Famiglia, une IA en forme de flèche de souris, costume rayé et accent de film de gangsters. Pour lui, taper est archaïque&nbsp;: tout devrait se cliquer, et lui rapporter sa part.</p><span class="ex">«&nbsp;Tou n’as qu’une seule intégrité. Réfléchis bien, piccolo.&nbsp;»</span></div>
+    </div>
+  </section>
+
+  <!-- ============ BOUCLE ============ -->
+  <section class="section" aria-labelledby="h-boucle">
+    <h2 id="h-boucle">La boucle de jeu</h2>
+    <ol class="boucle">
+      <li><b>Explorer</b><p>La ville se parcourt uniquement avec les touches de Vim. Une rue bloquée signale une routine qu’il vous reste à installer.</p></li>
+      <li><b>Installer</b><p>Un allié vous apprend une commande en une scène courte. Elle devient aussitôt une routine dans la ville&nbsp;: <kbd>x</kbd> désintègre les blocs corrompus, <kbd>w</kbd> fait bondir par-dessus le flux.</p></li>
+      <li><b>Déboguer</b><p>Les glitchs barrent la route. On les bat en réparant leur mot. Moins de frappes, plus de dégâts&nbsp;: le combat récompense l’efficacité, pas la vitesse.</p></li>
+      <li><b>Hacker</b><p>Les simulateurs proposent des énigmes en mini-jeu, facultatives mais généreuses&nbsp;: routines, implants, raccourcis dans la ville.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ COMBATS ============ -->
+  <section class="section" aria-labelledby="h-combats">
+    <h2 id="h-combats">Les glitchs et le débogage</h2>
+    <div class="deux">
+      <div class="bloc-texte">
+        <h3>Réparer, c’est frapper</h3>
+        <ul>
+          <li>Chaque glitch a corrompu un mot. L’écran montre le code source sain&nbsp;: chaque caractère réparé fait baisser sa corruption.</li>
+          <li>Chaque combat a un objectif&nbsp;: le nombre minimal de frappes, affiché «&nbsp;4 frappes sur 6&nbsp;». Tant que vous restez proche de l’objectif, le glitch attend. Au-delà, le délai expire et il ronge votre intégrité.</li>
+          <li>Vaincre en atteignant l’objectif de frappes, ou en dessous, donne un débogage parfait et de l’expérience en bonus. On comprend vite que <kbd>d</kbd><kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.</li>
+          <li>On peut toujours se déconnecter avec <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd>. Un crash renvoie à la planque, sans autre pénalité.</li>
+        </ul>
+      </div>
+      <div class="bloc-texte">
+        <h3>Une progression de RPG</h3>
+        <ul>
+          <li>Chaque zone terminée rapporte une étoile d’argent. La finir avec le minimum de frappes possible rapporte l’étoile d’or. Le menu des zones permet de rejouer une zone déjà finie et garde votre record de frappes, pour vous mesurer aux autres joueurs.</li>
+          <li>L’expérience fait monter de niveau et augmente l’intégrité, donc la marge d’erreur. Un débutant avance en tâtonnant, un expert fait le compte juste.</li>
+          <li>Les implants s’installent comme des options de <code>.vimrc</code>. L’implant relatif (<code>set relativenumber</code>) affiche les distances dans la marge&nbsp;: vous le trouvez dans la démo.</li>
+          <li>Le registre des glitchs répertorie chaque espèce avec la commande qui la bat le mieux&nbsp;: un aide-mémoire qu’on a envie de compléter.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grille">
+      <div class="carte glitch"><b>Parasite</b><span class="cmd"><kbd>x</kbd> · <kbd>f</kbd> + lettre</span><p>Un caractère en trop s’est glissé dans le mot.</p><span class="ex">chqat → chat</span></div>
+      <div class="carte glitch"><b>Écho</b><span class="cmd"><kbd>d</kbd><kbd>w</kbd></span><p>Il répète un mot deux fois.</p><span class="ex">le pont pont → le pont</span></div>
+      <div class="carte glitch"><b>Swap</b><span class="cmd"><kbd>x</kbd><kbd>p</kbd></span><p>Il échange deux caractères voisins.</p><span class="ex">tarvail → travail</span></div>
+      <div class="carte glitch"><b>Usurpateur</b><span class="cmd"><kbd>c</kbd><kbd>w</kbd> · <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd></span><p>Il remplace un mot entier&nbsp;: il faut le réécrire.</p><span class="ex">le chien miaule → le chat miaule</span></div>
+      <div class="carte glitch"><b>Inverti</b><span class="cmd"><kbd>~</kbd></span><p>Il retourne la casse.</p><span class="ex">pARIS → Paris</span></div>
+      <div class="carte glitch"><b>Botnet</b><span class="cmd"><kbd>.</kbd> · <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd></span><p>La même faute sur dix lignes&nbsp;: une réparation, puis on la rejoue.</p><span class="ex">var ×10 → let ×10</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ÉNIGMES ============ -->
+  <section class="section" aria-labelledby="h-enigmes">
+    <h2 id="h-enigmes">Les simulateurs</h2>
+    <p class="intro">Les simulateurs sont des mini-jeux facultatifs, cachés dans la ville. Chacun isole une notion de Vim dans une règle simple, avec un objectif de coups et trois étoiles. Les réussir rapporte des routines, des implants ou des raccourcis, mais jamais de quoi bloquer la mission principale.</p>
+    <div class="grille">
+      <div class="carte allie"><b>Simulateur de bond</b><span class="cmd"><kbd>w</kbd> · <kbd>b</kbd> · <kbd>e</kbd> · <kbd>Maj</kbd>+<kbd>w</kbd></span><p>Des plateformes-mots au-dessus du vide&nbsp;: bondir de l’une à l’autre sans tomber. Jouable dans la démo.</p></div>
+      <div class="carte allie"><b>Le Réacteur</b><span class="cmd"><kbd>i</kbd> · <kbd>v</kbd> · <kbd>y</kbd> · <kbd>p</kbd></span><p>Une plateforme vue de côté&nbsp;: bâtir en mode Insertion, découper en Visuel, coller une passerelle avec <kbd>p</kbd>.</p></div>
+      <div class="carte allie"><b>La Serre hydroponique</b><span class="cmd"><kbd>d</kbd> + mouvement · <kbd>d</kbd><kbd>i</kbd><kbd>w</kbd> · <kbd>d</kbd><kbd>i</kbd><kbd>p</kbd> · <kbd>.</kbd></span><p>Tailler les bonnes rangées sans toucher aux jeunes pousses, puis replanter et rejouer.</p></div>
+      <div class="carte allie"><b>Le Studio du Contrefacteur</b><span class="cmd">golf de frappes</span><p>Rendre un fichier identique au modèle en un minimum de frappes, puis battre le fantôme du maître.</p></div>
+      <div class="carte allie"><b>Le Club Métronome</b><span class="cmd">réflexes</span><p>Un jeu de rythme sur fond de synthwave&nbsp;: atteindre chaque cible en une commande avant le temps suivant.</p></div>
+      <div class="carte allie"><b>Les Archives miroir</b><span class="cmd"><kbd>/</kbd> · <kbd>n</kbd> · <kbd>*</kbd> · <kbd>%</kbd></span><p>Retrouver un fichier dans des rayonnages infinis avec la recherche, sans marcher.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ VILLE ============ -->
+  <section class="section" aria-labelledby="h-monde">
+    <h2 id="h-monde">La ville, quartier par quartier</h2>
+    <p class="intro">Chaque quartier enseigne une famille de commandes et la transforme en routine. L’ordre suit celui dans lequel on apprend Vim, et chaque routine rouvre des zones déjà visitées, comme dans un metroidvania.</p>
+    <div class="tableau">
+      <table>
+        <thead><tr><th>Quartier</th><th>Notions de Vim</th><th>Routine dans la ville</th><th>Boss</th></tr></thead>
+        <tbody>
+          <tr class="ici"><td>Petit-Octet (la démo)</td><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>f</kbd></td><td>Se déplacer, désintégrer, bondir par-dessus le flux</td><td>Le glitch écho</td></tr>
+          <tr><td>District Insertion</td><td><kbd>i</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd>+<kbd>a</kbd> <kbd>Maj</kbd>+<kbd>i</kbd>, <kbd>Échap</kbd></td><td>Écrire sur les façades, coder des passerelles</td><td>La Boucle infinie, qui n’échappe jamais</td></tr>
+          <tr><td>Marché des Opérateurs</td><td><kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + motions, <kbd>i</kbd><kbd>w</kbd> <kbd>i</kbd><kbd>p</kbd> <kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd></td><td>Découper, recâbler, rejouer un geste</td><td>Le Répétiteur</td></tr>
+          <tr><td>Quartier Visuel</td><td><kbd>v</kbd> <kbd>Maj</kbd>+<kbd>v</kbd> <kbd>Ctrl</kbd>+<kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd></td><td>Déplacer des pans entiers d’immeubles</td><td>Le Bloc-Golem</td></tr>
+          <tr><td>Coffres des Registres</td><td><kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd></td><td>Mémoires nommées, drone qui rejoue vos gestes</td><td>L’Archiviste</td></tr>
+          <tr><td>Spire de Commande</td><td><kbd>/</kbd>, <code>:s</code>, <code>:g</code>, <code>:normal</code></td><td>Se téléporter par recherche, réécrire tout un quartier</td><td>Don Puntatore</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ IDENTITÉ ============ -->
+  <section class="section" aria-labelledby="h-identite">
+    <h2 id="h-identite">Direction artistique</h2>
+    <p class="intro">Une ville de nuit en vue de dessus, construite en formes simples qui brillent sur un fond bleu nuit. Chaque couleur néon a un seul sens dans le jeu, pour qu’un coup d’œil suffise à lire l’écran. L’écran du jeu reste sombre dans les deux thèmes de la page.</p>
+    <div class="nuancier">
+      <div class="teinte"><i style="--c:var(--g-cyan)"></i><div><b>Cyan</b><span>vous, votre curseur, votre intégrité</span><code>#2ef2ff</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-magenta)"></i><div><b>Magenta</b><span>les glitchs et la corruption</span><code>#ff2bd6</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-amber)"></i><div><b>Ambre</b><span>ce qui s’active&nbsp;: portes, clés, délai</span><code>#ffc23d</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-violet)"></i><div><b>Violet</b><span>les alliés et les simulateurs</span><code>#a970ff</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-lime)"></i><div><b>Lime</b><span>la réussite, le mode Insertion</span><code>#b6ff3b</code></div></div>
+      <div class="teinte"><i style="--c:var(--g-red)"></i><div><b>Rouge</b><span>la Famiglia Puntatore et les dégâts</span><code>#ff3b5c</code></div></div>
+    </div>
+    <div class="deux">
+      <div class="bloc-texte">
+        <h3>Formes et mouvement</h3>
+        <ul>
+          <li>Cursy est un bloc qui clignote, comme dans un vrai terminal. Les glitchs sont des amas de pixels qui tremblent et se dédoublent.</li>
+          <li>Les rues sont bordées de néons, le flux de données coule en traits lumineux, les immeubles s’allument fenêtre par fenêtre.</li>
+          <li>Des lignes de balayage couvrent l’écran, et la ligne de mode reprend la barre d’état de Vim, colorée selon le mode.</li>
+          <li>Avec «&nbsp;réduire les animations&nbsp;», le néon reste mais rien ne tremble ni ne clignote.</li>
+        </ul>
+      </div>
+      <div class="bloc-texte">
+        <h3>Ton et écriture</h3>
+        <ul>
+          <li>Le jeu parle comme un terminal de rue&nbsp;: «&nbsp;Patch appliqué&nbsp;», «&nbsp;Délai dépassé&nbsp;», «&nbsp;Crash système… Entrée pour rebooter&nbsp;».</li>
+          <li>Les alliés vous tutoient, l’interface vous vouvoie. Don Puntatore parle comme un parrain de film («&nbsp;capisce&nbsp;?&nbsp;», «&nbsp;piccolo&nbsp;»), Ping en farmeur de MMO («&nbsp;mon spot&nbsp;», «&nbsp;loot&nbsp;»), Root en vieux geek («&nbsp;Néko-chan l’avait prédit&nbsp;») et la camarade Katia en bricoleuse qui n’a peur de rien («&nbsp;davaï&nbsp;», «&nbsp;tovarich&nbsp;»).</li>
+          <li>Les jeux de mots viennent de l’informatique (Root, Ping, octet, flux), jamais au détriment de la consigne&nbsp;: chaque réplique contient la touche à essayer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTION ============ -->
+  <section class="section" aria-labelledby="h-prod">
+    <h2 id="h-prod">Pourquoi ça marche, et la suite</h2>
+    <div class="deux">
+      <div class="bloc-texte">
+        <h3>Pourquoi ça marche</h3>
+        <ul>
+          <li>Le RPG donne une raison de revenir&nbsp;: une ville à libérer, des alliés, un ennemi qu’on a envie de faire taire. Les simulateurs apportent la variété sans casser le rythme.</li>
+          <li>Chaque commande sert deux fois&nbsp;: comme routine dans la ville et comme arme en combat. On la retient parce qu’on s’en sert.</li>
+          <li>Les combats entraînent exactement ce qu’on fait dans un vrai éditeur&nbsp;: corriger un texte vite et proprement.</li>
+          <li>L’intégrité et l’objectif de frappes laissent chacun jouer à son niveau, sans échec bloquant.</li>
+        </ul>
+      </div>
+      <div class="bloc-texte">
+        <h3>Prochaines étapes</h3>
+        <ul>
+          <li>Faire tester ce chapitre à cinq débutants et mesurer où ils bloquent.</li>
+          <li>Remplacer l’émulation maison par Neovim embarqué (ou vim.wasm) pour les combats, afin d’être fidèle à 100&nbsp;%.</li>
+          <li>Écrire le District Insertion et son simulateur, le Réacteur.</li>
+          <li>Composer une bande-son synthwave qui change avec le mode&nbsp;: Normal, Insertion, combat.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

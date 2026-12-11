@@ -256,31 +256,27 @@ body.clavier-ouvert .voile{display:none}
 @media (max-width:600px){.dlg-portrait{width:80px;height:80px;left:4px;bottom:22px}.dlg.avec-portrait{padding-left:90px;min-height:110px}}
 @media (max-width:600px){.scene{min-height:0}.scene.calque-ouvert{min-height:340px}#cb-cv{width:72px!important;height:48px!important}.cb-haut{flex-wrap:nowrap;gap:10px;align-items:flex-start}.cb-info{font-size:11.5px}.cb-info b{font-size:1.05rem}.barre{width:72px}body.clavier-ouvert .cb-info .lecon,body.clavier-ouvert #en-lecon{display:none}.clavier button{min-height:42px}.clavier .touches,.clavier{gap:5px}}
 @media (prefers-reduced-motion: reduce){h1,h1 .bloc,.horizon div{animation:none}}
+/* Page de jeu : un bandeau de titre compact, puis le jeu seul */
+.page.seul-jeu{gap:20px;padding-block:20px 48px}
+.titre-jeu{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.titre-jeu h1{font-size:clamp(1.6rem,4vw,2.2rem)}
+.titre-jeu p{font-family:var(--f-m);font-size:.9rem;color:var(--muted)}
+.titre-jeu a{margin-left:auto;font-family:var(--f-m);font-size:.9rem;color:var(--accent-2);min-height:44px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
-<nav class="vp-nav" aria-label="Navigation du site"><a class="vp-marque" href="../"><i aria-hidden="true"></i>Vimopolis</a><a href="../jeu/" aria-current="page">Jouer</a><a href="../personnages/">Personnages</a><a href="../design/">Design</a><a href="https://github.com/Lunik/Vimopolis/tree/main/docs">Concept</a></nav>
+<nav class="vp-nav" aria-label="Navigation du site"><a class="vp-marque" href="../"><i aria-hidden="true"></i>Vimopolis</a><a href="../jeu/" aria-current="page">Jouer</a><a href="../personnages/">Personnages</a><a href="../design/">Design</a><a href="../concept/">Concept</a></nav>
 <style>.vp-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));min-height:48px;background:#05061a;border-bottom:1px solid rgba(46,242,255,.25);font:13px "JetBrains Mono",ui-monospace,monospace;position:relative;z-index:30}.vp-nav a{color:#8f98c9;text-decoration:none;padding:12px 2px}.vp-nav a:hover,.vp-nav a[aria-current]{color:#e3eaff;box-shadow:inset 0 -2px 0 #ff2bd6}.vp-nav .vp-marque{margin-right:auto;color:#2ef2ff;font:700 15px "Chakra Petch",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center;box-shadow:none}.vp-nav .vp-marque i{width:.5em;height:1em;background:#ff2bd6;display:inline-block}</style>
 
-
-<main class="page">
-  <header class="hero">
-    <p class="cmdline"><b>:</b>e ~/vimopolis/curseur.vim</p>
+<main class="page seul-jeu">
+  <header class="titre-jeu">
     <h1>Curseur<span class="bloc" aria-hidden="true"></span></h1>
-    <p class="accroche">La ville est un terminal. Don Puntatore veut vous imposer la souris.</p>
-    <p class="lead">Un RPG néon où l’on apprend Vim en jouant. Vimopolis est une ville-terminal&nbsp;: chaque rue est une ligne, chaque tour un fichier. La <em>Famiglia Puntatore</em> a mis la main sur le réseau, confisqué les flèches et lâché des <em>glitchs</em>, des fautes de frappe vivantes qui rongent les mots et coupent les rues. Vous incarnez <strong>Cursy</strong>, un petit curseur, le dernier programme qui clignote encore. Vous traversez la ville avec les touches de Vim, vous déboguez les glitchs en corrigeant leurs mots, et des simulateurs cachés vous proposent des énigmes facultatives qui installent de nouvelles routines.</p>
-    <div class="fiche">
-      <div><b>Genre</b>RPG d’aventure vu de dessus, cyberpunk</div>
-      <div><b>Public</b>débutants complets à intermédiaires</div>
-      <div><b>Durée</b>6 quartiers, 8 à 10 heures</div>
-      <div><b>Support</b>navigateur, clavier physique</div>
-    </div>
-    <div class="horizon" aria-hidden="true"><div></div></div>
+    <p>Zone 1&nbsp;: Petit-Octet</p>
+    <a href="../concept/">Découvrir le concept&nbsp;→</a>
   </header>
 
   <!-- ============ DÉMO ============ -->
-  <section class="section" aria-labelledby="h-demo">
-    <h2 id="h-demo">Jouer la zone 1&nbsp;: Petit-Octet</h2>
+  <section class="section" aria-label="Jeu">
     <div class="jouer">
       <div class="colonne-jeu">
       <div class="ecran" id="ecran" tabindex="0" aria-label="Démo du RPG Curseur, avec Cursy. Cliquez puis jouez au clavier avec les touches de Vim.">
@@ -337,158 +333,6 @@ body.clavier-ouvert .voile{display:none}
         </div>
         <div class="boutons-zone"><button type="button" id="reset">Rejouer la zone</button><button type="button" id="ouvrir-zones">Menu des zones</button></div>
       </aside>
-    </div>
-    <p class="note">La démo couvre le premier chapitre, environ 10 minutes&nbsp;: la planque de Petit-Octet, deux glitchs à déboguer, un simulateur à énigme et la traversée du flux de données jusqu’à la tour Puntatore. Les combats utilisent une vraie petite émulation de Vim (<kbd>f</kbd>, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>w</kbd>, <kbd>i</kbd>, <kbd>u</kbd>, <kbd>.</kbd>…).</p>
-  </section>
-
-  <!-- ============ LORE ============ -->
-  <section class="section" aria-labelledby="h-histoire">
-    <h2 id="h-histoire">Le lore</h2>
-    <div class="deux">
-      <p class="intro">Vimopolis a été bâtie dans un terminal. Ses habitants sont des programmes, ses rues des lignes, ses gratte-ciel des fichiers ouverts. Pendant des décennies, on s’y est déplacé au clavier, vite et sans quitter la rangée de repos. Puis la <strong>Famiglia Puntatore</strong>, un clan qui ne jure que par le clic, a mis la main sur le réseau. Son parrain, Don Puntatore, a confisqué les flèches, promis une souris dans chaque main (moyennant un petit pourcentage), et lâché des <strong>glitchs</strong> pour que personne ne puisse se passer de sa protection.</p>
-      <p class="intro">Vous incarnez <strong>Cursy</strong>, un petit curseur lumineux que la Famiglia n’a pas réussi à effacer. Chaque quartier est tenu par une résistance qui garde une part de l’art de Vim. Vous installez leurs routines, vous déboguez les rues et vous remontez jusqu’à la Spire de Commande, où Don Puntatore vous attend. Le ton est nerveux et plein d’humour de développeur, jamais scolaire&nbsp;: on se moque de la souris, pas du joueur.</p>
-    </div>
-    <div class="grille">
-      <div class="carte"><span class="role">Vous</span><b>Cursy, le curseur</b><p>Un petit bloc cyan qui clignote. Cursy ne parle pas, il agit&nbsp;: chaque touche tapée est un geste dans la ville.</p><span class="ex">«&nbsp;Un petit curseur clignote encore. Il n’a aucune intention de s’éteindre.&nbsp;»</span></div>
-      <div class="carte allie"><span class="role">Allié</span><b>Root</b><p>L’admin légendaire de Petit-Octet et chef de la résistance. Sweat à capuche taché de sauce, queue de cheval, bol de nouilles toujours à portée de main, et Néko-chan, sa waifu holographique, qui flotte à côté de lui. On sourit en le voyant, puis on le voit coder&nbsp;: personne ne tape plus vite, ni plus juste.</p><span class="ex">«&nbsp;Néko-chan dit que je devrais dormir. Néko-chan a toujours raison.&nbsp;»</span></div>
-      <div class="carte allie"><span class="role">Alliée</span><b>Camarade Katia</b><p>Bricoleuse de l’atelier de patchs, chapka vissée sur la tête et clé à molette à la main. Son matériel est moche, lourd et indestructible, et elle répare tout avec un marteau, du ruban adhésif et beaucoup de conviction. C’est elle qui installe vos modules.</p><span class="ex">«&nbsp;Ce qui est simple ne casse pas. Vim, c’est pareil, camarade.&nbsp;»</span></div>
-      <div class="carte allie"><span class="role">Allié</span><b>Ping, farmeur</b><p>Farmeur de paquets, il récolte le flux de données jour et nuit et connaît chaque relais. Il parle en jargon de MMO et répond toujours, avec un peu de latence.</p><span class="ex">«&nbsp;Vim, c’est du farm optimisé.&nbsp;»</span></div>
-      <div class="carte ennemi"><span class="role">Antagoniste</span><b>Don Puntatore</b><p>Parrain de la Famiglia, une IA en forme de flèche de souris, costume rayé et accent de film de gangsters. Pour lui, taper est archaïque&nbsp;: tout devrait se cliquer, et lui rapporter sa part.</p><span class="ex">«&nbsp;Tou n’as qu’une seule intégrité. Réfléchis bien, piccolo.&nbsp;»</span></div>
-    </div>
-  </section>
-
-  <!-- ============ BOUCLE ============ -->
-  <section class="section" aria-labelledby="h-boucle">
-    <h2 id="h-boucle">La boucle de jeu</h2>
-    <ol class="boucle">
-      <li><b>Explorer</b><p>La ville se parcourt uniquement avec les touches de Vim. Une rue bloquée signale une routine qu’il vous reste à installer.</p></li>
-      <li><b>Installer</b><p>Un allié vous apprend une commande en une scène courte. Elle devient aussitôt une routine dans la ville&nbsp;: <kbd>x</kbd> désintègre les blocs corrompus, <kbd>w</kbd> fait bondir par-dessus le flux.</p></li>
-      <li><b>Déboguer</b><p>Les glitchs barrent la route. On les bat en réparant leur mot. Moins de frappes, plus de dégâts&nbsp;: le combat récompense l’efficacité, pas la vitesse.</p></li>
-      <li><b>Hacker</b><p>Les simulateurs proposent des énigmes en mini-jeu, facultatives mais généreuses&nbsp;: routines, implants, raccourcis dans la ville.</p></li>
-    </ol>
-  </section>
-
-  <!-- ============ COMBATS ============ -->
-  <section class="section" aria-labelledby="h-combats">
-    <h2 id="h-combats">Les glitchs et le débogage</h2>
-    <div class="deux">
-      <div class="bloc-texte">
-        <h3>Réparer, c’est frapper</h3>
-        <ul>
-          <li>Chaque glitch a corrompu un mot. L’écran montre le code source sain&nbsp;: chaque caractère réparé fait baisser sa corruption.</li>
-          <li>Chaque combat a un objectif&nbsp;: le nombre minimal de frappes, affiché «&nbsp;4 frappes sur 6&nbsp;». Tant que vous restez proche de l’objectif, le glitch attend. Au-delà, le délai expire et il ronge votre intégrité.</li>
-          <li>Vaincre en atteignant l’objectif de frappes, ou en dessous, donne un débogage parfait et de l’expérience en bonus. On comprend vite que <kbd>d</kbd><kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.</li>
-          <li>On peut toujours se déconnecter avec <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd>. Un crash renvoie à la planque, sans autre pénalité.</li>
-        </ul>
-      </div>
-      <div class="bloc-texte">
-        <h3>Une progression de RPG</h3>
-        <ul>
-          <li>Chaque zone terminée rapporte une étoile d’argent. La finir avec le minimum de frappes possible rapporte l’étoile d’or. Le menu des zones permet de rejouer une zone déjà finie et garde votre record de frappes, pour vous mesurer aux autres joueurs.</li>
-          <li>L’expérience fait monter de niveau et augmente l’intégrité, donc la marge d’erreur. Un débutant avance en tâtonnant, un expert fait le compte juste.</li>
-          <li>Les implants s’installent comme des options de <code>.vimrc</code>. L’implant relatif (<code>set relativenumber</code>) affiche les distances dans la marge&nbsp;: vous le trouvez dans la démo.</li>
-          <li>Le registre des glitchs répertorie chaque espèce avec la commande qui la bat le mieux&nbsp;: un aide-mémoire qu’on a envie de compléter.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="grille">
-      <div class="carte glitch"><b>Parasite</b><span class="cmd"><kbd>x</kbd> · <kbd>f</kbd> + lettre</span><p>Un caractère en trop s’est glissé dans le mot.</p><span class="ex">chqat → chat</span></div>
-      <div class="carte glitch"><b>Écho</b><span class="cmd"><kbd>d</kbd><kbd>w</kbd></span><p>Il répète un mot deux fois.</p><span class="ex">le pont pont → le pont</span></div>
-      <div class="carte glitch"><b>Swap</b><span class="cmd"><kbd>x</kbd><kbd>p</kbd></span><p>Il échange deux caractères voisins.</p><span class="ex">tarvail → travail</span></div>
-      <div class="carte glitch"><b>Usurpateur</b><span class="cmd"><kbd>c</kbd><kbd>w</kbd> · <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd></span><p>Il remplace un mot entier&nbsp;: il faut le réécrire.</p><span class="ex">le chien miaule → le chat miaule</span></div>
-      <div class="carte glitch"><b>Inverti</b><span class="cmd"><kbd>~</kbd></span><p>Il retourne la casse.</p><span class="ex">pARIS → Paris</span></div>
-      <div class="carte glitch"><b>Botnet</b><span class="cmd"><kbd>.</kbd> · <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd></span><p>La même faute sur dix lignes&nbsp;: une réparation, puis on la rejoue.</p><span class="ex">var ×10 → let ×10</span></div>
-    </div>
-  </section>
-
-  <!-- ============ ÉNIGMES ============ -->
-  <section class="section" aria-labelledby="h-enigmes">
-    <h2 id="h-enigmes">Les simulateurs</h2>
-    <p class="intro">Les simulateurs sont des mini-jeux facultatifs, cachés dans la ville. Chacun isole une notion de Vim dans une règle simple, avec un objectif de coups et trois étoiles. Les réussir rapporte des routines, des implants ou des raccourcis, mais jamais de quoi bloquer la mission principale.</p>
-    <div class="grille">
-      <div class="carte allie"><b>Simulateur de bond</b><span class="cmd"><kbd>w</kbd> · <kbd>b</kbd> · <kbd>e</kbd> · <kbd>Maj</kbd>+<kbd>w</kbd></span><p>Des plateformes-mots au-dessus du vide&nbsp;: bondir de l’une à l’autre sans tomber. Jouable dans la démo.</p></div>
-      <div class="carte allie"><b>Le Réacteur</b><span class="cmd"><kbd>i</kbd> · <kbd>v</kbd> · <kbd>y</kbd> · <kbd>p</kbd></span><p>Une plateforme vue de côté&nbsp;: bâtir en mode Insertion, découper en Visuel, coller une passerelle avec <kbd>p</kbd>.</p></div>
-      <div class="carte allie"><b>La Serre hydroponique</b><span class="cmd"><kbd>d</kbd> + mouvement · <kbd>d</kbd><kbd>i</kbd><kbd>w</kbd> · <kbd>d</kbd><kbd>i</kbd><kbd>p</kbd> · <kbd>.</kbd></span><p>Tailler les bonnes rangées sans toucher aux jeunes pousses, puis replanter et rejouer.</p></div>
-      <div class="carte allie"><b>Le Studio du Contrefacteur</b><span class="cmd">golf de frappes</span><p>Rendre un fichier identique au modèle en un minimum de frappes, puis battre le fantôme du maître.</p></div>
-      <div class="carte allie"><b>Le Club Métronome</b><span class="cmd">réflexes</span><p>Un jeu de rythme sur fond de synthwave&nbsp;: atteindre chaque cible en une commande avant le temps suivant.</p></div>
-      <div class="carte allie"><b>Les Archives miroir</b><span class="cmd"><kbd>/</kbd> · <kbd>n</kbd> · <kbd>*</kbd> · <kbd>%</kbd></span><p>Retrouver un fichier dans des rayonnages infinis avec la recherche, sans marcher.</p></div>
-    </div>
-  </section>
-
-  <!-- ============ VILLE ============ -->
-  <section class="section" aria-labelledby="h-monde">
-    <h2 id="h-monde">La ville, quartier par quartier</h2>
-    <p class="intro">Chaque quartier enseigne une famille de commandes et la transforme en routine. L’ordre suit celui dans lequel on apprend Vim, et chaque routine rouvre des zones déjà visitées, comme dans un metroidvania.</p>
-    <div class="tableau">
-      <table>
-        <thead><tr><th>Quartier</th><th>Notions de Vim</th><th>Routine dans la ville</th><th>Boss</th></tr></thead>
-        <tbody>
-          <tr class="ici"><td>Petit-Octet (la démo)</td><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>f</kbd></td><td>Se déplacer, désintégrer, bondir par-dessus le flux</td><td>Le glitch écho</td></tr>
-          <tr><td>District Insertion</td><td><kbd>i</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd>+<kbd>a</kbd> <kbd>Maj</kbd>+<kbd>i</kbd>, <kbd>Échap</kbd></td><td>Écrire sur les façades, coder des passerelles</td><td>La Boucle infinie, qui n’échappe jamais</td></tr>
-          <tr><td>Marché des Opérateurs</td><td><kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + motions, <kbd>i</kbd><kbd>w</kbd> <kbd>i</kbd><kbd>p</kbd> <kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd></td><td>Découper, recâbler, rejouer un geste</td><td>Le Répétiteur</td></tr>
-          <tr><td>Quartier Visuel</td><td><kbd>v</kbd> <kbd>Maj</kbd>+<kbd>v</kbd> <kbd>Ctrl</kbd>+<kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd></td><td>Déplacer des pans entiers d’immeubles</td><td>Le Bloc-Golem</td></tr>
-          <tr><td>Coffres des Registres</td><td><kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd></td><td>Mémoires nommées, drone qui rejoue vos gestes</td><td>L’Archiviste</td></tr>
-          <tr><td>Spire de Commande</td><td><kbd>/</kbd>, <code>:s</code>, <code>:g</code>, <code>:normal</code></td><td>Se téléporter par recherche, réécrire tout un quartier</td><td>Don Puntatore</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ============ IDENTITÉ ============ -->
-  <section class="section" aria-labelledby="h-identite">
-    <h2 id="h-identite">Direction artistique</h2>
-    <p class="intro">Une ville de nuit en vue de dessus, construite en formes simples qui brillent sur un fond bleu nuit. Chaque couleur néon a un seul sens dans le jeu, pour qu’un coup d’œil suffise à lire l’écran. L’écran du jeu reste sombre dans les deux thèmes de la page.</p>
-    <div class="nuancier">
-      <div class="teinte"><i style="--c:var(--g-cyan)"></i><div><b>Cyan</b><span>vous, votre curseur, votre intégrité</span><code>#2ef2ff</code></div></div>
-      <div class="teinte"><i style="--c:var(--g-magenta)"></i><div><b>Magenta</b><span>les glitchs et la corruption</span><code>#ff2bd6</code></div></div>
-      <div class="teinte"><i style="--c:var(--g-amber)"></i><div><b>Ambre</b><span>ce qui s’active&nbsp;: portes, clés, délai</span><code>#ffc23d</code></div></div>
-      <div class="teinte"><i style="--c:var(--g-violet)"></i><div><b>Violet</b><span>les alliés et les simulateurs</span><code>#a970ff</code></div></div>
-      <div class="teinte"><i style="--c:var(--g-lime)"></i><div><b>Lime</b><span>la réussite, le mode Insertion</span><code>#b6ff3b</code></div></div>
-      <div class="teinte"><i style="--c:var(--g-red)"></i><div><b>Rouge</b><span>la Famiglia Puntatore et les dégâts</span><code>#ff3b5c</code></div></div>
-    </div>
-    <div class="deux">
-      <div class="bloc-texte">
-        <h3>Formes et mouvement</h3>
-        <ul>
-          <li>Cursy est un bloc qui clignote, comme dans un vrai terminal. Les glitchs sont des amas de pixels qui tremblent et se dédoublent.</li>
-          <li>Les rues sont bordées de néons, le flux de données coule en traits lumineux, les immeubles s’allument fenêtre par fenêtre.</li>
-          <li>Des lignes de balayage couvrent l’écran, et la ligne de mode reprend la barre d’état de Vim, colorée selon le mode.</li>
-          <li>Avec «&nbsp;réduire les animations&nbsp;», le néon reste mais rien ne tremble ni ne clignote.</li>
-        </ul>
-      </div>
-      <div class="bloc-texte">
-        <h3>Ton et écriture</h3>
-        <ul>
-          <li>Le jeu parle comme un terminal de rue&nbsp;: «&nbsp;Patch appliqué&nbsp;», «&nbsp;Délai dépassé&nbsp;», «&nbsp;Crash système… Entrée pour rebooter&nbsp;».</li>
-          <li>Les alliés vous tutoient, l’interface vous vouvoie. Don Puntatore parle comme un parrain de film («&nbsp;capisce&nbsp;?&nbsp;», «&nbsp;piccolo&nbsp;»), Ping en farmeur de MMO («&nbsp;mon spot&nbsp;», «&nbsp;loot&nbsp;»), Root en vieux geek («&nbsp;Néko-chan l’avait prédit&nbsp;») et la camarade Katia en bricoleuse qui n’a peur de rien («&nbsp;davaï&nbsp;», «&nbsp;tovarich&nbsp;»).</li>
-          <li>Les jeux de mots viennent de l’informatique (Root, Ping, octet, flux), jamais au détriment de la consigne&nbsp;: chaque réplique contient la touche à essayer.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PRODUCTION ============ -->
-  <section class="section" aria-labelledby="h-prod">
-    <h2 id="h-prod">Pourquoi ça marche, et la suite</h2>
-    <div class="deux">
-      <div class="bloc-texte">
-        <h3>Pourquoi ça marche</h3>
-        <ul>
-          <li>Le RPG donne une raison de revenir&nbsp;: une ville à libérer, des alliés, un ennemi qu’on a envie de faire taire. Les simulateurs apportent la variété sans casser le rythme.</li>
-          <li>Chaque commande sert deux fois&nbsp;: comme routine dans la ville et comme arme en combat. On la retient parce qu’on s’en sert.</li>
-          <li>Les combats entraînent exactement ce qu’on fait dans un vrai éditeur&nbsp;: corriger un texte vite et proprement.</li>
-          <li>L’intégrité et l’objectif de frappes laissent chacun jouer à son niveau, sans échec bloquant.</li>
-        </ul>
-      </div>
-      <div class="bloc-texte">
-        <h3>Prochaines étapes</h3>
-        <ul>
-          <li>Faire tester ce chapitre à cinq débutants et mesurer où ils bloquent.</li>
-          <li>Remplacer l’émulation maison par Neovim embarqué (ou vim.wasm) pour les combats, afin d’être fidèle à 100&nbsp;%.</li>
-          <li>Écrire le District Insertion et son simulateur, le Réacteur.</li>
-          <li>Composer une bande-son synthwave qui change avec le mode&nbsp;: Normal, Insertion, combat.</li>
-        </ul>
-      </div>
     </div>
   </section>
 </main>
