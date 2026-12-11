@@ -94,10 +94,10 @@ kbd{font:700 .84em "JetBrains Mono",monospace;background:var(--term2);color:var(
     <div><h1>Personnages de Curseur</h1>
     <p>Chaque habitant de Vimopolis est un programme&nbsp;: un corps en bloc, un écran pour visage, un accessoire qu’on reconnaît à 44&nbsp;pixels. Le portrait de dialogue et le sprite de la carte sortent du même dessin.</p></div>
   </div>
-  <div class="apercu" id="apercu" style="--accent:var(--violet)">
+  <div class="apercu" id="apercu" style="--accent:var(--cyan)">
     <canvas class="fond" id="fond" aria-hidden="true"></canvas>
     <canvas class="portrait" id="portrait" role="img" aria-label="Portrait du personnage qui parle"></canvas>
-    <div class="dlg"><b id="dlg-nom">Root</b><p id="dlg-txt"></p><span class="suite"><kbd>j</kbd> ou <kbd>Entrée</kbd> ▾</span></div>
+    <div class="dlg"><b id="dlg-nom">Cursy</b><p id="dlg-txt"></p><span class="suite"><kbd>j</kbd> ou <kbd>Entrée</kbd> ▾</span></div>
   </div>
   <div class="commandes">
     <div class="groupe" id="choix-perso" aria-label="Personnage"></div>
@@ -514,7 +514,7 @@ const HOLOS = [['root', 'Root · holo', 1], ['kea', 'Camarade Katia · holo', 1]
 $('holos').innerHTML = HOLOS.map(([id, nom, h]) => `<div class="holo-carte${h ? '' : ' plein'}" style="--c:${PERSOS[id].c}"><canvas data-p="${id}" data-holo="${h}" data-nom="${esc(nom)}" role="img" aria-label="${esc(nom)}"></canvas><b>${esc(nom)}</b>${h ? 'transmission' : 'voix du système'}</div>`).join('');
 
 /* Aperçu interactif */
-let choix = 'root', expr = PERSOS.root.expr, holo = false, t0 = performance.now();
+let choix = 'cursy', expr = PERSOS.cursy.expr, holo = false, t0 = performance.now();
 const btnMini = id => `<canvas data-p="${id}" data-mini="1" data-compagne="0" aria-hidden="true"></canvas>`;
 $('choix-perso').innerHTML = ORDRE.map(id => `<button type="button" data-perso="${id}">${btnMini(id)}${esc(PERSOS[id].nom.replace('Camarade ', ''))}</button>`).join('');
 $('choix-expr').innerHTML = EXPRS.map(([e, n]) => `<button type="button" data-expr-btn="${e}">${n}</button>`).join('');
