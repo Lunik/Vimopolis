@@ -103,6 +103,8 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 
 .btn-zones{margin-left:auto;background:transparent;border:1px solid rgba(46,242,255,.45);color:var(--g-cyan);font-family:var(--f-m);font-size:11px;letter-spacing:.08em;padding:2px 10px;min-height:28px;cursor:pointer;text-transform:uppercase}
 .btn-zones:hover,.btn-zones:focus-visible{background:rgba(46,242,255,.12)}
+.btn-zones+.btn-zones{margin-left:6px}
+.btn-zones[aria-pressed=true]{background:rgba(46,242,255,.18)}
 .calque.zones{z-index:3;font-family:var(--f-b);gap:12px}
 .zn-haut{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap}
 .zn-haut b{font-family:var(--f-d);color:var(--g-cyan);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 12px rgba(46,242,255,.5)}
@@ -130,7 +132,6 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 .et.or{color:var(--g-amber);-webkit-text-stroke:0;text-shadow:0 0 10px rgba(255,194,61,.8)}
 .zn-regle{font-size:12.5px;color:var(--term-dim);margin:0}
 .zn-regle .et{font-size:14px}
-.boutons-zone{display:grid;gap:8px}
 .zn-sauve{border-top:1px solid rgba(46,242,255,.25);padding-top:10px;display:grid;gap:8px}
 .zn-sauve h3{margin:0;font-family:var(--f-d);color:var(--g-cyan);font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
 .zn-sauve p{margin:0;font-size:12.5px;color:var(--term-dim)}
@@ -160,7 +161,10 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 .ac-code button{background:transparent;border:1px solid var(--g-cyan);color:var(--g-cyan);font-family:var(--f-m);font-size:12px;padding:4px 12px;min-height:36px;cursor:pointer}
 .ac-code button[type=submit]{background:var(--g-cyan);color:var(--g-void);font-weight:700}
 .ac-msg.ko{color:var(--g-amber)}
-.zones.enchainer .zn-liste,.zones.enchainer .zn-sauve,.zones.enchainer .zn-regle{display:none}
+.zones .zn-sauve{display:none}
+.zones.sauve .zn-sauve{display:grid;border-top:0;padding-top:0}
+.zones.sauve .zn-sauve h3,.zones.sauve .zn-bilan,.zones.sauve .zn-liste,.zones.sauve .zn-regle{display:none}
+.zones.enchainer .zn-liste,.zones.enchainer .zn-regle{display:none}
 .zn-bilan .zn-suite{background:var(--g-lime);color:var(--g-void);font-weight:700;border:0}
 @media (prefers-reduced-motion: reduce){.ac-titre,.ac-titre .bloc,.ac-touche{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -316,7 +320,7 @@ body.clavier-ouvert .voile{display:none}
     <div class="jouer">
       <div class="colonne-jeu">
       <div class="ecran" id="ecran" tabindex="0" aria-label="Démo du RPG Curseur, avec Cursy. Cliquez puis jouez au clavier avec les touches de Vim.">
-        <div class="ecran-haut"><b id="zone">Petit-Octet · la planque</b><span class="hud" id="hud"></span><button type="button" class="btn-zones" id="btn-zones" aria-controls="zones">☰ Zones</button></div>
+        <div class="ecran-haut"><b id="zone">Petit-Octet · la planque</b><span class="hud" id="hud"></span><button type="button" class="btn-zones" id="btn-sauve" aria-controls="zones" aria-pressed="false" hidden>⇩ Sauvegarde</button><button type="button" class="btn-zones" id="btn-zones" aria-controls="zones">☰ Zones</button></div>
         <div class="scene" id="scene">
           <canvas id="cv"></canvas>
           <div class="dlg" id="dlg" hidden><canvas class="dlg-portrait" id="dlg-portrait" aria-hidden="true"></canvas><b id="dlg-nom"></b><p id="dlg-txt"></p><span class="suite"><kbd>j</kbd> ou <kbd>Entrée</kbd> ▾</span></div>
@@ -362,7 +366,7 @@ body.clavier-ouvert .voile{display:none}
             </section>
           </div>
           <div class="calque zones" id="zones" hidden>
-            <div class="zn-haut"><b>Zones de Vimopolis</b><span class="zn-aide" id="zn-aide"></span></div>
+            <div class="zn-haut"><b id="zn-titre">Zones de Vimopolis</b><span class="zn-aide" id="zn-aide"></span></div>
             <div class="zn-bilan" id="zn-bilan" hidden></div>
             <ol class="zn-liste" id="zn-liste"></ol>
             <section class="zn-sauve" aria-labelledby="zn-sauve-titre">
@@ -395,7 +399,6 @@ body.clavier-ouvert .voile{display:none}
             <div><span><kbd>⌨</kbd></span><span>sur mobile, bouton «&nbsp;Ouvrir le clavier&nbsp;» sous l’écran</span></div>
           </div>
         </div>
-        <div class="boutons-zone"><button type="button" id="reset">Rejouer la zone</button><button type="button" id="ouvrir-zones">Menu des zones</button></div>
       </aside>
     </div>
   </section>
@@ -772,7 +775,19 @@ const PERSOS = {
     if (/!/.test(txt)) return 'joie';
     return id === 'root' || id === 'neko' ? 'joie' : 'neutre';
   }
-  return { peindre, qui, humeur, couleur: id => PERSOS[id].c };
+  /* Sprite de la carte : le portrait simplifié (mini), traits épaissis, sans bras ni décor,
+     posé dans une case de S px centrée en (x, y), comme sur la planche « La troupe à l’échelle ». */
+  function sprite(g, id, x, y, S, t) {
+    G = g; K = S / 100; O = { t, mini: true, sil: false };
+    g.save(); g.translate(x - S / 2, y - S / 2); g.scale(K, K);
+    if (!['glitchs', 'neko', 'puntatore', 'systeme'].includes(id)) { G.fillStyle = 'rgba(0,0,0,.45)'; el(50, 95, 27, 4); G.fill(); }
+    O.cligne = id !== 'cursy' && cligne(4200, id.length * 700 + x);
+    g.translate(0, RM || id === 'cursy' ? 0 : Math.sin(t / 320 + x / 37) * 1.4);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    PERSOS[id].dessin(PERSOS[id].expr);
+    g.restore(); g.shadowBlur = 0; g.globalAlpha = 1;
+  }
+  return { peindre, sprite, qui, humeur, couleur: id => PERSOS[id].c };
 })();
 </script>
 <script id="moteur">
@@ -2046,7 +2061,7 @@ function tuileAnimee(t, r, c, now) {
 }
 
 /* ---- Personnages ---- */
-function curseur(g, x, y, S, dir, now, ins) {
+function curseur(g, x, y, S, now, ins) {
   if (ins) {
     /* En Insertion, Cursy devient une barre, comme le curseur de Vim. */
     const h = S * 0.72, w = Math.max(3, S * 0.14);
@@ -2054,50 +2069,7 @@ function curseur(g, x, y, S, dir, now, ins) {
     g.fillRect(x - w * 1.6, y - h / 2, w * 3.2, Math.max(2, w * 0.6)); g.fillRect(x - w * 1.6, y + h / 2 - Math.max(2, w * 0.6), w * 3.2, Math.max(2, w * 0.6));
     eteindre(g); return;
   }
-  const w = S * 0.46, h = S * 0.64, a = RM ? 1 : (Math.floor(now / 530) % 2 ? 0.72 : 1);
-  g.globalAlpha = a; g.fillStyle = C.cyan; lueur(g, C.cyan, S * 0.6); g.fillRect(x - w / 2, y - h / 2, w, h); eteindre(g); g.globalAlpha = 1;
-  g.fillStyle = C.void; const ex = dir[1] * w * 0.16, ey = dir[0] * h * 0.1;
-  g.fillRect(x - w * 0.3 + ex, y - h * 0.14 + ey, w * 0.17, h * 0.2); g.fillRect(x + w * 0.13 + ex, y - h * 0.14 + ey, w * 0.17, h * 0.2);
-}
-function allie(g, x, y, genre, now) {
-  const b = RM ? 0 : Math.sin(now / 320 + x) * T * 0.03;
-  const gros = genre === 'root', w = T * (gros ? 0.7 : 0.52), h = T * (gros ? 0.66 : 0.62), top = y - T * 0.3 + b;
-  if (gros) { /* queue de cheval, derrière la tête */
-    g.fillStyle = C['roof-hl']; g.strokeStyle = C.violet; g.lineWidth = 1.2;
-    g.beginPath(); g.ellipse(x - w * 0.42, top + T * 0.16, T * 0.08, T * 0.17, 0.5, 0, 7); g.fill(); g.stroke();
-  }
-  g.fillStyle = C.bldg2; g.strokeStyle = C.violet; g.lineWidth = 1.6; lueur(g, C.violet, T * 0.4);
-  rr(g, x - w / 2, top, w, h, T * (gros ? 0.3 : 0.22)); g.fill(); g.stroke(); eteindre(g);
-  const visiere = genre === 'kea' ? C.amber : genre === 'ping' ? C.lime : C.violet;
-  g.fillStyle = visiere;
-  if (gros) { /* lunettes rondes et casque audio */
-    g.beginPath(); g.arc(x - T * 0.11, top + T * 0.22, T * 0.075, 0, 7); g.arc(x + T * 0.11, top + T * 0.22, T * 0.075, 0, 7); g.fill();
-    g.fillRect(x - T * 0.05, top + T * 0.21, T * 0.1, 1.5);
-    g.strokeStyle = C.violet; g.lineWidth = 1.6; g.beginPath(); g.arc(x, top + T * 0.12, w * 0.46, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
-    g.fillStyle = C.violet; g.fillRect(x - w * 0.5 - 1, top + T * 0.12, T * 0.08, T * 0.14); g.fillRect(x + w * 0.5 - T * 0.07, top + T * 0.12, T * 0.08, T * 0.14);
-    /* Néko-chan, sa waifu holographique, flotte à côté de lui */
-    const hx = x + T * 0.56, hy = y - T * 0.32 + (RM ? 0 : Math.sin(now / 420) * T * 0.05);
-    g.globalAlpha = RM ? 0.8 : 0.65 + 0.2 * Math.sin(now / 260); g.fillStyle = C.window; lueur(g, C.violet, 8);
-    g.beginPath(); g.moveTo(hx - T * 0.1, hy - T * 0.06); g.lineTo(hx - T * 0.06, hy - T * 0.16); g.lineTo(hx - T * 0.02, hy - T * 0.07);
-    g.moveTo(hx + T * 0.02, hy - T * 0.07); g.lineTo(hx + T * 0.06, hy - T * 0.16); g.lineTo(hx + T * 0.1, hy - T * 0.06); g.fill();
-    g.beginPath(); g.arc(hx, hy, T * 0.085, 0, 7); g.fill();
-    g.fillRect(hx - T * 0.15, hy - T * 0.02, T * 0.04, T * 0.16); g.fillRect(hx + T * 0.11, hy - T * 0.02, T * 0.04, T * 0.16);
-    g.beginPath(); g.moveTo(hx, hy + T * 0.06); g.lineTo(hx + T * 0.09, hy + T * 0.22); g.lineTo(hx - T * 0.09, hy + T * 0.22); g.closePath(); g.fill();
-    eteindre(g); g.globalAlpha = 1;
-  } else g.fillRect(x - T * 0.18, y - T * 0.1 + b, T * 0.36, T * 0.1);
-  if (genre === 'kea') {
-    /* chapka à rabats */
-    g.fillStyle = C['roof-hl']; g.strokeStyle = C.violet; g.lineWidth = 1.2;
-    rr(g, x - T * 0.3, top - T * 0.1, T * 0.6, T * 0.16, T * 0.05); g.fill(); g.stroke();
-    g.fillRect(x - T * 0.31, top + T * 0.04, T * 0.08, T * 0.2); g.fillRect(x + T * 0.23, top + T * 0.04, T * 0.08, T * 0.2);
-    /* grosse clé à molette */
-    g.strokeStyle = C.amber; g.lineWidth = Math.max(2, T * 0.07); g.beginPath(); g.moveTo(x + T * 0.22, y + T * 0.2 + b); g.lineTo(x + T * 0.44, y - T * 0.08 + b); g.stroke();
-    g.lineWidth = Math.max(1.5, T * 0.05); g.beginPath(); g.arc(x + T * 0.47, y - T * 0.13 + b, T * 0.08, Math.PI * 0.9, Math.PI * 2.4); g.stroke();
-  }
-  if (genre === 'ping') {
-    g.strokeStyle = C.violet; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + T * 0.12, y - T * 0.3 + b); g.lineTo(x + T * 0.2, y - T * 0.55 + b); g.stroke();
-    if (RM || Math.floor(now / 700) % 2 === 0) { g.fillStyle = C.lime; lueur(g, C.lime, 6); g.beginPath(); g.arc(x + T * 0.2, y - T * 0.57 + b, T * 0.05, 0, 7); g.fill(); eteindre(g); }
-  }
+  PORTRAIT.sprite(g, 'cursy', x, y, S, now);
 }
 const MOTIFS = {
   c1: ['01110', '11111', '10101', '11111', '01010'],
@@ -2111,14 +2083,14 @@ const TAILLE = { c1: 0.9, c2: 1.2, i1: 0.9, i2: 1, boucle: 1.5 };
 function glitch(g, x, y, s, now, phase, id) {
   const P = MOTIFS[id], w = P[0].length, px = s / (w + 1), oy = y - px * P.length / 2 + (RM ? 0 : Math.sin(now / 300 + phase) * px * 0.3), ox = x - px * w / 2;
   const tick = RM ? 0 : Math.floor(now / 110 + phase), dx = RM ? px * 0.25 : ((hash(tick, phase | 0) % 3) - 1) * px * 0.3 + px * 0.2;
-  [[C.cyan, -dx, 0.55], [C.magenta, dx, 1]].forEach(([col, off, a]) => {
+  [['#7a1d6b', -dx, 0.9], [C.magenta, dx, 1]].forEach(([col, off, a]) => {
     g.fillStyle = col; g.globalAlpha = a; if (a === 1) lueur(g, C.magenta, s * 0.22);
     P.forEach((row, i) => { const sh = (!RM && hash(tick, i + 9) % 6 === 0) ? px * 0.6 : 0; for (let j = 0; j < w; j++) if (row[j] === '1') g.fillRect(ox + j * px + off + sh, oy + i * px, px - 0.6, px - 0.6); });
     eteindre(g);
   });
   g.globalAlpha = 1;
   const [ey, xs] = YEUX[id];
-  g.fillStyle = C.amber; lueur(g, C.amber, s * 0.12);
+  g.fillStyle = '#e6f2ff'; lueur(g, '#e6f2ff', s * 0.1);
   xs.forEach(j => g.fillRect(ox + j * px + px * 0.2 + dx, oy + ey * px + px * 0.2, px * 0.6, px * 0.6)); eteindre(g);
 }
 function bulle(x, y, txt, col) {
@@ -2196,11 +2168,11 @@ function dessinerMonde(now) {
   for (let r = 0; r < MH; r++) for (let c = 0; c < MW; c++) { const t = JEU.M[r][c]; if ('~oPS'.includes(t)) tuileAnimee(t, r, c, now); }
   for (const m of monstres()) if (JEU.vivants[m.id]) glitch(ctx, (m.c + 0.5) * T, (m.r + 0.5) * T, T * TAILLE[m.id], now, m.c, m.id);
   for (const p of pnjs()) {
-    allie(ctx, (p.c + 0.5) * T, (p.r + 0.5) * T, p.genre, now);
+    PORTRAIT.sprite(ctx, p.genre, (p.c + 0.5) * T, (p.r + 0.5) * T, T, now);
     if (aQuelqueChose(p) && (RM || Math.floor(now / 500) % 2 === 0)) bulle((p.c + 0.5) * T, p.r * T - T * 0.3, '!', C.amber);
   }
   if (saut && !RM) { ctx.fillStyle = C.cyan; for (let i = 1; i <= 3; i++) { ctx.globalAlpha = 0.12 * (4 - i); const k = i * 0.12; ctx.fillRect(px - (tx - px) * k - T * 0.2, py - (ty - py) * k - T * 0.3, T * 0.4, T * 0.6); } ctx.globalAlpha = 1; }
-  curseur(ctx, hero.x, hero.y - (saut ? Math.min(T, d * 0.3) : 0), T, JEU.dir, now, !!JEU.ins);
+  curseur(ctx, hero.x, hero.y - (saut ? Math.min(T, d * 0.3) : 0), T, now, !!JEU.ins);
   const ft = JEU.M[JEU.r][JEU.c], immobile = Math.abs(hero.x - (JEU.c + 0.5) * T) + Math.abs(hero.y - (JEU.r + 0.5) * T) < 1;
   if (JEU.mode === 'monde' && immobile && (pnjEn(JEU.r, JEU.c) || 'PSED'.includes(ft))) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'K', C.amber);
   if (JEU.mode === 'monde' && immobile && ft === 'o' && JEU.cap.has('x')) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'x', C.amber);
@@ -2306,7 +2278,7 @@ function dessinerEnigme(now) {
   const tx = (e.c + 0.5) * S, ty = (e.r + 0.45) * S;
   if (!hero.ex) { hero.ex = tx; hero.ey = ty; }
   hero.ex += (tx - hero.ex) * (RM ? 1 : 0.3); hero.ey += (ty - hero.ey) * (RM ? 1 : 0.3);
-  curseur(g, hero.ex, hero.ey, S, [0, 1], now);
+  curseur(g, hero.ex, hero.ey, S, now);
   dessinerEffets(g, S, true, now);
 }
 function majEnigme() {
@@ -2341,6 +2313,10 @@ function maj() {
   $('scene').classList.toggle('calque-ouvert', JEU.mode === 'combat' || JEU.mode === 'enigme' || MENU.ouvert || !!ACCUEIL.vue);
   $('accueil').hidden = !ACCUEIL.vue; $('ecran').classList.toggle('accueil-ouvert', !!ACCUEIL.vue); if (ACCUEIL.vue) majAccueil();
   $('zones').hidden = !MENU.ouvert; if (MENU.ouvert) majMenu();
+  /* « Zones » en jeu seulement ; « Sauvegarde » seulement dans le menu des zones. */
+  $('btn-zones').hidden = MENU.ouvert || !!ACCUEIL.vue;
+  $('btn-sauve').hidden = !MENU.ouvert; $('btn-sauve').setAttribute('aria-pressed', MENU.sauve);
+  $('btn-sauve').textContent = MENU.sauve ? '← Zones' : '⇩ Sauvegarde';
   $('combat').hidden = JEU.mode !== 'combat';
   $('enig').hidden = JEU.mode !== 'enigme';
   $('dlg').hidden = JEU.mode !== 'dialogue' || MENU.ouvert || !!ACCUEIL.vue;
@@ -2378,7 +2354,13 @@ let PROFIL_SAUVE = lireProfil();
 function ecrireProfil() { try { localStorage.setItem(PROFIL, JSON.stringify(PROFIL_SAUVE)); } catch (e) { /* idem */ } }
 const profilCourant = () => ({ records: Object.fromEntries(Object.entries(ZONES_SAUVEES).map(([id, z]) => [id, z.record])), stats: PROFIL_SAUVE.stats, succes: PROFIL_SAUVE.succes });
 /* depart : sélection ouverte au lancement, sans zone en cours ; suite : index de la zone à enchaîner après le bilan. */
-const MENU = { ouvert: false, i: 0, bilan: null, depart: false, suite: null };
+const MENU = { ouvert: false, i: 0, bilan: null, depart: false, suite: null, sauve: false };
+/* Sous-menu Sauvegarde : il remplace la liste des zones, Échap y revient. */
+function basculerSauve(oui) {
+  MENU.sauve = oui; if (oui) MENU.suite = null;
+  maj(); indicClavier();
+  if (oui) $('zn-exporter').focus({ preventScroll: true }); else $('ecran').focus({ preventScroll: true });
+}
 function enregistrer() {
   const res = JEU.resultat; res.enregistre = true;
   const avant = ZONES_SAUVEES[res.zone] || {}, rejeu = !!avant.record;
@@ -2396,10 +2378,12 @@ function enregistrer() {
 /* Les étoiles se déduisent du record, comme dans le code de progression. */
 const etoilesHtml = (id, sv) => { const e = etoiles(id, sv ? sv.record : 0);
   return `<span class="zn-etoiles" role="img" aria-label="${e.or ? 'Étoiles d’argent et d’or' : e.argent ? 'Étoile d’argent' : 'Aucune étoile'}"><span class="et ${e.argent ? 'argent' : ''}">★</span><span class="et ${e.or ? 'or' : ''}">★</span></span>`; };
-const aideMenu = () => MENU.suite !== null ? '{Entrée} zone suivante · {Échap} toutes les zones'
+const aideMenu = () => MENU.sauve ? '{Échap} retour aux zones' : MENU.suite !== null ? '{Entrée} zone suivante · {Échap} toutes les zones'
   : '{j} {k} choisir · {Entrée} jouer' + (MENU.depart ? '' : ' · {Échap} fermer');
 function majMenu() {
   $('zones').classList.toggle('enchainer', MENU.suite !== null);
+  $('zones').classList.toggle('sauve', MENU.sauve);
+  $('zn-titre').textContent = MENU.sauve ? 'Sauvegarde' : 'Zones de Vimopolis';
   $('zn-aide').innerHTML = rendre(aideMenu());
   const b = MENU.bilan, zb = $('zn-bilan');
   zb.hidden = !b;
@@ -2460,7 +2444,7 @@ function copierScore(z, b) {
   copier(t, $('zn-copier'), 'Score copié !');
 }
 function ouvrirMenu(ouvert, { depart = false, suite = null } = {}) {
-  MENU.ouvert = ouvert; MENU.depart = ouvert && depart; MENU.suite = ouvert ? suite : null; ACCUEIL.vue = null;
+  MENU.ouvert = ouvert; MENU.sauve = false; MENU.depart = ouvert && depart; MENU.suite = ouvert ? suite : null; ACCUEIL.vue = null;
   if (!ouvert) MENU.bilan = null;
   else {
     /* Après une zone terminée, le menu propose la suivante ; sinon, la zone en cours. */
@@ -2473,6 +2457,7 @@ function ouvrirMenu(ouvert, { depart = false, suite = null } = {}) {
   maj(); indicClavier(); $('ecran').focus({ preventScroll: true });
 }
 function menuTouche(k) {
+  if (MENU.sauve) { if (k === '<Esc>' || k === 'q') basculerSauve(false); return; }
   if (MENU.suite !== null) {
     if (k === '<CR>' || k === 'l' || k === ' ') return jouerZone(MENU.suite);
     if (k === '<Esc>' || k === 'q') { MENU.suite = null; MENU.i = Math.min(MENU.i, ZONES.length - 1); }
@@ -2482,11 +2467,11 @@ function menuTouche(k) {
   if (k === '<CR>' || k === 'l' || k === ' ') { if (ZONES[MENU.i].jouable) jouerZone(MENU.i); return; }
   if ((k === '<Esc>' || k === 'q') && !MENU.depart) ouvrirMenu(false);
 }
-function jouerZone(i) { MENU.ouvert = false; MENU.bilan = null; MENU.depart = false; MENU.suite = null; $('btn-zones').setAttribute('aria-expanded', false); rejouer(ZONES[i].id); }
+function jouerZone(i) { MENU.ouvert = false; MENU.sauve = false; MENU.bilan = null; MENU.depart = false; MENU.suite = null; $('btn-zones').setAttribute('aria-expanded', false); rejouer(ZONES[i].id); }
 $('zn-liste').addEventListener('click', e => { const b = e.target.closest('[data-jouer]'); if (b) jouerZone(+b.dataset.jouer); });
 $('zn-liste').addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { MENU.i = +li.dataset.i; } });
 $('btn-zones').addEventListener('click', e => { e.stopPropagation(); if (!MENU.depart) ouvrirMenu(!MENU.ouvert); });
-$('ouvrir-zones').addEventListener('click', () => ouvrirMenu(true));
+$('btn-sauve').addEventListener('click', e => { e.stopPropagation(); basculerSauve(!MENU.sauve); });
 /* ---- Accueil : splash, nouvelle partie ou continuer ---- */
 const ACCUEIL = { vue: 'splash', i: 0 };
 const partieExiste = () => Object.keys(ZONES_SAUVEES).length > 0 || !!PROFIL_SAUVE.commencee;
@@ -2613,7 +2598,6 @@ function ouvrirClavier(ouvert) {
 $('btn-clavier').addEventListener('click', () => ouvrirClavier($('clavier').hidden));
 $('cl-fermer').addEventListener('click', () => ouvrirClavier(false));
 function rejouer(zone) { jeuReset(zone || JEU.zone); connues = null; hero.x = 0; cam.x = -1; FXL.length = 0; baseCle = ''; maj(); indicClavier(); $('ecran').focus(); }
-$('reset').addEventListener('click', () => { ACCUEIL.vue = null; MENU.ouvert = false; MENU.bilan = null; MENU.depart = false; MENU.suite = null; rejouer(JEU.zone); });
 
 function boucle(now) {
   dessinerMonde(now);
