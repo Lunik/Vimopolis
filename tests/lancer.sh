@@ -5,16 +5,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 JEU="site/jeu/index.html"
 echo "== Parcours complet de la zone 1"
-node tests/parcours.js "$JEU" | tee /tmp/vimopolis-parcours.txt | tail -2
-grep -q "FIN = true" /tmp/vimopolis-parcours.txt
+out=$(node tests/parcours.js "$JEU"); tail -2 <<<"$out"
+grep -q "FIN = true" <<<"$out"
 echo "== Combats (fuite et défaite)"
 node tests/combats.js "$JEU" | tail -2
 echo "== Dialogues"
 node tests/dialogues.js "$JEU" | tail -2
 echo "== Minimum de frappes (étoile d’or)"
-node tests/solveur-minimum.js "$JEU" | tee /tmp/vimopolis-min.txt | tail -2
-grep -q "MIN 48" /tmp/vimopolis-min.txt
-grep -q "or: true" /tmp/vimopolis-min.txt
+out=$(node tests/solveur-minimum.js "$JEU"); tail -2 <<<"$out"
+grep -q "MIN 48" <<<"$out"
+grep -q "or: true" <<<"$out"
 echo "== District Insertion : parcours complet"
 node tests/insertion.js "$JEU" | tail -2
 echo "== District Insertion : objectifs des combats (IDA*)"

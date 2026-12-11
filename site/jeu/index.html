@@ -992,11 +992,12 @@ const ZONES = [
 ];
 /* Une frappe compte quand Cursy agit : en ville, en combat ou en simulation.
    Lire un dialogue ou valider un écran de fin ne coûte rien. */
-const Z2 = () => JEU.zone === 'insertion';
+/* Ce qui change d’une zone à l’autre vit dans REGLES, en fin de moteur. */
+const zc = () => REGLES[JEU.zone];
 const compte = () => !JEU.fin && (JEU.mode === 'monde' || (JEU.mode === 'combat' && !JEU.combat.fini) || (JEU.mode === 'enigme' && !JEU.enig.fini));
 const JEU = {};
-function jeuReset(zone) {
-  if (zone === 'insertion') return jeuReset2();
+function jeuReset(zone) { (REGLES[zone] || REGLES['bas-tampon']).reset(); }
+function jeuReset1() {
   Object.assign(JEU, { zone: 'bas-tampon', lettres: {}, ins: null, M: carte(), r: DEPART.r, c: DEPART.c, dir: [-1, 0], mode: 'monde', pend: '', niv: 1, xp: 0, pvMax: 5, pv: 5,
     frappes: 0, resultat: null, entree: null, chiffres: false, cap: new Set(), vivants: { c1: true, c2: true }, vus: new Set(), bavard: {}, dlg: null, combat: null, enig: null, fin: false, etoiles: 0, msg: '', ton: '' });
   dire('// Système', [
@@ -1016,7 +1017,7 @@ function dire(nom, lignes, ensuite) { JEU.dlg = { nom, lignes, i: 0, ensuite: en
 const msg = (t, ton = '') => { JEU.msg = t; JEU.ton = ton; };
 /* Dans les textes, {6l} s’affiche en deux touches et {Entrée} en une seule. */
 const touches = t => '{' + String(t).replace(/[{}]/g, '') + '}';
-const pnjs = () => Z2() ? PNJ2 : PNJ, monstres = () => Z2() ? MONSTRES2 : MONSTRES;
+const pnjs = () => zc().pnj, monstres = () => zc().monstres;
 const pnjEn = (r, c) => pnjs().find(p => p.r === r && p.c === c);
 const monstreEn = (r, c) => monstres().find(m => m.r === r && m.c === c && JEU.vivants[m.id]);
 const bloque = (r, c) => r < 0 || r >= MH || c < 0 || c >= MW || SOLIDES.includes(JEU.M[r][c]);
@@ -1024,7 +1025,7 @@ const bloque = (r, c) => r < 0 || r >= MH || c < 0 || c >= MW || SOLIDES.include
 const retenu = (nr, nc) => JEU.M[JEU.r][JEU.c] === 'o' && JEU.entree && (nr !== JEU.entree[0] || nc !== JEU.entree[1]);
 function indice() {
   const t = JEU.M[JEU.r][JEU.c];
-  if (Z2() && !pnjEn(JEU.r, JEU.c) && !'PEo'.includes(t)) return indice2();
+  if (zc().indice && !pnjEn(JEU.r, JEU.c) && !'PEo'.includes(t)) return zc().indice();
   if (pnjEn(JEU.r, JEU.c)) return 'Tapez {K} pour ouvrir le canal.';
   if (t === 'P') return 'Une borne holo. Tapez {K} pour la lire.';
   if (t === 'S' || t === 'E') return 'Un accès. Tapez {K} pour entrer.';
@@ -1033,8 +1034,8 @@ function indice() {
   return '';
 }
 
-function quete() {
-  if (Z2()) return quete2();
+function quete() { return zc().quete(); }
+function quete1() {
   if (JEU.fin) return 'Chapitre 1 terminé. Prochain quartier : le District Insertion.';
   if (!JEU.vus.has('doyenne')) return 'Contacter Root ({K})';
   if (!JEU.cap.has('x')) return 'Trouver la camarade Katia, à l’atelier de patchs, à l’est';
@@ -1084,7 +1085,7 @@ function mondeTouche(k) {
     if (!JEU.cap.has('w')) return msg(`${touches(k)} : routine de bond non installée. Le Simulateur l’enseigne.`, 'ko');
     return sauter(k === 'w' ? 1 : -1, n, txt);
   }
-  if ('iaAIoO'.includes(k) && Z2()) return inserer(k, txt);
+  if ('iaAIoO'.includes(k) && zc().insertion) return inserer(k, txt);
   if (k === ':') return msg('La ligne de commande s’ouvrira dans la Spire. Ici, {:q!} sert à vous déconnecter d’un combat.');
   return msg(`${touches(txt)} ne fait rien ici.`, 'ko');
 }
@@ -1141,38 +1142,48 @@ function sauter(sens, n, txt) {
   if (indice()) return msg(`${touches(txt)} · ${indice()}`);
   msg(franchi ? `${touches(txt)} : vous bondissez par-dessus le flux.` : `${touches(txt)} : sprint jusqu’au bout de la rue.`, franchi ? 'ok' : '');
 }
-function rencontre(id) {
-  if (Z2()) return rencontre2(id);
+function rencontre(id) { return zc().rencontre(id); }
+function rencontre1(id) {
   const def = COMBATS[id];
   if (id === 'c1') return dire(def.nom, ['Alerte : glitch parasite détecté !', 'Il a corrompu un mot. Réparez-le avec les commandes de Vim pour le déboguer.'], () => combatDebut(id));
   dire('Don Puntatore · holo', ['Eh, eh, eh… Le petit Cursy arrive jusqu’à ma porte. Bravo, piccolo.', 'Je te présente l’Écho, mon meilleur homme de main. Il répète tout, il oublie rien. Capisce ?'],
     () => dire(def.nom, ['Le glitch écho se dresse devant la tour !', 'Il répète et déforme tout ce qu’il touche. Restez proche de l’objectif de frappes, sinon il ronge votre intégrité.'], () => combatDebut(id)));
 }
 function interagir() {
-  const tr = JEU.r, tc = JEU.c;
-  const p = pnjEn(tr, tc); if (p) return parler(p);
-  if (Z2()) return interagir2();
-  const t = JEU.M[tr]?.[tc];
-  if (t === 'P' && tr === 12) return dire('Borne holo', ['« Un nombre devant une commande la répète. {4k} : quatre cases vers le nord, en un seul ordre. »', 'En dessous, une pub de la Famiglia : « Pourquoi taper quand on peut cliquer ? » Quelqu’un a tagué par-dessus : « {hjkl} ou rien. »']);
-  if (t === 'P') return dire('Borne holo', ['« Flux de données. Un seul relais permet de le franchir, sur la 8ᵉ ligne. »', '« Le Simulateur, au nord-ouest, installe la routine de bond. »']);
-  if (t === 'S') return dire('Simulateur de bond', JEU.cap.has('w')
-    ? ['Le simulateur ronronne encore. Relancez l’épreuve pour viser l’objectif de bonds.']
-    : ['Une voix synthétique : « Prouvez que vous savez bondir de mot en mot. »', 'Épreuve : récupérez deux clés, puis atteignez la sortie. Ici, {w}, {b} et {e} sont permis.'], () => enigDebut());
-  if (t === 'E') {
-    if (JEU.vivants.c2) return dire('Sas de la tour', ['Le sas est verrouillé. L’interphone grésille : « Personne entre chez Don Puntatore sans rendez-vous. »', 'Le glitch écho, sur la rue, garde la clé.']);
-    return dire('Don Puntatore', ['Mamma mia… Guarda chi c’è. Le petit Cursy sait marcher, désintégrer et bondir.', 'Tou as abîmé mon Écho. Ça, c’est pas très respectueux envers la Famiglia, capisce ?', 'Ma les étages de ma tour, ils s’ouvrent qu’en mode Insertion. Et toi, piccolo, tou sais même pas écrire.', 'On se reverra au District Insertion. Arrivederci… — Fin du chapitre 1.'], () => { JEU.fin = true; const z = ZONES[0]; JEU.resultat = { zone: z.id, frappes: JEU.frappes, min: z.min, or: JEU.frappes <= z.min }; msg(`Zone terminée en ${JEU.frappes} frappes.`, 'ok'); });
-  }
-  if (t === 'D') return msg(tc === 3 ? 'La planque de Root. Ça sent les nouilles et le café froid. La porte ne s’ouvre que sur mot de passe.' : 'L’atelier de Katia. Une pancarte : « Ici, on répare. On ne vend pas. »');
+  const p = pnjEn(JEU.r, JEU.c); if (p) return parler(p);
+  const t = JEU.M[JEU.r]?.[JEU.c], acces = zc().acces[t];
+  if (acces) return acces();
   if (t === 'o') return msg(indice(), 'ko');
   msg('Rien sous le curseur. Placez-vous sur un allié, une borne ou un accès, puis tapez {K}.');
 }
+/* Fin de zone : l’étoile d’argent, et l’or si le minimum de frappes est atteint. */
+function finZone() {
+  JEU.fin = true; const z = ZONES.find(x => x.id === JEU.zone);
+  JEU.resultat = { zone: z.id, frappes: JEU.frappes, min: z.min, or: JEU.frappes <= z.min }; msg(`Zone terminée en ${JEU.frappes} frappes.`, 'ok');
+}
+/* Accès de Petit-Octet : bornes, simulateur, sas de la tour, portes. */
+const ACCES1 = {
+  P: () => JEU.r === 12
+    ? dire('Borne holo', ['« Un nombre devant une commande la répète. {4k} : quatre cases vers le nord, en un seul ordre. »', 'En dessous, une pub de la Famiglia : « Pourquoi taper quand on peut cliquer ? » Quelqu’un a tagué par-dessus : « {hjkl} ou rien. »'])
+    : dire('Borne holo', ['« Flux de données. Un seul relais permet de le franchir, sur la 8ᵉ ligne. »', '« Le Simulateur, au nord-ouest, installe la routine de bond. »']),
+  S: () => dire('Simulateur de bond', JEU.cap.has('w')
+    ? ['Le simulateur ronronne encore. Relancez l’épreuve pour viser l’objectif de bonds.']
+    : ['Une voix synthétique : « Prouvez que vous savez bondir de mot en mot. »', 'Épreuve : récupérez deux clés, puis atteignez la sortie. Ici, {w}, {b} et {e} sont permis.'], () => enigDebut()),
+  E: () => {
+    if (JEU.vivants.c2) return dire('Sas de la tour', ['Le sas est verrouillé. L’interphone grésille : « Personne entre chez Don Puntatore sans rendez-vous. »', 'Le glitch écho, sur la rue, garde la clé.']);
+    dire('Don Puntatore', ['Mamma mia… Guarda chi c’è. Le petit Cursy sait marcher, désintégrer et bondir.', 'Tou as abîmé mon Écho. Ça, c’est pas très respectueux envers la Famiglia, capisce ?', 'Ma les étages de ma tour, ils s’ouvrent qu’en mode Insertion. Et toi, piccolo, tou sais même pas écrire.', 'On se reverra au District Insertion. Arrivederci… — Fin du chapitre 1.'], finZone);
+  },
+  D: () => msg(JEU.c === 3 ? 'La planque de Root. Ça sent les nouilles et le café froid. La porte ne s’ouvre que sur mot de passe.' : 'L’atelier de Katia. Une pancarte : « Ici, on répare. On ne vend pas. »')
+};
 /* Chaque allié a une réplique utile la première fois, puis des répliques qui tournent
    et révèlent qui il est. tour() avance d’une réplique à chaque visite. */
 function tour(cle, repliques) { const n = JEU.bavard[cle] = (JEU.bavard[cle] || 0) + 1; return repliques[(n - 1) % repliques.length]; }
 function parler(p) {
   const deja = JEU.vus.has(p.id);
   JEU.vus.add(p.id);
-  if (Z2()) return parler2(p, deja);
+  return zc().parler(p, deja);
+}
+function parler1(p, deja) {
   if (p.id === 'doyenne') {
     if (!JEU.cap.has('x') && !deja) return dire(p.nom, ['*slurp* Ah, Cursy ! Pardon, je finissais mes nouilles. Néko-chan m’avait dit que tu passerais ce soir.', 'Don Puntatore s’est barricadé dans sa tour, de l’autre côté du flux, au nord-est. Et un bloc corrompu ferme la rue du Nord.', 'Va voir la camarade Katia, à l’atelier de patchs, à l’est. Elle a de quoi le désintégrer.', 'Tiens, je t’installe la routine de comptes. Un nombre devant une commande la répète : {6l}, et tu es chez elle. Une frappe gâchée, c’est une frappe de trop.'],
       () => { JEU.chiffres = true; JEU.cap.add('comptes'); msg('Nouvelle routine : les comptes ({4j}, {6l}…)', 'ok'); dire('Néko-chan · holo', ['Ganbatte, Cursy ! Root-senpai compte sur toi ♡']); });
@@ -1273,20 +1284,22 @@ function combatTouche(k) {
 }
 function combatFin() {
   const cb = JEU.combat; JEU.combat = null; JEU.mode = 'monde';
-  if (Z2()) return combatFin2(cb);
-  if (cb.fini === 'victoire') {
-    JEU.vivants[cb.id] = false;
-    if (cb.id === 'c1') dire('Butin', ['Le glitch laisse tomber un implant relatif.', 'Implant installé : set relativenumber. La marge de gauche affiche désormais la distance de chaque ligne.', 'Repérez une ligne, tapez ce nombre puis {j} ou {k} : vous y êtes en une commande.'], () => { JEU.cap.add('rel'); msg('Implant : numéros relatifs', 'ok');
-      dire('Don Puntatore · holo', ['Tou as cassé un de mes petits glitchs, Cursy. C’est pas grave, j’en ai mille.', 'Ma toi, tou n’as qu’une seule intégrité. Réfléchis bien avant de continuer, piccolo.']); });
-    else msg('Glitch écho débogué ! Le sas de la tour est déverrouillé.', 'ok');
-  } else if (cb.fini === 'defaite') {
-    JEU.pv = JEU.pvMax; JEU.r = DEPART.r; JEU.c = DEPART.c; JEU.dir = [-1, 0];
-    dire('Don Puntatore · holo', ['Ah, ah, ah ! Tou vois, piccolo ? Le clavier, c’est trop compliqué pour toi.', 'Prends une souris. C’est plus simple. Et c’est seulement neuf crédits par mois.'],
-      () => dire('Root', ['On t’a récupéré de justesse. J’ai recompilé ton intégrité entre deux bouchées de nouilles.', 'N’écoute pas ce vendeur de tapis de souris. Corrige avec le moins de frappes possible : {f} puis une lettre t’y emmène directement.']));
-  } else {
-    JEU.r -= JEU.dir[0]; JEU.c -= JEU.dir[1];
-    msg('Déconnecté. Le glitch vous attend toujours.');
+  if (cb.fini === 'victoire') { JEU.vivants[cb.id] = false; return zc().victoire(cb.id); }
+  if (cb.fini === 'defaite') {
+    const z = zc(); JEU.pv = JEU.pvMax; JEU.r = z.depart.r; JEU.c = z.depart.c; JEU.dir = [...z.dirDepart];
+    return z.defaite();
   }
+  JEU.r -= JEU.dir[0]; JEU.c -= JEU.dir[1];
+  msg('Déconnecté. Le glitch vous attend toujours.');
+}
+function victoire1(id) {
+  if (id === 'c1') return dire('Butin', ['Le glitch laisse tomber un implant relatif.', 'Implant installé : set relativenumber. La marge de gauche affiche désormais la distance de chaque ligne.', 'Repérez une ligne, tapez ce nombre puis {j} ou {k} : vous y êtes en une commande.'], () => { JEU.cap.add('rel'); msg('Implant : numéros relatifs', 'ok');
+    dire('Don Puntatore · holo', ['Tou as cassé un de mes petits glitchs, Cursy. C’est pas grave, j’en ai mille.', 'Ma toi, tou n’as qu’une seule intégrité. Réfléchis bien avant de continuer, piccolo.']); });
+  msg('Glitch écho débogué ! Le sas de la tour est déverrouillé.', 'ok');
+}
+function defaite1() {
+  dire('Don Puntatore · holo', ['Ah, ah, ah ! Tou vois, piccolo ? Le clavier, c’est trop compliqué pour toi.', 'Prends une souris. C’est plus simple. Et c’est seulement neuf crédits par mois.'],
+    () => dire('Root', ['On t’a récupéré de justesse. J’ai recompilé ton intégrité entre deux bouchées de nouilles.', 'N’écoute pas ce vendeur de tapis de souris. Corrige avec le moins de frappes possible : {f} puis une lettre t’y emmène directement.']));
 }
 
 /* ---- Énigme ---- */
@@ -1495,10 +1508,9 @@ function rencontre2(id) {
   dire('Don Puntatore · holo', ['Ah, te voilà dans la tanière. Je te présente mon associée, la Boucle infinie.', 'Elle tourne depuis 1987. Elle a jamais échappé. Elle échappera jamais. Comme toi, piccolo.'],
     () => dire(def.nom, ['tant que vrai… tant que vrai… tant que vrai…', 'Il lui manque une condition et une sortie. Écrivez-les, et n’oubliez pas {Échap} : elle, elle ne l’a jamais trouvée.'], () => combatDebut(id)));
 }
-function interagir2() {
-  const t = JEU.M[JEU.r][JEU.c];
-  if (t === 'P' && JEU.r === 12) return dire('Borne holo', ['« District Insertion. Les lignes vides, marquées « ~ », ne se traversent pas : elles s’écrivent. »', 'En dessous, une pub de la Famiglia : « Passerelle en kit, 99 crédits. Livraison en six semaines. » Quelqu’un a tagué par-dessus : « {a} + 3 lettres. »']);
-  if (t === 'P') {
+const ACCES2 = {
+  P: () => {
+  if (JEU.r === 12) return dire('Borne holo', ['« District Insertion. Les lignes vides, marquées « ~ », ne se traversent pas : elles s’écrivent. »', 'En dessous, une pub de la Famiglia : « Passerelle en kit, 99 crédits. Livraison en six semaines. » Quelqu’un a tagué par-dessus : « {a} + 3 lettres. »']);
     if (JEU.cap.has('o')) return dire('Root · holo', tour('root-z2', [
       ['*slurp* La Boucle, c’est juste en dessous de la place. Mets-toi au bord, {o}, quelques lettres, {Échap}.'],
       ['Tu sais ce que fait une boucle sans sortie ? Elle chauffe. Néko-chan a dû refroidir le serveur avec un ventilateur de bureau.'],
@@ -1510,18 +1522,16 @@ function interagir2() {
       'Alors tu vas en ouvrir une. {o} ouvre une nouvelle ligne sous tes pieds et passe en Insertion : ensuite, tu écris vers l’est.',
       'Place-toi au bord sud-est de la place : moins tu écris, moins tu tapes.'
     ], () => { JEU.cap.add('o'); msg('Nouvelle routine : {o}, ouvrir une ligne en dessous', 'ok'); dire('Néko-chan · holo', ['Et {O} ouvre une ligne au-dessus ! Root-senpai oublie toujours de le dire ♡']); }));
-  }
-  if (t === 'E') {
+  },
+  E: () => {
     if (JEU.vivants.boucle) return dire('Ascenseur de la Famiglia', ['Les portes restent closes. Un écran clignote : « tant que vrai… tant que vrai… »', 'La Boucle infinie bloque le mécanisme.']);
     return dire('Ascenseur de la Famiglia', ['Les portes s’ouvrent sur un « ding » très poli.'], () => dire('Don Puntatore · holo', [
       'Tou écris, maintenant. Insérer, ajouter, ouvrir des lignes… Pas mal, pour un petit curseur.',
       'Ma au Marché des Opérateurs, il faudra couper, copier, recoller. Et là, piccolo, mes gars t’attendent avec des ciseaux.',
       'Arrivederci… — Fin du chapitre 2.'
-    ], () => { JEU.fin = true; const z = ZONES[1]; JEU.resultat = { zone: z.id, frappes: JEU.frappes, min: z.min, or: JEU.frappes <= z.min }; msg(`Zone terminée en ${JEU.frappes} frappes.`, 'ok'); }));
+    ], finZone));
   }
-  if (t === 'o') return msg(indice(), 'ko');
-  msg('Rien sous le curseur. Placez-vous sur un allié, une borne ou un accès, puis tapez {K}.');
-}
+};
 function parler2(p, deja) {
   if (p.id === 'katia2') {
     if (!JEU.cap.has('ia')) return dire(p.nom, [
@@ -1554,21 +1564,43 @@ function parler2(p, deja) {
     ]));
   }
 }
-function combatFin2(cb) {
-  if (cb.fini === 'victoire') {
-    JEU.vivants[cb.id] = false;
-    if (cb.id === 'i1') return dire('Don Puntatore · holo', ['Tou sais insérer une lettre. Bravo. Mon neveu de trois ans aussi.', 'Ma plus loin, les rues sont longues, et les doigts se fatiguent. Prends une souris, piccolo.'], () => msg('Glitch lacune débogué ! Ping vous attend au nord.', 'ok'));
-    if (cb.id === 'i2') return msg('Glitch tronqueur débogué ! La rue Haute est libre jusqu’au bout, à l’ouest.', 'ok');
-    return dire('Don Puntatore · holo', ['Mamma mia… Elle s’est arrêtée. Trente-neuf ans de travail.', 'Va, prends mon ascenseur. On verra au Marché si tou sais couper aussi bien que tou écris.'], () => msg('La Boucle infinie est déboguée ! L’ascenseur de la Famiglia est déverrouillé.', 'ok'));
-  }
-  if (cb.fini === 'defaite') {
-    JEU.pv = JEU.pvMax; JEU.r = DEPART2.r; JEU.c = DEPART2.c; JEU.dir = [0, 1];
-    return dire('Don Puntatore · holo', ['Ah, ah ! Tou vois ? Écrire, c’est fatigant. Cliquer, c’est reposant.'],
-      () => dire('Camarade Katia', ['On t’a rapatrié sur le quai, camarade. Ton intégrité est recompilée, et tes passerelles tiennent toujours.', 'Écris juste ce qu’il faut, et n’oublie pas {Échap} à la fin.']));
-  }
-  JEU.r -= JEU.dir[0]; JEU.c -= JEU.dir[1];
-  msg('Déconnecté. Le glitch vous attend toujours.');
+function victoire2(id) {
+  if (id === 'i1') return dire('Don Puntatore · holo', ['Tou sais insérer une lettre. Bravo. Mon neveu de trois ans aussi.', 'Ma plus loin, les rues sont longues, et les doigts se fatiguent. Prends une souris, piccolo.'], () => msg('Glitch lacune débogué ! Ping vous attend au nord.', 'ok'));
+  if (id === 'i2') return msg('Glitch tronqueur débogué ! La rue Haute est libre jusqu’au bout, à l’ouest.', 'ok');
+  dire('Don Puntatore · holo', ['Mamma mia… Elle s’est arrêtée. Trente-neuf ans de travail.', 'Va, prends mon ascenseur. On verra au Marché si tou sais couper aussi bien que tou écris.'], () => msg('La Boucle infinie est déboguée ! L’ascenseur de la Famiglia est déverrouillé.', 'ok'));
 }
+function defaite2() {
+  dire('Don Puntatore · holo', ['Ah, ah ! Tou vois ? Écrire, c’est fatigant. Cliquer, c’est reposant.'],
+    () => dire('Camarade Katia', ['On t’a rapatrié sur le quai, camarade. Ton intégrité est recompilée, et tes passerelles tiennent toujours.', 'Écris juste ce qu’il faut, et n’oublie pas {Échap} à la fin.']));
+}
+
+/* =========================================================
+   5. Règles par zone
+   Tout ce qui distingue une zone d’une autre : carte de départ, alliés, glitchs, quête,
+   accès sous le curseur ({K}), issue des combats, et les données dont le rendu a besoin
+   (nom des lieux, sas, logo de la tour). Une nouvelle zone ajoute une entrée ici.
+   ========================================================= */
+function lieu1() { return JEU.c >= 18 ? 'Rive est · tour Puntatore' : JEU.r <= 7 ? 'Rue du Nord' : 'Petit-Octet · la planque'; }
+function lieu2() {
+  if (JEU.r >= 10) return 'District Insertion · le quai';
+  if (JEU.r >= 8) return 'Rue des farmeurs';
+  if (JEU.r === 7) return JEU.c >= 9 ? 'Tanière de la Boucle' : 'Ligne ouverte';
+  return JEU.c <= 5 ? 'Place du Terminal' : 'Rue Haute';
+}
+const REGLES = {
+  'bas-tampon': {
+    reset: jeuReset1, pnj: PNJ, monstres: MONSTRES, depart: DEPART, dirDepart: [-1, 0],
+    quete: quete1, indice: null, insertion: false, acces: ACCES1, parler: parler1, rencontre: rencontre1, victoire: victoire1, defaite: defaite1,
+    lieu: lieu1, sasFerme: () => JEU.vivants.c2, logo: [20.95, 1.15], relais: [7, 16],
+    conseil: 'Comptes, bonds, {f} : tout est permis.', suite: 'La zone suivante, le District Insertion, est ouverte.'
+  },
+  insertion: {
+    reset: jeuReset2, pnj: PNJ2, monstres: MONSTRES2, depart: DEPART2, dirDepart: [0, 1],
+    quete: quete2, indice: indice2, insertion: true, acces: ACCES2, parler: parler2, rencontre: rencontre2, victoire: victoire2, defaite: defaite2,
+    lieu: lieu2, sasFerme: () => JEU.vivants.boucle, logo: [16.95, 5.1], relais: null,
+    conseil: 'Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide.', suite: ''
+  }
+};
 </script>
 
 <script>
@@ -1700,7 +1732,7 @@ function tuileFixe(g, t, r, c) {
   switch (t) {
     case '.':
       sol();
-      if (JEU.zone !== 'insertion' && r === 7 && c === 16) { g.clearRect(x, y, T, T); g.fillStyle = C.flux; g.globalAlpha = 0.5; g.fillRect(x, y, T, T); g.globalAlpha = 1; g.fillStyle = C.bldg2; rr(g, x + T * 0.12, y + T * 0.12, T * 0.76, T * 0.76, 3); g.fill(); g.strokeStyle = C.cyan; g.lineWidth = 1.5; lueur(g, C.cyan, 10); g.stroke(); eteindre(g); }
+      if (zc().relais && r === zc().relais[0] && c === zc().relais[1]) { g.clearRect(x, y, T, T); g.fillStyle = C.flux; g.globalAlpha = 0.5; g.fillRect(x, y, T, T); g.globalAlpha = 1; g.fillStyle = C.bldg2; rr(g, x + T * 0.12, y + T * 0.12, T * 0.76, T * 0.76, 3); g.fill(); g.strokeStyle = C.cyan; g.lineWidth = 1.5; lueur(g, C.cyan, 10); g.stroke(); eteindre(g); }
       break;
     case 'F': {
       sol(); const cx = x + T * (0.35 + (h % 3) * 0.12), cy = y + T * 0.55;
@@ -1804,14 +1836,14 @@ function logoPuntatore(g, x, y, s) {
   g.fillStyle = C.red; lueur(g, C.red, 14); g.beginPath();
   g.moveTo(x, y); g.lineTo(x, y + s); g.lineTo(x + s * 0.28, y + s * 0.74); g.lineTo(x + s * 0.48, y + s * 1.12); g.lineTo(x + s * 0.62, y + s * 1.04); g.lineTo(x + s * 0.42, y + s * 0.68); g.lineTo(x + s * 0.76, y + s * 0.66); g.closePath(); g.fill(); eteindre(g);
 }
-const sasFerme = () => JEU.zone === 'insertion' ? JEU.vivants.boucle : JEU.vivants.c2;
+const sasFerme = () => zc().sasFerme();
 function dessinerBase() {
   const cle = T + '|' + JEU.zone + '|' + JEU.M.map(l => l.join('')).join('') + '|' + JSON.stringify(JEU.lettres) + '|' + sasFerme();
   if (cle === baseCle) return; baseCle = cle;
   base.width = MW * T * DPR; base.height = MH * T * DPR; bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   bctx.clearRect(0, 0, MW * T, MH * T);
   for (let r = 0; r < MH; r++) for (let c = 0; c < MW; c++) tuileFixe(bctx, JEU.M[r][c], r, c);
-  if (JEU.zone === 'insertion') logoPuntatore(bctx, 16.95 * T, 5.1 * T, T * 1.15); else logoPuntatore(bctx, 20.95 * T, 1.15 * T, T * 1.15);
+  const [lx, ly] = zc().logo; logoPuntatore(bctx, lx * T, ly * T, T * 1.15);
 }
 
 /* ---- La ville : couche animée ---- */
@@ -2005,7 +2037,7 @@ function dessinerMonde(now) {
   const ft = JEU.M[JEU.r][JEU.c], immobile = Math.abs(hero.x - (JEU.c + 0.5) * T) + Math.abs(hero.y - (JEU.r + 0.5) * T) < 1;
   if (JEU.mode === 'monde' && immobile && (pnjEn(JEU.r, JEU.c) || 'PSED'.includes(ft))) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'K', C.amber);
   if (JEU.mode === 'monde' && immobile && ft === 'o' && JEU.cap.has('x')) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'x', C.amber);
-  if (JEU.mode === 'monde' && immobile && !JEU.ins && JEU.zone === 'insertion' && !pnjEn(JEU.r, JEU.c) && !'PEo'.includes(ft)) {
+  if (JEU.mode === 'monde' && immobile && !JEU.ins && zc().insertion && !pnjEn(JEU.r, JEU.c) && !'PEo'.includes(ft)) {
     const v = (r, c) => JEU.M[r]?.[c] === ' ';
     const b = v(JEU.r, JEU.c + 1) && JEU.cap.has('ia') ? 'a' : v(JEU.r, JEU.c - 1) && JEU.cap.has('ia') ? 'i' : v(JEU.r + 1, JEU.c) && JEU.cap.has('o') ? 'o' : '';
     if (b) bulle(hero.x + T * 0.5, hero.y - T * 0.62, b, C.lime);
@@ -2126,7 +2158,7 @@ const GRIM = [['h', 'j', 'k', 'l', 'se déplacer', 'toujours'], ['4', 'j', 'comp
 function maj() {
   const int = Array.from({ length: JEU.pvMax }, (_, i) => `<i class="${i < JEU.pv ? '' : 'vide'}"></i>`).join('');
   $('hud').innerHTML = `<span>Niv. <b>${JEU.niv}</b></span><span aria-label="Intégrité ${JEU.pv} sur ${JEU.pvMax}">INT<span class="int">${int}</span></span><span>XP <b>${JEU.xp}</b></span><span>Frappes <b>${JEU.frappes}</b></span>${JEU.etoiles ? `<span>Sim <span class="etoile">${'★'.repeat(JEU.etoiles)}</span></span>` : ''}`;
-  $('zone').textContent = JEU.mode === 'combat' ? 'Combat · débogage' : JEU.mode === 'enigme' ? 'Simulateur de bond' : JEU.zone === 'insertion' ? lieu2() : JEU.c >= 18 ? 'Rive est · tour Puntatore' : JEU.r <= 7 ? 'Rue du Nord' : 'Petit-Octet · la planque';
+  $('zone').textContent = JEU.mode === 'combat' ? 'Combat · débogage' : JEU.mode === 'enigme' ? 'Simulateur de bond' : zc().lieu();
   const ins = (JEU.combat && JEU.combat.vim.mode === 'insert') || (JEU.mode === 'monde' && !!JEU.ins);
   const modes = { monde: ins ? '-- INSERTION --' : 'NORMAL', dialogue: 'CANAL', combat: ins ? '-- INSERTION --' : 'NORMAL · COMBAT', enigme: 'NORMAL · SIMULATION' };
   $('mode').textContent = modes[JEU.mode]; $('mode').dataset.m = ins ? 'insert' : JEU.mode;
@@ -2154,12 +2186,6 @@ function maj() {
     $('dlg-nom').style.color = id ? PORTRAIT.couleur(id) : '';
   }
   majCombat(); majEnigme();
-}
-function lieu2() {
-  if (JEU.r >= 10) return 'District Insertion · le quai';
-  if (JEU.r >= 8) return 'Rue des farmeurs';
-  if (JEU.r === 7) return JEU.c >= 9 ? 'Tanière de la Boucle' : 'Ligne ouverte';
-  return JEU.c <= 5 ? 'Place du Terminal' : 'Rue Haute';
 }
 function envoyer(k) {
   if (MENU.ouvert) { menuTouche(k); maj(); indicClavier(); return; }
@@ -2194,7 +2220,7 @@ function majMenu() {
     const z = ZONES.find(x => x.id === b.zone), ecart = b.frappes - b.min;
     zb.innerHTML = `<h3>${b.or ? 'Étoile d’or !' : 'Zone terminée : étoile d’argent'}</h3>
       <p><span class="chiffre">${b.frappes}</span> frappes · minimum possible ${b.min}</p>
-      <p>${b.or ? 'Vous avez trouvé une route parfaite. Pas une frappe de trop.' : `Encore ${ecart} frappe${ecart > 1 ? 's' : ''} à économiser pour l’or. ${b.zone === 'insertion' ? 'Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide.' : 'Comptes, bonds, {f} : tout est permis.'}`.replace(/\{(\w)\}/g, '<kbd>$1</kbd>')}${b.zone === 'bas-tampon' ? ' La zone suivante, le District Insertion, est ouverte.' : ''}${b.record && b.ancien ? ` Nouveau record (ancien : ${b.ancien}).` : ''}</p>
+      <p>${b.or ? 'Vous avez trouvé une route parfaite. Pas une frappe de trop.' : `Encore ${ecart} frappe${ecart > 1 ? 's' : ''} à économiser pour l’or. ${REGLES[b.zone].conseil}`.replace(/\{(\w)\}/g, '<kbd>$1</kbd>')}${REGLES[b.zone].suite ? ' ' + REGLES[b.zone].suite : ''}${b.record && b.ancien ? ` Nouveau record (ancien : ${b.ancien}).` : ''}</p>
       <button type="button" id="zn-copier">Copier mon score</button>`;
     $('zn-copier').onclick = () => copierScore(z, b);
   }
