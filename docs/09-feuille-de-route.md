@@ -8,11 +8,17 @@
 - Planche de personnages, versions holo, portraits dans les dialogues.
 - Design système et dossier de conception.
 
+## Fait : le chapitre 2
+
+- Le District Insertion jouable de bout en bout : les lignes vides s’écrivent en mode Insertion (<kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd>, <kbd>Effacer</kbd>, <kbd>Échap</kbd>).
+- Trois combats, dont la Boucle infinie sur plusieurs lignes ; leurs objectifs sont prouvés minimaux.
+- Étoile d’or calculée par solveur ; le menu des zones propose la zone suivante après une victoire.
+
 ## Ensuite
 
 1. **Faire tester le chapitre 1 à cinq débutants** et mesurer où ils bloquent : quelle quête, quel combat, combien de frappes au-dessus de l’objectif.
 2. **Embarquer un vrai Vim** (Neovim ou vim.wasm) pour les combats, afin d’être fidèle à 100 %.
-3. **Écrire le District Insertion** et son simulateur, le Réacteur : <kbd>i</kbd> <kbd>a</kbd> <kbd>o</kbd>, <kbd>Échap</kbd>, la Boucle infinie en boss.
+3. **Ajouter au District Insertion son simulateur, le Réacteur**, puis écrire le Marché des Opérateurs (<kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, <kbd>.</kbd>).
 4. **Composer une bande-son synthwave** qui change avec le mode : Normal, Insertion, combat.
 5. Ajouter au registre les glitchs Swap, Usurpateur, Inverti et Botnet, au fil des quartiers.
 

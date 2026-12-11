@@ -15,6 +15,7 @@
 | <kbd>4</kbd><kbd>j</kbd>, <kbd>6</kbd><kbd>l</kbd>… | un compte répète la commande. Les chiffres ne marchent qu’après avoir parlé à Root : « routine de comptes non installée ». |
 | <kbd>w</kbd> / <kbd>b</kbd> | bondir vers l’est / l’ouest par-dessus le flux, de relais en relais. |
 | <kbd>x</kbd> | désintégrer le bloc corrompu sur lequel on se tient. |
+| <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd>, puis <kbd>Échap</kbd> | au District Insertion : écrire une passerelle dans une ligne vide, une dalle par lettre (voir [Zones](05-zones.md#le-district-insertion-la-zone-2)). |
 | <kbd>Maj</kbd><kbd>k</kbd> ou <kbd>Entrée</kbd> | ouvrir le canal : parler, lire une borne, entrer. |
 | <kbd>j</kbd> ou <kbd>Entrée</kbd> | faire défiler un dialogue. |
 
@@ -22,12 +23,12 @@
 
 ## Les combats
 
-Un combat est une petite émulation de Vim sur une ligne. L’écran montre le **code source sain** et le **flux corrompu** ; chaque caractère réparé fait baisser la **corruption** du glitch.
+Un combat est une petite émulation de Vim, sur une ligne ou sur plusieurs pour les boss. L’écran montre le **code source sain** et le **flux corrompu** ; chaque caractère réparé fait baisser la **corruption** du glitch.
 
 - **Objectif de frappes** : chaque combat a un nombre minimal de frappes, affiché « 4 frappes sur 6 ». Tant qu’on reste proche de l’objectif, le glitch attend. Au-delà, le **délai** expire et il ronge l’**intégrité** de Cursy.
 - **Débogage parfait** : vaincre en atteignant l’objectif, ou en dessous, rapporte de l’expérience en bonus. On comprend vite que <kbd>d</kbd><kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.
 - **Se déconnecter** : <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd> quitte le combat à tout moment. Un crash renvoie à la planque, sans autre pénalité.
-- **Commandes émulées** : <kbd>h</kbd> <kbd>l</kbd> <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>^</kbd> <kbd>$</kbd> <kbd>f</kbd> <kbd>t</kbd> <kbd>x</kbd> <kbd>r</kbd> <kbd>d</kbd><kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> <kbd>i</kbd> <kbd>a</kbd> <kbd>u</kbd> <kbd>.</kbd> et les comptes.
+- **Commandes émulées** : <kbd>h</kbd> <kbd>l</kbd> <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>^</kbd> <kbd>$</kbd> <kbd>f</kbd> <kbd>t</kbd> <kbd>x</kbd> <kbd>r</kbd> <kbd>d</kbd><kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd> <kbd>u</kbd> <kbd>.</kbd> et les comptes. Un glitch n’est débogué qu’une fois revenu en mode Normal.
 
 ### Les glitchs
 
@@ -35,6 +36,9 @@ Un combat est une petite émulation de Vim sur une ligne. L’écran montre le *
 |---|---|---|---|---|
 | Parasite | un caractère en trop | chqat → chat | <kbd>f</kbd> + lettre, <kbd>x</kbd> | oui, objectif 6 frappes |
 | Écho | un mot répété | le pont pont → le pont | <kbd>d</kbd><kbd>w</kbd>, <kbd>r</kbd> | oui, objectif 7 frappes |
+| Lacune | des lettres mangées | la ue est vde → la rue est vide | <kbd>i</kbd>, <kbd>a</kbd>, <kbd>Échap</kbd> | zone 2, objectif 9 frappes |
+| Tronqueur | un mot coupé aux deux bouts | ue sans fi → rue sans fin | <kbd>Maj</kbd><kbd>i</kbd>, <kbd>Maj</kbd><kbd>a</kbd> | zone 2, objectif 6 frappes |
+| La Boucle infinie (boss) | une boucle sans condition ni sortie | tant que vrai → … sortir | <kbd>Maj</kbd><kbd>a</kbd>, <kbd>Maj</kbd><kbd>i</kbd>, <kbd>o</kbd> | zone 2, objectif 17 frappes |
 | Swap | deux caractères échangés | tarvail → travail | <kbd>x</kbd><kbd>p</kbd> | |
 | Usurpateur | un mot remplacé | le chien miaule → le chat miaule | <kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd> | |
 | Inverti | la casse retournée | pARIS → Paris | <kbd>~</kbd> | |

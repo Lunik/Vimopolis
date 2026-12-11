@@ -9,7 +9,7 @@
 | Chemin | Rôle |
 |---|---|
 | [`site/`](site/) | Le site publié sur GitHub Pages : accueil, jeu, planche de personnages, design. Pur HTML, CSS et JavaScript, sans dépendance ni étape de build. |
-| [`site/jeu/`](site/jeu/index.html) | La démo jouable, seule sur sa page : zone 1, Petit-Octet. Le moteur de jeu vit dans `<script id="moteur">`, sans accès au DOM, pour être testé dans Node. |
+| [`site/jeu/`](site/jeu/index.html) | La démo jouable, seule sur sa page : Petit-Octet et le District Insertion. Le moteur de jeu vit dans `<script id="moteur">`, sans accès au DOM, pour être testé dans Node. |
 | [`site/concept/`](site/concept/index.html) | Le concept en une page : lore, boucle de jeu, glitchs, simulateurs, quartiers, direction artistique et suite. |
 | [`site/personnages/`](site/personnages/index.html) | La planche de character design : portraits, sprites de carte, silhouettes, expressions, versions holo. |
 | [`site/design/`](site/design/index.html) | L’identité visuelle : palette, typographies, touches, dialogues, interface, accessibilité. |
@@ -34,7 +34,7 @@ Les tests rejouent le moteur du jeu dans Node 18 ou plus récent :
 ./tests/lancer.sh
 ```
 
-Ils vérifient le parcours complet de la zone, les combats (fuite et défaite), la rotation des dialogues, et que le minimum de frappes de Petit-Octet vaut bien 48 (le seuil de l’étoile d’or), en le recalculant par un solveur.
+Ils vérifient le parcours complet des deux zones, les combats (fuite et défaite), la rotation des dialogues, que les objectifs des combats du District Insertion sont minimaux, et que le minimum de frappes de chaque zone (48 et 78, les seuils de l’étoile d’or) est juste, en le recalculant par un solveur.
 
 ## Publier
 

@@ -13,7 +13,7 @@ Vous incarnez **Cursy**, un petit curseur, le dernier programme qui clignote enc
 | Genre | RPG d’aventure vu de dessus, cyberpunk, avec des énigmes en mini-jeu |
 | Public | débutants complets à intermédiaires en Vim |
 | Durée visée | 6 quartiers, 8 à 10 heures |
-| Démo | la zone 1, Petit-Octet, environ 10 minutes |
+| Démo | deux zones, Petit-Octet et le District Insertion, environ 25 minutes |
 | Support | navigateur, clavier physique ; clavier virtuel sur mobile |
 | Langue | français |
 

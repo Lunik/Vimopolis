@@ -15,4 +15,10 @@ echo "== Minimum de frappes (étoile d’or)"
 node tests/solveur-minimum.js "$JEU" | tee /tmp/vimopolis-min.txt | tail -2
 grep -q "MIN 48" /tmp/vimopolis-min.txt
 grep -q "or: true" /tmp/vimopolis-min.txt
+echo "== District Insertion : parcours complet"
+node tests/insertion.js "$JEU" | tail -2
+echo "== District Insertion : objectifs des combats (IDA*)"
+node tests/combats-insertion.js "$JEU"
+echo "== District Insertion : minimum de frappes (étoile d’or)"
+node tests/solveur-insertion.js "$JEU" | tail -2
 echo "Tous les tests passent."

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Curseur · jouer à Vimopolis</title>
-<meta name="description" content="Un RPG néon pour apprendre Vim en jouant : la zone 1, Petit-Octet, jouable dans le navigateur.">
+<meta name="description" content="Un RPG néon pour apprendre Vim en jouant : Petit-Octet et le District Insertion, jouables dans le navigateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
@@ -95,7 +95,8 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 .ligne-mode .droite{margin-left:auto;align-self:center}
 .journal{padding:6px 14px 10px;background:var(--term-2);min-height:30px;color:var(--term-fg)}
 .journal::before{content:"> ";color:var(--g-magenta)}
-.journal.ok{color:var(--g-lime)} .journal.ko{color:var(--g-red)}
+.journal.ok{color:var(--g-lime)} .journal.ko{color:var(--g-red)} .journal.ins{color:var(--g-lime)}
+.journal.ins::before{content:"-- INSERTION -- ";color:var(--g-lime);font-weight:700}
 .voile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,6,26,.62);pointer-events:none;font-family:var(--f-d);font-size:16px;letter-spacing:.04em;z-index:5}
 .voile span{background:var(--term-2);color:var(--g-cyan);padding:10px 18px;border:1px solid var(--g-cyan);box-shadow:0 0 18px rgba(46,242,255,.35)}
 .ecran:focus .voile{display:none}
@@ -271,7 +272,7 @@ body.clavier-ouvert .voile{display:none}
 <main class="page seul-jeu">
   <header class="titre-jeu">
     <h1>Curseur<span class="bloc" aria-hidden="true"></span></h1>
-    <p>Zone 1&nbsp;: Petit-Octet</p>
+    <p id="titre-zone">Zone 1&nbsp;: Petit-Octet</p>
     <a href="../concept/">Découvrir le concept&nbsp;→</a>
   </header>
 
@@ -327,6 +328,7 @@ body.clavier-ouvert .voile{display:none}
             <div><span><kbd>4</kbd><kbd>j</kbd></span><span>un nombre répète la commande</span></div>
             <div><span><kbd>Maj</kbd>+<kbd>k</kbd></span><span>ouvrir le canal, lire, entrer (ou <kbd>Entrée</kbd>)</span></div>
             <div><span><kbd>j</kbd></span><span>faire défiler un dialogue</span></div>
+            <div><span><kbd>i</kbd><kbd>a</kbd><kbd>o</kbd></span><span>zone 2&nbsp;: écrire dans le vide, puis <kbd>Échap</kbd></span></div>
             <div><span><kbd>:</kbd><kbd>q</kbd><kbd>!</kbd></span><span>se déconnecter d’un combat</span></div>
             <div><span><kbd>⌨</kbd></span><span>sur mobile, bouton «&nbsp;Ouvrir le clavier&nbsp;» sous l’écran</span></div>
           </div>
@@ -782,7 +784,7 @@ function textObj(L, r, c, kind, ch) {
   return null;
 }
 const MOVES = new Set(['h', 'j', 'k', 'l', 'w', 'b', 'e', '0', '^', '$', 'G']);
-const SIMPLE = new Set(['x', 'X', 'D', 'C', 's', 'u', '.', 'i', 'a', 'I', 'A', '~']);
+const SIMPLE = new Set(['x', 'X', 'D', 'C', 's', 'u', '.', 'i', 'a', 'I', 'A', 'o', 'O', '~']);
 const estChiffre = t => /^[0-9]$/.test(t);
 function parse(t) {
   let i = 0, n1 = '';
@@ -846,6 +848,8 @@ class Vim {
       case 'a': this.c = Math.min(c + 1, L[r].length); this.mode = 'insert'; break;
       case 'I': this.c = firstNb(L[r]); this.mode = 'insert'; break;
       case 'A': this.c = L[r].length; this.mode = 'insert'; break;
+      case 'o': L.splice(r + 1, 0, ''); this.setPos(r + 1, 0); this.mode = 'insert'; break;
+      case 'O': L.splice(r, 0, ''); this.setPos(r, 0); this.mode = 'insert'; break;
       case 'op': ok = this.op(p); break;
     }
     if (!ok) { this.undo.pop(); return false; }
@@ -934,7 +938,8 @@ const GUE_PAR = parGue();
    ========================================================= */
 const FX = { label() {}, eclat() {}, plouf() {}, morsure() {}, coup() {} };
 const MW = 26, MH = 15, DEPART = { r: 11, c: 6 };
-const SOLIDES = 'TR#~W';
+/* Une case « vide » (espace) est une ligne pas encore écrite : on ne la traverse pas, on l’écrit. */
+const SOLIDES = 'TR#~W ';
 /* Cases où l’on se pose pour agir : comme dans Vim, {x} et {K} visent ce qui est sous le curseur. */
 const ACTIVES = 'DoPSE';
 function carte() {
@@ -979,7 +984,7 @@ const PALIERS = [0, 10, 25, 45, 70];
    Le minimum de Petit-Octet est calculé par un solveur qui joue toutes les routes possibles. */
 const ZONES = [
   { id: 'bas-tampon', nom: 'Petit-Octet', notions: '{h}{j}{k}{l}, comptes, {x}, {f}, {w} {b} {e}, {d}{w}, {r}', min: 48, jouable: true },
-  { id: 'insertion', nom: 'District Insertion', notions: '{i} {a} {o} {A} {I}, {Échap}' },
+  { id: 'insertion', nom: 'District Insertion', notions: '{i} {a}, {A} {I}, {o}, {Échap}', min: 78, jouable: true },
   { id: 'operateurs', nom: 'Marché des Opérateurs', notions: '{d} {c} {y} + mouvements, {.}' },
   { id: 'visuel', nom: 'Quartier Visuel', notions: '{v} {V}, {p}, {>}' },
   { id: 'registres', nom: 'Coffres des Registres', notions: '{"}{a}, {q}{a}…{@}{a}, {m}{a}' },
@@ -987,10 +992,12 @@ const ZONES = [
 ];
 /* Une frappe compte quand Cursy agit : en ville, en combat ou en simulation.
    Lire un dialogue ou valider un écran de fin ne coûte rien. */
+const Z2 = () => JEU.zone === 'insertion';
 const compte = () => !JEU.fin && (JEU.mode === 'monde' || (JEU.mode === 'combat' && !JEU.combat.fini) || (JEU.mode === 'enigme' && !JEU.enig.fini));
 const JEU = {};
-function jeuReset() {
-  Object.assign(JEU, { M: carte(), r: DEPART.r, c: DEPART.c, dir: [-1, 0], mode: 'monde', pend: '', niv: 1, xp: 0, pvMax: 5, pv: 5,
+function jeuReset(zone) {
+  if (zone === 'insertion') return jeuReset2();
+  Object.assign(JEU, { zone: 'bas-tampon', lettres: {}, ins: null, M: carte(), r: DEPART.r, c: DEPART.c, dir: [-1, 0], mode: 'monde', pend: '', niv: 1, xp: 0, pvMax: 5, pv: 5,
     frappes: 0, resultat: null, entree: null, chiffres: false, cap: new Set(), vivants: { c1: true, c2: true }, vus: new Set(), bavard: {}, dlg: null, combat: null, enig: null, fin: false, etoiles: 0, msg: '', ton: '' });
   dire('// Système', [
     'Vimopolis, 03 h 14. La Famiglia Puntatore a mis la main sur le réseau. Depuis, des glitchs rongent les mots et coupent les rues.',
@@ -1009,13 +1016,15 @@ function dire(nom, lignes, ensuite) { JEU.dlg = { nom, lignes, i: 0, ensuite: en
 const msg = (t, ton = '') => { JEU.msg = t; JEU.ton = ton; };
 /* Dans les textes, {6l} s’affiche en deux touches et {Entrée} en une seule. */
 const touches = t => '{' + String(t).replace(/[{}]/g, '') + '}';
-const pnjEn = (r, c) => PNJ.find(p => p.r === r && p.c === c);
-const monstreEn = (r, c) => MONSTRES.find(m => m.r === r && m.c === c && JEU.vivants[m.id]);
+const pnjs = () => Z2() ? PNJ2 : PNJ, monstres = () => Z2() ? MONSTRES2 : MONSTRES;
+const pnjEn = (r, c) => pnjs().find(p => p.r === r && p.c === c);
+const monstreEn = (r, c) => monstres().find(m => m.r === r && m.c === c && JEU.vivants[m.id]);
 const bloque = (r, c) => r < 0 || r >= MH || c < 0 || c >= MW || SOLIDES.includes(JEU.M[r][c]);
 /* Un bloc corrompu retient Cursy : on n’en ressort que par où l’on est entré. */
 const retenu = (nr, nc) => JEU.M[JEU.r][JEU.c] === 'o' && JEU.entree && (nr !== JEU.entree[0] || nc !== JEU.entree[1]);
 function indice() {
   const t = JEU.M[JEU.r][JEU.c];
+  if (Z2() && !pnjEn(JEU.r, JEU.c) && !'PEo'.includes(t)) return indice2();
   if (pnjEn(JEU.r, JEU.c)) return 'Tapez {K} pour ouvrir le canal.';
   if (t === 'P') return 'Une borne holo. Tapez {K} pour la lire.';
   if (t === 'S' || t === 'E') return 'Un accès. Tapez {K} pour entrer.';
@@ -1025,6 +1034,7 @@ function indice() {
 }
 
 function quete() {
+  if (Z2()) return quete2();
   if (JEU.fin) return 'Chapitre 1 terminé. Prochain quartier : le District Insertion.';
   if (!JEU.vus.has('doyenne')) return 'Contacter Root ({K})';
   if (!JEU.cap.has('x')) return 'Trouver la camarade Katia, à l’atelier de patchs, à l’est';
@@ -1047,7 +1057,7 @@ function jeuTouche(k) {
     case 'dialogue': return dlgTouche(k);
     case 'combat': return combatTouche(k);
     case 'enigme': return enigTouche(k);
-    case 'monde': return mondeTouche(k);
+    case 'monde': return JEU.ins ? insTouche(k) : mondeTouche(k);
   }
 }
 function dlgTouche(k) {
@@ -1074,6 +1084,7 @@ function mondeTouche(k) {
     if (!JEU.cap.has('w')) return msg(`${touches(k)} : routine de bond non installée. Le Simulateur l’enseigne.`, 'ko');
     return sauter(k === 'w' ? 1 : -1, n, txt);
   }
+  if ('iaAIoO'.includes(k) && Z2()) return inserer(k, txt);
   if (k === ':') return msg('La ligne de commande s’ouvrira dans la Spire. Ici, {:q!} sert à vous déconnecter d’un combat.');
   return msg(`${touches(txt)} ne fait rien ici.`, 'ko');
 }
@@ -1085,7 +1096,8 @@ function marcher(d, n, txt) {
     if (bloque(nr, nc)) {
       if (pas === 0) {
         const t = JEU.M[nr][nc];
-        if (t === '~') msg(JEU.cap.has('w') ? 'Le flux de données. {w} ou {b} pour bondir, deux cases au plus.' : 'Le flux de données. Y tomber, c’est se faire effacer.', 'ko');
+        if (t === ' ') msg(videBloque(d), 'ko');
+        else if (t === '~') msg(JEU.cap.has('w') ? 'Le flux de données. {w} ou {b} pour bondir, deux cases au plus.' : 'Le flux de données. Y tomber, c’est se faire effacer.', 'ko');
         else msg('Bloqué.', 'ko');
       } else msg(`${touches(txt)} : arrêt après ${pas} pas.`);
       return;
@@ -1119,8 +1131,9 @@ function sauter(sens, n, txt) {
     while (eau(q)) { q += sens; largeur++; }
     if (largeur > 2) { JEU.c = p; FX.label(txt, r, p); return msg(`Trop large : ${largeur} cases de flux. Vous bondissez au plus par-dessus deux. Cherchez un relais.`, 'ko'); }
     if (solide(q)) { JEU.c = p; return msg('Pas de sol où atterrir.', 'ko'); }
-    if (sens < 0) while (!solide(q - 1) && !eau(q - 1)) q--;
+    if (sens < 0) while (!solide(q - 1) && !eau(q - 1)) { q--; if (arret(q)) break; }
     FX.plouf(r, q); JEU.c = q; franchi = true;
+    if (monstreEn(r, JEU.c)) break;
   }
   if (!franchi && !couru) return msg(`${touches(txt)} : rien à franchir de ce côté.`, 'ko');
   FX.label(txt, JEU.r, JEU.c);
@@ -1129,6 +1142,7 @@ function sauter(sens, n, txt) {
   msg(franchi ? `${touches(txt)} : vous bondissez par-dessus le flux.` : `${touches(txt)} : sprint jusqu’au bout de la rue.`, franchi ? 'ok' : '');
 }
 function rencontre(id) {
+  if (Z2()) return rencontre2(id);
   const def = COMBATS[id];
   if (id === 'c1') return dire(def.nom, ['Alerte : glitch parasite détecté !', 'Il a corrompu un mot. Réparez-le avec les commandes de Vim pour le déboguer.'], () => combatDebut(id));
   dire('Don Puntatore · holo', ['Eh, eh, eh… Le petit Cursy arrive jusqu’à ma porte. Bravo, piccolo.', 'Je te présente l’Écho, mon meilleur homme de main. Il répète tout, il oublie rien. Capisce ?'],
@@ -1137,6 +1151,7 @@ function rencontre(id) {
 function interagir() {
   const tr = JEU.r, tc = JEU.c;
   const p = pnjEn(tr, tc); if (p) return parler(p);
+  if (Z2()) return interagir2();
   const t = JEU.M[tr]?.[tc];
   if (t === 'P' && tr === 12) return dire('Borne holo', ['« Un nombre devant une commande la répète. {4k} : quatre cases vers le nord, en un seul ordre. »', 'En dessous, une pub de la Famiglia : « Pourquoi taper quand on peut cliquer ? » Quelqu’un a tagué par-dessus : « {hjkl} ou rien. »']);
   if (t === 'P') return dire('Borne holo', ['« Flux de données. Un seul relais permet de le franchir, sur la 8ᵉ ligne. »', '« Le Simulateur, au nord-ouest, installe la routine de bond. »']);
@@ -1157,6 +1172,7 @@ function tour(cle, repliques) { const n = JEU.bavard[cle] = (JEU.bavard[cle] || 
 function parler(p) {
   const deja = JEU.vus.has(p.id);
   JEU.vus.add(p.id);
+  if (Z2()) return parler2(p, deja);
   if (p.id === 'doyenne') {
     if (!JEU.cap.has('x') && !deja) return dire(p.nom, ['*slurp* Ah, Cursy ! Pardon, je finissais mes nouilles. Néko-chan m’avait dit que tu passerais ce soir.', 'Don Puntatore s’est barricadé dans sa tour, de l’autre côté du flux, au nord-est. Et un bloc corrompu ferme la rue du Nord.', 'Va voir la camarade Katia, à l’atelier de patchs, à l’est. Elle a de quoi le désintégrer.', 'Tiens, je t’installe la routine de comptes. Un nombre devant une commande la répète : {6l}, et tu es chez elle. Une frappe gâchée, c’est une frappe de trop.'],
       () => { JEU.chiffres = true; JEU.cap.add('comptes'); msg('Nouvelle routine : les comptes ({4j}, {6l}…)', 'ok'); dire('Néko-chan · holo', ['Ganbatte, Cursy ! Root-senpai compte sur toi ♡']); });
@@ -1218,9 +1234,10 @@ function parler(p) {
 function combatDebut(id) {
   const def = COMBATS[id];
   JEU.mode = 'combat';
-  JEU.combat = { id, def, vim: new Vim([def.src]), frappes: 0, cmd: null, fini: null, msg: 'Connexion établie. Chaque frappe compte.', ton: '', fautes0: lev(def.src, def.tgt) };
+  JEU.combat = { id, def, vim: new Vim(def.src.split('\n')), frappes: 0, cmd: null, fini: null, msg: 'Connexion établie. Chaque frappe compte.', ton: '', fautes0: lev(def.src, def.tgt) };
 }
 const patience = cb => cb.def.par + 2;
+const texteCombat = cb => cb.vim.L.join('\n');
 function combatTouche(k) {
   const cb = JEU.combat;
   if (cb.fini) { if (['<CR>', ' ', 'j', 'K'].includes(k)) combatFin(); return; }
@@ -1234,12 +1251,12 @@ function combatTouche(k) {
   if (k === '<Fleche>') { cb.msg = 'Pas de flèches ici non plus : {h} et {l} déplacent le curseur.'; cb.ton = 'ko'; return; }
   if (k === ':' && cb.vim.mode === 'normal' && cb.vim.t.length === 0) { cb.cmd = ''; return; }
   if (k === '<CR>') return;
-  const avant = lev(cb.vim.L[0], cb.def.tgt);
+  const avant = lev(texteCombat(cb), cb.def.tgt);
   cb.frappes++; cb.vim.key(k);
-  const apres = lev(cb.vim.L[0], cb.def.tgt);
+  const apres = lev(texteCombat(cb), cb.def.tgt);
   if (apres < avant) { FX.coup(); cb.msg = `Patch appliqué ! −${avant - apres} corruption.`; cb.ton = 'ok'; }
   else if (cb.frappes <= patience(cb)) { cb.msg = ''; cb.ton = ''; }
-  if (cb.vim.mode === 'normal' && cb.vim.L[0] === cb.def.tgt) {
+  if (cb.vim.mode === 'normal' && texteCombat(cb) === cb.def.tgt) {
     const parfait = cb.frappes <= cb.def.par, gain = cb.def.xp + (parfait ? 5 : 0);
     cb.fini = 'victoire'; JEU.xp += gain;
     const avantNiv = JEU.niv; while (JEU.niv < PALIERS.length && JEU.xp >= PALIERS[JEU.niv]) JEU.niv++;
@@ -1256,6 +1273,7 @@ function combatTouche(k) {
 }
 function combatFin() {
   const cb = JEU.combat; JEU.combat = null; JEU.mode = 'monde';
+  if (Z2()) return combatFin2(cb);
   if (cb.fini === 'victoire') {
     JEU.vivants[cb.id] = false;
     if (cb.id === 'c1') dire('Butin', ['Le glitch laisse tomber un implant relatif.', 'Implant installé : set relativenumber. La marge de gauche affiche désormais la distance de chaque ligne.', 'Repérez une ligne, tapez ce nombre puis {j} ou {k} : vous y êtes en une commande.'], () => { JEU.cap.add('rel'); msg('Implant : numéros relatifs', 'ok');
@@ -1318,6 +1336,239 @@ function enigFin() {
     dire('Simulateur de bond', ['Nouvelle routine : {w} et {b}.', 'Dans la ville, {w} vous fait bondir vers l’est par-dessus le flux, {b} vers l’ouest. Deux cases au plus : cherchez le relais.']);
   } else msg('Vous quittez le simulateur.');
 }
+
+/* =========================================================
+   4. Zone 2 : le District Insertion
+   Ici, la Famiglia a effacé des rues entières. Une case vide est une ligne pas encore
+   écrite : on la franchit en passant en mode Insertion, chaque lettre tapée pose une dalle.
+   {i} écrit vers l’ouest, {a} vers l’est, {I} et {A} filent d’abord au bout de la rue,
+   {o} et {O} ouvrent une ligne en dessous ou au-dessus. {Échap} revient en mode Normal.
+   ========================================================= */
+const CARTE2 = [
+  'TTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'T.....    ,,,,,,,,,,~~,,,T',
+  'TP....TTTTTTTTTWWWWWTTTT,T',
+  'T.....TTTTTTTTTWWWWWTTTToT',
+  'T        ,,,,,,,,E,,FTTT,T',
+  'TTTTTTTTTTTTTTTTTTTTTTTT,T',
+  'TTTTTTTTTTTTTT,,,,,,,   ,T',
+  'TTTTTTTTTTTTTTT,.....TTTTT',
+  'TTTTTTTTTTTTTTT,.F...TTTTT',
+  'TP,,,,,   ,,,,,,TTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTT'
+];
+const DEPART2 = { r: 12, c: 2 };
+const PNJ2 = [
+  { id: 'katia2', nom: 'Camarade Katia', r: 12, c: 4, genre: 'kea' },
+  { id: 'ping2', nom: 'Ping, farmeur', r: 9, c: 15, genre: 'ping' }
+];
+const MONSTRES2 = [{ id: 'i1', r: 12, c: 12 }, { id: 'i2', r: 4, c: 15 }, { id: 'boucle', r: 7, c: 13 }];
+Object.assign(COMBATS, {
+  i1: { nom: 'Glitch lacune', src: 'la ue est vde', tgt: 'la rue est vide', par: 9, xp: 15,
+    lecon: '{i} insère avant le curseur, {a} juste après. Le glitch n’est débogué qu’une fois revenu en mode Normal : {Échap}.' },
+  i2: { nom: 'Glitch tronqueur', src: 'ue sans fi', tgt: 'rue sans fin', par: 6, xp: 15,
+    lecon: '{I} insère au début de la ligne, {A} à la fin, où que soit le curseur.' },
+  boucle: { nom: 'Glitch · la Boucle infinie', src: 'tant que vrai\ntourner', tgt: 'tant que vrai :\n  tourner\nsortir', par: 17, xp: 25,
+    lecon: '{A} ajoute en fin de ligne, {I} au début, {o} ouvre une ligne en dessous. {Échap} entre chaque insertion.' }
+});
+/* Les ponts à écrire : la dernière case vide avant la rive. */
+const PONTS2 = { quai: [12, 9], ping: [9, 23], place: [4, 6], taniere: [7, 8] };
+const ecrit = nom => JEU.M[PONTS2[nom][0]][PONTS2[nom][1]] === 'L';
+
+function jeuReset2() {
+  Object.assign(JEU, { zone: 'insertion', lettres: {}, ins: null, M: CARTE2.map(l => [...l]), r: DEPART2.r, c: DEPART2.c, dir: [0, 1], mode: 'monde', pend: '',
+    niv: 3, xp: 35, pvMax: 9, pv: 9, frappes: 0, resultat: null, entree: null, chiffres: true, cap: new Set(['comptes', 'x', 'w', 'rel']),
+    vivants: { i1: true, i2: true, boucle: true }, vus: new Set(), bavard: {}, dlg: null, combat: null, enig: null, fin: false, etoiles: 0, msg: '', ton: '' });
+  dire('// Système', [
+    'District Insertion, 04 h 02. Ici, la Famiglia Puntatore a effacé la moitié des rues.',
+    'Là où il n’y a plus rien, la ville affiche une ligne vide, marquée « ~ ». Comme dans Vim, après la fin du fichier.'
+  ], () => dire('Don Puntatore · holo', [
+    'Benvenuto au District Insertion, piccolo. Ici, on avance pas en marchant. On avance en écrivant.',
+    'Et toi, tou sais même pas écrire. Mon associée, la Boucle infinie, t’attend au fond du quartier.',
+    'Elle tourne depuis 1987. Elle a jamais su s’arrêter. Capisce ?'
+  ], () => dire('// Système', [
+    'Vos routines de Petit-Octet sont toujours installées : {hjkl}, les comptes, {x}, {w} et {b}.',
+    'La camarade Katia a monté un atelier mobile sur le quai, juste à côté. Placez-vous sur elle, puis {K}.'
+  ])));
+}
+
+function quete2() {
+  if (JEU.fin) return 'Chapitre 2 terminé. Prochain quartier : le Marché des Opérateurs.';
+  if (JEU.ins) return 'Mode Insertion : écrivez, puis {Échap}';
+  if (!JEU.cap.has('ia')) return 'Retrouver la camarade Katia, sur le quai ({K})';
+  if (!ecrit('quai')) return 'Écrire une passerelle vers l’est : au bord, {a}, trois lettres, {Échap}';
+  if (JEU.vivants.i1) return 'Déboguer le glitch lacune';
+  if (!JEU.vus.has('ping2')) return 'Rejoindre Ping, au nord';
+  if (!ecrit('ping')) return 'Écrire la passerelle au bout de la rue ({A})';
+  if (JEU.M[6][24] === 'o') return 'Désintégrer le bloc corrompu, au nord ({x})';
+  if (JEU.vivants.i2) return 'Franchir le flux ({b}) et déboguer le glitch tronqueur';
+  if (!ecrit('place')) return 'Rejoindre la place à l’ouest ({I})';
+  if (!JEU.cap.has('o')) return 'Lire le terminal de Root, sur la place ({K})';
+  if (!ecrit('taniere')) return 'Ouvrir une ligne vers la tanière de la Boucle ({o})';
+  if (JEU.vivants.boucle) return 'Déboguer la Boucle infinie';
+  return 'Prendre l’ascenseur de la Famiglia';
+}
+
+const vide = (r, c) => JEU.M[r]?.[c] === ' ';
+function indice2() {
+  if (JEU.ins) return '';
+  const r = JEU.r, c = JEU.c;
+  if (vide(r, c + 1)) return JEU.cap.has('ia') ? 'Une ligne vide à l’est : {a} pour l’écrire.' : 'Une ligne vide à l’est. Katia, sur le quai, sait comment l’écrire.';
+  if (vide(r, c - 1)) return JEU.cap.has('ia') ? 'Une ligne vide à l’ouest : {i} pour l’écrire.' : 'Une ligne vide à l’ouest.';
+  if (vide(r + 1, c)) return JEU.cap.has('o') ? 'Le vide, juste en dessous : {o} ouvre une ligne.' : 'Le vide, juste en dessous. Aucune rue ne descend.';
+  return '';
+}
+function videBloque(d) {
+  if (!JEU.cap.has('ia')) return 'Une ligne vide : rien n’est encore écrit ici. Katia, sur le quai, sait comment l’écrire.';
+  if (d[1] > 0) return 'Une ligne vide : on ne la traverse pas, on l’écrit. Au bord, {a} pour écrire vers l’est.';
+  if (d[1] < 0) return 'Une ligne vide : on ne la traverse pas, on l’écrit. Au bord, {i} pour écrire vers l’ouest.';
+  if (d[0] > 0) return JEU.cap.has('o') ? 'Le vide, en dessous. {o} ouvre une ligne sous vos pieds.' : 'Le vide, en dessous. Aucune rue ne descend.';
+  return JEU.cap.has('o') ? 'Le vide, au-dessus. {O} ouvre une ligne au-dessus de vous.' : 'Le vide, au-dessus.';
+}
+
+/* ---- Insertion dans la ville ---- */
+const CAP_INS = { i: 'ia', a: 'ia', I: 'AI', A: 'AI', o: 'o', O: 'o' };
+const QUI_APPREND = { ia: 'Katia, sur le quai, vous l’installera.', AI: 'Ping, au nord, vous l’installera.', o: 'Le terminal de Root, sur la place, vous l’apprendra.' };
+/* {A} et {I} filent le long de la rue, comme le curseur file au bout de la ligne ; un glitch les arrête. */
+function courir(sens) {
+  const r = JEU.r; let c = JEU.c;
+  for (;;) { const nc = c + sens; if (bloque(r, nc) || JEU.M[r][nc] === 'o') break; c = nc; if (monstreEn(r, c)) break; }
+  return c;
+}
+function poser(r, c, ch) { JEU.M[r][c] = 'L'; JEU.lettres[r + ',' + c] = ch; }
+function inserer(k, txt) {
+  if (!JEU.cap.has(CAP_INS[k])) return msg(`${touches(k)} : routine non installée. ${QUI_APPREND[CAP_INS[k]]}`, 'ko');
+  if (JEU.M[JEU.r][JEU.c] === 'o') return msg(indice(), 'ko');
+  const sens = 'aAoO'.includes(k) ? 1 : -1; JEU.dir = [0, sens];
+  const pile = [];
+  if (k === 'A' || k === 'I') {
+    const c = courir(sens);
+    if (c !== JEU.c) { JEU.c = c; FX.label(txt, JEU.r, JEU.c); }
+    if (monstreEn(JEU.r, JEU.c)) return rencontre(monstreEn(JEU.r, JEU.c).id);
+  }
+  if (k === 'o' || k === 'O') {
+    const nr = JEU.r + (k === 'o' ? 1 : -1);
+    if (!vide(nr, JEU.c)) return msg(`${touches(k)} : impossible d’ouvrir une ligne ici, ${k === 'o' ? 'le dessous' : 'le dessus'} est déjà construit. Cherchez le bord du vide.`, 'ko');
+    pile.push({ r: nr, c: JEU.c, depuis: [JEU.r, JEU.c] });
+    poser(nr, JEU.c, ''); JEU.r = nr; JEU.dir = [k === 'o' ? 1 : -1, 0]; FX.label(txt, JEU.r, JEU.c);
+  }
+  JEU.ins = { sens, pile, txt: '' };
+  msg('Chaque lettre tapée pose une dalle. {Échap} pour revenir en mode Normal.', 'ins');
+}
+function insTouche(k) {
+  const ins = JEU.ins;
+  if (k === '<Esc>') {
+    JEU.ins = null; const n = ins.pile.length;
+    const t = indice();
+    return msg(`Mode Normal. ${n ? `${n} dalle${n > 1 ? 's' : ''} écrite${n > 1 ? 's' : ''}.` : 'Rien d’écrit.'}${t ? ' ' + t : ''}`, n ? 'ok' : '');
+  }
+  if (k === '<Fleche>') return msg('Flèches confisquées, même en Insertion. {Échap} d’abord, puis {h} {j} {k} {l}.', 'ko');
+  if (k === '<BS>') {
+    const d = ins.pile.pop(); if (!d) return msg('Rien à effacer dans cette insertion.', 'ko');
+    JEU.M[d.r][d.c] = ' '; delete JEU.lettres[d.r + ',' + d.c]; ins.txt = ins.txt.slice(0, -1);
+    [JEU.r, JEU.c] = d.depuis; return msg(`Dalle effacée. « ${ins.txt} »`, 'ins');
+  }
+  if (k === '<CR>') return msg('{Entrée} n’ouvre rien en ville : c’est {o} qui ouvre une ligne. {Échap} pour revenir en mode Normal.', 'ko');
+  if (k.length !== 1) return;
+  const r = JEU.r, c = JEU.c, nc = c + ins.sens;
+  if (vide(r, nc)) {
+    ins.pile.push({ r, c: nc, depuis: [r, c] }); ins.txt += k;
+    poser(r, nc, k); JEU.c = nc; JEU.dir = [0, ins.sens]; FX.label(k, r, nc);
+    if (!bloque(r, nc + ins.sens)) return msg(`La passerelle touche la rive ! « ${ins.txt} ». {Échap} pour revenir en mode Normal.`, 'ok');
+    return msg(`« ${ins.txt} »`, 'ins');
+  }
+  if ('hjkl'.includes(k) && !ins.pile.length) return msg(`Vous êtes en mode Insertion : ${touches(k)} s’écrit au lieu de vous déplacer. {Échap} d’abord !`, 'ko');
+  if (!bloque(r, nc)) return msg('La passerelle touche déjà la rive. {Échap} pour revenir en mode Normal, puis avancez.', 'ko');
+  return msg('Rien à écrire par ici : ce n’est pas une ligne vide. {Échap} pour revenir en mode Normal.', 'ko');
+}
+
+/* ---- Rencontres, alliés et accès ---- */
+function rencontre2(id) {
+  JEU.ins = null;
+  const def = COMBATS[id];
+  if (id === 'i1') return dire(def.nom, ['Alerte : glitch lacune détecté !', 'Il mange des lettres et laisse des trous dans les mots. Insérez ce qui manque, puis {Échap} pour valider.'], () => combatDebut(id));
+  if (id === 'i2') return dire(def.nom, ['Alerte : glitch tronqueur détecté !', 'Il coupe les mots par les deux bouts. Recollez le début et la fin, sans parcourir toute la ligne.'], () => combatDebut(id));
+  dire('Don Puntatore · holo', ['Ah, te voilà dans la tanière. Je te présente mon associée, la Boucle infinie.', 'Elle tourne depuis 1987. Elle a jamais échappé. Elle échappera jamais. Comme toi, piccolo.'],
+    () => dire(def.nom, ['tant que vrai… tant que vrai… tant que vrai…', 'Il lui manque une condition et une sortie. Écrivez-les, et n’oubliez pas {Échap} : elle, elle ne l’a jamais trouvée.'], () => combatDebut(id)));
+}
+function interagir2() {
+  const t = JEU.M[JEU.r][JEU.c];
+  if (t === 'P' && JEU.r === 12) return dire('Borne holo', ['« District Insertion. Les lignes vides, marquées « ~ », ne se traversent pas : elles s’écrivent. »', 'En dessous, une pub de la Famiglia : « Passerelle en kit, 99 crédits. Livraison en six semaines. » Quelqu’un a tagué par-dessus : « {a} + 3 lettres. »']);
+  if (t === 'P') {
+    if (JEU.cap.has('o')) return dire('Root · holo', tour('root-z2', [
+      ['*slurp* La Boucle, c’est juste en dessous de la place. Mets-toi au bord, {o}, quelques lettres, {Échap}.'],
+      ['Tu sais ce que fait une boucle sans sortie ? Elle chauffe. Néko-chan a dû refroidir le serveur avec un ventilateur de bureau.'],
+      ['En Vim, on passe plus de temps en Normal qu’en Insertion. On entre, on écrit, on ressort. Comme un bon raid.']
+    ]));
+    return dire('Terminal de Root', ['Le terminal s’allume. Une odeur de nouilles sort du ventilateur.'], () => dire('Root · holo', [
+      '*slurp* Cursy ! Tu es arrivé jusqu’à la place. Néko-chan surveille les caméras du district, elle t’a vu passer.',
+      'La Boucle infinie s’est terrée en contrebas, sur une ligne que la Famiglia a coupée du reste. Aucune rue n’y descend.',
+      'Alors tu vas en ouvrir une. {o} ouvre une nouvelle ligne sous tes pieds et passe en Insertion : ensuite, tu écris vers l’est.',
+      'Place-toi au bord sud-est de la place : moins tu écris, moins tu tapes.'
+    ], () => { JEU.cap.add('o'); msg('Nouvelle routine : {o}, ouvrir une ligne en dessous', 'ok'); dire('Néko-chan · holo', ['Et {O} ouvre une ligne au-dessus ! Root-senpai oublie toujours de le dire ♡']); }));
+  }
+  if (t === 'E') {
+    if (JEU.vivants.boucle) return dire('Ascenseur de la Famiglia', ['Les portes restent closes. Un écran clignote : « tant que vrai… tant que vrai… »', 'La Boucle infinie bloque le mécanisme.']);
+    return dire('Ascenseur de la Famiglia', ['Les portes s’ouvrent sur un « ding » très poli.'], () => dire('Don Puntatore · holo', [
+      'Tou écris, maintenant. Insérer, ajouter, ouvrir des lignes… Pas mal, pour un petit curseur.',
+      'Ma au Marché des Opérateurs, il faudra couper, copier, recoller. Et là, piccolo, mes gars t’attendent avec des ciseaux.',
+      'Arrivederci… — Fin du chapitre 2.'
+    ], () => { JEU.fin = true; const z = ZONES[1]; JEU.resultat = { zone: z.id, frappes: JEU.frappes, min: z.min, or: JEU.frappes <= z.min }; msg(`Zone terminée en ${JEU.frappes} frappes.`, 'ok'); }));
+  }
+  if (t === 'o') return msg(indice(), 'ko');
+  msg('Rien sous le curseur. Placez-vous sur un allié, une borne ou un accès, puis tapez {K}.');
+}
+function parler2(p, deja) {
+  if (p.id === 'katia2') {
+    if (!JEU.cap.has('ia')) return dire(p.nom, [
+      'Davaï, Cursy ! Tu as vu ce quartier ? La moitié des rues a été effacée. Il ne reste que des lignes vides.',
+      'Ici, on ne répare pas avec un marteau : on écrit. Je t’installe le module d’insertion.',
+      '{i} écrit juste avant le curseur, vers l’ouest. {a} écrit juste après, vers l’est. Chaque lettre tapée pose une dalle.',
+      'Et quand tu as fini : {Échap}. Sinon tu restes en Insertion, et tout ce que tu tapes devient du texte. Même {h}, {j}, {k} et {l}.',
+      'Va au bout du quai, à l’est, et tape {a}. Trois lettres, {Échap}, et tu passes.'
+    ], () => { JEU.cap.add('ia'); msg('Nouvelles routines : {i} et {a}, puis {Échap} pour revenir en Normal', 'ok'); });
+    return dire(p.nom, tour('kea2', [
+      ['En Insertion, tu deviens une barre, comme le curseur de Vim. Une barre, ça n’avance pas : ça écrit.', 'Tant que la ligne du bas dit « -- INSERTION -- », {Échap} d’abord.'],
+      ['Une lettre de trop ? {Effacer} la retire, tant que tu es en Insertion. Chez nous, on ne jette rien, mais on ne gaspille pas non plus.'],
+      ['Ma grand-mère disait : « On ne laisse jamais un chantier ouvert. » En Vim, le chantier, c’est le mode Insertion. On le ferme avec {Échap}.'],
+      ['Puntatore a effacé ces rues pour vendre des passerelles en kit. Quatre-vingt-dix-neuf crédits la passerelle.', 'Nous, on les écrit en trois lettres. Gratuitement, camarade.']
+    ]));
+  }
+  if (p.id === 'ping2') {
+    if (!JEU.cap.has('AI')) return dire(p.nom, [
+      'Nǐ hǎo, Cursy ! Bienvenue sur mon nouveau spot. Ici, le loot, c’est des lettres.',
+      'Regarde : la rue s’arrête à l’est. Toi, tu filerais avec {w}, puis {a}. Deux frappes avant même d’écrire.',
+      'Moi, je fais {A}. Une seule frappe : {A} t’envoie au bout de la ligne et passe en Insertion. {I} fait pareil, au début de la ligne.',
+      'Je te les installe. Farm optimisé, zéro pas perdu. Xièxie !'
+    ], () => { JEU.cap.add('AI'); msg('Nouvelles routines : {A} et {I}, au bout et au début de la ligne', 'ok'); });
+    if (!JEU.vivants.boucle && !JEU.vus.has('ping-boucle')) { JEU.vus.add('ping-boucle'); return dire(p.nom, ['La Boucle s’est arrêtée ? Mes serveurs ont refroidi de dix degrés. Je farme deux fois plus vite.', 'Je te dois encore une faveur. Je les note, tu sais. Dans un tableur.']); }
+    return dire(p.nom, tour('ping2', [
+      ['{A} pour la fin de la ligne, {I} pour le début. Le milieu, c’est pour les touristes.'],
+      ['Le bloc corrompu, sur la route du nord ? Tu as toujours {x}. Une frappe, et il n’existe plus.'],
+      ['La Boucle infinie tourne au fond du quartier depuis 1987. Personne ne lui a jamais appris à sortir.', 'Quand tu la croiseras, pense qu’il lui manque une ligne.'],
+      ['Root dit qu’à la Spire, on se téléporte en tapant un mot. En attendant, je farme des lettres.']
+    ]));
+  }
+}
+function combatFin2(cb) {
+  if (cb.fini === 'victoire') {
+    JEU.vivants[cb.id] = false;
+    if (cb.id === 'i1') return dire('Don Puntatore · holo', ['Tou sais insérer une lettre. Bravo. Mon neveu de trois ans aussi.', 'Ma plus loin, les rues sont longues, et les doigts se fatiguent. Prends une souris, piccolo.'], () => msg('Glitch lacune débogué ! Ping vous attend au nord.', 'ok'));
+    if (cb.id === 'i2') return msg('Glitch tronqueur débogué ! La rue Haute est libre jusqu’au bout, à l’ouest.', 'ok');
+    return dire('Don Puntatore · holo', ['Mamma mia… Elle s’est arrêtée. Trente-neuf ans de travail.', 'Va, prends mon ascenseur. On verra au Marché si tou sais couper aussi bien que tou écris.'], () => msg('La Boucle infinie est déboguée ! L’ascenseur de la Famiglia est déverrouillé.', 'ok'));
+  }
+  if (cb.fini === 'defaite') {
+    JEU.pv = JEU.pvMax; JEU.r = DEPART2.r; JEU.c = DEPART2.c; JEU.dir = [0, 1];
+    return dire('Don Puntatore · holo', ['Ah, ah ! Tou vois ? Écrire, c’est fatigant. Cliquer, c’est reposant.'],
+      () => dire('Camarade Katia', ['On t’a rapatrié sur le quai, camarade. Ton intégrité est recompilée, et tes passerelles tiennent toujours.', 'Écris juste ce qu’il faut, et n’oublie pas {Échap} à la fin.']));
+  }
+  JEU.r -= JEU.dir[0]; JEU.c -= JEU.dir[1];
+  msg('Déconnecté. Le glitch vous attend toujours.');
+}
 </script>
 
 <script>
@@ -1330,7 +1581,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = {};
 ['void','floor','grid','street','bldg','bldg2','edge','cyan','magenta','violet','lime','amber','red','ice','flux','flux2','roof','roof-hl','roof2','facade','window'].forEach(k => C[k] = css('--g-' + k));
-const NOMMEES = new Set(['Entrée', 'Échap', 'Espace', 'Maj', 'Ctrl', 'Tab']);
+const NOMMEES = new Set(['Entrée', 'Échap', 'Espace', 'Maj', 'Ctrl', 'Tab', 'Effacer']);
 function segments(t) {
   const out = [], re = /\{([^{}]*)\}/g; let i = 0, m;
   while ((m = re.exec(t))) {
@@ -1416,7 +1667,7 @@ function dessinerEffets(g, S, enig, now) {
 }
 
 /* ---- La ville : couche fixe (mise en cache) ---- */
-const rueLike = ch => ch === ',' || ch === 'o' || ch === 'E';
+const rueLike = ch => ch === ',' || ch === 'o' || ch === 'E' || ch === 'L';
 function tuileFixe(g, t, r, c) {
   const x = c * T, y = r * T, h = hash(r, c), M = JEU.M;
   const ombre = () => { if ('T#DW'.includes(M[r - 1]?.[c] ?? '.')) { g.fillStyle = C.void; g.globalAlpha = 0.45; g.fillRect(x, y, T, T * 0.22); g.globalAlpha = 1; } };
@@ -1426,11 +1677,11 @@ function tuileFixe(g, t, r, c) {
     if (h % 9 === 0) { g.fillStyle = C.window; g.globalAlpha = 0.2; g.fillRect(x + T * 0.46, y + T * 0.46, 2, 2); g.globalAlpha = 1; }
     ombre();
   };
-  const rue = () => {
+  const rue = (bord = C.magenta) => {
     g.fillStyle = C.street; g.fillRect(x, y, T, T);
     g.fillStyle = C.amber; g.globalAlpha = 0.35; g.fillRect(x + T * 0.47, y + T * 0.47, T * 0.06, T * 0.06); g.globalAlpha = 1;
     ombre();
-    g.strokeStyle = C.magenta; g.lineWidth = 1.5; lueur(g, C.magenta, 6); g.beginPath();
+    g.strokeStyle = bord; g.lineWidth = 1.5; lueur(g, bord, 6); g.beginPath();
     if (!rueLike(M[r - 1]?.[c] ?? 'T')) { g.moveTo(x, y + 1); g.lineTo(x + T, y + 1); }
     if (!rueLike(M[r + 1]?.[c] ?? 'T')) { g.moveTo(x, y + T - 1); g.lineTo(x + T, y + T - 1); }
     if (!rueLike(M[r]?.[c - 1] ?? 'T')) { g.moveTo(x + 1, y); g.lineTo(x + 1, y + T); }
@@ -1449,7 +1700,7 @@ function tuileFixe(g, t, r, c) {
   switch (t) {
     case '.':
       sol();
-      if (r === 7 && c === 16) { g.clearRect(x, y, T, T); g.fillStyle = C.flux; g.globalAlpha = 0.5; g.fillRect(x, y, T, T); g.globalAlpha = 1; g.fillStyle = C.bldg2; rr(g, x + T * 0.12, y + T * 0.12, T * 0.76, T * 0.76, 3); g.fill(); g.strokeStyle = C.cyan; g.lineWidth = 1.5; lueur(g, C.cyan, 10); g.stroke(); eteindre(g); }
+      if (JEU.zone !== 'insertion' && r === 7 && c === 16) { g.clearRect(x, y, T, T); g.fillStyle = C.flux; g.globalAlpha = 0.5; g.fillRect(x, y, T, T); g.globalAlpha = 1; g.fillStyle = C.bldg2; rr(g, x + T * 0.12, y + T * 0.12, T * 0.76, T * 0.76, 3); g.fill(); g.strokeStyle = C.cyan; g.lineWidth = 1.5; lueur(g, C.cyan, 10); g.stroke(); eteindre(g); }
       break;
     case 'F': {
       sol(); const cx = x + T * (0.35 + (h % 3) * 0.12), cy = y + T * 0.55;
@@ -1458,6 +1709,24 @@ function tuileFixe(g, t, r, c) {
       break;
     }
     case ',': case 'o': rue(); break;
+    case ' ': {
+      /* Une ligne vide, comme après la fin d’un fichier dans Vim : un « ~ » en tête de ligne. */
+      g.clearRect(x, y, T, T);
+      g.strokeStyle = C.grid; g.globalAlpha = 0.7; g.setLineDash([2, 4]); g.lineWidth = 1;
+      if (M[r - 1]?.[c] !== ' ') { g.beginPath(); g.moveTo(x, y + 0.5); g.lineTo(x + T, y + 0.5); g.stroke(); }
+      if (M[r + 1]?.[c] !== ' ') { g.beginPath(); g.moveTo(x, y + T - 0.5); g.lineTo(x + T, y + T - 0.5); g.stroke(); }
+      g.setLineDash([]); g.globalAlpha = 1;
+      if (M[r][c - 1] !== ' ') { g.font = MONO(T * 0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = C.violet; lueur(g, C.violet, 6); g.fillText('~', x + T * 0.3, y + T * 0.5); eteindre(g); }
+      break;
+    }
+    case 'L': {
+      /* Une dalle écrite en mode Insertion : la lettre tapée reste gravée dessus. */
+      rue(C.lime);
+      const ch = JEU.lettres[r + ',' + c] || '';
+      if (ch.trim()) { g.font = MONO(T * 0.58); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = C.lime; lueur(g, C.lime, 8); g.fillText(ch, x + T / 2, y + T * 0.54); eteindre(g); }
+      else { g.fillStyle = C.lime; g.globalAlpha = 0.6; g.fillRect(x + T * 0.3, y + T * 0.72, T * 0.4, 1.5); g.globalAlpha = 1; }
+      break;
+    }
     case 'T': {
       /* Vue de trois quarts : un toit, et une façade côté sud quand la case du dessous est libre. */
       const bat = ch => ch === undefined || ch === 'T';
@@ -1523,7 +1792,7 @@ function tuileFixe(g, t, r, c) {
     }
     case 'E': {
       rue(); g.fillStyle = C.bldg; g.fillRect(x, y, T, T * 0.45);
-      const col = JEU.vivants.c2 ? C.red : C.lime;
+      const col = sasFerme() ? C.red : C.lime;
       g.fillStyle = C.void; g.fillRect(x + T * 0.22, y + T * 0.08, T * 0.56, T * 0.8);
       g.strokeStyle = col; g.lineWidth = 2; lueur(g, col, 12); g.strokeRect(x + T * 0.22, y + T * 0.08, T * 0.56, T * 0.8); eteindre(g);
       g.fillStyle = col; g.globalAlpha = 0.7; g.fillRect(x + T * 0.3, y + T * 0.44, T * 0.4, 2); g.globalAlpha = 1;
@@ -1535,13 +1804,14 @@ function logoPuntatore(g, x, y, s) {
   g.fillStyle = C.red; lueur(g, C.red, 14); g.beginPath();
   g.moveTo(x, y); g.lineTo(x, y + s); g.lineTo(x + s * 0.28, y + s * 0.74); g.lineTo(x + s * 0.48, y + s * 1.12); g.lineTo(x + s * 0.62, y + s * 1.04); g.lineTo(x + s * 0.42, y + s * 0.68); g.lineTo(x + s * 0.76, y + s * 0.66); g.closePath(); g.fill(); eteindre(g);
 }
+const sasFerme = () => JEU.zone === 'insertion' ? JEU.vivants.boucle : JEU.vivants.c2;
 function dessinerBase() {
-  const cle = T + '|' + JEU.M.map(l => l.join('')).join('') + '|' + JEU.vivants.c2;
+  const cle = T + '|' + JEU.zone + '|' + JEU.M.map(l => l.join('')).join('') + '|' + JSON.stringify(JEU.lettres) + '|' + sasFerme();
   if (cle === baseCle) return; baseCle = cle;
   base.width = MW * T * DPR; base.height = MH * T * DPR; bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   bctx.clearRect(0, 0, MW * T, MH * T);
   for (let r = 0; r < MH; r++) for (let c = 0; c < MW; c++) tuileFixe(bctx, JEU.M[r][c], r, c);
-  logoPuntatore(bctx, 20.95 * T, 1.15 * T, T * 1.15);
+  if (JEU.zone === 'insertion') logoPuntatore(bctx, 16.95 * T, 5.1 * T, T * 1.15); else logoPuntatore(bctx, 20.95 * T, 1.15 * T, T * 1.15);
 }
 
 /* ---- La ville : couche animée ---- */
@@ -1577,7 +1847,14 @@ function tuileAnimee(t, r, c, now) {
 }
 
 /* ---- Personnages ---- */
-function curseur(g, x, y, S, dir, now) {
+function curseur(g, x, y, S, dir, now, ins) {
+  if (ins) {
+    /* En Insertion, Cursy devient une barre, comme le curseur de Vim. */
+    const h = S * 0.72, w = Math.max(3, S * 0.14);
+    g.fillStyle = C.lime; lueur(g, C.lime, S * 0.6); g.fillRect(x - w / 2, y - h / 2, w, h);
+    g.fillRect(x - w * 1.6, y - h / 2, w * 3.2, Math.max(2, w * 0.6)); g.fillRect(x - w * 1.6, y + h / 2 - Math.max(2, w * 0.6), w * 3.2, Math.max(2, w * 0.6));
+    eteindre(g); return;
+  }
   const w = S * 0.46, h = S * 0.64, a = RM ? 1 : (Math.floor(now / 530) % 2 ? 0.72 : 1);
   g.globalAlpha = a; g.fillStyle = C.cyan; lueur(g, C.cyan, S * 0.6); g.fillRect(x - w / 2, y - h / 2, w, h); eteindre(g); g.globalAlpha = 1;
   g.fillStyle = C.void; const ex = dir[1] * w * 0.16, ey = dir[0] * h * 0.1;
@@ -1625,8 +1902,13 @@ function allie(g, x, y, genre, now) {
 }
 const MOTIFS = {
   c1: ['01110', '11111', '10101', '11111', '01010'],
-  c2: ['1000001', '0111110', '1101011', '1111111', '1011101', '0100010']
+  c2: ['1000001', '0111110', '1101011', '1111111', '1011101', '0100010'],
+  i1: ['11011', '11111', '10101', '11011', '10001'],
+  i2: ['011110', '111111', '110011', '111111', '011110', '001100'],
+  boucle: ['001111100', '011000110', '110000011', '100000001', '110000011', '011000110', '001111100']
 };
+const YEUX = { c1: [2, [1, 3]], c2: [2, [2, 4]], i1: [2, [1, 3]], i2: [2, [1, 4]], boucle: [3, [3, 5]] };
+const TAILLE = { c1: 0.9, c2: 1.2, i1: 0.9, i2: 1, boucle: 1.5 };
 function glitch(g, x, y, s, now, phase, id) {
   const P = MOTIFS[id], w = P[0].length, px = s / (w + 1), oy = y - px * P.length / 2 + (RM ? 0 : Math.sin(now / 300 + phase) * px * 0.3), ox = x - px * w / 2;
   const tick = RM ? 0 : Math.floor(now / 110 + phase), dx = RM ? px * 0.25 : ((hash(tick, phase | 0) % 3) - 1) * px * 0.3 + px * 0.2;
@@ -1636,7 +1918,7 @@ function glitch(g, x, y, s, now, phase, id) {
     eteindre(g);
   });
   g.globalAlpha = 1;
-  const ey = id === 'c1' ? 2 : 2, xs = id === 'c1' ? [1, 3] : [2, 4];
+  const [ey, xs] = YEUX[id];
   g.fillStyle = C.amber; lueur(g, C.amber, s * 0.12);
   xs.forEach(j => g.fillRect(ox + j * px + px * 0.2 + dx, oy + ey * px + px * 0.2, px * 0.6, px * 0.6)); eteindre(g);
 }
@@ -1646,6 +1928,8 @@ function bulle(x, y, txt, col) {
   ctx.fillStyle = col; ctx.font = MONO(T * 0.32); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y + 1);
 }
 function aQuelqueChose(p) {
+  if (p.id === 'katia2') return !JEU.cap.has('ia');
+  if (p.id === 'ping2') return !JEU.cap.has('AI');
   if (p.id === 'doyenne') return !JEU.vus.has('doyenne');
   if (p.id === 'forge') return JEU.vus.has('doyenne') && !JEU.cap.has('x');
   if (p.id === 'passeur') return !JEU.vus.has('passeur') || (JEU.cap.has('w') && JEU.c < 14 && !JEU.vus.has('passeur2'));
@@ -1711,16 +1995,21 @@ function dessinerMonde(now) {
   ctx.save(); ctx.scale(Z, Z); ctx.translate(-cam.x, -cam.y);
   ctx.drawImage(base, 0, 0, VW, VH);
   for (let r = 0; r < MH; r++) for (let c = 0; c < MW; c++) { const t = JEU.M[r][c]; if ('~oPS'.includes(t)) tuileAnimee(t, r, c, now); }
-  for (const m of MONSTRES) if (JEU.vivants[m.id]) glitch(ctx, (m.c + 0.5) * T, (m.r + 0.5) * T, T * (m.id === 'c2' ? 1.2 : 0.9), now, m.c, m.id);
-  for (const p of PNJ) {
+  for (const m of monstres()) if (JEU.vivants[m.id]) glitch(ctx, (m.c + 0.5) * T, (m.r + 0.5) * T, T * TAILLE[m.id], now, m.c, m.id);
+  for (const p of pnjs()) {
     allie(ctx, (p.c + 0.5) * T, (p.r + 0.5) * T, p.genre, now);
     if (aQuelqueChose(p) && (RM || Math.floor(now / 500) % 2 === 0)) bulle((p.c + 0.5) * T, p.r * T - T * 0.3, '!', C.amber);
   }
   if (saut && !RM) { ctx.fillStyle = C.cyan; for (let i = 1; i <= 3; i++) { ctx.globalAlpha = 0.12 * (4 - i); const k = i * 0.12; ctx.fillRect(px - (tx - px) * k - T * 0.2, py - (ty - py) * k - T * 0.3, T * 0.4, T * 0.6); } ctx.globalAlpha = 1; }
-  curseur(ctx, hero.x, hero.y - (saut ? Math.min(T, d * 0.3) : 0), T, JEU.dir, now);
+  curseur(ctx, hero.x, hero.y - (saut ? Math.min(T, d * 0.3) : 0), T, JEU.dir, now, !!JEU.ins);
   const ft = JEU.M[JEU.r][JEU.c], immobile = Math.abs(hero.x - (JEU.c + 0.5) * T) + Math.abs(hero.y - (JEU.r + 0.5) * T) < 1;
   if (JEU.mode === 'monde' && immobile && (pnjEn(JEU.r, JEU.c) || 'PSED'.includes(ft))) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'K', C.amber);
   if (JEU.mode === 'monde' && immobile && ft === 'o' && JEU.cap.has('x')) bulle(hero.x + T * 0.5, hero.y - T * 0.62, 'x', C.amber);
+  if (JEU.mode === 'monde' && immobile && !JEU.ins && JEU.zone === 'insertion' && !pnjEn(JEU.r, JEU.c) && !'PEo'.includes(ft)) {
+    const v = (r, c) => JEU.M[r]?.[c] === ' ';
+    const b = v(JEU.r, JEU.c + 1) && JEU.cap.has('ia') ? 'a' : v(JEU.r, JEU.c - 1) && JEU.cap.has('ia') ? 'i' : v(JEU.r + 1, JEU.c) && JEU.cap.has('o') ? 'o' : '';
+    if (b) bulle(hero.x + T * 0.5, hero.y - T * 0.62, b, C.lime);
+  }
   dessinerEffets(ctx, T, false, now);
   ctx.restore();
 
@@ -1748,7 +2037,7 @@ function dessinerCombat(now) {
   cbctx.strokeStyle = C.grid; cbctx.lineWidth = 1; for (let i = 0; i <= 150; i += 15) { cbctx.beginPath(); cbctx.moveTo(i + 0.5, 0); cbctx.lineTo(i + 0.5, 100); cbctx.stroke(); } for (let j = 0; j <= 100; j += 15) { cbctx.beginPath(); cbctx.moveTo(0, j + 0.5); cbctx.lineTo(150, j + 0.5); cbctx.stroke(); }
   const s = RM ? 0 : Math.max(0, 1 - (now - secousse) / 300) * 8 * Math.sin(now / 20);
   if (cb.fini === 'victoire') cbctx.globalAlpha = Math.max(0.12, 1 - (now % 2000) / 2000);
-  glitch(cbctx, 75 + s, 50, cb.id === 'c2' ? 96 : 80, now, 0, cb.id);
+  glitch(cbctx, 75 + s, 50, { c2: 96, boucle: 100 }[cb.id] || 80, now, 0, cb.id);
   cbctx.globalAlpha = 1;
   const ec = Math.max(0, 1 - (now - eclair) / 400);
   $('combat').style.boxShadow = ec > 0 ? `inset 0 0 0 ${Math.round(ec * 6)}px ${C.red}` : 'none';
@@ -1762,21 +2051,25 @@ function lcs(a, b) {
 }
 function majCombat() {
   const cb = JEU.combat; if (!cb) return;
-  const v = cb.vim, line = v.L[0], [ka, kb] = lcs(line, cb.def.tgt);
+  const v = cb.vim, texte = texteCombat(cb), [ka, kb] = lcs(texte, cb.def.tgt);
   $('cb-nom').textContent = cb.def.nom;
-  const f = lev(line, cb.def.tgt);
+  const f = lev(texte, cb.def.tgt);
   $('cb-bm').style.width = (100 * f / Math.max(1, cb.fautes0)) + '%'; $('cb-m').textContent = f;
   $('cb-bp').style.width = (100 * JEU.pv / JEU.pvMax) + '%'; $('cb-p').textContent = `${JEU.pv}/${JEU.pvMax}`;
   const pat = Math.max(0, patience(cb) - cb.frappes);
   $('cb-bt').style.width = (100 * pat / patience(cb)) + '%'; $('cb-t').textContent = `${cb.frappes} frappe${cb.frappes > 1 ? 's' : ''} sur ${cb.def.par}`;
   $('cb-lecon').innerHTML = rendre(cb.def.lecon);
-  $('cb-tgt').innerHTML = [...cb.def.tgt].map((ch, i) => kb[i] ? esc(ch) : `<span class="aecrire">${esc(ch)}</span>`).join('');
-  const len = Math.max(line.length, v.c + 1, 1); let s = '';
-  for (let i = 0; i < len; i++) {
-    const ch = line[i] ?? ' '; let k = (i < line.length && !ka[i]) ? 'sup' : '';
-    if (i === v.c && !cb.fini) k += v.mode === 'insert' ? ' cur ins' : ' cur';
-    s += k ? `<span class="${k.trim()}">${esc(ch)}</span>` : esc(ch);
-  }
+  $('cb-tgt').innerHTML = [...cb.def.tgt].map((ch, i) => ch === '\n' || kb[i] ? esc(ch) : `<span class="aecrire">${esc(ch)}</span>`).join('');
+  let s = '', o = 0;
+  v.L.forEach((line, r) => {
+    const ici = r === v.r, len = Math.max(line.length, ici ? v.c + 1 : 0);
+    for (let i = 0; i < len; i++) {
+      const ch = line[i] ?? ' '; let k = (i < line.length && !ka[o + i]) ? 'sup' : '';
+      if (ici && i === v.c && !cb.fini) k += v.mode === 'insert' ? ' cur ins' : ' cur';
+      s += k ? `<span class="${k.trim()}">${esc(ch)}</span>` : esc(ch);
+    }
+    o += line.length + 1; if (r < v.L.length - 1) s += '\n';
+  });
   $('cb-buf').innerHTML = s;
   const m = $('cb-msg'); m.innerHTML = rendre(cb.msg); m.className = 'cb-msg' + (cb.ton ? ' ' + cb.ton : '');
 }
@@ -1829,19 +2122,21 @@ function texteDlg() { const d = JEU.dlg; return d ? d.lignes[d.i] : ''; }
 function dlgVisible(now) { const n = longueurVisible(texteDlg()); return RM ? n : Math.min(n, Math.floor((now - DLG.t0) / 18)); }
 
 /* ---- Mises à jour DOM ---- */
-const GRIM = [['h', 'j', 'k', 'l', 'se déplacer', 'toujours'], ['4', 'j', 'comptes', 'comptes'], ['x', 'désintégrer', 'x'], ['w', 'b', 'bondir', 'w'], ['rel', 'implant relatif', 'rel']];
+const GRIM = [['h', 'j', 'k', 'l', 'se déplacer', 'toujours'], ['4', 'j', 'comptes', 'comptes'], ['x', 'désintégrer', 'x'], ['w', 'b', 'bondir', 'w'], ['rel', 'implant relatif', 'rel'], ['i', 'a', 'écrire', 'ia'], ['I', 'A', 'début et fin de rue', 'AI'], ['o', 'O', 'ouvrir une ligne', 'o']];
 function maj() {
   const int = Array.from({ length: JEU.pvMax }, (_, i) => `<i class="${i < JEU.pv ? '' : 'vide'}"></i>`).join('');
   $('hud').innerHTML = `<span>Niv. <b>${JEU.niv}</b></span><span aria-label="Intégrité ${JEU.pv} sur ${JEU.pvMax}">INT<span class="int">${int}</span></span><span>XP <b>${JEU.xp}</b></span><span>Frappes <b>${JEU.frappes}</b></span>${JEU.etoiles ? `<span>Sim <span class="etoile">${'★'.repeat(JEU.etoiles)}</span></span>` : ''}`;
-  $('zone').textContent = JEU.mode === 'combat' ? 'Combat · débogage' : JEU.mode === 'enigme' ? 'Simulateur de bond' : JEU.c >= 18 ? 'Rive est · tour Puntatore' : JEU.r <= 7 ? 'Rue du Nord' : 'Petit-Octet · la planque';
-  const ins = JEU.combat && JEU.combat.vim.mode === 'insert';
-  const modes = { monde: 'NORMAL', dialogue: 'CANAL', combat: ins ? '-- INSERTION --' : 'NORMAL · COMBAT', enigme: 'NORMAL · SIMULATION' };
+  $('zone').textContent = JEU.mode === 'combat' ? 'Combat · débogage' : JEU.mode === 'enigme' ? 'Simulateur de bond' : JEU.zone === 'insertion' ? lieu2() : JEU.c >= 18 ? 'Rive est · tour Puntatore' : JEU.r <= 7 ? 'Rue du Nord' : 'Petit-Octet · la planque';
+  const ins = (JEU.combat && JEU.combat.vim.mode === 'insert') || (JEU.mode === 'monde' && !!JEU.ins);
+  const modes = { monde: ins ? '-- INSERTION --' : 'NORMAL', dialogue: 'CANAL', combat: ins ? '-- INSERTION --' : 'NORMAL · COMBAT', enigme: 'NORMAL · SIMULATION' };
   $('mode').textContent = modes[JEU.mode]; $('mode').dataset.m = ins ? 'insert' : JEU.mode;
   const cmd = JEU.mode === 'combat' && JEU.combat.cmd !== null ? ':' + JEU.combat.cmd : JEU.mode === 'enigme' && JEU.enig.cmd !== null ? ':' + JEU.enig.cmd : '';
-  $('pend').textContent = cmd || (JEU.mode === 'combat' ? JEU.combat.vim.t.join('') : JEU.mode === 'enigme' ? JEU.enig.pend : JEU.pend);
+  $('pend').textContent = cmd || (JEU.mode === 'combat' ? JEU.combat.vim.t.join('') : JEU.mode === 'enigme' ? JEU.enig.pend : JEU.ins ? JEU.ins.txt : JEU.pend);
   $('pos').textContent = JEU.mode === 'monde' || JEU.mode === 'dialogue' ? `${JEU.r + 1},${JEU.c + 1}` : '';
   const j = $('journal'); j.innerHTML = rendre(JEU.msg); j.className = 'journal' + (JEU.ton ? ' ' + JEU.ton : '');
   $('quete').innerHTML = rendre(quete());
+  const zi = Math.max(0, ZONES.findIndex(z => z.id === JEU.zone));
+  $('titre-zone').textContent = `Zone ${zi + 1}\u00a0: ${ZONES[zi].nom}`;
   $('grim').innerHTML = GRIM.map(g => { const cle = g[g.length - 1], ok = cle === 'toujours' || JEU.cap.has(cle); const touches = g.slice(0, g.length - 2); const nom = g[g.length - 2];
     return touches.map(t => `<kbd class="${ok ? '' : 'verrou'}">${t === 'rel' ? '12' : t}</kbd>`).join('') + `<span style="font-size:.85rem;color:var(--muted);margin:0 8px 0 2px">${ok ? nom : '???'}</span>`; }).join('');
   $('scene').classList.toggle('calque-ouvert', JEU.mode === 'combat' || JEU.mode === 'enigme' || MENU.ouvert);
@@ -1859,6 +2154,12 @@ function maj() {
     $('dlg-nom').style.color = id ? PORTRAIT.couleur(id) : '';
   }
   majCombat(); majEnigme();
+}
+function lieu2() {
+  if (JEU.r >= 10) return 'District Insertion · le quai';
+  if (JEU.r >= 8) return 'Rue des farmeurs';
+  if (JEU.r === 7) return JEU.c >= 9 ? 'Tanière de la Boucle' : 'Ligne ouverte';
+  return JEU.c <= 5 ? 'Place du Terminal' : 'Rue Haute';
 }
 function envoyer(k) {
   if (MENU.ouvert) { menuTouche(k); maj(); indicClavier(); return; }
@@ -1893,7 +2194,7 @@ function majMenu() {
     const z = ZONES.find(x => x.id === b.zone), ecart = b.frappes - b.min;
     zb.innerHTML = `<h3>${b.or ? 'Étoile d’or !' : 'Zone terminée : étoile d’argent'}</h3>
       <p><span class="chiffre">${b.frappes}</span> frappes · minimum possible ${b.min}</p>
-      <p>${b.or ? 'Vous avez trouvé une route parfaite. Pas une frappe de trop.' : `Encore ${ecart} frappe${ecart > 1 ? 's' : ''} à économiser pour l’or. Comptes, bonds, {f} : tout est permis.`.replace(/\{(\w)\}/g, '<kbd>$1</kbd>')}${b.record && b.ancien ? ` Nouveau record (ancien : ${b.ancien}).` : ''}</p>
+      <p>${b.or ? 'Vous avez trouvé une route parfaite. Pas une frappe de trop.' : `Encore ${ecart} frappe${ecart > 1 ? 's' : ''} à économiser pour l’or. ${b.zone === 'insertion' ? 'Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide.' : 'Comptes, bonds, {f} : tout est permis.'}`.replace(/\{(\w)\}/g, '<kbd>$1</kbd>')}${b.zone === 'bas-tampon' ? ' La zone suivante, le District Insertion, est ouverte.' : ''}${b.record && b.ancien ? ` Nouveau record (ancien : ${b.ancien}).` : ''}</p>
       <button type="button" id="zn-copier">Copier mon score</button>`;
     $('zn-copier').onclick = () => copierScore(z, b);
   }
@@ -1912,7 +2213,13 @@ function copierScore(z, b) {
   try { navigator.clipboard.writeText(t).then(ok, ko); } catch (e) { ko(); }
 }
 function ouvrirMenu(ouvert) {
-  MENU.ouvert = ouvert; if (!ouvert) MENU.bilan = null; else MENU.i = Math.max(0, ZONES.findIndex(z => z.jouable));
+  MENU.ouvert = ouvert;
+  if (!ouvert) MENU.bilan = null;
+  else {
+    /* Après une zone terminée, le menu propose la suivante ; sinon, la zone en cours. */
+    const ici = ZONES.findIndex(z => z.id === (MENU.bilan ? MENU.bilan.zone : JEU.zone)), suiv = ZONES[ici + 1];
+    MENU.i = MENU.bilan && suiv && suiv.jouable ? ici + 1 : Math.max(0, ici);
+  }
   $('btn-zones').setAttribute('aria-expanded', ouvert);
   maj(); indicClavier(); $('ecran').focus({ preventScroll: true });
 }
@@ -1921,7 +2228,7 @@ function menuTouche(k) {
   if (k === '<CR>' || k === 'l' || k === ' ') { if (ZONES[MENU.i].jouable) jouerZone(MENU.i); return; }
   if (k === '<Esc>' || k === 'q') ouvrirMenu(false);
 }
-function jouerZone() { MENU.ouvert = false; MENU.bilan = null; rejouer(); }
+function jouerZone(i) { MENU.ouvert = false; MENU.bilan = null; rejouer(ZONES[i].id); }
 $('zn-liste').addEventListener('click', e => { const b = e.target.closest('[data-jouer]'); if (b) jouerZone(+b.dataset.jouer); });
 $('zn-liste').addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { MENU.i = +li.dataset.i; } });
 $('btn-zones').addEventListener('click', e => { e.stopPropagation(); ouvrirMenu(!MENU.ouvert); });
@@ -1962,6 +2269,8 @@ function apprises() {
   if (JEU.cap.has('w') || JEU.mode === 'enigme') aj('wb');
   if (JEU.mode === 'enigme' || JEU.etoiles) aj('e');
   if (!JEU.vivants.c2 || enCombat('c2')) aj('wdr');
+  if (JEU.cap.has('ia') || enCombat('i1')) { aj('ia'); s.add('<Esc>'); s.add('<BS>'); }
+  if (JEU.cap.has('o') || enCombat('boucle')) aj('o');
   return s;
 }
 let connues = null;
@@ -1983,7 +2292,7 @@ function indicClavier() {
   const ind = $('cl-indic'); if (!ind || $('clavier').hidden) return;
   lumieresClavier();
   if (Date.now() - (+ind.dataset.neuf || 0) < 3500) return;
-  const ins = JEU.combat && JEU.combat.vim.mode === 'insert';
+  const ins = (JEU.combat && JEU.combat.vim.mode === 'insert') || (JEU.mode === 'monde' && !!JEU.ins);
   ind.innerHTML = rendre(MENU.ouvert ? '{j} {k} choisir · {Entrée} jouer · {Échap} fermer' : JEU.mode === 'dialogue' ? '{j} ou {Entrée} pour continuer' : ins ? '-- INSERTION -- · {Échap} pour sortir' : JEU.mode === 'combat' ? 'combat : {f} {x} {w} {d} {r}…' : JEU.mode === 'enigme' ? 'simulation : {w} {b} {e}' : '{hjkl} pour bouger · {K} pour parler');
 }
 $('cl-touches').addEventListener('click', e => {
@@ -2001,8 +2310,8 @@ function ouvrirClavier(ouvert) {
 }
 $('btn-clavier').addEventListener('click', () => ouvrirClavier($('clavier').hidden));
 $('cl-fermer').addEventListener('click', () => ouvrirClavier(false));
-function rejouer() { jeuReset(); connues = null; hero.x = 0; cam.x = -1; FXL.length = 0; baseCle = ''; maj(); indicClavier(); $('ecran').focus(); }
-$('reset').addEventListener('click', () => { MENU.ouvert = false; MENU.bilan = null; rejouer(); });
+function rejouer(zone) { jeuReset(zone || JEU.zone); connues = null; hero.x = 0; cam.x = -1; FXL.length = 0; baseCle = ''; maj(); indicClavier(); $('ecran').focus(); }
+$('reset').addEventListener('click', () => { MENU.ouvert = false; MENU.bilan = null; rejouer(JEU.zone); });
 
 function boucle(now) {
   dessinerMonde(now);

@@ -277,15 +277,15 @@ body.clavier-ouvert .voile{display:none}
       <div><b>Durée</b>6 quartiers, 8 à 10 heures</div>
       <div><b>Support</b>navigateur, clavier physique</div>
     </div>
-    <div class="actions"><a class="btn plein" href="../jeu/">▶ Jouer à Petit-Octet</a><a class="btn" href="https://github.com/Lunik/Vimopolis/tree/main/docs">Dossier complet (Markdown)</a></div>
+    <div class="actions"><a class="btn plein" href="../jeu/">▶ Jouer</a><a class="btn" href="https://github.com/Lunik/Vimopolis/tree/main/docs">Dossier complet (Markdown)</a></div>
     <div class="horizon" aria-hidden="true"><div></div></div>
   </header>
 
   <!-- ============ DÉMO ============ -->
   <section class="section" aria-labelledby="h-demo">
     <h2 id="h-demo">La démo</h2>
-    <p class="intro">La démo couvre le premier chapitre, environ 10 minutes&nbsp;: la planque de Petit-Octet, deux glitchs à déboguer, un simulateur à énigme et la traversée du flux de données jusqu’à la tour Puntatore. Les combats utilisent une vraie petite émulation de Vim (<kbd>f</kbd>, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>w</kbd>, <kbd>i</kbd>, <kbd>u</kbd>, <kbd>.</kbd>…).</p>
-    <p><a class="btn" href="../jeu/">▶ Jouer la zone 1</a></p>
+    <p class="intro">La démo couvre les deux premiers chapitres, environ 25 minutes. À Petit-Octet&nbsp;: la planque de Root, deux glitchs à déboguer, un simulateur à énigme et la traversée du flux de données jusqu’à la tour Puntatore. Au District Insertion, ouvert depuis le menu des zones&nbsp;: des rues effacées qu’on réécrit lettre par lettre en mode Insertion, deux glitchs et la Boucle infinie, un boss sur plusieurs lignes. Les combats utilisent une vraie petite émulation de Vim (<kbd>f</kbd>, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>w</kbd>, <kbd>i</kbd>, <kbd>u</kbd>, <kbd>.</kbd>…).</p>
+    <p><a class="btn" href="../jeu/">▶ Jouer</a></p>
   </section>
 
   <!-- ============ LORE ============ -->
@@ -341,6 +341,8 @@ body.clavier-ouvert .voile{display:none}
     <div class="grille">
       <div class="carte glitch"><b>Parasite</b><span class="cmd"><kbd>x</kbd> · <kbd>f</kbd> + lettre</span><p>Un caractère en trop s’est glissé dans le mot.</p><span class="ex">chqat → chat</span></div>
       <div class="carte glitch"><b>Écho</b><span class="cmd"><kbd>d</kbd><kbd>w</kbd></span><p>Il répète un mot deux fois.</p><span class="ex">le pont pont → le pont</span></div>
+      <div class="carte glitch"><b>Lacune</b><span class="cmd"><kbd>i</kbd> · <kbd>a</kbd> · <kbd>Échap</kbd></span><p>Il mange des lettres et laisse des trous. Zone 2.</p><span class="ex">la ue est vde → la rue est vide</span></div>
+      <div class="carte glitch"><b>Tronqueur</b><span class="cmd"><kbd>Maj</kbd>+<kbd>i</kbd> · <kbd>Maj</kbd>+<kbd>a</kbd></span><p>Il coupe un mot aux deux bouts. Zone 2.</p><span class="ex">ue sans fi → rue sans fin</span></div>
       <div class="carte glitch"><b>Swap</b><span class="cmd"><kbd>x</kbd><kbd>p</kbd></span><p>Il échange deux caractères voisins.</p><span class="ex">tarvail → travail</span></div>
       <div class="carte glitch"><b>Usurpateur</b><span class="cmd"><kbd>c</kbd><kbd>w</kbd> · <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd></span><p>Il remplace un mot entier&nbsp;: il faut le réécrire.</p><span class="ex">le chien miaule → le chat miaule</span></div>
       <div class="carte glitch"><b>Inverti</b><span class="cmd"><kbd>~</kbd></span><p>Il retourne la casse.</p><span class="ex">pARIS → Paris</span></div>
@@ -370,8 +372,8 @@ body.clavier-ouvert .voile{display:none}
       <table>
         <thead><tr><th>Quartier</th><th>Notions de Vim</th><th>Routine dans la ville</th><th>Boss</th></tr></thead>
         <tbody>
-          <tr class="ici"><td>Petit-Octet (la démo)</td><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>f</kbd></td><td>Se déplacer, désintégrer, bondir par-dessus le flux</td><td>Le glitch écho</td></tr>
-          <tr><td>District Insertion</td><td><kbd>i</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd>+<kbd>a</kbd> <kbd>Maj</kbd>+<kbd>i</kbd>, <kbd>Échap</kbd></td><td>Écrire sur les façades, coder des passerelles</td><td>La Boucle infinie, qui n’échappe jamais</td></tr>
+          <tr class="ici"><td>Petit-Octet (jouable)</td><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>r</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>f</kbd></td><td>Se déplacer, désintégrer, bondir par-dessus le flux</td><td>Le glitch écho</td></tr>
+          <tr class="ici"><td>District Insertion (jouable)</td><td><kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd>+<kbd>a</kbd> <kbd>Maj</kbd>+<kbd>i</kbd> <kbd>o</kbd>, <kbd>Échap</kbd></td><td>Écrire des passerelles dans les rues effacées, ouvrir des lignes</td><td>La Boucle infinie, qui n’échappe jamais</td></tr>
           <tr><td>Marché des Opérateurs</td><td><kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + motions, <kbd>i</kbd><kbd>w</kbd> <kbd>i</kbd><kbd>p</kbd> <kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd></td><td>Découper, recâbler, rejouer un geste</td><td>Le Répétiteur</td></tr>
           <tr><td>Quartier Visuel</td><td><kbd>v</kbd> <kbd>Maj</kbd>+<kbd>v</kbd> <kbd>Ctrl</kbd>+<kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd></td><td>Déplacer des pans entiers d’immeubles</td><td>Le Bloc-Golem</td></tr>
           <tr><td>Coffres des Registres</td><td><kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd></td><td>Mémoires nommées, drone qui rejoue vos gestes</td><td>L’Archiviste</td></tr>
@@ -432,7 +434,7 @@ body.clavier-ouvert .voile{display:none}
         <ul>
           <li>Faire tester ce chapitre à cinq débutants et mesurer où ils bloquent.</li>
           <li>Remplacer l’émulation maison par Neovim embarqué (ou vim.wasm) pour les combats, afin d’être fidèle à 100&nbsp;%.</li>
-          <li>Écrire le District Insertion et son simulateur, le Réacteur.</li>
+          <li>Ajouter au District Insertion son simulateur, le Réacteur, puis écrire le Marché des Opérateurs.</li>
           <li>Composer une bande-son synthwave qui change avec le mode&nbsp;: Normal, Insertion, combat.</li>
         </ul>
       </div>
