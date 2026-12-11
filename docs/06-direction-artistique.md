@@ -1,6 +1,6 @@
 # 6. Direction artistique
 
-La version illustrée de ce chapitre est la page [Design](../site/design/index.html) ; les personnages sont dessinés sur la [planche](../site/personnages/index.html).
+La version illustrée de ce chapitre est la page [Design](https://lunik.github.io/Vimopolis/design/) ; les personnages sont dessinés sur la [planche](https://lunik.github.io/Vimopolis/personnages/).
 
 ## Ambiance
 

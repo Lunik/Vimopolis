@@ -1,0 +1,143 @@
+/* La page du jeu : base, titres, touches <kbd>, mise en page. Et deux utilitaires : .sr (lu seulement par les lecteurs d’écran) et [hidden]. */
+
+.p-jeu * {
+  box-sizing: border-box;
+}
+
+.p-jeu {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-b);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.p-jeu .page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 40px 88px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 72px;
+}
+
+.p-jeu h1,
+.p-jeu h2,
+.p-jeu h3 {
+  font-family: var(--f-d);
+  text-wrap: balance;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.p-jeu p {
+  margin: 0;
+}
+
+.p-jeu code,
+.p-jeu kbd {
+  font-family: var(--f-m);
+}
+
+.p-jeu kbd {
+  font-size: 0.82em;
+  background: var(--surface);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--rule));
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  padding: 0 0.38em;
+  white-space: nowrap;
+  display: inline-block;
+  line-height: 1.5;
+}
+
+.p-jeu h1 {
+  font-size: clamp(3.2rem, 11vw, 7.4rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  text-shadow: var(--neon-titre);
+  animation: jeu-glitch 5s infinite;
+}
+
+.p-jeu h1 .bloc {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.78em;
+  background: var(--accent);
+  vertical-align: -0.04em;
+  margin-left: 0.08em;
+  box-shadow: 0 0 14px var(--accent);
+  animation: jeu-clign 1.1s steps(1) infinite;
+}
+
+@keyframes jeu-clign {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes jeu-glitch {
+  0%,
+  90%,
+  100% {
+    transform: none;
+  }
+  91% {
+    transform: translateX(-3px) skewX(-8deg);
+  }
+  93% {
+    transform: translateX(3px);
+  }
+  95% {
+    transform: translateX(-1px) skewX(4deg);
+  }
+  96% {
+    transform: none;
+  }
+}
+
+.p-jeu .jouer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .p-jeu .jouer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.p-jeu .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.p-jeu [hidden] {
+  display: none !important;
+}
+
+.p-jeu .section {
+  display: grid;
+  gap: 24px;
+}
+
+.p-jeu .colonne-jeu {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-jeu h1,
+  .p-jeu h1 .bloc {
+    animation: none;
+  }
+}

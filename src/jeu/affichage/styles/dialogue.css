@@ -1,0 +1,85 @@
+/* La boîte de dialogue, avec le portrait de qui parle. */
+
+.p-jeu .dlg {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(5, 6, 26, 0.93);
+  border: 1px solid var(--g-cyan);
+  padding: 12px 16px 14px;
+  font-family: var(--f-b);
+  font-size: 15px;
+  line-height: 1.45;
+  z-index: 3;
+  box-shadow: 0 0 22px rgba(46, 242, 255, 0.3);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.p-jeu .dlg b {
+  display: block;
+  font-family: var(--f-m);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--g-magenta);
+  margin-bottom: 4px;
+}
+
+.p-jeu .dlg p {
+  min-height: 2.9em;
+}
+
+.p-jeu .dlg-portrait {
+  display: none;
+  position: absolute;
+  left: 10px;
+  bottom: 6px;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+}
+
+.p-jeu .dlg.avec-portrait {
+  padding-left: 172px;
+  min-height: 118px;
+  clip-path: none;
+}
+
+.p-jeu .dlg:not(.avec-portrait) .dlg-portrait {
+  display: none !important;
+}
+
+.p-jeu .dlg.avec-portrait .dlg-portrait {
+  display: block;
+}
+
+.p-jeu .dlg.holo {
+  border-style: dashed;
+}
+
+.p-jeu .dlg .suite {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  font-family: var(--f-m);
+  font-size: 11px;
+  color: var(--term-dim);
+}
+
+@media (max-width: 600px) {
+  .p-jeu .dlg-portrait {
+    width: 80px;
+    height: 80px;
+    left: 4px;
+    bottom: 22px;
+  }
+  .p-jeu .dlg.avec-portrait {
+    padding-left: 90px;
+    min-height: 110px;
+  }
+}
+
+.p-jeu .dlg-portrait {
+  overflow: visible;
+}

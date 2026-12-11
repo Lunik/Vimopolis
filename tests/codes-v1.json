@@ -1,0 +1,122 @@
+[
+ {
+  "profil": {
+   "records": {},
+   "stats": {},
+   "succes": 0
+  },
+  "sel": 0,
+  "code": "CRSR-0008-FCY0-D47F-7W03-2BRD-6KRZ-SY82-9W0H-S59Z-HVJ5"
+ },
+ {
+  "profil": {
+   "records": {},
+   "stats": {},
+   "succes": 0
+  },
+  "sel": 1234,
+  "code": "CRSR-0K96-DMDF-GYKP-0GW3-J6TV-BWJK-YM99-VWJX-E3VG-QWES"
+ },
+ {
+  "profil": {
+   "records": {},
+   "stats": {},
+   "succes": 0
+  },
+  "sel": 65535,
+  "code": "CRSR-ZZZV-K9RN-8NCS-DD21-7Z9T-GTFB-6DZ4-S0DD-PDVK-Q41Q"
+ },
+ {
+  "profil": {
+   "records": {
+    "bas-tampon": 48
+   },
+   "stats": {
+    "terminees": 1,
+    "frappes": 48,
+    "defaites": 0
+   },
+   "succes": 0
+  },
+  "sel": 0,
+  "code": "CRSR-0008-EWY0-D47F-7W03-2BRX-6KSF-SY82-9W0H-S5EF-H9PM"
+ },
+ {
+  "profil": {
+   "records": {
+    "bas-tampon": 48
+   },
+   "stats": {
+    "terminees": 1,
+    "frappes": 48,
+    "defaites": 0
+   },
+   "succes": 0
+  },
+  "sel": 1234,
+  "code": "CRSR-0K96-C4DF-GYKP-0GW3-J6TB-BWK3-YM99-VWJX-E0P8-1NW4"
+ },
+ {
+  "profil": {
+   "records": {
+    "bas-tampon": 48
+   },
+   "stats": {
+    "terminees": 1,
+    "frappes": 48,
+    "defaites": 0
+   },
+   "succes": 0
+  },
+  "sel": 65535,
+  "code": "CRSR-ZZZV-JSRN-8NCS-DD21-7Z9A-GTEV-6DZ4-S0DD-PE7H-XNY0"
+ },
+ {
+  "profil": {
+   "records": {
+    "bas-tampon": 60,
+    "insertion": 78
+   },
+   "stats": {
+    "terminees": 5,
+    "frappes": 900,
+    "defaites": 3
+   },
+   "succes": 0
+  },
+  "sel": 0,
+  "code": "CRSR-0008-EGWE-D47F-7W03-2BTX-6K4V-SY9J-9W0H-S6MB-MDN7"
+ },
+ {
+  "profil": {
+   "records": {
+    "bas-tampon": 60,
+    "insertion": 78
+   },
+   "stats": {
+    "terminees": 5,
+    "frappes": 900,
+    "defaites": 3
+   },
+   "succes": 0
+  },
+  "sel": 1234,
+  "code": "CRSR-0K96-C8F1-GYKP-0GW3-J6RB-BWEQ-YM8S-VWJX-E0HT-TE6G"
+ },
+ {
+  "profil": {
+   "records": {
+    "bas-tampon": 60,
+    "insertion": 78
+   },
+   "stats": {
+    "terminees": 5,
+    "frappes": 900,
+    "defaites": 3
+   },
+   "succes": 0
+  },
+  "sel": 65535,
+  "code": "CRSR-ZZZV-JNTV-8NCS-DD21-7ZBA-GTKF-6DYM-S0DD-PCY3-X6J8"
+ }
+]

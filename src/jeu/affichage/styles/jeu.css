@@ -1,0 +1,15 @@
+/* Les styles du jeu, scopés sous .p-jeu. L’ordre des imports compte : il fixe la cascade. */
+
+@import './theme.css';
+@import './page.css';
+@import './ecran.css';
+@import './menu-zones.css';
+@import './accueil.css';
+@import './dialogue.css';
+@import './combat.css';
+@import './simulateur.css';
+@import './mission.css';
+@import './boutons.css';
+@import './clavier.css';
+@import './mobile.css';
+@import './page-jeu-seul.css';

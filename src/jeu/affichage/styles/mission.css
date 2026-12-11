@@ -1,0 +1,63 @@
+/* Le panneau de mission : quête, grimoire des routines, contrôles. */
+
+.p-jeu .cote {
+  display: grid;
+  gap: 16px;
+}
+
+.p-jeu .carte-info {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  box-shadow: var(--lueur-carte);
+}
+
+.p-jeu .carte-info h3 {
+  font-family: var(--f-m);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.p-jeu .carte-info h3::before {
+  content: '// ';
+  color: var(--accent);
+}
+
+.p-jeu .quete {
+  font-family: var(--f-d);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--accent-2);
+  line-height: 1.25;
+}
+
+.p-jeu .grim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.p-jeu .grim kbd.verrou {
+  opacity: 0.35;
+}
+
+.p-jeu .controles {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.p-jeu .controles div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.p-jeu .controles div span:first-child {
+  min-width: 62px;
+}

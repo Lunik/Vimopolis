@@ -1,0 +1,280 @@
+/* L’écran du jeu : en-tête et HUD, scène, ligne de mode, journal, voile « cliquez pour brancher le clavier »,
+   et les toiles superposées (canvas et calques SVG) de la ville, du combat et du simulateur. */
+
+.p-jeu .ecran {
+  position: relative;
+  background: var(--term);
+  color: var(--term-fg);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--f-m);
+  font-size: 12.5px;
+  cursor: pointer;
+  border: 1px solid rgba(46, 242, 255, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(255, 43, 214, 0.18),
+    0 0 32px rgba(46, 242, 255, 0.22),
+    0 0 70px rgba(255, 43, 214, 0.12);
+}
+
+.p-jeu .ecran::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: repeating-linear-gradient(0deg, rgba(230, 242, 255, 0.035) 0 1px, transparent 1px 3px);
+}
+
+.p-jeu .ecran:focus {
+  outline: 2px solid var(--g-magenta);
+  outline-offset: 3px;
+}
+
+.p-jeu .ecran-haut {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  background: var(--term-2);
+  color: var(--term-dim);
+  border-bottom: 1px solid rgba(46, 242, 255, 0.2);
+}
+
+.p-jeu .ecran-haut b {
+  color: var(--g-cyan);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+}
+
+.p-jeu .hud {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+  align-items: center;
+}
+
+.p-jeu .hud b {
+  color: var(--term-fg);
+}
+
+.p-jeu .int {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.p-jeu .int i {
+  width: 7px;
+  height: 11px;
+  background: var(--g-cyan);
+  box-shadow: 0 0 6px var(--g-cyan);
+}
+
+.p-jeu .int i.vide {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(46, 242, 255, 0.4);
+}
+
+.p-jeu .etoile {
+  color: var(--g-amber);
+}
+
+.p-jeu .scene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 340px;
+  overflow: hidden;
+}
+
+.p-jeu .scene canvas {
+  display: block;
+}
+
+.p-jeu .ligne-mode {
+  display: flex;
+  gap: 14px;
+  padding: 0 14px 0 0;
+  background: var(--term-2);
+  color: var(--term-dim);
+  font-variant-numeric: tabular-nums;
+  align-items: stretch;
+  flex-wrap: wrap;
+  min-height: 28px;
+  border-top: 1px solid rgba(46, 242, 255, 0.2);
+}
+
+.p-jeu .ligne-mode .m {
+  color: var(--g-void);
+  background: var(--g-cyan);
+  font-weight: 700;
+  padding: 5px 12px;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 14px rgba(46, 242, 255, 0.5);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  padding-right: 20px;
+}
+
+.p-jeu .ligne-mode .m[data-m='combat'] {
+  background: var(--g-magenta);
+  box-shadow: 0 0 14px rgba(255, 43, 214, 0.55);
+}
+
+.p-jeu .ligne-mode .m[data-m='insert'] {
+  background: var(--g-lime);
+}
+
+.p-jeu .ligne-mode .m[data-m='enigme'] {
+  background: var(--g-violet);
+}
+
+.p-jeu .ligne-mode .m[data-m='dialogue'] {
+  background: var(--g-amber);
+}
+
+.p-jeu .ligne-mode .pend {
+  color: var(--g-amber);
+  align-self: center;
+}
+
+.p-jeu .ligne-mode .droite {
+  margin-left: auto;
+  align-self: center;
+}
+
+.p-jeu .journal {
+  padding: 6px 14px 10px;
+  background: var(--term-2);
+  min-height: 30px;
+  color: var(--term-fg);
+}
+
+.p-jeu .journal::before {
+  content: '> ';
+  color: var(--g-magenta);
+}
+
+.p-jeu .journal.ok {
+  color: var(--g-lime);
+}
+
+.p-jeu .journal.ko {
+  color: var(--g-red);
+}
+
+.p-jeu .journal.ins {
+  color: var(--g-lime);
+}
+
+.p-jeu .journal.ins::before {
+  content: '-- INSERTION -- ';
+  color: var(--g-lime);
+  font-weight: 700;
+}
+
+.p-jeu .voile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 6, 26, 0.62);
+  pointer-events: none;
+  font-family: var(--f-d);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  z-index: 5;
+}
+
+.p-jeu .voile span {
+  background: var(--term-2);
+  color: var(--g-cyan);
+  padding: 10px 18px;
+  border: 1px solid var(--g-cyan);
+  box-shadow: 0 0 18px rgba(46, 242, 255, 0.35);
+}
+
+.p-jeu .ecran:focus .voile,
+.p-jeu .ecran:focus-within .voile,
+.p-jeu .ecran.accueil-ouvert .voile {
+  display: none;
+}
+
+.p-jeu .ecran kbd,
+.p-jeu .clavier kbd {
+  background: var(--term-2);
+  color: var(--g-cyan);
+  border: 1px solid rgba(46, 242, 255, 0.55);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  font-size: 0.84em;
+  font-weight: 700;
+  padding: 0 0.36em;
+  margin: 0 1px;
+  line-height: 1.4;
+  box-shadow: 0 0 6px rgba(46, 242, 255, 0.2);
+  vertical-align: 0.06em;
+}
+
+.p-jeu .ecran kbd + kbd,
+.p-jeu .clavier kbd + kbd {
+  margin-left: 2px;
+}
+
+.p-jeu .calque {
+  position: absolute;
+  inset: 0;
+  background: var(--term);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  overflow: auto;
+}
+
+.p-jeu .calque .lecon b {
+  color: var(--g-cyan);
+}
+
+.p-jeu .monde {
+  position: relative;
+}
+
+.p-jeu .monde canvas,
+.p-jeu .monde svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.p-jeu .monde canvas:first-child {
+  position: relative;
+}
+
+.p-jeu .monde svg {
+  pointer-events: none;
+}
+
+.p-jeu .cb-cv,
+.p-jeu .en-cadre {
+  position: relative;
+  flex: none;
+}
+
+.p-jeu .cb-cv canvas,
+.p-jeu .cb-cv svg,
+.p-jeu .en-cadre canvas,
+.p-jeu .en-cadre svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}

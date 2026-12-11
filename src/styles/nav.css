@@ -1,0 +1,47 @@
+/* Barre de navigation sombre : jeu, personnages, concept. */
+.vp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  min-height: 48px;
+  background: #05061a;
+  border-bottom: 1px solid rgba(46, 242, 255, 0.25);
+  font:
+    13px 'JetBrains Mono',
+    ui-monospace,
+    monospace;
+  position: relative;
+  z-index: 30;
+}
+.vp-nav a {
+  color: #8f98c9;
+  text-decoration: none;
+  padding: 12px 2px;
+}
+.vp-nav a:hover,
+.vp-nav a[aria-current] {
+  color: #e3eaff;
+  box-shadow: inset 0 -2px 0 #ff2bd6;
+}
+.vp-nav .vp-marque {
+  margin-right: auto;
+  color: #2ef2ff;
+  font:
+    700 15px 'Chakra Petch',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  box-shadow: none;
+}
+.vp-nav .vp-marque i {
+  width: 0.5em;
+  height: 1em;
+  background: #ff2bd6;
+  display: inline-block;
+}

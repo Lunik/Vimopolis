@@ -1,27 +1,32 @@
 #!/usr/bin/env bash
-# Lance les tests du moteur sur le jeu publié. Chaque test extrait le <script id="moteur"> du jeu
-# et le rejoue dans Node, sans navigateur.
+# Lance les tests de la logique du jeu (src/jeu/logique), sans navigateur : chaque test importe le moteur TypeScript
+# et le rejoue dans Node grâce à tsx.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-JEU="site/jeu/index.html"
+t() { npx --no-install tsx "tests/$1.mjs"; }
 echo "== Parcours complet de la zone 1"
-out=$(node tests/parcours.js "$JEU"); tail -2 <<<"$out"
+out=$(t parcours); tail -2 <<<"$out"
 grep -q "FIN = true" <<<"$out"
 echo "== Combats (fuite et défaite)"
-node tests/combats.js "$JEU" | tail -2
+t combats | tail -2
 echo "== Dialogues"
-node tests/dialogues.js "$JEU" | tail -2
+t dialogues | tail -2
 echo "== Minimum de frappes (étoile d’or)"
-out=$(node tests/solveur-minimum.js "$JEU"); tail -2 <<<"$out"
+out=$(t solveur-minimum); tail -2 <<<"$out"
 grep -q "MIN 48" <<<"$out"
 grep -q "or: true" <<<"$out"
 echo "== District Insertion : parcours complet"
-node tests/insertion.js "$JEU" | tail -2
+t insertion | tail -2
 echo "== District Insertion : objectifs des combats (IDA*)"
-node tests/combats-insertion.js "$JEU"
+t combats-insertion
 echo "== District Insertion : minimum de frappes (étoile d’or)"
-node tests/solveur-insertion.js "$JEU" | tail -2
+out=$(t solveur-insertion); tail -2 <<<"$out"
+grep -q "MIN 78" <<<"$out"
+grep -q "or: true" <<<"$out"
 echo "== Code de progression"
-out=$(node tests/code.js "$JEU"); tail -4 <<<"$out"
+out=$(t code); tail -4 <<<"$out"
 grep -q "CODE OK" <<<"$out"
+echo "== Codes de l’ancien site"
+out=$(t compat); tail -2 <<<"$out"
+grep -q "COMPAT OK" <<<"$out"
 echo "Tous les tests passent."

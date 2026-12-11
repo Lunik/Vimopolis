@@ -1,0 +1,22 @@
+/* Base commune à toutes les pages ; chaque page porte ensuite ses propres styles, cantonnés à sa classe. */
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #06071a;
+}
+[hidden] {
+  display: none !important;
+}
+.p-commun,
+.p-accueil,
+.p-concept,
+.p-design,
+.p-jeu,
+.p-personnages {
+  min-height: 100vh;
+}

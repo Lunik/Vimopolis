@@ -1,6 +1,6 @@
 # Dossier de conception de Curseur
 
-Le concept complet du jeu, chapitre par chapitre. Les pages HTML du site ([concept](../site/concept/index.html), [design](../site/design/index.html), [personnages](../site/personnages/index.html)) en sont la version illustrée.
+Le concept complet du jeu, chapitre par chapitre. Les pages du site ([concept](https://lunik.github.io/Vimopolis/concept/), [design](https://lunik.github.io/Vimopolis/design/), [personnages](https://lunik.github.io/Vimopolis/personnages/)) en sont la version illustrée.
 
 | # | Chapitre | En une phrase |
 |---|---|---|
@@ -11,5 +11,5 @@ Le concept complet du jeu, chapitre par chapitre. Les pages HTML du site ([conce
 | 5 | [Zones](05-zones.md) | Six quartiers, de Petit-Octet à la Spire de Commande. |
 | 6 | [Direction artistique](06-direction-artistique.md) | Une couleur, un seul sens ; un seul dessin, deux échelles. |
 | 7 | [Écriture et ton](07-ecriture.md) | Le terminal parle, les alliés tutoient, chaque réplique enseigne. |
-| 8 | [Technique](08-technique.md) | Une page statique, un moteur testable dans Node, un solveur pour l’étoile d’or. |
+| 8 | [Technique](08-technique.md) | Une application React, une logique de jeu testable dans Node, un solveur pour l’étoile d’or. |
 | 9 | [Feuille de route](09-feuille-de-route.md) | Tester la démo, ajouter le Réacteur, embarquer un vrai Vim. |

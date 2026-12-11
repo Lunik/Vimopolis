@@ -1,0 +1,191 @@
+.p-commun {
+  --bg: #eef0f7;
+  --surface: #f8f9fd;
+  --fg: #0f1130;
+  --muted: #4c5175;
+  --rule: #d0d4e8;
+  --accent: #b80d86;
+  --accent-2: #006d8c;
+
+  --term: #05061a;
+  --term-2: #0c0e2c;
+  --term-fg: #e3eaff;
+  --term-dim: #8f98c9;
+
+  --g-cyan: #2ef2ff;
+  --g-magenta: #ff2bd6;
+  --g-violet: #a970ff;
+  --g-lime: #b6ff3b;
+  --g-amber: #ffc23d;
+  --g-red: #ff3b5c;
+  --g-ice: #e6f2ff;
+  --g-night: #05061a;
+  --g-corps: #1b1e52;
+  --g-corps-hl: #2c3178;
+  --g-fourrure: #3a3f86;
+  --f-d: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --f-b: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-m: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --neon-titre: 2px 0 0 rgba(184, 13, 134, 0.35);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .p-commun {
+    --bg: #06071a;
+    --surface: #0d0f2c;
+    --fg: #e6ebff;
+    --muted: #9aa2cc;
+    --rule: #232861;
+    --accent: #ff4fe0;
+    --accent-2: #2ef2ff;
+    --neon-titre:
+      0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] .p-commun {
+  --bg: #06071a;
+  --surface: #0d0f2c;
+  --fg: #e6ebff;
+  --muted: #9aa2cc;
+  --rule: #232861;
+  --accent: #ff4fe0;
+  --accent-2: #2ef2ff;
+  --neon-titre:
+    0 0 6px rgba(46, 242, 255, 0.85), 0 0 24px rgba(46, 242, 255, 0.45), 3px 0 0 rgba(255, 43, 214, 0.6);
+  color-scheme: dark;
+}
+.p-commun * {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+.p-commun {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-b);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.p-commun h1,
+.p-commun h2,
+.p-commun h3 {
+  font-family: var(--f-d);
+  margin: 0;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.p-commun p {
+  margin: 0;
+}
+.p-commun a {
+  color: var(--accent-2);
+}
+.p-commun a:focus-visible,
+.p-commun button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.p-commun code,
+.p-commun kbd {
+  font-family: var(--f-m);
+}
+.p-commun kbd {
+  font-size: 0.82em;
+  background: var(--surface);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--rule));
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  padding: 0 0.38em;
+  white-space: nowrap;
+  display: inline-block;
+  line-height: 1.5;
+}
+.p-commun kbd + kbd {
+  margin-left: 2px;
+}
+.p-commun .wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.p-commun .site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.p-commun .site-nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  min-height: 52px;
+}
+.p-commun .site-nav .marque {
+  font-family: var(--f-d);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  text-decoration: none;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-right: auto;
+}
+.p-commun .site-nav .marque i {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  background: var(--accent);
+}
+.p-commun .site-nav a.lien {
+  font-family: var(--f-m);
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 12px 2px;
+}
+.p-commun .site-nav a.lien:hover,
+.p-commun .site-nav a.lien[aria-current='page'] {
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.p-commun .section {
+  display: grid;
+  gap: 20px;
+  padding-block: 40px;
+}
+.p-commun .section > h2 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.p-commun .section > h2::before {
+  content: '// ';
+  color: var(--accent);
+  font-family: var(--f-m);
+  font-weight: 400;
+}
+.p-commun .intro {
+  max-width: 68ch;
+  font-size: 1.06rem;
+}
+.p-commun .note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 80ch;
+}
+.p-commun .pied {
+  border-top: 1px solid var(--rule);
+  padding-block: 28px 48px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

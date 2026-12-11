@@ -1,0 +1,118 @@
+/* Le combat : jauges, code source sain, flux corrompu et son curseur. */
+
+.p-jeu .cb-haut {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.p-jeu .cb-info {
+  display: grid;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.p-jeu .cb-info b {
+  font-family: var(--f-d);
+  font-size: 1.35rem;
+  color: var(--g-magenta);
+  text-shadow: 0 0 12px rgba(255, 43, 214, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.p-jeu .cb-info .lecon {
+  color: var(--term-dim);
+  font-family: var(--f-b);
+  font-size: 13px;
+  max-width: 44ch;
+}
+
+.p-jeu .barre {
+  display: inline-block;
+  width: 130px;
+  height: 8px;
+  background: var(--term-2);
+  overflow: hidden;
+  vertical-align: middle;
+  margin: 0 6px;
+  border: 1px solid rgba(143, 152, 201, 0.3);
+}
+
+.p-jeu .barre i {
+  display: block;
+  height: 100%;
+  background: var(--g-cyan);
+  box-shadow: 0 0 8px var(--g-cyan);
+}
+
+.p-jeu .barre.m i {
+  background: var(--g-magenta);
+  box-shadow: 0 0 8px var(--g-magenta);
+}
+
+.p-jeu .barre.p i {
+  background: var(--g-amber);
+  box-shadow: 0 0 8px var(--g-amber);
+}
+
+.p-jeu .etiq {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--term-dim);
+}
+
+.p-jeu .buf {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  background: var(--term-2);
+  overflow-x: auto;
+  white-space: pre;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  border-left: 2px solid var(--g-cyan);
+}
+
+.p-jeu .buf.corrompu {
+  border-left-color: var(--g-magenta);
+}
+
+.p-jeu .cur {
+  background: var(--g-cyan);
+  color: var(--g-void);
+  box-shadow: 0 0 8px var(--g-cyan);
+}
+
+.p-jeu .cur.ins {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 2px 0 0 var(--g-lime);
+}
+
+.p-jeu .sup {
+  color: var(--g-magenta);
+  text-decoration: line-through;
+}
+
+.p-jeu .aecrire {
+  color: var(--g-lime);
+  text-decoration: underline;
+}
+
+.p-jeu .cb-msg {
+  font-family: var(--f-m);
+  color: var(--term-fg);
+  min-height: 1.5em;
+}
+
+.p-jeu .cb-msg.ok {
+  color: var(--g-lime);
+}
+
+.p-jeu .cb-msg.ko {
+  color: var(--g-red);
+}

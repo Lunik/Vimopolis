@@ -1,0 +1,404 @@
+/* Le décor fixe de la ville, case par case : sol, rues, murs, toits, façades, flux, portes, bornes…
+   Chaque case est dessinée selon son code (voir logique/ville/carte.ts) et ses voisines.
+   T : le côté d’une case, en pixels. */
+
+import { hash } from '../../../commun/hash';
+import { eteindre, lueur, rectArrondi } from './outils';
+import { COULEURS_VILLE, policeMono } from './palette';
+import { JEU, zoneCourante } from '../../logique';
+
+/* Les cases qui se dessinent comme une rue. */
+const estUneRue = ch => ch === ',' || ch === 'o' || ch === 'E' || ch === 'L';
+
+export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number, c: number, T: number) {
+  const x = c * T,
+    y = r * T,
+    h = hash(r, c),
+    M = JEU.M;
+  /* L’ombre portée par un mur, un toit, une porte ou la tour juste au nord. */
+  const ombre = () => {
+    if ('T#DW'.includes(M[r - 1]?.[c] ?? '.')) {
+      g.fillStyle = COULEURS_VILLE.void;
+      g.globalAlpha = 0.45;
+      g.fillRect(x, y, T, T * 0.22);
+      g.globalAlpha = 1;
+    }
+  };
+
+  const sol = () => {
+    g.fillStyle = COULEURS_VILLE.floor;
+    g.fillRect(x, y, T, T);
+    g.strokeStyle = COULEURS_VILLE.grid;
+    g.lineWidth = 1;
+    g.strokeRect(x + 0.5, y + 0.5, T - 1, T - 1);
+    if (h % 9 === 0) {
+      g.fillStyle = COULEURS_VILLE.window;
+      g.globalAlpha = 0.2;
+      g.fillRect(x + T * 0.46, y + T * 0.46, 2, 2);
+      g.globalAlpha = 1;
+    }
+
+    ombre();
+  };
+
+  const rue = (bord = COULEURS_VILLE.magenta) => {
+    g.fillStyle = COULEURS_VILLE.street;
+    g.fillRect(x, y, T, T);
+    g.fillStyle = COULEURS_VILLE.amber;
+    g.globalAlpha = 0.35;
+    g.fillRect(x + T * 0.47, y + T * 0.47, T * 0.06, T * 0.06);
+    g.globalAlpha = 1;
+    ombre();
+    g.strokeStyle = bord;
+    g.lineWidth = 1.5;
+    lueur(g, bord, 6);
+    g.beginPath();
+    if (!estUneRue(M[r - 1]?.[c] ?? 'T')) {
+      g.moveTo(x, y + 1);
+      g.lineTo(x + T, y + 1);
+    }
+
+    if (!estUneRue(M[r + 1]?.[c] ?? 'T')) {
+      g.moveTo(x, y + T - 1);
+      g.lineTo(x + T, y + T - 1);
+    }
+
+    if (!estUneRue(M[r]?.[c - 1] ?? 'T')) {
+      g.moveTo(x + 1, y);
+      g.lineTo(x + 1, y + T);
+    }
+
+    if (!estUneRue(M[r]?.[c + 1] ?? 'T')) {
+      g.moveTo(x + T - 1, y);
+      g.lineTo(x + T - 1, y + T);
+    }
+
+    g.stroke();
+    eteindre(g);
+  };
+
+  /* n rangées de fenêtres, plus ou moins allumées (dens), dans les couleurs données. */
+  const fenetres = (n, dens, couleurs) => {
+    const p = T / (n + 1);
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) {
+        const k = hash(r * 31 + i, c * 17 + j) % 10;
+        if (k >= dens) continue;
+        g.fillStyle = couleurs[k % couleurs.length];
+        g.globalAlpha = 0.75;
+        g.fillRect(x + p * (j + 0.7), y + p * (i + 0.7), Math.max(1.5, p * 0.6), Math.max(1.5, p * 0.6));
+      }
+    g.globalAlpha = 1;
+  };
+
+  switch (t) {
+    /* Le sol ; la case du relais (zone 2) devient une dalle cyan. */
+    case '.':
+      sol();
+      if (zoneCourante().relais && r === zoneCourante().relais![0] && c === zoneCourante().relais![1]) {
+        g.clearRect(x, y, T, T);
+        g.fillStyle = COULEURS_VILLE.flux;
+        g.globalAlpha = 0.5;
+        g.fillRect(x, y, T, T);
+        g.globalAlpha = 1;
+        g.fillStyle = COULEURS_VILLE.bldg2;
+        rectArrondi(g, x + T * 0.12, y + T * 0.12, T * 0.76, T * 0.76, 3);
+        g.fill();
+        g.strokeStyle = COULEURS_VILLE.cyan;
+        g.lineWidth = 1.5;
+        lueur(g, COULEURS_VILLE.cyan, 10);
+        g.stroke();
+        eteindre(g);
+      }
+      break;
+    /* Une fleur de néon. */
+    case 'F': {
+      sol();
+      const cx = x + T * (0.35 + (h % 3) * 0.12),
+        cy = y + T * 0.55;
+      g.fillStyle = COULEURS_VILLE.edge;
+      g.fillRect(cx - 1, cy - T * 0.22, 2, T * 0.32);
+      g.fillStyle = COULEURS_VILLE.window;
+      g.globalAlpha = 0.8;
+      lueur(g, COULEURS_VILLE.window, 6);
+      g.beginPath();
+      g.arc(cx, cy - T * 0.24, T * 0.06, 0, 7);
+      g.fill();
+      eteindre(g);
+      g.globalAlpha = 1;
+      break;
+    }
+    /* Une rue ; le bloc corrompu (« o ») pose son sol de rue, il s’anime par-dessus. */
+    case ',':
+    case 'o':
+      rue();
+      break;
+    case ' ': {
+      /* Une ligne vide, comme après la fin d’un fichier dans Vim : un « ~ » en tête de ligne. */
+      g.clearRect(x, y, T, T);
+      g.strokeStyle = COULEURS_VILLE.grid;
+      g.globalAlpha = 0.7;
+      g.setLineDash([2, 4]);
+      g.lineWidth = 1;
+      if (M[r - 1]?.[c] !== ' ') {
+        g.beginPath();
+        g.moveTo(x, y + 0.5);
+        g.lineTo(x + T, y + 0.5);
+        g.stroke();
+      }
+
+      if (M[r + 1]?.[c] !== ' ') {
+        g.beginPath();
+        g.moveTo(x, y + T - 0.5);
+        g.lineTo(x + T, y + T - 0.5);
+        g.stroke();
+      }
+
+      g.setLineDash([]);
+      g.globalAlpha = 1;
+      if (M[r][c - 1] !== ' ') {
+        g.font = policeMono(T * 0.6);
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = COULEURS_VILLE.violet;
+        lueur(g, COULEURS_VILLE.violet, 6);
+        g.fillText('~', x + T * 0.3, y + T * 0.5);
+        eteindre(g);
+      }
+      break;
+    }
+    case 'L': {
+      /* Une dalle écrite en mode Insertion : la lettre tapée reste gravée dessus. */
+      rue(COULEURS_VILLE.lime);
+      const ch = JEU.lettres[r + ',' + c] || '';
+      if (ch.trim()) {
+        g.font = policeMono(T * 0.58);
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = COULEURS_VILLE.lime;
+        lueur(g, COULEURS_VILLE.lime, 8);
+        g.fillText(ch, x + T / 2, y + T * 0.54);
+        eteindre(g);
+      } else {
+        g.fillStyle = COULEURS_VILLE.lime;
+        g.globalAlpha = 0.6;
+        g.fillRect(x + T * 0.3, y + T * 0.72, T * 0.4, 1.5);
+        g.globalAlpha = 1;
+      }
+      break;
+    }
+    case 'T': {
+      /* Vue de trois quarts : un toit, et une façade côté sud quand la case du dessous est libre. */
+      const bat = ch => ch === undefined || ch === 'T';
+      const nord = bat(M[r - 1]?.[c]),
+        sud = bat(M[r + 1]?.[c]),
+        ouest = bat(M[r]?.[c - 1]),
+        est = bat(M[r]?.[c + 1]);
+      const fh = sud ? 0 : Math.round(T * 0.5),
+        rh = T - fh;
+      g.fillStyle = COULEURS_VILLE.roof;
+      g.fillRect(x, y, T, rh);
+      g.strokeStyle = COULEURS_VILLE['roof-hl'];
+      g.lineWidth = Math.max(1.5, T / 14);
+      g.beginPath();
+      const i = g.lineWidth / 2;
+      if (!nord) {
+        g.moveTo(x, y + i);
+        g.lineTo(x + T, y + i);
+      }
+
+      if (!ouest) {
+        g.moveTo(x + i, y);
+        g.lineTo(x + i, y + rh);
+      }
+
+      if (!est) {
+        g.moveTo(x + T - i, y);
+        g.lineTo(x + T - i, y + rh);
+      }
+
+      if (fh) {
+        g.moveTo(x, y + rh - i);
+        g.lineTo(x + T, y + rh - i);
+      }
+
+      g.stroke();
+      if (rh > T * 0.6 && h % 4 === 0) {
+        g.fillStyle = COULEURS_VILLE.roof2;
+        g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, T * 0.24);
+        g.fillStyle = COULEURS_VILLE['roof-hl'];
+        g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, 1.5);
+      }
+
+      if (fh) {
+        g.fillStyle = COULEURS_VILLE.facade;
+        g.fillRect(x, y + rh, T, fh);
+        if (!ouest) g.fillRect(x, y + rh, 1, fh);
+        const fw = T * 0.16,
+          fhh = Math.max(2, fh * 0.24);
+        for (let ligne = 0; ligne < 2; ligne++)
+          for (let col = 0; col < 3; col++) {
+            const allume = hash(r * 7 + ligne, c * 5 + col) % 10 < 6;
+            g.fillStyle = allume ? COULEURS_VILLE.window : COULEURS_VILLE.roof2;
+            g.globalAlpha = allume ? 0.8 : 1;
+            g.fillRect(x + T * (0.11 + col * 0.31), y + rh + fh * (0.2 + ligne * 0.42), fw, fhh);
+          }
+        g.globalAlpha = 1;
+        g.fillStyle = COULEURS_VILLE.void;
+        g.fillRect(x, y + T - 1.5, T, 1.5);
+      }
+
+      if (!nord && h % 7 === 0) {
+        g.fillStyle = COULEURS_VILLE.red;
+        lueur(g, COULEURS_VILLE.red, 6);
+        g.fillRect(x + T * 0.48, y + T * 0.12, 2.5, 2.5);
+        eteindre(g);
+      }
+      break;
+    }
+    /* Le flux de données (le courant est animé par-dessus). */
+    case '~': {
+      g.fillStyle = COULEURS_VILLE.flux;
+      g.globalAlpha = 0.5;
+      g.fillRect(x, y, T, T);
+      g.globalAlpha = 1;
+      g.strokeStyle = COULEURS_VILLE.cyan;
+      g.lineWidth = 1.5;
+      lueur(g, COULEURS_VILLE.cyan, 8);
+      g.beginPath();
+      if (M[r][c - 1] !== '~') {
+        g.moveTo(x + 1, y);
+        g.lineTo(x + 1, y + T);
+      }
+
+      if (M[r][c + 1] !== '~') {
+        g.moveTo(x + T - 1, y);
+        g.lineTo(x + T - 1, y + T);
+      }
+
+      g.stroke();
+      eteindre(g);
+      break;
+    }
+    /* Un toit. */
+    case 'R': {
+      g.fillStyle = COULEURS_VILLE.bldg2;
+      g.fillRect(x, y, T, T);
+      g.fillStyle = COULEURS_VILLE.bldg;
+      for (let i = 1; i < 3; i++) g.fillRect(x, y + (i * T) / 3 - 1, T, 1);
+      const col = COULEURS_VILLE.violet;
+      g.fillStyle = col;
+      lueur(g, col, 10);
+      g.fillRect(x, y + T * 0.7, T, Math.max(2, T * 0.12));
+      eteindre(g);
+      if (c === 3 || c === 10) {
+        g.fillStyle = COULEURS_VILLE.red;
+        g.fillRect(x + T * 0.48, y + T * 0.12, 2, 2);
+      }
+      break;
+    }
+    /* Une façade. */
+    case '#':
+      g.fillStyle = COULEURS_VILLE.facade;
+      g.fillRect(x, y, T, T);
+      fenetres(2, 7, [COULEURS_VILLE.window]);
+      g.fillStyle = COULEURS_VILLE.void;
+      g.fillRect(x, y + T - 1.5, T, 1.5);
+      break;
+    /* Une porte. */
+    case 'D':
+      g.fillStyle = COULEURS_VILLE.bldg;
+      g.fillRect(x, y, T, T);
+      g.fillStyle = COULEURS_VILLE.amber;
+      lueur(g, COULEURS_VILLE.amber, 12);
+      g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.4, T * 0.7);
+      eteindre(g);
+      g.fillStyle = COULEURS_VILLE.void;
+      g.fillRect(x + T * 0.36, y + T * 0.36, T * 0.28, T * 0.64);
+      break;
+    /* Une borne holo (son écran est animé). */
+    case 'P':
+      sol();
+      g.fillStyle = COULEURS_VILLE.edge;
+      g.fillRect(x + T * 0.46, y + T * 0.55, T * 0.08, T * 0.38);
+      g.fillStyle = COULEURS_VILLE.bldg2;
+      g.fillRect(x + T * 0.3, y + T * 0.86, T * 0.4, T * 0.08);
+      break;
+    /* Le Simulateur de bond (son anneau est animé). */
+    case 'S':
+      sol();
+      g.fillStyle = COULEURS_VILLE.bldg2;
+      g.beginPath();
+      g.arc(x + T / 2, y + T / 2, T * 0.42, 0, 7);
+      g.fill();
+      break;
+    /* La tour de la Famiglia. */
+    case 'W': {
+      g.fillStyle = COULEURS_VILLE.bldg;
+      g.fillRect(x, y, T, T);
+      g.strokeStyle = COULEURS_VILLE.red;
+      g.lineWidth = 1.5;
+      lueur(g, COULEURS_VILLE.red, 10);
+      g.beginPath();
+      const W = ch => ch === 'W';
+      if (!W(M[r - 1]?.[c])) {
+        g.moveTo(x, y + 1);
+        g.lineTo(x + T, y + 1);
+      }
+
+      if (!W(M[r]?.[c - 1])) {
+        g.moveTo(x + 1, y);
+        g.lineTo(x + 1, y + T);
+      }
+
+      if (!W(M[r]?.[c + 1])) {
+        g.moveTo(x + T - 1, y);
+        g.lineTo(x + T - 1, y + T);
+      }
+
+      g.stroke();
+      eteindre(g);
+      g.fillStyle = COULEURS_VILLE.red;
+      g.globalAlpha = 0.45;
+      for (let i = 0; i < 3; i++) g.fillRect(x + T * 0.2, y + T * (0.25 + i * 0.22), T * 0.6, 1);
+      g.globalAlpha = 1;
+      break;
+    }
+    /* Le sas : rouge fermé, vert ouvert. */
+    case 'E': {
+      rue();
+      g.fillStyle = COULEURS_VILLE.bldg;
+      g.fillRect(x, y, T, T * 0.45);
+      const col = zoneCourante().sasFerme() ? COULEURS_VILLE.red : COULEURS_VILLE.lime;
+      g.fillStyle = COULEURS_VILLE.void;
+      g.fillRect(x + T * 0.22, y + T * 0.08, T * 0.56, T * 0.8);
+      g.strokeStyle = col;
+      g.lineWidth = 2;
+      lueur(g, col, 12);
+      g.strokeRect(x + T * 0.22, y + T * 0.08, T * 0.56, T * 0.8);
+      eteindre(g);
+      g.fillStyle = col;
+      g.globalAlpha = 0.7;
+      g.fillRect(x + T * 0.3, y + T * 0.44, T * 0.4, 2);
+      g.globalAlpha = 1;
+      break;
+    }
+  }
+}
+
+/* Le pointeur rouge de la Famiglia, en enseigne sur la tour. */
+export function dessinerLogoPuntatore(g, x, y, s) {
+  g.fillStyle = COULEURS_VILLE.red;
+  lueur(g, COULEURS_VILLE.red, 14);
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x, y + s);
+  g.lineTo(x + s * 0.28, y + s * 0.74);
+  g.lineTo(x + s * 0.48, y + s * 1.12);
+  g.lineTo(x + s * 0.62, y + s * 1.04);
+  g.lineTo(x + s * 0.42, y + s * 0.68);
+  g.lineTo(x + s * 0.76, y + s * 0.66);
+  g.closePath();
+  g.fill();
+  eteindre(g);
+}

@@ -1,6 +1,6 @@
 # 3. Personnages
 
-La planche illustrée est sur le site : [personnages](../site/personnages/index.html). Chaque personnage a un portrait de dialogue et un sprite de carte qui sortent **du même dessin**, une **forme primaire** reconnaissable en aplat à 44 px, une **couleur de rôle** et un **visage en ASCII**.
+La planche illustrée est sur le site : [personnages](https://lunik.github.io/Vimopolis/personnages/). Chaque personnage a un portrait de dialogue et un sprite de carte qui sortent **du même dessin**, une **forme primaire** reconnaissable en aplat à 44 px, une **couleur de rôle** et un **visage en ASCII**.
 
 ## Cursy, le héros
 

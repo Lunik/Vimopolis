@@ -1,0 +1,196 @@
+/* Le clavier virtuel et son bouton. */
+
+.p-jeu .btn-clavier {
+  display: none;
+  margin-top: 12px;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-jeu .btn-clavier svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+@media (pointer: coarse), (max-width: 980px) {
+  .p-jeu .btn-clavier {
+    display: flex;
+  }
+}
+
+.p-jeu .clavier {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(5, 6, 26, 0.97);
+  border-top: 1px solid rgba(46, 242, 255, 0.5);
+  box-shadow: 0 -10px 30px rgba(46, 242, 255, 0.16);
+  padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px))
+    max(6px, env(safe-area-inset-left, 0px));
+  display: grid;
+  gap: 6px;
+  font-family: var(--f-m);
+}
+
+.p-jeu .clavier {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.p-jeu .clavier > * {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.p-jeu .clavier .entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--term-dim);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.p-jeu .clavier .entete b {
+  color: var(--g-cyan);
+}
+
+.p-jeu .clavier .entete .indic {
+  color: var(--g-amber);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 12px;
+  flex: 1;
+  min-width: 0;
+  margin: 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-jeu .clavier .touches {
+  display: grid;
+  gap: 6px;
+}
+
+.p-jeu .clavier .rang {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.p-jeu .clavier button {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 58px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid rgba(46, 242, 255, 0.28);
+  background: var(--term-2);
+  color: var(--term-fg);
+  font-family: var(--f-m);
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.p-jeu .clavier button:hover {
+  background: var(--term-2);
+}
+
+.p-jeu .clavier button.large {
+  flex-grow: 1.6;
+  max-width: none;
+}
+
+.p-jeu .clavier button.espace {
+  flex-grow: 5;
+  max-width: none;
+}
+
+.p-jeu .clavier button.spe {
+  color: var(--g-cyan);
+  font-size: 13px;
+}
+
+.p-jeu .clavier button.vim {
+  border-color: rgba(46, 242, 255, 0.8);
+  color: var(--g-cyan);
+  box-shadow: inset 0 -2px 0 rgba(46, 242, 255, 0.5);
+}
+
+.p-jeu .clavier button:not(.vim):not(.actif) {
+  color: var(--term-dim);
+  border-color: rgba(143, 152, 201, 0.18);
+}
+
+.p-jeu .clavier button.vim {
+  background: rgba(46, 242, 255, 0.08);
+  text-shadow: 0 0 8px rgba(46, 242, 255, 0.55);
+}
+
+.p-jeu .clavier button.cible {
+  outline: 2px solid var(--g-amber);
+  outline-offset: -2px;
+}
+
+.p-jeu .clavier button.nouvelle {
+  animation: jeu-neuve 1s ease-out 3;
+}
+
+@keyframes jeu-neuve {
+  0% {
+    background: var(--g-lime);
+    color: var(--g-void);
+    box-shadow: 0 0 20px var(--g-lime);
+  }
+  100% {
+    background: rgba(46, 242, 255, 0.08);
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-jeu .clavier button.nouvelle {
+    animation: none;
+    border-color: var(--g-lime);
+    color: var(--g-lime);
+  }
+}
+
+.p-jeu .clavier button.actif,
+.p-jeu .clavier button:active {
+  background: var(--g-cyan);
+  color: var(--g-void);
+  box-shadow: 0 0 14px rgba(46, 242, 255, 0.6);
+}
+
+.p-jeu .clavier .fermer {
+  min-height: 36px;
+  max-width: none;
+  flex: none;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--term-dim);
+  border-color: rgba(143, 152, 201, 0.35);
+}
+
+.p-jeu.clavier-ouvert .page {
+  padding-bottom: 340px;
+}
+
+.p-jeu.clavier-ouvert .voile {
+  display: none;
+}

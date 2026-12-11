@@ -1,0 +1,34 @@
+/* La page ne contient que le jeu : bandeau de titre compact. Ces règles passent en dernier
+   (.page.seul-jeu l’emporte sur .clavier-ouvert .page). */
+
+.p-jeu .page.seul-jeu {
+  gap: 20px;
+  padding-block: 20px 48px;
+}
+
+.p-jeu .titre-jeu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+}
+
+.p-jeu .titre-jeu h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.p-jeu .titre-jeu p {
+  font-family: var(--f-m);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.p-jeu .titre-jeu a {
+  margin-left: auto;
+  font-family: var(--f-m);
+  font-size: 0.9rem;
+  color: var(--accent-2);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}

@@ -1,20 +1,22 @@
-# Publie le dossier site/ sur GitHub Pages à chaque push sur main, après les tests du moteur.
+# Vérifie, teste et construit l’application à chaque push et pull request ;
+# publie dist/ sur GitHub Pages seulement depuis main.
 name: Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  tests:
+  construire:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,12 +24,24 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - name: Tests du moteur
-        run: ./tests/lancer.sh
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Dépendances
+        run: npm ci
+      - name: Types
+        run: npm run typecheck
+      - name: Tests de complétion des niveaux
+        run: npm test
+      - name: Construction
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
 
   publier:
-    needs: tests
+    if: github.ref == 'refs/heads/main'
+    needs: construire
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -37,12 +51,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deploiement
         uses: actions/deploy-pages@v4

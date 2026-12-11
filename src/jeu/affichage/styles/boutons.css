@@ -1,0 +1,25 @@
+/* Les boutons génériques. Ils viennent après ceux des calques : à spécificité égale, leur survol l’emporte. */
+
+.p-jeu button {
+  font: inherit;
+  font-family: var(--f-d);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  min-height: 44px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.p-jeu button:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.p-jeu button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}

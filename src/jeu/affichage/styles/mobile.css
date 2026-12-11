@@ -1,0 +1,39 @@
+/* Les petits écrans : la scène, le combat et le clavier se resserrent. */
+
+@media (max-width: 600px) {
+  .p-jeu .scene {
+    min-height: 0;
+  }
+  .p-jeu .scene.calque-ouvert {
+    min-height: 340px;
+  }
+  .p-jeu #cb-cv {
+    width: 72px !important;
+    height: 48px !important;
+  }
+  .p-jeu .cb-haut {
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .p-jeu .cb-info {
+    font-size: 11.5px;
+  }
+  .p-jeu .cb-info b {
+    font-size: 1.05rem;
+  }
+  .p-jeu .barre {
+    width: 72px;
+  }
+  .p-jeu.clavier-ouvert .cb-info .lecon,
+  .p-jeu.clavier-ouvert #en-lecon {
+    display: none;
+  }
+  .p-jeu .clavier button {
+    min-height: 42px;
+  }
+  .p-jeu .clavier .touches,
+  .p-jeu .clavier {
+    gap: 5px;
+  }
+}
