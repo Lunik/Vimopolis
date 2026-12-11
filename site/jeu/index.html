@@ -99,7 +99,7 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 .journal.ins::before{content:"-- INSERTION -- ";color:var(--g-lime);font-weight:700}
 .voile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,6,26,.62);pointer-events:none;font-family:var(--f-d);font-size:16px;letter-spacing:.04em;z-index:5}
 .voile span{background:var(--term-2);color:var(--g-cyan);padding:10px 18px;border:1px solid var(--g-cyan);box-shadow:0 0 18px rgba(46,242,255,.35)}
-.ecran:focus .voile{display:none}
+.ecran:focus .voile,.ecran:focus-within .voile{display:none}
 
 .btn-zones{margin-left:auto;background:transparent;border:1px solid rgba(46,242,255,.45);color:var(--g-cyan);font-family:var(--f-m);font-size:11px;letter-spacing:.08em;padding:2px 10px;min-height:28px;cursor:pointer;text-transform:uppercase}
 .btn-zones:hover,.btn-zones:focus-visible{background:rgba(46,242,255,.12)}
@@ -131,6 +131,17 @@ h1 .bloc{display:inline-block;width:.42em;height:.78em;background:var(--accent);
 .zn-regle{font-size:12.5px;color:var(--term-dim);margin:0}
 .zn-regle .et{font-size:14px}
 .boutons-zone{display:grid;gap:8px}
+.zn-sauve{border-top:1px solid rgba(46,242,255,.25);padding-top:10px;display:grid;gap:8px}
+.zn-sauve h3{margin:0;font-family:var(--f-d);color:var(--g-cyan);font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.zn-sauve p{margin:0;font-size:12.5px;color:var(--term-dim)}
+.zn-sauve-ligne{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zn-sauve button{background:transparent;border:1px solid var(--g-cyan);color:var(--g-cyan);font-family:var(--f-m);font-size:12px;padding:4px 12px;min-height:32px;cursor:pointer}
+.zn-sauve button:hover,.zn-sauve button:focus-visible{background:rgba(46,242,255,.12)}
+.zn-sauve code{font-family:var(--f-m);font-size:12px;color:var(--term-fg);background:var(--term-2);padding:4px 8px;user-select:all;word-break:break-all}
+.zn-sauve input{flex:1 1 16rem;min-width:0;min-height:32px;background:var(--term-2);border:1px solid rgba(46,242,255,.35);color:var(--term-fg);font-family:var(--f-m);font-size:12px;padding:4px 8px;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.zn-sauve-msg.ok{color:var(--g-lime)}
+.zn-sauve-msg.ko{color:var(--g-amber)}
 @media (max-width:600px){.zn-liste li{grid-template-columns:minmax(0,1fr) auto}.zn-num{display:none}.zn-aide{display:none}}
 .dlg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(5,6,26,.93);border:1px solid var(--g-cyan);padding:12px 16px 14px;font-family:var(--f-b);font-size:15px;line-height:1.45;z-index:3;box-shadow:0 0 22px rgba(46,242,255,.3);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
 .dlg b{display:block;font-family:var(--f-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g-magenta);margin-bottom:4px}
@@ -310,6 +321,13 @@ body.clavier-ouvert .voile{display:none}
             <div class="zn-haut"><b>Zones de Vimopolis</b><span class="zn-aide"><kbd>j</kbd><kbd>k</kbd> choisir · <kbd>Entrée</kbd> jouer · <kbd>Échap</kbd> fermer</span></div>
             <div class="zn-bilan" id="zn-bilan" hidden></div>
             <ol class="zn-liste" id="zn-liste"></ol>
+            <section class="zn-sauve" aria-labelledby="zn-sauve-titre">
+              <h3 id="zn-sauve-titre">Sauvegarde</h3>
+              <p>Votre progression reste dans ce navigateur. Pour la retrouver ailleurs, copiez votre code de progression, puis collez-le ici sur l’autre appareil.</p>
+              <div class="zn-sauve-ligne"><button type="button" id="zn-exporter">Copier mon code</button><code id="zn-code" hidden></code></div>
+              <form class="zn-sauve-ligne" id="zn-restaurer"><label for="zn-saisie" class="sr">Code de progression</label><input id="zn-saisie" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="CRSR-…"><button type="submit">Restaurer</button></form>
+              <p class="zn-sauve-msg" id="zn-sauve-msg" aria-live="polite"></p>
+            </section>
             <p class="zn-regle"><span class="et argent">★</span> argent&nbsp;: zone terminée. <span class="et or">★</span> or&nbsp;: terminée avec le minimum de frappes possible. Seules les frappes en ville, en combat et en simulation comptent&nbsp;; lire un dialogue est gratuit.</p>
           </div>
         </div>
@@ -999,7 +1017,7 @@ const JEU = {};
 function jeuReset(zone) { (REGLES[zone] || REGLES['bas-tampon']).reset(); }
 function jeuReset1() {
   Object.assign(JEU, { zone: 'bas-tampon', lettres: {}, ins: null, M: carte(), r: DEPART.r, c: DEPART.c, dir: [-1, 0], mode: 'monde', pend: '', niv: 1, xp: 0, pvMax: 5, pv: 5,
-    frappes: 0, resultat: null, entree: null, chiffres: false, cap: new Set(), vivants: { c1: true, c2: true }, vus: new Set(), bavard: {}, dlg: null, combat: null, enig: null, fin: false, etoiles: 0, msg: '', ton: '' });
+    frappes: 0, defaites: 0, resultat: null, entree: null, chiffres: false, cap: new Set(), vivants: { c1: true, c2: true }, vus: new Set(), bavard: {}, dlg: null, combat: null, enig: null, fin: false, etoiles: 0, msg: '', ton: '' });
   dire('// Système', [
     'Vimopolis, 03 h 14. La Famiglia Puntatore a mis la main sur le réseau. Depuis, des glitchs rongent les mots et coupent les rues.',
     'Message holo entrant…'
@@ -1286,7 +1304,7 @@ function combatFin() {
   const cb = JEU.combat; JEU.combat = null; JEU.mode = 'monde';
   if (cb.fini === 'victoire') { JEU.vivants[cb.id] = false; return zc().victoire(cb.id); }
   if (cb.fini === 'defaite') {
-    const z = zc(); JEU.pv = JEU.pvMax; JEU.r = z.depart.r; JEU.c = z.depart.c; JEU.dir = [...z.dirDepart];
+    JEU.defaites++; const z = zc(); JEU.pv = JEU.pvMax; JEU.r = z.depart.r; JEU.c = z.depart.c; JEU.dir = [...z.dirDepart];
     return z.defaite();
   }
   JEU.r -= JEU.dir[0]; JEU.c -= JEU.dir[1];
@@ -1394,7 +1412,7 @@ const ecrit = nom => JEU.M[PONTS2[nom][0]][PONTS2[nom][1]] === 'L';
 
 function jeuReset2() {
   Object.assign(JEU, { zone: 'insertion', lettres: {}, ins: null, M: CARTE2.map(l => [...l]), r: DEPART2.r, c: DEPART2.c, dir: [0, 1], mode: 'monde', pend: '',
-    niv: 3, xp: 35, pvMax: 9, pv: 9, frappes: 0, resultat: null, entree: null, chiffres: true, cap: new Set(['comptes', 'x', 'w', 'rel']),
+    niv: 3, xp: 35, pvMax: 9, pv: 9, frappes: 0, defaites: 0, resultat: null, entree: null, chiffres: true, cap: new Set(['comptes', 'x', 'w', 'rel']),
     vivants: { i1: true, i2: true, boucle: true }, vus: new Set(), bavard: {}, dlg: null, combat: null, enig: null, fin: false, etoiles: 0, msg: '', ton: '' });
   dire('// Système', [
     'District Insertion, 04 h 02. Ici, la Famiglia Puntatore a effacé la moitié des rues.',
@@ -1601,6 +1619,111 @@ const REGLES = {
     conseil: 'Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide.', suite: ''
   }
 };
+
+/* ==================== 6. Code de progression ====================
+   La progression tient dans un code à recopier : CRSR-XXXX-… (base 32 de Crockford).
+   Contenu v1, 152 bits : version (4) · record de chaque zone (6 × 10, 0 = pas terminée) · zones terminées (16)
+   · frappes cumulées (24) · défaites (16) · succès (32). Les étoiles ne sont pas stockées : elles se déduisent
+   du record et du minimum de la zone. Suivent un sel de 16 bits, en clair, puis une signature de 32 bits ;
+   données et signature sont brouillées par un flux tiré du sel.
+   Honnêtement : SECRET est lisible dans ce fichier. Le code arrête la triche facile (éditer un JSON, deviner
+   un format), pas quelqu’un qui lit le moteur. D’où les contrôles de cohérence de profilValide. */
+const SECRET = 'Cursy·Vimopolis·03h14·la Famiglia ne répète jamais deux fois';
+const CODE_V = 1, CODE_NZ = 6, SUCCES_CONNUS = 0;
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const LIMITES = { record: 1023, terminees: 0xffff, frappes: 0xffffff, defaites: 0xffff };
+function hache32(octets) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (const o of octets) { h1 = Math.imul(h1 ^ o, 2654435761); h2 = Math.imul(h2 ^ o, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h1 ^ h2) >>> 0;
+}
+const octetsTexte = t => [...new TextEncoder().encode(t)];
+const octets32 = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+function flux(sel, n) {
+  let x = (hache32(octetsTexte(SECRET)) ^ Math.imul(sel + 1, 0x9e3779b1)) >>> 0 || 1;
+  const out = [];
+  for (let i = 0; i < n; i++) { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; out.push(x >>> 24); }
+  return out;
+}
+function bitsEcrire(champs) {
+  const bits = []; for (const [v, n] of champs) for (let i = n - 1; i >= 0; i--) bits.push(Math.floor(v / 2 ** i) % 2);
+  const o = []; for (let i = 0; i < bits.length; i += 8) o.push(bits.slice(i, i + 8).reduce((a, b) => a * 2 + b, 0) << (8 - Math.min(8, bits.length - i)));
+  return o;
+}
+function bitsLire(octets) {
+  let pos = 0; const bits = octets.flatMap(o => [7, 6, 5, 4, 3, 2, 1, 0].map(i => (o >> i) & 1));
+  return n => { let v = 0; for (let i = 0; i < n; i++) v = v * 2 + bits[pos++]; return v; };
+}
+function b32Ecrire(octets) {
+  const bits = octets.flatMap(o => [7, 6, 5, 4, 3, 2, 1, 0].map(i => (o >> i) & 1)); let s = '';
+  for (let i = 0; i < bits.length; i += 5) s += B32[bits.slice(i, i + 5).reduce((a, b) => a * 2 + b, 0)];
+  return s;
+}
+function b32Lire(s) {
+  const bits = [...s].flatMap(c => { const v = B32.indexOf(c); return [4, 3, 2, 1, 0].map(i => (v >> i) & 1); }), o = [];
+  for (let i = 0; i + 8 <= bits.length; i += 8) o.push(bits.slice(i, i + 8).reduce((a, b) => a * 2 + b, 0));
+  return o;
+}
+/* Étoiles déduites : argent = zone terminée, or = record au minimum possible. */
+function etoiles(id, record) {
+  const z = ZONES.find(x => x.id === id);
+  return { argent: record > 0, or: !!z && record > 0 && record <= z.min };
+}
+const minJouable = () => Math.min(...ZONES.filter(z => z.jouable).map(z => z.min));
+/* Relève des stats anciennes ou incomplètes (sauvegardes d’avant les stats) au plus petit profil cohérent. */
+function profilNormaliser(p) {
+  const records = {}; let nb = 0, somme = 0;
+  ZONES.slice(0, CODE_NZ).forEach(z => { const r = Math.min(LIMITES.record, p.records?.[z.id] || 0); if (z.jouable && r) { records[z.id] = Math.max(r, z.min); nb++; somme += records[z.id]; } });
+  const s = p.stats || {};
+  const frappes = Math.min(LIMITES.frappes, Math.max(s.frappes || 0, somme, (s.terminees || 0) * minJouable()));
+  const terminees = Math.min(LIMITES.terminees, Math.floor(frappes / minJouable()), Math.max(s.terminees || 0, nb));
+  const defaites = nb ? Math.min(LIMITES.defaites, s.defaites || 0) : 0;
+  return { records, stats: nb ? { terminees, frappes, defaites } : { terminees: 0, frappes: 0, defaites: 0 }, succes: (p.succes & SUCCES_CONNUS) >>> 0 };
+}
+/* Contrôles de cohérence, après la signature : un faux bien signé doit encore respecter les règles du jeu. */
+function profilValide(p) {
+  let nb = 0, somme = 0;
+  for (const [i, z] of ZONES.slice(0, CODE_NZ).entries()) {
+    const r = p.brut[i];
+    if (!r) continue;
+    if (!z.jouable || r < z.min) return false;
+    nb++; somme += r;
+  }
+  const { terminees, frappes, defaites } = p.stats;
+  if (p.succes & ~SUCCES_CONNUS) return false;
+  if (!nb) return !terminees && !frappes && !defaites && !p.succes;
+  return terminees >= nb && frappes >= somme && frappes >= terminees * minJouable();
+}
+/* Écrit le code sans rien contrôler : codeEcrire passe d’abord par profilNormaliser ; les tests s’en servent pour forger. */
+function codeBrut(brut, stats, succes, sel) {
+  const donnees = bitsEcrire([[CODE_V, 4], ...brut.map(r => [r, 10]), [stats.terminees, 16], [stats.frappes, 24], [stats.defaites, 16], [succes >>> 0, 32]]);
+  const sig = hache32([...octetsTexte(SECRET), sel >> 8, sel & 255, ...donnees]);
+  const k = flux(sel, donnees.length + 4), chiffre = [...donnees, ...octets32(sig)].map((o, i) => o ^ k[i]);
+  return 'CRSR-' + b32Ecrire([sel >> 8, sel & 255, ...chiffre]).match(/.{1,4}/g).join('-');
+}
+function codeEcrire(profil, sel = Math.floor(Math.random() * 65536)) {
+  const p = profilNormaliser(profil);
+  return codeBrut(ZONES.slice(0, CODE_NZ).map(z => p.records[z.id] || 0), p.stats, p.succes, sel);
+}
+const CODE_REFUS = 'Code invalide. Vérifiez-le caractère par caractère : il doit commencer par CRSR et compter 40 signes après.';
+function codeLire(texte) {
+  let s = String(texte).toUpperCase().replace(/[\s\-–—_.]/g, '').replace(/[IL]/g, '1').replace(/O/g, '0');
+  if (s.startsWith('CRSR')) s = s.slice(4);
+  if (s.length !== 40 || [...s].some(c => !B32.includes(c))) return { erreur: CODE_REFUS };
+  const o = b32Lire(s), sel = o[0] * 256 + o[1], k = flux(sel, o.length - 2), clair = o.slice(2).map((x, i) => x ^ k[i]);
+  const donnees = clair.slice(0, -4), sig = clair.slice(-4);
+  const attendue = octets32(hache32([...octetsTexte(SECRET), o[0], o[1], ...donnees]));
+  if (sig.some((x, i) => x !== attendue[i])) return { erreur: CODE_REFUS };
+  const lire = bitsLire(donnees);
+  if (lire(4) !== CODE_V) return { erreur: CODE_REFUS };
+  const brut = Array.from({ length: CODE_NZ }, () => lire(10));
+  const p = { brut, stats: { terminees: lire(16), frappes: lire(24), defaites: lire(16) }, succes: lire(32) >>> 0 };
+  if (!profilValide(p)) return { erreur: CODE_REFUS };
+  const records = {}; ZONES.slice(0, CODE_NZ).forEach((z, i) => { if (brut[i]) records[z.id] = brut[i]; });
+  return { records, stats: p.stats, succes: p.succes };
+}
 </script>
 
 <script>
@@ -2202,6 +2325,12 @@ const SAUVE = 'curseur.zones.v1';
 function lireZones() { try { return JSON.parse(localStorage.getItem(SAUVE)) || {}; } catch (e) { return {}; } }
 function ecrireZones(z) { try { localStorage.setItem(SAUVE, JSON.stringify(z)); } catch (e) { /* stockage indisponible : le record vit le temps de la session */ } }
 let ZONES_SAUVEES = lireZones();
+/* Stats et succès vivent à part, pour ne pas toucher au format de curseur.zones.v1. */
+const PROFIL = 'curseur.profil.v1';
+function lireProfil() { try { return JSON.parse(localStorage.getItem(PROFIL)) || {}; } catch (e) { return {}; } }
+let PROFIL_SAUVE = lireProfil();
+function ecrireProfil() { try { localStorage.setItem(PROFIL, JSON.stringify(PROFIL_SAUVE)); } catch (e) { /* idem */ } }
+const profilCourant = () => ({ records: Object.fromEntries(Object.entries(ZONES_SAUVEES).map(([id, z]) => [id, z.record])), stats: PROFIL_SAUVE.stats, succes: PROFIL_SAUVE.succes });
 const MENU = { ouvert: false, i: 0, bilan: null };
 function enregistrer() {
   const res = JEU.resultat; res.enregistre = true;
@@ -2209,10 +2338,15 @@ function enregistrer() {
   const record = !avant.record || res.frappes < avant.record;
   ZONES_SAUVEES[res.zone] = { argent: true, or: !!avant.or || res.or, record: record ? res.frappes : avant.record };
   ecrireZones(ZONES_SAUVEES);
+  const st = PROFIL_SAUVE.stats || { terminees: 0, frappes: 0, defaites: 0 };
+  PROFIL_SAUVE.stats = { terminees: st.terminees + 1, frappes: st.frappes + res.frappes, defaites: st.defaites + (JEU.defaites || 0) };
+  ecrireProfil();
   MENU.bilan = { ...res, record, ancien: avant.record || null, orNeuf: res.or && !avant.or };
   ouvrirMenu(true);
 }
-const etoilesHtml = z => `<span class="zn-etoiles" role="img" aria-label="${z && z.or ? 'Étoiles d’argent et d’or' : z && z.argent ? 'Étoile d’argent' : 'Aucune étoile'}"><span class="et ${z && z.argent ? 'argent' : ''}">★</span><span class="et ${z && z.or ? 'or' : ''}">★</span></span>`;
+/* Les étoiles se déduisent du record, comme dans le code de progression. */
+const etoilesHtml = (id, sv) => { const e = etoiles(id, sv ? sv.record : 0);
+  return `<span class="zn-etoiles" role="img" aria-label="${e.or ? 'Étoiles d’argent et d’or' : e.argent ? 'Étoile d’argent' : 'Aucune étoile'}"><span class="et ${e.argent ? 'argent' : ''}">★</span><span class="et ${e.or ? 'or' : ''}">★</span></span>`; };
 function majMenu() {
   const b = MENU.bilan, zb = $('zn-bilan');
   zb.hidden = !b;
@@ -2230,13 +2364,41 @@ function majMenu() {
       <span class="zn-num">${String(i + 1).padStart(2, '0')}</span>
       <div><div class="zn-nom">${esc(z.nom)}</div><div class="zn-notions">${rendre(z.notions)}</div>
       ${z.jouable ? `<div class="zn-record">${sv ? `Record : <b>${sv.record}</b> frappes <span>· minimum ${z.min}</span>` : `<span>Pas encore terminée · minimum ${z.min} frappes</span>`}</div>` : ''}</div>
-      <div class="zn-droite">${etoilesHtml(sv)}${z.jouable ? `<button type="button" data-jouer="${i}">${sv ? 'Rejouer' : 'Jouer'}</button>` : '<span class="bientot">À venir</span>'}</div></li>`;
+      <div class="zn-droite">${etoilesHtml(z.id, sv)}${z.jouable ? `<button type="button" data-jouer="${i}">${sv ? 'Rejouer' : 'Jouer'}</button>` : '<span class="bientot">À venir</span>'}</div></li>`;
   }).join('');
 }
+function copier(texte, bouton, fait) {
+  const ok = () => { bouton.textContent = fait; }, ko = () => { bouton.textContent = texte; };
+  try { navigator.clipboard.writeText(texte).then(ok, ko); } catch (e) { ko(); }
+}
+/* ---- Sauvegarde : code de progression ---- */
+function sauveMsg(t, ton) { const m = $('zn-sauve-msg'); m.textContent = t; m.className = 'zn-sauve-msg ' + (ton || ''); }
+$('zn-exporter').addEventListener('click', () => {
+  const code = codeEcrire(profilCourant());
+  $('zn-code').textContent = code; $('zn-code').hidden = false;
+  copier(code, $('zn-exporter'), 'Code copié !');
+  sauveMsg('Gardez ce code en lieu sûr : il restaure vos records, vos étoiles et vos stats sur n’importe quel navigateur.');
+});
+$('zn-restaurer').addEventListener('submit', e => {
+  e.preventDefault();
+  const lu = codeLire($('zn-saisie').value);
+  if (lu.erreur) return sauveMsg(lu.erreur, 'ko');
+  /* Fusion : on garde le meilleur des deux côtés, un vieux code ne fait jamais rien perdre. */
+  for (const [id, rec] of Object.entries(lu.records)) {
+    const av = ZONES_SAUVEES[id], meilleur = av && av.record ? Math.min(av.record, rec) : rec;
+    ZONES_SAUVEES[id] = { argent: true, or: etoiles(id, meilleur).or, record: meilleur };
+  }
+  const a = PROFIL_SAUVE.stats || {}, b = lu.stats;
+  PROFIL_SAUVE.stats = { terminees: Math.max(a.terminees || 0, b.terminees), frappes: Math.max(a.frappes || 0, b.frappes), defaites: Math.max(a.defaites || 0, b.defaites) };
+  PROFIL_SAUVE.succes = ((PROFIL_SAUVE.succes || 0) | lu.succes) >>> 0;
+  ecrireZones(ZONES_SAUVEES); ecrireProfil();
+  const n = Object.keys(lu.records).length;
+  $('zn-saisie').value = ''; majMenu();
+  sauveMsg(n ? `Progression restaurée : ${n} zone${n > 1 ? 's' : ''} terminée${n > 1 ? 's' : ''}.` : 'Code valide, mais il ne contient aucune zone terminée.', 'ok');
+});
 function copierScore(z, b) {
   const t = `Curseur · ${z.nom} : ${b.frappes} frappes ${b.or ? '★ or' : '★ argent'} (minimum ${b.min}). Ferez-vous mieux ?`;
-  const ok = () => { $('zn-copier').textContent = 'Score copié !'; }, ko = () => { $('zn-copier').textContent = t; };
-  try { navigator.clipboard.writeText(t).then(ok, ko); } catch (e) { ko(); }
+  copier(t, $('zn-copier'), 'Score copié !');
 }
 function ouvrirMenu(ouvert) {
   MENU.ouvert = ouvert;
@@ -2260,6 +2422,7 @@ $('zn-liste').addEventListener('mousedown', e => { const li = e.target.closest('
 $('btn-zones').addEventListener('click', e => { e.stopPropagation(); ouvrirMenu(!MENU.ouvert); });
 $('ouvrir-zones').addEventListener('click', () => ouvrirMenu(true));
 $('ecran').addEventListener('keydown', e => {
+  if (e.target.closest('input, button')) return; /* la saisie du code de progression garde ses touches */
   const k = keyTok(e); if (!k) return;
   e.preventDefault(); envoyer(k);
 });

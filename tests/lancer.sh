@@ -21,4 +21,7 @@ echo "== District Insertion : objectifs des combats (IDA*)"
 node tests/combats-insertion.js "$JEU"
 echo "== District Insertion : minimum de frappes (étoile d’or)"
 node tests/solveur-insertion.js "$JEU" | tail -2
+echo "== Code de progression"
+out=$(node tests/code.js "$JEU"); tail -4 <<<"$out"
+grep -q "CODE OK" <<<"$out"
 echo "Tous les tests passent."
