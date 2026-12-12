@@ -1,0 +1,24 @@
+départ           | monde (12,2)     frappes   0 | Retrouver la camarade Katia, sur le quai ({K}) | 
+a sans module    | monde (12,2)     frappes   1 | Retrouver la camarade Katia, sur le quai ({K}) | {a} : routine non installée. Katia, sur le quai, vous l’installera.
+Katia            | monde (12,4)     frappes   4 | Écrire une passerelle vers l’est : au bord, {a}, trois lettres, {Échap} | Nouvelles routines : {i} et {a}, puis {Échap} pour revenir en Normal
+au bord          | monde (12,6)     frappes   6 | Écrire une passerelle vers l’est : au bord, {a}, trois lettres, {Échap} | {l} · Une ligne vide à l’est : {a} pour l’écrire.
+a                | monde (12,6) INS frappes   7 | Mode Insertion : écrivez, puis {Échap} | Chaque lettre tapée pose une dalle. {Échap} pour revenir en mode Normal.
+effacer          | monde (12,7) INS frappes  10 | Mode Insertion : écrivez, puis {Échap} | Dalle effacée. « v »
+passerelle       | monde (12,9)     frappes  13 | Déboguer le glitch lacune | Mode Normal. 3 dalles écrites.
+lacune           | monde (12,12)     frappes  24 | Rejoindre Ping, au nord | Glitch lacune débogué ! Ping vous attend au nord.
+sur Ping         | monde (9,15)     frappes  28 | Rejoindre Ping, au nord | {3k} · Tapez {K} pour ouvrir le canal.
+Ping             | monde (9,15)     frappes  29 | Écrire la passerelle au bout de la rue ({A}) | Nouvelles routines : {A} et {I}, au bout et au début de la ligne
+A                | monde (9,20) INS frappes  30 | Mode Insertion : écrivez, puis {Échap} | Chaque lettre tapée pose une dalle. {Échap} pour revenir en mode Normal.
+passerelle 2     | monde (9,23)     frappes  34 | Désintégrer le bloc corrompu, au nord ({x}) | Mode Normal. 3 dalles écrites.
+bloc             | monde (6,24)     frappes  37 | Désintégrer le bloc corrompu, au nord ({x}) | {3k} · Vous êtes sur un bloc corrompu. Tapez {x} pour le désintégrer.
+rue Haute        | monde (4,24)     frappes  40 | Franchir le flux ({b}) et déboguer le glitch tronqueur | {2k}
+tronqueur        | monde (4,15)     frappes  48 | Rejoindre la place à l’ouest ({I}) | Glitch tronqueur débogué ! La rue Haute est libre jusqu’au bout, à l’ouest.
+I                | monde (4,10) INS frappes  49 | Mode Insertion : écrivez, puis {Échap} | Chaque lettre tapée pose une dalle. {Échap} pour revenir en mode Normal.
+place            | monde (4,6)     frappes  54 | Lire le terminal de Root, sur la place ({K}) | Mode Normal. 4 dalles écrites.
+o sans routine   | monde (4,6)     frappes  55 | Lire le terminal de Root, sur la place ({K}) | {o} : routine non installée. Le terminal de Root, sur la place, vous l’apprendra.
+terminal         | monde (5,1)     frappes  60 | Ouvrir une ligne vers la tanière de la Boucle ({o}) | Nouvelle routine : {o}, ouvrir une ligne en dessous
+o                | monde (7,5) INS frappes  64 | Mode Insertion : écrivez, puis {Échap} | Chaque lettre tapée pose une dalle. {Échap} pour revenir en mode Normal.
+ligne ouverte    | monde (7,8)     frappes  68 | Déboguer la Boucle infinie | Mode Normal. 4 dalles écrites.
+Boucle           | monde (7,13)     frappes  88 | Prendre l’ascenseur de la Famiglia | La Boucle infinie est déboguée ! L’ascenseur de la Famiglia est déverrouillé.
+ascenseur        | monde (7,17)     frappes  90 | Prendre l’ascenseur de la Famiglia | {4l} · Un accès. Tapez {K} pour entrer.
+fin              | monde (7,17)     frappes  91 | Chapitre 2 terminé. Prochain quartier : le Marché des Opérateurs. | Zone terminée en 91 frappes.

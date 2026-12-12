@@ -1,18 +1,19 @@
-// Solveur des combats du District Insertion : nombre minimal de frappes (IDA*).
-// Les cibles ne demandent que des ajouts : chaque frappe réduit la distance d’édition d’au plus 1,
-// ce qui fait de cette distance une borne admissible. On exclut donc les suppressions,
-// et une lettre tapée en Insertion doit rapprocher le texte de la cible.
-import './langue.mjs';
-import * as X from '../src/jeu/logique/index.ts';
+/* Les objectifs des combats du District Insertion sont le minimum de frappes possible (IDA*).
+   Les cibles ne demandent que des ajouts : chaque frappe réduit la distance d’édition d’au plus 1,
+   ce qui fait de cette distance une borne admissible. On exclut donc les suppressions,
+   et une lettre tapée en Insertion doit rapprocher le texte de la cible. */
+import { expect, test } from 'vitest';
+import './aide/langue';
+import * as X from '../src/jeu/logique';
 
 const { Vim, COMBATS } = X;
 const dist = X.distanceEdition;
-function cloner(v) {
+function cloner(v: InstanceType<typeof Vim>) {
   const w = new Vim(v.L);
   Object.assign(w, { r: v.r, c: v.c, want: v.want, mode: v.mode, t: v.t.slice() });
   return w;
 }
-function resoudre(id) {
+function resoudre(id: string): { cout: number; chemin: string[] } {
   const { src, tgt } = COMBATS[id];
   const reste = [...tgt];
   for (const ch of src) {
@@ -42,9 +43,14 @@ function resoudre(id) {
     ...presents.map(ch => 'F' + ch)
   ];
   const INSERT = [...manquants, '<Esc>'];
-  const borne = v => dist(v.L.join('\n'), tgt) + (v.mode === 'insert' ? 1 : 0);
-  let chemin = [];
-  function cherche(v, cout, limite, vus) {
+  const borne = (v: InstanceType<typeof Vim>) => dist(v.L.join('\n'), tgt) + (v.mode === 'insert' ? 1 : 0);
+  let chemin: string[] = [];
+  function cherche(
+    v: InstanceType<typeof Vim>,
+    cout: number,
+    limite: number,
+    vus: Map<string, number>
+  ): number | true {
     const f = cout + borne(v);
     if (f > limite) return f;
     if (v.mode === 'normal' && v.L.join('\n') === tgt) return true;
@@ -61,7 +67,7 @@ function resoudre(id) {
       const r = cherche(w, cout + (k === '<Esc>' ? 1 : k.length), limite, vus);
       if (r === true) return true;
       chemin.pop();
-      if (r < min) min = r;
+      if (r < min) min = r as number;
     }
     return min;
   }
@@ -71,14 +77,12 @@ function resoudre(id) {
     if (cherche(v0, 0, limite, new Map()) === true) return { cout: limite, chemin };
   }
 }
-let ok = true;
-for (const id of ['i1', 'i2', 'boucle']) {
-  const s = resoudre(id),
-    par = COMBATS[id].par;
-  console.log(id, 'minimum', s.cout, 'objectif', par, s.chemin.map(k => (k === ' ' ? '␣' : k)).join(' '));
-  if (s.cout !== par) ok = false;
-}
-if (!ok) {
-  console.log('ÉCHEC : un objectif ne correspond pas au minimum');
-  process.exit(1);
-}
+/* La solution trouvée s’affiche avec ␣ pour les espaces : la Boucle en tape plusieurs. */
+const lisible = (chemin: string[]) => chemin.map(k => (k === ' ' ? '␣' : k)).join(' ');
+
+for (const id of ['i1', 'i2', 'boucle'])
+  test(`l’objectif de ${id} est le minimum de frappes`, () => {
+    const s = resoudre(id);
+    expect(s, `${id} sans solution sous 40 frappes`).toBeDefined();
+    expect(s.cout, `${id} : minimum ${s.cout}, par ${lisible(s.chemin)}`).toBe(COMBATS[id].par);
+  });

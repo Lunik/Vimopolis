@@ -1,8 +1,8 @@
-/* La langue des tests : français par défaut (les sorties de référence), anglais avec LANGUE=en.
+/* La langue des tests : le projet Vitest « fr » joue en français, le projet « en » pose LANGUE=en.
    Les combats changent de phrase selon la langue ; leurs solutions sont rangées ici. */
-import { i18n } from '../src/jeu/logique/i18n.ts';
+import { i18n } from '../../src/jeu/logique/i18n';
 
-export const LANGUE = process.env.LANGUE === 'en' ? 'en' : 'fr';
+export const LANGUE: 'fr' | 'en' = process.env.LANGUE === 'en' ? 'en' : 'fr';
 if (LANGUE !== 'fr') i18n.changeLanguage(LANGUE);
 
 /* Une solution minimale de chaque combat, touche par touche. */
@@ -22,8 +22,8 @@ const SOLUTIONS = {
     boucle: ['A', ' ', 'd', 'o', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'break', '<Esc>']
   }
 };
-export const SOLUTION = SOLUTIONS[LANGUE];
+export const SOLUTION: Record<string, string[]> = SOLUTIONS[LANGUE];
 /* Le parcours du District Insertion recolle le tronqueur par un détour (A, puis 0 et i) : ce n’est pas sa solution minimale. */
 export const DETOUR_TRONQUEUR = LANGUE === 'en' ? 'A d <Esc> 0 i r <Esc>' : 'A n <Esc> 0 i r <Esc>';
 /* La même, écrite comme les tests de parcours l’envoient (touches séparées par des espaces). */
-export const solutionTapee = id => SOLUTION[id].join(' ');
+export const solutionTapee = (id: string) => SOLUTION[id].join(' ');

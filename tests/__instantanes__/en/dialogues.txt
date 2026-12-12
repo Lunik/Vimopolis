@@ -1,0 +1,20 @@
+{
+  "repliques": {
+    "doyenne": [
+      "Root: *slurp* Hey, Cursy! Katia already kitted you out, I see. Nobody taught",
+      "Root: Not bad at all. Néko-chan is impressed, and believe me, she’s hard to ",
+      "Root: Want a secret? I wrote the first keyboard driver in Vimopolis. In one "
+    ],
+    "forge": [
+      "Comrade Katia: The {x} module is your blade, comrade. First aim at the faulty charact",
+      "Comrade Katia: Hit the wrong key? {u}, and we undo. Even I miss a hammer blow sometim",
+      "Comrade Katia: Puntatore sells mice on credit. Me, I repair keyboards for free."
+    ],
+    "passeur": [
+      "Ping, gold farmer: Well done, you’ve got the jump routine! My secret spot is the relay, l",
+      "Ping, gold farmer: Farmer’s rule number one: never one step too many. Twelve steps on foo",
+      "Ping, gold farmer: I used to farm for the Famiglia. Twenty hours a day, and Puntatore kep"
+    ]
+  },
+  "porte": "Root’s hideout. It smells of noodles and cold coffee. The door only opens with a password."
+}

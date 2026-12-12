@@ -1,0 +1,20 @@
+{
+  "repliques": {
+    "doyenne": [
+      "Root: *slurp* Tiens, Cursy ! Katia t’a déjà équipé, à ce que je vois. Person",
+      "Root: Pas mal du tout. Néko-chan est impressionnée, et crois-moi, elle est d",
+      "Root: Tu veux un secret ? J’ai écrit le premier pilote clavier de Vimopolis."
+    ],
+    "forge": [
+      "Camarade Katia: Le module {x}, c’est ta lame, camarade. Vise d’abord le caractère faut",
+      "Camarade Katia: Tu t’es trompé de touche ? {u}, et on annule. Même moi, je rate un cou",
+      "Camarade Katia: Puntatore vend des souris à crédit. Moi, je répare les claviers gratui"
+    ],
+    "passeur": [
+      "Ping, farmeur: Bien joué, tu as la routine de bond ! Mon spot secret, c’est le relais",
+      "Ping, farmeur: Règle numéro un du farmeur : jamais un pas de trop. Douze pas à pied, ",
+      "Ping, farmeur: Avant, je farmais pour la Famiglia. Vingt heures par jour, et Puntator"
+    ]
+  },
+  "porte": "La planque de Root. Ça sent les nouilles et le café froid. La porte ne s’ouvre que sur mot de passe."
+}

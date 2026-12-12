@@ -44,7 +44,7 @@ Aucun texte affiché n’est écrit dans le code : tous sont dans `src/i18n/fr/`
 
 La langue vient du choix fait dans la navigation (boutons FR et EN, gardés dans le `localStorage` sous `vimopolis.langue`), sinon des langues du navigateur (`navigator.languages`). Une langue ni française ni anglaise donne l’anglais. Les énigmes des combats ont leur version anglaise, avec le même objectif de frappes ; les tests le vérifient.
 
-Pour ajouter un texte : écrire la clé dans les deux langues. `tests/textes.mjs` échoue si une clé manque d’un côté, ou si les touches `{…}`, les valeurs `{{…}}` ou les balises diffèrent entre les deux versions.
+Pour ajouter un texte : écrire la clé dans les deux langues. `tests/textes.test.ts` échoue si une clé manque d’un côté, ou si les touches `{…}`, les valeurs `{{…}}` ou les balises diffèrent entre les deux versions.
 
 ## Le jeu
 
@@ -69,22 +69,22 @@ Une émulation de Vim sur une ou plusieurs lignes : mouvements, opérateurs <kbd
 
 ## Les tests
 
-`npm test` lance `tests/lancer.sh`, qui importe la logique du jeu (`src/jeu/logique`) dans Node grâce à `tsx` :
+`npm test` lance Vitest (`vitest.config.ts`), qui importe la logique du jeu (`src/jeu/logique`) dans Node, sans navigateur. `npm run test:watch` relance les tests à chaque modification.
 
-| Script | Vérifie |
+| Test | Vérifie |
 |---|---|
-| `parcours.mjs` | une partie complète de Petit-Octet, jusqu’à la fin du chapitre |
-| `combats.mjs` | les deux combats, la corruption, l’intégrité, `:q!` |
-| `dialogues.mjs` | l’ordre des scènes et les routines installées |
-| `solveur-minimum.mjs` | le minimum de frappes de Petit-Octet (48) par recherche en largeur, puis la route rejouée pour l’étoile d’or |
-| `insertion.mjs` | une partie complète du District Insertion, avec <kbd>Effacer</kbd>, les routines manquantes et les trois combats |
-| `combats-insertion.mjs` | que l’objectif de chaque combat du District Insertion est le minimum possible (IDA\*) |
-| `solveur-insertion.mjs` | le minimum de frappes du District Insertion (78), puis la route rejouée |
-| `code.mjs` | l’écriture et la lecture du code de progression |
-| `compat.mjs` | que les codes produits par l’ancien site (`codes-v1.json`) se relisent à l’identique |
-| `textes.mjs` | que les textes français et anglais ont les mêmes clés, touches, valeurs et balises |
+| `parcours.test.ts` | une partie complète de Petit-Octet, jusqu’à la fin du chapitre |
+| `combats.test.ts` | la fuite par `:q!`, la défaite et le retour à la planque |
+| `dialogues.test.ts` | que chaque allié fait tourner ses répliques |
+| `solveur-minimum.test.ts` | le minimum de frappes de Petit-Octet (48) par Dijkstra, puis la route rejouée pour l’étoile d’or |
+| `insertion.test.ts` | une partie complète du District Insertion, avec <kbd>Effacer</kbd>, les routines manquantes et les trois combats |
+| `combats-insertion.test.ts` | que l’objectif de chaque combat du District Insertion est le minimum possible (IDA\*) |
+| `solveur-insertion.test.ts` | le minimum de frappes du District Insertion (78), puis la route rejouée |
+| `code.test.ts` | l’écriture et la lecture du code de progression : aller-retour, sel, altération, saisie, faux codes |
+| `compat.test.ts` | que les codes produits par l’ancien site (`codes-v1.json`) se relisent à l’identique |
+| `textes.test.ts` | que les textes français et anglais ont les mêmes clés, touches, valeurs et balises |
 
-Le parcours, les combats et les deux solveurs sont relancés en anglais (`LANGUE=en`, solutions dans `tests/langue.mjs`) : aucune règle ne dépend de la langue.
+Vitest a deux projets. `fr` lance tout ; `en` rejoue en anglais les parcours, les combats, les dialogues et les deux solveurs (`LANGUE=en`, solutions dans `tests/aide/langue.ts`) : aucune règle ne dépend de la langue. Les parcours, combats, dialogues et routes des solveurs sont aussi comparés à leur trace enregistrée, une par langue, dans `tests/__instantanes__/<langue>/`. Après un changement voulu (une réplique, une carte), `npx vitest run -u` réécrit ces traces : relire leur diff avant de valider. En CI, une trace absente fait échouer le test au lieu d’être écrite.
 
 ```sh
 npm ci

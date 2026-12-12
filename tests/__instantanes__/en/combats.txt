@@ -1,0 +1,13 @@
+{
+  "fuite": [
+    6,
+    6,
+    "Disconnected. The glitch is still waiting for you."
+  ],
+  "coups": 18,
+  "retour": [
+    11,
+    6
+  ],
+  "fleche": "Arrows confiscated by the Famiglia Puntatore. Use {h} ← {j} ↓ {k} ↑ {l} →."
+}

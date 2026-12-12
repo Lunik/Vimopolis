@@ -1,0 +1,22 @@
+doyenne        | monde (12,4) niv 1 xp 0 pv 5 cap comptes | Trouver la camarade Katia, à l’atelier de patchs, à l’est | Nouvelle routine : les comptes ({4j}, {6l}…)
+forge          | monde (12,10) niv 1 xp 0 pv 5 cap comptes,x | Désintégrer le bloc corrompu, au nord ({x}) | Nouvelle routine : {x}
+sur bloc       | monde (8,6) niv 1 xp 0 pv 5 cap comptes,x | Désintégrer le bloc corrompu, au nord ({x}) | {k} · Vous êtes sur un bloc corrompu. Tapez {x} pour le désintégrer.
+retenu         | monde (8,6) niv 1 xp 0 pv 5 cap comptes,x | Désintégrer le bloc corrompu, au nord ({x}) | Vous êtes sur un bloc corrompu. Tapez {x} pour le désintégrer.
+rocher         | monde (8,6) niv 1 xp 0 pv 5 cap comptes,x | Déboguer le glitch parasite, rue du Nord | {x} : le bloc corrompu se désintègre sous vous.
+vers c1        | dialogue (5,6) niv 1 xp 0 pv 5 cap comptes,x | Déboguer le glitch parasite, rue du Nord | {k}
+c1 intro       | combat (5,6) niv 1 xp 0 pv 5 cap comptes,x | Déboguer le glitch parasite, rue du Nord | {k}
+c1 combat      | combat (5,6) niv 2 xp 15 pv 7 cap comptes,x | Déboguer le glitch parasite, rue du Nord | {k}
+c1 fin         | monde (5,6) niv 2 xp 15 pv 7 cap comptes,x,rel | Réussir le Simulateur de bond | Implant : numéros relatifs
+vers S         | monde (2,10) niv 2 xp 15 pv 7 cap comptes,x,rel | Réussir le Simulateur de bond | {k} · Un accès. Tapez {K} pour entrer.
+sanctuaire     | enigme (2,10) niv 2 xp 15 pv 7 cap comptes,x,rel | Réussir le Simulateur de bond | {k} · Un accès. Tapez {K} pour entrer.
+simulateur 3l 2j 2e 2w
+après énigme   | monde (2,10) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Franchir le flux par le relais ({w}) | {k} · Un accès. Tapez {K} pour entrer.
+gué            | monde (7,13) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Franchir le flux par le relais ({w}) | {5j}
+w1             | monde (7,16) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Franchir le flux par le relais ({w}) | {w} : vous bondissez par-dessus le flux.
+w2             | monde (7,18) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Déboguer le glitch écho | {w} : vous bondissez par-dessus le flux.
+chemin         | dialogue (5,21) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Déboguer le glitch écho | {l}
+c2 combat      | combat (5,21) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Déboguer le glitch écho | {l}
+le pont pont est soljde -> le pont est solide
+c2 fin         | monde (5,21) niv 3 xp 35 pv 9 cap comptes,x,rel,w | Infiltrer la tour Puntatore | Glitch écho débogué ! Le sas de la tour est déverrouillé.
+sur sas        | monde (3,21) niv 3 xp 35 pv 9 cap comptes,x,rel,w | Infiltrer la tour Puntatore | {k} · Un accès. Tapez {K} pour entrer.
+fin            | monde (3,21) niv 3 xp 35 pv 9 cap comptes,x,rel,w | Chapitre 1 terminé. Prochain quartier : le District Insertion. | Zone terminée en 58 frappes.

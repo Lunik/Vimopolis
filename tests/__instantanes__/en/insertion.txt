@@ -1,0 +1,24 @@
+départ           | monde (12,2)     frappes   0 | Find comrade Katia, on the quay ({K}) | 
+a sans module    | monde (12,2)     frappes   1 | Find comrade Katia, on the quay ({K}) | {a}: routine not installed. Katia, on the quay, will install it for you.
+Katia            | monde (12,4)     frappes   4 | Write a footbridge eastward: at the edge, {a}, three letters, {Échap} | New routines: {i} and {a}, then {Échap} to go back to Normal
+au bord          | monde (12,6)     frappes   6 | Write a footbridge eastward: at the edge, {a}, three letters, {Échap} | {l} · An empty line to the east: {a} to write it.
+a                | monde (12,6) INS frappes   7 | Insert mode: write, then {Échap} | Every letter you type lays a tile. {Échap} to go back to Normal mode.
+effacer          | monde (12,7) INS frappes  10 | Insert mode: write, then {Échap} | Tile erased. “v”
+passerelle       | monde (12,9)     frappes  13 | Debug the gap glitch | Normal mode. 3 tiles written.
+lacune           | monde (12,12)     frappes  24 | Join Ping, up north | Gap glitch debugged! Ping is waiting for you up north.
+sur Ping         | monde (9,15)     frappes  28 | Join Ping, up north | {3k} · Type {K} to open the channel.
+Ping             | monde (9,15)     frappes  29 | Write the footbridge at the end of the street ({A}) | New routines: {A} and {I}, at the end and the start of the line
+A                | monde (9,20) INS frappes  30 | Insert mode: write, then {Échap} | Every letter you type lays a tile. {Échap} to go back to Normal mode.
+passerelle 2     | monde (9,23)     frappes  34 | Disintegrate the corrupted block, to the north ({x}) | Normal mode. 3 tiles written.
+bloc             | monde (6,24)     frappes  37 | Disintegrate the corrupted block, to the north ({x}) | {3k} · You’re on a corrupted block. Type {x} to disintegrate it.
+rue Haute        | monde (4,24)     frappes  40 | Cross the stream ({b}) and debug the truncator glitch | {2k}
+tronqueur        | monde (4,15)     frappes  48 | Reach the square to the west ({I}) | Truncator glitch debugged! High Street is clear all the way to the end, to the west.
+I                | monde (4,10) INS frappes  49 | Insert mode: write, then {Échap} | Every letter you type lays a tile. {Échap} to go back to Normal mode.
+place            | monde (4,6)     frappes  54 | Read Root’s terminal, on the square ({K}) | Normal mode. 4 tiles written.
+o sans routine   | monde (4,6)     frappes  55 | Read Root’s terminal, on the square ({K}) | {o}: routine not installed. Root’s terminal, on the square, will teach it to you.
+terminal         | monde (5,1)     frappes  60 | Open a line to the Loop’s lair ({o}) | New routine: {o}, open a line below
+o                | monde (7,5) INS frappes  64 | Insert mode: write, then {Échap} | Every letter you type lays a tile. {Échap} to go back to Normal mode.
+ligne ouverte    | monde (7,8)     frappes  68 | Debug the Infinite Loop | Normal mode. 4 tiles written.
+Boucle           | monde (7,13)     frappes  88 | Take the Famiglia elevator | The Infinite Loop is debugged! The Famiglia elevator is unlocked.
+ascenseur        | monde (7,17)     frappes  90 | Take the Famiglia elevator | {4l} · An entrance. Type {K} to go in.
+fin              | monde (7,17)     frappes  91 | Chapter 2 complete. Next district: the Operators’ Market. | Zone cleared in 91 keystrokes.

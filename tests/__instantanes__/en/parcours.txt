@@ -1,0 +1,22 @@
+doyenne        | monde (12,4) niv 1 xp 0 pv 5 cap comptes | Find comrade Katia, at the patch workshop, to the east | New routine: counts ({4j}, {6l}…)
+forge          | monde (12,10) niv 1 xp 0 pv 5 cap comptes,x | Disintegrate the corrupted block, to the north ({x}) | New routine: {x}
+sur bloc       | monde (8,6) niv 1 xp 0 pv 5 cap comptes,x | Disintegrate the corrupted block, to the north ({x}) | {k} · You’re on a corrupted block. Type {x} to disintegrate it.
+retenu         | monde (8,6) niv 1 xp 0 pv 5 cap comptes,x | Disintegrate the corrupted block, to the north ({x}) | You’re on a corrupted block. Type {x} to disintegrate it.
+rocher         | monde (8,6) niv 1 xp 0 pv 5 cap comptes,x | Debug the parasite glitch, North Street | {x}: the corrupted block disintegrates beneath you.
+vers c1        | dialogue (5,6) niv 1 xp 0 pv 5 cap comptes,x | Debug the parasite glitch, North Street | {k}
+c1 intro       | combat (5,6) niv 1 xp 0 pv 5 cap comptes,x | Debug the parasite glitch, North Street | {k}
+c1 combat      | combat (5,6) niv 2 xp 15 pv 7 cap comptes,x | Debug the parasite glitch, North Street | {k}
+c1 fin         | monde (5,6) niv 2 xp 15 pv 7 cap comptes,x,rel | Pass the Jump simulator | Implant: relative numbers
+vers S         | monde (2,10) niv 2 xp 15 pv 7 cap comptes,x,rel | Pass the Jump simulator | {k} · An entrance. Type {K} to go in.
+sanctuaire     | enigme (2,10) niv 2 xp 15 pv 7 cap comptes,x,rel | Pass the Jump simulator | {k} · An entrance. Type {K} to go in.
+simulateur 3l 2j 2e 2w
+après énigme   | monde (2,10) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Cross the stream by the relay ({w}) | {k} · An entrance. Type {K} to go in.
+gué            | monde (7,13) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Cross the stream by the relay ({w}) | {5j}
+w1             | monde (7,16) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Cross the stream by the relay ({w}) | {w}: you jump over the stream.
+w2             | monde (7,18) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Debug the echo glitch | {w}: you jump over the stream.
+chemin         | dialogue (5,21) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Debug the echo glitch | {l}
+c2 combat      | combat (5,21) niv 2 xp 15 pv 7 cap comptes,x,rel,w | Debug the echo glitch | {l}
+the bridge bridge is sjlid -> the bridge is solid
+c2 fin         | monde (5,21) niv 3 xp 35 pv 9 cap comptes,x,rel,w | Infiltrate the Puntatore tower | Echo glitch debugged! The tower airlock is unlocked.
+sur sas        | monde (3,21) niv 3 xp 35 pv 9 cap comptes,x,rel,w | Infiltrate the Puntatore tower | {k} · An entrance. Type {K} to go in.
+fin            | monde (3,21) niv 3 xp 35 pv 9 cap comptes,x,rel,w | Chapter 1 complete. Next district: the Insert District. | Zone cleared in 58 keystrokes.

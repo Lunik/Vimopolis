@@ -1,7 +1,10 @@
-// Solveur : nombre minimal de frappes pour finir le District Insertion (Dijkstra sur l’état du moteur).
-// Les combats se jouent avec leur solution minimale, prouvée par combats-insertion.js.
-import { SOLUTION } from './langue.mjs';
-import * as X from '../src/jeu/logique/index.ts';
+/* Le minimum de frappes du District Insertion, trouvé par Dijkstra sur l’état du moteur, doit être celui de ZONES
+   (le seuil de l’étoile d’or) ; la route trouvée se rejoue. Les combats se jouent avec leur solution minimale,
+   prouvée par combats-insertion.test.ts. */
+import { expect, test } from 'vitest';
+import { SOLUTION } from './aide/langue';
+import { instantane } from './aide/jeu';
+import * as X from '../src/jeu/logique';
 
 const { JEU } = X;
 const COMBATS_OPT = { i1: SOLUTION.i1, i2: SOLUTION.i2, boucle: SOLUTION.boucle };
@@ -13,7 +16,7 @@ const passe = () => {
    sauf s’il s’arrête là (A, I, un pas ou un bond qui tombe sur un glitch).
    Une insertion n’est gardée que si sa passerelle atteint la rive : une passerelle laissée à moitié
    obligerait à revenir l’achever, ce qui coûte au moins une frappe d’entrée de plus. */
-function joue(tok) {
+function joue(tok: string[]) {
   tok.forEach((k, i) => {
     if (i > 0 && JEU.mode !== 'monde') throw 'rencontre au milieu du jeton';
     if (k === '<Esc>' && JEU.ins && X.estBloquee(JEU.r, JEU.c + JEU.ins.sens)) throw 'passerelle inachevée';
@@ -33,7 +36,7 @@ const snap = () => {
   const { dlg, combat, enig, ...r } = JEU;
   return structuredClone(r);
 };
-const charge = s => {
+const charge = (s: ReturnType<typeof snap>) => {
   Object.assign(JEU, structuredClone(s), { dlg: null, combat: null, enig: null });
 };
 const cle = () =>
@@ -49,14 +52,15 @@ const cle = () =>
     JEU.entree,
     JEU.vus.has('ping2')
   ].join('|');
-const TOKS = [];
+const TOKS: string[][] = [];
 for (const d of 'hjkl') for (let n = 1; n <= 24; n++) TOKS.push([...(n > 1 ? String(n) : ''), d]);
 for (const d of 'wb') for (let n = 1; n <= 2; n++) TOKS.push([...(n > 1 ? String(n) : ''), d]);
 TOKS.push(['x'], ['K'], ['A'], ['I']);
 for (const k of 'iaAIoO') for (let n = 1; n <= 8; n++) TOKS.push([k, ...'z'.repeat(n), '<Esc>']);
 /* Tas binaire sur le nombre de frappes. */
-const tas = [],
-  pousse = e => {
+type Noeud = { f: number; s: ReturnType<typeof snap> & { cle?: string }; path: string[][] };
+const tas: Noeud[] = [],
+  pousse = (e: Noeud) => {
     tas.push(e);
     let i = tas.length - 1;
     while (i) {
@@ -85,54 +89,58 @@ const tire = () => {
   }
   return t;
 };
-X.lancerZone('insertion');
-passe();
-JEU.frappes = 0;
-const vu = new Map([[cle(), 0]]);
-pousse({ f: 0, s: snap(), path: [] });
-let fin = null,
-  n = 0;
-while (tas.length) {
-  const { f, s, path } = tire();
-  if (fin && f >= fin.f) break;
-  if (vu.get(s.cle) < f) continue;
-  n++;
-  for (const t of TOKS) {
-    charge(s);
-    try {
-      joue(t);
-    } catch (e) {
-      continue;
+/* Explore les états de la zone, du moins coûteux au plus coûteux, jusqu’à la première route qui la finit. */
+function chercher() {
+  X.lancerZone('insertion');
+  passe();
+  JEU.frappes = 0;
+  const vu = new Map([[cle(), 0]]);
+  pousse({ f: 0, s: snap(), path: [] });
+  let fin: { f: number; path: string[][] } | null = null,
+    n = 0;
+  while (tas.length) {
+    const { f, s, path } = tire();
+    if (fin && f >= fin.f) break;
+    if (vu.get(s.cle) < f) continue;
+    n++;
+    for (const t of TOKS) {
+      charge(s);
+      try {
+        joue(t);
+      } catch (e) {
+        continue;
+      }
+      if (JEU.fin) {
+        if (!fin || JEU.frappes < fin.f) fin = { f: JEU.frappes, path: [...path, t] };
+        continue;
+      }
+      const k = cle();
+      if (vu.has(k) && vu.get(k) <= JEU.frappes) continue;
+      vu.set(k, JEU.frappes);
+      pousse({ f: JEU.frappes, s: { ...snap(), cle: k }, path: [...path, t] });
     }
-    if (JEU.fin) {
-      if (!fin || JEU.frappes < fin.f) fin = { f: JEU.frappes, path: [...path, t] };
-      continue;
-    }
-    const k = cle();
-    if (vu.has(k) && vu.get(k) <= JEU.frappes) continue;
-    vu.set(k, JEU.frappes);
-    const sn = snap();
-    sn.cle = k;
-    pousse({ f: JEU.frappes, s: sn, path: [...path, t] });
   }
+  return { fin, n };
 }
-const lisible = t =>
+
+const lisible = (t: string[]) =>
   t
     .map(k => (k === '<Esc>' ? '⎋' : k))
     .join('')
     .replace(/z+/g, z => `+${z.length}`);
-console.log('états explorés', n);
-console.log('MIN', fin.f, 'route', fin.path.map(lisible).join(' '));
-X.lancerZone('insertion');
-passe();
-for (const t of fin.path) joue(t);
-console.log('rejoué', JEU.frappes, JEU.fin, JEU.resultat);
-const z = X.ZONES.find(z => z.id === 'insertion');
-if (JEU.frappes !== fin.f || !JEU.fin) {
-  console.log('ÉCHEC : la route ne se rejoue pas');
-  process.exit(1);
-}
-if (z.min !== fin.f) {
-  console.log(`ÉCHEC : ZONES indique un minimum de ${z.min}, le solveur trouve ${fin.f}`);
-  process.exit(1);
-}
+
+test('le minimum de frappes du District Insertion est celui de l’étoile d’or', async () => {
+  const { fin } = chercher();
+  const route = fin.path.map(lisible).join(' ');
+  expect(fin.f, 'route ' + route).toBe(X.ZONES.find(z => z.id === 'insertion').min);
+  expect(fin.f).toBe(78);
+
+  /* Rejouer la route depuis zéro : même nombre de frappes, zone finie, étoile d’or. */
+  X.lancerZone('insertion');
+  passe();
+  for (const t of fin.path) joue(t);
+  expect(JEU.fin).toBe(true);
+  expect(JEU.frappes).toBe(fin.f);
+  expect(JEU.resultat.or).toBe(true);
+  await instantane('solveur-insertion', route);
+});
