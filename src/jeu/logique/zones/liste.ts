@@ -1,24 +1,75 @@
 /* Les zones de Vimopolis, dans l’ordre du jeu.
    Finir une zone donne l’étoile d’argent ; la finir avec le minimum de frappes donne l’étoile d’or.
-   Ces minimums sont vérifiés par les solveurs des tests, qui jouent toutes les routes possibles. */
+   Ces minimums sont vérifiés par les solveurs des tests, qui jouent toutes les routes possibles.
+   Le nom et les notions de chaque zone sont lus dans la langue du moment (jeu.zones.liste). */
 
-export const ZONES = [
+import { texte } from '../i18n';
+
+export interface ZoneListee {
+  id: string;
+  readonly nom: string;
+  readonly notions: string;
+  min?: number;
+  jouable?: boolean;
+}
+
+export const ZONES: ZoneListee[] = [
   {
     id: 'bas-tampon',
-    nom: 'Petit-Octet',
-    notions: '{h}{j}{k}{l}, comptes, {x}, {f}, {w} {b} {e}, {d}{w}, {r}',
+    get nom() {
+      return texte('jeu.zones.liste.bas-tampon.nom');
+    },
+    get notions() {
+      return texte('jeu.zones.liste.bas-tampon.notions');
+    },
     min: 48,
     jouable: true
   },
   {
     id: 'insertion',
-    nom: 'District Insertion',
-    notions: '{i} {a}, {A} {I}, {o}, {Échap}',
+    get nom() {
+      return texte('jeu.zones.liste.insertion.nom');
+    },
+    get notions() {
+      return texte('jeu.zones.liste.insertion.notions');
+    },
     min: 78,
     jouable: true
   },
-  { id: 'operateurs', nom: 'Marché des Opérateurs', notions: '{d} {c} {y} + mouvements, {.}' },
-  { id: 'visuel', nom: 'Quartier Visuel', notions: '{v} {V}, {p}, {>}' },
-  { id: 'registres', nom: 'Coffres des Registres', notions: '{"}{a}, {q}{a}…{@}{a}, {m}{a}' },
-  { id: 'spire', nom: 'Spire de Commande', notions: '{/}, {:}{s}, {:}{g}' }
+  {
+    id: 'operateurs',
+    get nom() {
+      return texte('jeu.zones.liste.operateurs.nom');
+    },
+    get notions() {
+      return texte('jeu.zones.liste.operateurs.notions');
+    }
+  },
+  {
+    id: 'visuel',
+    get nom() {
+      return texte('jeu.zones.liste.visuel.nom');
+    },
+    get notions() {
+      return texte('jeu.zones.liste.visuel.notions');
+    }
+  },
+  {
+    id: 'registres',
+    get nom() {
+      return texte('jeu.zones.liste.registres.nom');
+    },
+    get notions() {
+      return texte('jeu.zones.liste.registres.notions');
+    }
+  },
+  {
+    id: 'spire',
+    get nom() {
+      return texte('jeu.zones.liste.spire.nom');
+    },
+    get notions() {
+      return texte('jeu.zones.liste.spire.notions');
+    }
+  }
 ];

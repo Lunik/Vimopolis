@@ -29,4 +29,14 @@ grep -q "CODE OK" <<<"$out"
 echo "== Codes de l’ancien site"
 out=$(t compat); tail -2 <<<"$out"
 grep -q "COMPAT OK" <<<"$out"
+echo "== En anglais : parcours, combats et minimums (aucune règle ne dépend du français)"
+en() { LANGUE=en npx --no-install tsx "tests/$1.mjs"; }
+out=$(en parcours); grep -q "FIN = true" <<<"$out"
+out=$(en insertion); grep -q "FIN = true" <<<"$out"
+en combats-insertion | tail -3
+out=$(en solveur-minimum); grep -q "MIN 48" <<<"$out"
+out=$(en solveur-insertion); grep -q "MIN 78" <<<"$out"
+echo "Parcours et minimums identiques en anglais."
+echo "== Textes : français et anglais"
+t textes
 echo "Tous les tests passent."

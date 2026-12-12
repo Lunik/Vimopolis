@@ -24,8 +24,8 @@ export const CARTE_DISTRICT_INSERTION = [
 export const DEPART_DISTRICT_INSERTION = { r: 12, c: 2 };
 
 export const ALLIES_DISTRICT_INSERTION = [
-  { id: 'katia2', nom: 'Camarade Katia', r: 12, c: 4, genre: 'kea' },
-  { id: 'ping2', nom: 'Ping, farmeur', r: 9, c: 15, genre: 'ping' }
+  { id: 'katia2', qui: 'katia', r: 12, c: 4, genre: 'kea' },
+  { id: 'ping2', qui: 'ping', r: 9, c: 15, genre: 'ping' }
 ];
 
 export const GLITCHS_DISTRICT_INSERTION = [

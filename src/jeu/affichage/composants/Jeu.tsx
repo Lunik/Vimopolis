@@ -11,15 +11,14 @@ import { Ecran } from './ecran/Ecran';
 import { BoutonClavier } from './clavier/BoutonClavier';
 import { ClavierVirtuel } from './clavier/ClavierVirtuel';
 import { PanneauMission } from './mission/PanneauMission';
+import { Trans, useTranslation } from 'react-i18next';
 import '../styles/jeu.css';
 
 /* La page du jeu : un bandeau de titre compact, l’écran du jeu, le panneau de mission
    et, sur mobile, le clavier virtuel. */
 export default function Jeu() {
-  usePage(
-    'Curseur · jouer à Vimopolis',
-    'Un RPG néon pour apprendre Vim en jouant : Petit-Octet et le District Insertion, jouables dans le navigateur.'
-  );
+  const { t } = useTranslation();
+  usePage('interface.page');
 
   /* Chaque visite repart du splash, avec la sauvegarde du moment. */
   const [pret, setPret] = useState(false);
@@ -46,10 +45,17 @@ export default function Jeu() {
       <main className="page seul-jeu">
         <header className="titre-jeu">
           <h1>
-            Curseur<span className="bloc" aria-hidden="true"></span>
+            <Trans
+              i18nKey="interface.jeu.Jeu.1"
+              components={{ span: <span className="bloc" aria-hidden="true" /> }}
+            />
           </h1>
-          <p>{pret ? `Zone ${zone + 1} : ${ZONES[zone].nom}` : 'Zone 1 : Petit-Octet'}</p>
-          <Link to="/concept/">Découvrir le concept&nbsp;→</Link>
+          <p>
+            {pret
+              ? t('interface.jeu.Jeu.2', { numero: zone + 1, nom: ZONES[zone].nom })
+              : t('interface.jeu.Jeu.3')}
+          </p>
+          <Link to="/concept/">{t('interface.jeu.Jeu.4')}</Link>
         </header>
 
         <section className="section" aria-label="Jeu">

@@ -1,6 +1,7 @@
 /* Les textes du jeu marquent les touches entre accolades : « tapez {x} », « {Maj}{k} ».
    Chaque touche devient une boîte <kbd> ; une majuscule s’écrit Maj puis la lettre. */
-const NOMMEES = new Set(['Entrée', 'Échap', 'Espace', 'Maj', 'Ctrl', 'Tab', 'Effacer']);
+/* Les touches nommées : leur nom reste français dans le balisage, l’affichage traduit le libellé (interface.touches). */
+export const NOMMEES = new Set(['Entrée', 'Échap', 'Espace', 'Maj', 'Ctrl', 'Tab', 'Effacer']);
 type Segment = { x: string; k?: undefined } | { k: string; x?: undefined };
 
 export function segments(t: string): Segment[] {

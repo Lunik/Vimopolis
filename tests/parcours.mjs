@@ -1,3 +1,4 @@
+import { solutionTapee } from './langue.mjs';
 import * as X from '../src/jeu/logique/index.ts';
 
 const { JEU } = X;
@@ -49,8 +50,8 @@ T('k k k');
 etat('vers c1');
 passe();
 etat('c1 intro');
-if (JEU.combat) console.log('cible', JEU.combat.cible || JEU.combat);
-T('f q x f o x');
+if (JEU.combat) console.log('cible', JEU.combat.cible || { ...JEU.combat, def: { ...JEU.combat.def } });
+T(solutionTapee('c1'));
 etat('c1 combat');
 T('<CR>');
 passe();
@@ -118,7 +119,7 @@ T('k');
 passe();
 etat('c2 combat?');
 if (JEU.combat) console.log(JEU.combat.def.src, '->', JEU.combat.def.tgt);
-T('w d w f j r i');
+T(solutionTapee('c2'));
 console.log(JEU.combat && JEU.combat.msg, JEU.combat && JEU.combat.vim.L);
 T('<CR>');
 passe();

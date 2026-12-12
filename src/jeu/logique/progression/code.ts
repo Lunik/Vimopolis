@@ -5,6 +5,7 @@ import { SECRET, fluxDeChiffrement, hache32, octets32, octetsTexte } from './chi
 import { NB_ZONES_CODE, VERSION_CODE } from './format';
 import { profilNormaliser, profilValide } from './profil';
 import { ZONES } from '../zones/liste';
+import { texte } from '../i18n';
 
 /* Écrit le code sans rien contrôler : codeEcrire passe d’abord par profilNormaliser ; les tests s’en servent pour forger. */
 export function codeBrut(brut, stats, succes, sel) {
@@ -38,8 +39,8 @@ export function codeEcrire(profil, sel = Math.floor(Math.random() * 65536)) {
   );
 }
 
-export const CODE_REFUS =
-  'Code invalide. Vérifiez-le caractère par caractère : il doit commencer par CRSR et compter 40 signes après.';
+/* Le refus, dans la langue du moment. */
+const refus = () => texte('jeu.progression.codeRefuse');
 
 /* Ce que rend la lecture d’un code : la progression, ou la raison du refus. */
 export type LectureCode =
@@ -58,7 +59,7 @@ export function codeLire(texte: string): LectureCode {
     .replace(/[IL]/g, '1')
     .replace(/O/g, '0');
   if (s.startsWith('CRSR')) s = s.slice(4);
-  if (s.length !== 40 || [...s].some(c => !ALPHABET_BASE32.includes(c))) return { erreur: CODE_REFUS };
+  if (s.length !== 40 || [...s].some(c => !ALPHABET_BASE32.includes(c))) return { erreur: refus() };
   const o = base32Lire(s),
     sel = o[0] * 256 + o[1],
     k = fluxDeChiffrement(sel, o.length - 2),
@@ -66,9 +67,9 @@ export function codeLire(texte: string): LectureCode {
   const donnees = clair.slice(0, -4),
     sig = clair.slice(-4);
   const attendue = octets32(hache32([...octetsTexte(SECRET), o[0], o[1], ...donnees]));
-  if (sig.some((x, i) => x !== attendue[i])) return { erreur: CODE_REFUS };
+  if (sig.some((x, i) => x !== attendue[i])) return { erreur: refus() };
   const lire = bitsLire(donnees);
-  if (lire(4) !== VERSION_CODE) return { erreur: CODE_REFUS };
+  if (lire(4) !== VERSION_CODE) return { erreur: refus() };
   const brut = Array.from({ length: NB_ZONES_CODE }, () => lire(10));
   const p = {
     brut,
@@ -76,7 +77,7 @@ export function codeLire(texte: string): LectureCode {
     succes: lire(32) >>> 0
   };
 
-  if (!profilValide(p)) return { erreur: CODE_REFUS };
+  if (!profilValide(p)) return { erreur: refus() };
   const records = {};
   ZONES.slice(0, NB_ZONES_CODE).forEach((z, i) => {
     if (brut[i]) records[z.id] = brut[i];

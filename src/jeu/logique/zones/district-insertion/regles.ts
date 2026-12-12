@@ -13,6 +13,7 @@ import {
   rencontreDistrictInsertion,
   victoireDistrictInsertion
 } from './rencontres';
+import { texte } from '../../i18n';
 
 export const REGLES_DISTRICT_INSERTION: RegleZone = {
   reset: demarrerDistrictInsertion,
@@ -32,6 +33,8 @@ export const REGLES_DISTRICT_INSERTION: RegleZone = {
   sasFerme: () => JEU.vivants.boucle,
   logo: [16.95, 5.1],
   relais: null,
-  conseil: 'Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide.',
+  get conseil() {
+    return texte('jeu.zones.districtInsertion.regles.conseil');
+  },
   suite: ''
 };

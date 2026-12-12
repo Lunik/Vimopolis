@@ -2,54 +2,50 @@ import { Link } from 'react-router-dom';
 import { usePage } from '../../commun/page';
 import { Nav } from '../../commun/Nav';
 import { TOKENS } from '../../design/tokens';
+import { Trans, useTranslation } from 'react-i18next';
 import './concept.css';
 
 export default function Concept() {
-  usePage(
-    'Concept de Curseur',
-    'Le concept de Curseur, RPG néon pour apprendre Vim : lore, boucle de jeu, glitchs, simulateurs, quartiers de Vimopolis et direction artistique.'
-  );
+  const { t } = useTranslation();
+  usePage('concept.page');
   return (
     <div className="p-concept">
       <Nav variante="jeu" />
       <main className="page">
         <header className="hero">
           <p className="cmdline">
-            <b>:</b>e ~/vimopolis/curseur.vim
+            <Trans i18nKey="concept.Concept.1" components={{ b: <b /> }} />
           </p>
           <h1>
-            Curseur<span className="bloc" aria-hidden="true"></span>
+            <Trans
+              i18nKey="concept.Concept.2"
+              components={{ span: <span className="bloc" aria-hidden="true" /> }}
+            />
           </h1>
-          <p className="accroche">La ville est un terminal. Don Puntatore veut vous imposer la souris.</p>
+          <p className="accroche">{t('concept.Concept.3')}</p>
           <p className="lead">
-            Un RPG néon où l’on apprend Vim en jouant. Vimopolis est une ville-terminal&nbsp;: chaque rue est
-            une ligne, chaque tour un fichier. La <em>Famiglia Puntatore</em> a mis la main sur le réseau,
-            confisqué les flèches et lâché des <em>glitchs</em>, des fautes de frappe vivantes qui rongent les
-            mots et coupent les rues. Vous incarnez <strong>Cursy</strong>, un petit curseur, le dernier
-            programme qui clignote encore. Vous traversez la ville avec les touches de Vim, vous déboguez les
-            glitchs en corrigeant leurs mots, et des simulateurs cachés vous proposent des énigmes
-            facultatives qui installent de nouvelles routines.
+            <Trans i18nKey="concept.Concept.4" components={{ em: <em />, strong: <strong /> }} />
           </p>
           <div className="fiche">
             <div>
-              <b>Genre</b>RPG d’aventure vu de dessus, cyberpunk
+              <Trans i18nKey="concept.Concept.5" components={{ b: <b /> }} />
             </div>
             <div>
-              <b>Public</b>débutants complets à intermédiaires
+              <Trans i18nKey="concept.Concept.6" components={{ b: <b /> }} />
             </div>
             <div>
-              <b>Durée</b>6 quartiers, 8 à 10 heures
+              <Trans i18nKey="concept.Concept.7" components={{ b: <b /> }} />
             </div>
             <div>
-              <b>Support</b>navigateur, clavier physique
+              <Trans i18nKey="concept.Concept.8" components={{ b: <b /> }} />
             </div>
           </div>
           <div className="actions">
             <Link to="/jeu/" className="btn plein">
-              ▶ Jouer
+              {t('concept.Concept.9')}
             </Link>
             <a className="btn" href="https://github.com/Lunik/Vimopolis/tree/main/docs">
-              Dossier complet (Markdown)
+              {t('concept.Concept.10')}
             </a>
           </div>
           <div className="horizon" aria-hidden="true">
@@ -59,410 +55,305 @@ export default function Concept() {
 
         {/* ============ DÉMO ============ */}
         <section className="section" aria-labelledby="h-demo">
-          <h2 id="h-demo">La démo</h2>
+          <h2 id="h-demo">{t('concept.Concept.11')}</h2>
           <p className="intro">
-            La démo couvre les deux premiers chapitres, environ 25 minutes. À Petit-Octet&nbsp;: la planque de
-            Root, deux glitchs à déboguer, un simulateur à énigme et la traversée du flux de données jusqu’à
-            la tour Puntatore. Au District Insertion, ouvert depuis le menu des zones&nbsp;: des rues effacées
-            qu’on réécrit lettre par lettre en mode Insertion, deux glitchs et la Boucle infinie, un boss sur
-            plusieurs lignes. Les combats utilisent une vraie petite émulation de Vim (<kbd>f</kbd>,{' '}
-            <kbd>x</kbd>, <kbd>r</kbd>, <kbd>d</kbd>
-            <kbd>w</kbd>, <kbd>c</kbd>
-            <kbd>w</kbd>, <kbd>i</kbd>, <kbd>u</kbd>, <kbd>.</kbd>…).
+            <Trans i18nKey="concept.Concept.12" components={{ kbd: <kbd /> }} />
           </p>
           <p>
             <Link to="/jeu/" className="btn">
-              ▶ Jouer
+              {t('concept.Concept.13')}
             </Link>
           </p>
         </section>
 
         {/* ============ LORE ============ */}
         <section className="section" aria-labelledby="h-histoire">
-          <h2 id="h-histoire">Le lore</h2>
+          <h2 id="h-histoire">{t('concept.Concept.14')}</h2>
           <div className="deux">
             <p className="intro">
-              Vimopolis a été bâtie dans un terminal. Ses habitants sont des programmes, ses rues des lignes,
-              ses gratte-ciel des fichiers ouverts. Pendant des décennies, on s’y est déplacé au clavier, vite
-              et sans quitter la rangée de repos. Puis la <strong>Famiglia Puntatore</strong>, un clan qui ne
-              jure que par le clic, a mis la main sur le réseau. Son parrain, Don Puntatore, a confisqué les
-              flèches, promis une souris dans chaque main (moyennant un petit pourcentage), et lâché des{' '}
-              <strong>glitchs</strong> pour que personne ne puisse se passer de sa protection.
+              <Trans i18nKey="concept.Concept.15" components={{ strong: <strong /> }} />
             </p>
             <p className="intro">
-              Vous incarnez <strong>Cursy</strong>, un petit curseur lumineux que la Famiglia n’a pas réussi à
-              effacer. Chaque quartier est tenu par une résistance qui garde une part de l’art de Vim. Vous
-              installez leurs routines, vous déboguez les rues et vous remontez jusqu’à la Spire de Commande,
-              où Don Puntatore vous attend. Le ton est nerveux et plein d’humour de développeur, jamais
-              scolaire&nbsp;: on se moque de la souris, pas du joueur.
+              <Trans i18nKey="concept.Concept.16" components={{ strong: <strong /> }} />
             </p>
           </div>
           <div className="grille">
             <div className="carte">
-              <span className="role">Vous</span>
-              <b>Cursy, le curseur</b>
-              <p>
-                Un petit bloc cyan qui clignote. Cursy ne parle pas, il agit&nbsp;: chaque touche tapée est un
-                geste dans la ville.
-              </p>
-              <span className="ex">
-                «&nbsp;Un petit curseur clignote encore. Il n’a aucune intention de s’éteindre.&nbsp;»
-              </span>
+              <span className="role">{t('concept.Concept.17')}</span>
+              <b>{t('concept.Concept.18')}</b>
+              <p>{t('concept.Concept.19')}</p>
+              <span className="ex">{t('concept.Concept.20')}</span>
             </div>
             <div className="carte allie">
-              <span className="role">Allié</span>
-              <b>Root</b>
-              <p>
-                L’admin légendaire de Petit-Octet et chef de la résistance. Sweat à capuche taché de sauce,
-                queue de cheval, bol de nouilles toujours à portée de main, et Néko-chan, sa waifu
-                holographique, qui flotte à côté de lui. On sourit en le voyant, puis on le voit coder&nbsp;:
-                personne ne tape plus vite, ni plus juste.
-              </p>
-              <span className="ex">
-                «&nbsp;Néko-chan dit que je devrais dormir. Néko-chan a toujours raison.&nbsp;»
-              </span>
+              <span className="role">{t('concept.Concept.21')}</span>
+              <b>{t('concept.Concept.22')}</b>
+              <p>{t('concept.Concept.23')}</p>
+              <span className="ex">{t('concept.Concept.24')}</span>
             </div>
             <div className="carte allie">
-              <span className="role">Alliée</span>
-              <b>Camarade Katia</b>
-              <p>
-                Bricoleuse de l’atelier de patchs, chapka vissée sur la tête et clé à molette à la main. Son
-                matériel est moche, lourd et indestructible, et elle répare tout avec un marteau, du ruban
-                adhésif et beaucoup de conviction. C’est elle qui installe vos modules.
-              </p>
-              <span className="ex">
-                «&nbsp;Ce qui est simple ne casse pas. Vim, c’est pareil, camarade.&nbsp;»
-              </span>
+              <span className="role">{t('concept.Concept.25')}</span>
+              <b>{t('concept.Concept.26')}</b>
+              <p>{t('concept.Concept.27')}</p>
+              <span className="ex">{t('concept.Concept.28')}</span>
             </div>
             <div className="carte allie">
-              <span className="role">Allié</span>
-              <b>Ping, farmeur</b>
-              <p>
-                Farmeur de paquets, il récolte le flux de données jour et nuit et connaît chaque relais. Il
-                parle en jargon de MMO et répond toujours, avec un peu de latence.
-              </p>
-              <span className="ex">«&nbsp;Vim, c’est du farm optimisé.&nbsp;»</span>
+              <span className="role">{t('concept.Concept.29')}</span>
+              <b>{t('concept.Concept.30')}</b>
+              <p>{t('concept.Concept.31')}</p>
+              <span className="ex">{t('concept.Concept.32')}</span>
             </div>
             <div className="carte ennemi">
-              <span className="role">Antagoniste</span>
-              <b>Don Puntatore</b>
-              <p>
-                Parrain de la Famiglia, une IA en forme de flèche de souris, costume rayé et accent de film de
-                gangsters. Pour lui, taper est archaïque&nbsp;: tout devrait se cliquer, et lui rapporter sa
-                part.
-              </p>
-              <span className="ex">
-                «&nbsp;Tou n’as qu’une seule intégrité. Réfléchis bien, piccolo.&nbsp;»
-              </span>
+              <span className="role">{t('concept.Concept.33')}</span>
+              <b>{t('concept.Concept.34')}</b>
+              <p>{t('concept.Concept.35')}</p>
+              <span className="ex">{t('concept.Concept.36')}</span>
             </div>
           </div>
         </section>
 
         {/* ============ BOUCLE ============ */}
         <section className="section" aria-labelledby="h-boucle">
-          <h2 id="h-boucle">La boucle de jeu</h2>
+          <h2 id="h-boucle">{t('concept.Concept.37')}</h2>
           <ol className="boucle">
             <li>
-              <b>Explorer</b>
+              <b>{t('concept.Concept.38')}</b>
+              <p>{t('concept.Concept.39')}</p>
+            </li>
+            <li>
+              <b>{t('concept.Concept.40')}</b>
               <p>
-                La ville se parcourt uniquement avec les touches de Vim. Une rue bloquée signale une routine
-                qu’il vous reste à installer.
+                <Trans i18nKey="concept.Concept.41" components={{ kbd: <kbd /> }} />
               </p>
             </li>
             <li>
-              <b>Installer</b>
-              <p>
-                Un allié vous apprend une commande en une scène courte. Elle devient aussitôt une routine dans
-                la ville&nbsp;: <kbd>x</kbd> désintègre les blocs corrompus, <kbd>w</kbd> fait bondir
-                par-dessus le flux.
-              </p>
+              <b>{t('concept.Concept.42')}</b>
+              <p>{t('concept.Concept.43')}</p>
             </li>
             <li>
-              <b>Déboguer</b>
-              <p>
-                Les glitchs barrent la route. On les bat en réparant leur mot. Moins de frappes, plus de
-                dégâts&nbsp;: le combat récompense l’efficacité, pas la vitesse.
-              </p>
-            </li>
-            <li>
-              <b>Hacker</b>
-              <p>
-                Les simulateurs proposent des énigmes en mini-jeu, facultatives mais généreuses&nbsp;:
-                routines, implants, raccourcis dans la ville.
-              </p>
+              <b>{t('concept.Concept.44')}</b>
+              <p>{t('concept.Concept.45')}</p>
             </li>
           </ol>
         </section>
 
         {/* ============ COMBATS ============ */}
         <section className="section" aria-labelledby="h-combats">
-          <h2 id="h-combats">Les glitchs et le débogage</h2>
+          <h2 id="h-combats">{t('concept.Concept.46')}</h2>
           <div className="deux">
             <div className="bloc-texte">
-              <h3>Réparer, c’est frapper</h3>
+              <h3>{t('concept.Concept.47')}</h3>
               <ul>
+                <li>{t('concept.Concept.48')}</li>
+                <li>{t('concept.Concept.49')}</li>
                 <li>
-                  Chaque glitch a corrompu un mot. L’écran montre le code source sain&nbsp;: chaque caractère
-                  réparé fait baisser sa corruption.
+                  <Trans i18nKey="concept.Concept.50" components={{ kbd: <kbd /> }} />
                 </li>
                 <li>
-                  Chaque combat a un objectif&nbsp;: le nombre minimal de frappes, affiché «&nbsp;4 frappes
-                  sur 6&nbsp;». Tant que vous restez proche de l’objectif, le glitch attend. Au-delà, le délai
-                  expire et il ronge votre intégrité.
-                </li>
-                <li>
-                  Vaincre en atteignant l’objectif de frappes, ou en dessous, donne un débogage parfait et de
-                  l’expérience en bonus. On comprend vite que <kbd>d</kbd>
-                  <kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.
-                </li>
-                <li>
-                  On peut toujours se déconnecter avec <kbd>:</kbd>
-                  <kbd>q</kbd>
-                  <kbd>!</kbd>. Un crash renvoie à la planque, sans autre pénalité.
+                  <Trans i18nKey="concept.Concept.51" components={{ kbd: <kbd /> }} />
                 </li>
               </ul>
             </div>
             <div className="bloc-texte">
-              <h3>Une progression de RPG</h3>
+              <h3>{t('concept.Concept.52')}</h3>
               <ul>
+                <li>{t('concept.Concept.53')}</li>
+                <li>{t('concept.Concept.54')}</li>
                 <li>
-                  Chaque zone terminée rapporte une étoile d’argent. La finir avec le minimum de frappes
-                  possible rapporte l’étoile d’or. Le menu des zones permet de rejouer une zone déjà finie et
-                  garde votre record de frappes, pour vous mesurer aux autres joueurs.
+                  <Trans i18nKey="concept.Concept.55" components={{ code: <code /> }} />
                 </li>
-                <li>
-                  L’expérience fait monter de niveau et augmente l’intégrité, donc la marge d’erreur. Un
-                  débutant avance en tâtonnant, un expert fait le compte juste.
-                </li>
-                <li>
-                  Les implants s’installent comme des options de <code>.vimrc</code>. L’implant relatif (
-                  <code>set relativenumber</code>) affiche les distances dans la marge&nbsp;: vous le trouvez
-                  dans la démo.
-                </li>
-                <li>
-                  Le registre des glitchs répertorie chaque espèce avec la commande qui la bat le mieux&nbsp;:
-                  un aide-mémoire qu’on a envie de compléter.
-                </li>
+                <li>{t('concept.Concept.56')}</li>
               </ul>
             </div>
           </div>
           <div className="grille">
             <div className="carte glitch">
-              <b>Parasite</b>
+              <b>{t('concept.Concept.57')}</b>
               <span className="cmd">
-                <kbd>x</kbd> · <kbd>f</kbd> + lettre
+                <Trans i18nKey="concept.Concept.58" components={{ kbd: <kbd /> }} />
               </span>
-              <p>Un caractère en trop s’est glissé dans le mot.</p>
-              <span className="ex">chqat → chat</span>
+              <p>{t('concept.Concept.59')}</p>
+              <span className="ex">{t('concept.Concept.60')}</span>
             </div>
             <div className="carte glitch">
-              <b>Écho</b>
+              <b>{t('concept.Concept.61')}</b>
               <span className="cmd">
                 <kbd>d</kbd>
                 <kbd>w</kbd>
               </span>
-              <p>Il répète un mot deux fois.</p>
-              <span className="ex">le pont pont → le pont</span>
+              <p>{t('concept.Concept.62')}</p>
+              <span className="ex">{t('concept.Concept.63')}</span>
             </div>
             <div className="carte glitch">
-              <b>Lacune</b>
+              <b>{t('concept.Concept.64')}</b>
               <span className="cmd">
-                <kbd>i</kbd> · <kbd>a</kbd> · <kbd>Échap</kbd>
+                <kbd>i</kbd> · <kbd>a</kbd> · <kbd>{t('concept.Concept.65')}</kbd>
               </span>
-              <p>Il mange des lettres et laisse des trous. Zone 2.</p>
-              <span className="ex">la ue est vde → la rue est vide</span>
+              <p>{t('concept.Concept.66')}</p>
+              <span className="ex">{t('concept.Concept.67')}</span>
             </div>
             <div className="carte glitch">
-              <b>Tronqueur</b>
+              <b>{t('concept.Concept.68')}</b>
               <span className="cmd">
-                <kbd>Maj</kbd>+<kbd>i</kbd> · <kbd>Maj</kbd>+<kbd>a</kbd>
+                <kbd>{t('concept.Concept.69')}</kbd>+<kbd>i</kbd> · <kbd>{t('concept.Concept.70')}</kbd>+
+                <kbd>a</kbd>
               </span>
-              <p>Il coupe un mot aux deux bouts. Zone 2.</p>
-              <span className="ex">ue sans fi → rue sans fin</span>
+              <p>{t('concept.Concept.71')}</p>
+              <span className="ex">{t('concept.Concept.72')}</span>
             </div>
             <div className="carte glitch">
-              <b>Swap</b>
+              <b>{t('concept.Concept.73')}</b>
               <span className="cmd">
                 <kbd>x</kbd>
                 <kbd>p</kbd>
               </span>
-              <p>Il échange deux caractères voisins.</p>
-              <span className="ex">tarvail → travail</span>
+              <p>{t('concept.Concept.74')}</p>
+              <span className="ex">{t('concept.Concept.75')}</span>
             </div>
             <div className="carte glitch">
-              <b>Usurpateur</b>
+              <b>{t('concept.Concept.76')}</b>
               <span className="cmd">
                 <kbd>c</kbd>
                 <kbd>w</kbd> · <kbd>c</kbd>
                 <kbd>i</kbd>
                 <kbd>w</kbd>
               </span>
-              <p>Il remplace un mot entier&nbsp;: il faut le réécrire.</p>
-              <span className="ex">le chien miaule → le chat miaule</span>
+              <p>{t('concept.Concept.77')}</p>
+              <span className="ex">{t('concept.Concept.78')}</span>
             </div>
             <div className="carte glitch">
-              <b>Inverti</b>
+              <b>{t('concept.Concept.79')}</b>
               <span className="cmd">
                 <kbd>~</kbd>
               </span>
-              <p>Il retourne la casse.</p>
-              <span className="ex">pARIS → Paris</span>
+              <p>{t('concept.Concept.80')}</p>
+              <span className="ex">{t('concept.Concept.81')}</span>
             </div>
             <div className="carte glitch">
-              <b>Botnet</b>
+              <b>{t('concept.Concept.82')}</b>
               <span className="cmd">
                 <kbd>.</kbd> · <kbd>q</kbd>
                 <kbd>a</kbd>…<kbd>@</kbd>
                 <kbd>a</kbd>
               </span>
-              <p>La même faute sur dix lignes&nbsp;: une réparation, puis on la rejoue.</p>
-              <span className="ex">var ×10 → let ×10</span>
+              <p>{t('concept.Concept.83')}</p>
+              <span className="ex">{t('concept.Concept.84')}</span>
             </div>
           </div>
         </section>
 
         {/* ============ ÉNIGMES ============ */}
         <section className="section" aria-labelledby="h-enigmes">
-          <h2 id="h-enigmes">Les simulateurs</h2>
-          <p className="intro">
-            Les simulateurs sont des mini-jeux facultatifs, cachés dans la ville. Chacun isole une notion de
-            Vim dans une règle simple, avec un objectif de coups et trois étoiles. Les réussir rapporte des
-            routines, des implants ou des raccourcis, mais jamais de quoi bloquer la mission principale.
-          </p>
+          <h2 id="h-enigmes">{t('concept.Concept.85')}</h2>
+          <p className="intro">{t('concept.Concept.86')}</p>
           <div className="grille">
             <div className="carte allie">
-              <b>Simulateur de bond</b>
+              <b>{t('concept.Concept.87')}</b>
               <span className="cmd">
-                <kbd>w</kbd> · <kbd>b</kbd> · <kbd>e</kbd> · <kbd>Maj</kbd>+<kbd>w</kbd>
+                <kbd>w</kbd> · <kbd>b</kbd> · <kbd>e</kbd> · <kbd>{t('concept.Concept.88')}</kbd>+<kbd>w</kbd>
               </span>
-              <p>
-                Des plateformes-mots au-dessus du vide&nbsp;: bondir de l’une à l’autre sans tomber. Jouable
-                dans la démo.
-              </p>
+              <p>{t('concept.Concept.89')}</p>
             </div>
             <div className="carte allie">
-              <b>Le Réacteur</b>
+              <b>{t('concept.Concept.90')}</b>
               <span className="cmd">
                 <kbd>i</kbd> · <kbd>v</kbd> · <kbd>y</kbd> · <kbd>p</kbd>
               </span>
               <p>
-                Une plateforme vue de côté&nbsp;: bâtir en mode Insertion, découper en Visuel, coller une
-                passerelle avec <kbd>p</kbd>.
+                <Trans i18nKey="concept.Concept.91" components={{ kbd: <kbd /> }} />
               </p>
             </div>
             <div className="carte allie">
-              <b>La Serre hydroponique</b>
+              <b>{t('concept.Concept.92')}</b>
               <span className="cmd">
-                <kbd>d</kbd> + mouvement · <kbd>d</kbd>
-                <kbd>i</kbd>
-                <kbd>w</kbd> · <kbd>d</kbd>
-                <kbd>i</kbd>
-                <kbd>p</kbd> · <kbd>.</kbd>
+                <Trans i18nKey="concept.Concept.93" components={{ kbd: <kbd /> }} />
               </span>
-              <p>Tailler les bonnes rangées sans toucher aux jeunes pousses, puis replanter et rejouer.</p>
+              <p>{t('concept.Concept.94')}</p>
             </div>
             <div className="carte allie">
-              <b>Le Studio du Contrefacteur</b>
-              <span className="cmd">golf de frappes</span>
-              <p>
-                Rendre un fichier identique au modèle en un minimum de frappes, puis battre le fantôme du
-                maître.
-              </p>
+              <b>{t('concept.Concept.95')}</b>
+              <span className="cmd">{t('concept.Concept.96')}</span>
+              <p>{t('concept.Concept.97')}</p>
             </div>
             <div className="carte allie">
-              <b>Le Club Métronome</b>
-              <span className="cmd">réflexes</span>
-              <p>
-                Un jeu de rythme sur fond de synthwave&nbsp;: atteindre chaque cible en une commande avant le
-                temps suivant.
-              </p>
+              <b>{t('concept.Concept.98')}</b>
+              <span className="cmd">{t('concept.Concept.99')}</span>
+              <p>{t('concept.Concept.100')}</p>
             </div>
             <div className="carte allie">
-              <b>Les Archives miroir</b>
+              <b>{t('concept.Concept.101')}</b>
               <span className="cmd">
                 <kbd>/</kbd> · <kbd>n</kbd> · <kbd>*</kbd> · <kbd>%</kbd>
               </span>
-              <p>Retrouver un fichier dans des rayonnages infinis avec la recherche, sans marcher.</p>
+              <p>{t('concept.Concept.102')}</p>
             </div>
           </div>
         </section>
 
         {/* ============ VILLE ============ */}
         <section className="section" aria-labelledby="h-monde">
-          <h2 id="h-monde">La ville, quartier par quartier</h2>
-          <p className="intro">
-            Chaque quartier enseigne une famille de commandes et la transforme en routine. L’ordre suit celui
-            dans lequel on apprend Vim, et chaque routine rouvre des zones déjà visitées, comme dans un
-            metroidvania.
-          </p>
+          <h2 id="h-monde">{t('concept.Concept.103')}</h2>
+          <p className="intro">{t('concept.Concept.104')}</p>
           <div className="tableau">
             <table>
               <thead>
                 <tr>
-                  <th>Quartier</th>
-                  <th>Notions de Vim</th>
-                  <th>Routine dans la ville</th>
-                  <th>Boss</th>
+                  <th>{t('concept.Concept.105')}</th>
+                  <th>{t('concept.Concept.106')}</th>
+                  <th>{t('concept.Concept.107')}</th>
+                  <th>{t('concept.Concept.108')}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="ici">
-                  <td>Petit-Octet (jouable)</td>
+                  <td>{t('concept.Concept.109')}</td>
                   <td>
-                    <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>r</kbd>,{' '}
-                    <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>f</kbd>
+                    <Trans i18nKey="concept.Concept.110" components={{ kbd: <kbd /> }} />
                   </td>
-                  <td>Se déplacer, désintégrer, bondir par-dessus le flux</td>
-                  <td>Le glitch écho</td>
+                  <td>{t('concept.Concept.111')}</td>
+                  <td>{t('concept.Concept.112')}</td>
                 </tr>
                 <tr className="ici">
-                  <td>District Insertion (jouable)</td>
+                  <td>{t('concept.Concept.113')}</td>
                   <td>
-                    <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd>+<kbd>a</kbd> <kbd>Maj</kbd>+<kbd>i</kbd>{' '}
-                    <kbd>o</kbd>, <kbd>Échap</kbd>
+                    <kbd>i</kbd> <kbd>a</kbd> <kbd>{t('concept.Concept.114')}</kbd>+<kbd>a</kbd>{' '}
+                    <kbd>{t('concept.Concept.115')}</kbd>+<kbd>i</kbd> <kbd>o</kbd>,{' '}
+                    <kbd>{t('concept.Concept.116')}</kbd>
                   </td>
-                  <td>Écrire des passerelles dans les rues effacées, ouvrir des lignes</td>
-                  <td>La Boucle infinie, qui n’échappe jamais</td>
+                  <td>{t('concept.Concept.117')}</td>
+                  <td>{t('concept.Concept.118')}</td>
                 </tr>
                 <tr>
-                  <td>Marché des Opérateurs</td>
+                  <td>{t('concept.Concept.119')}</td>
                   <td>
-                    <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + motions, <kbd>i</kbd>
-                    <kbd>w</kbd> <kbd>i</kbd>
-                    <kbd>p</kbd> <kbd>i</kbd>
-                    <kbd>"</kbd>, <kbd>.</kbd>
+                    <Trans i18nKey="concept.Concept.120" components={{ kbd: <kbd /> }} />
                   </td>
-                  <td>Découper, recâbler, rejouer un geste</td>
-                  <td>Le Répétiteur</td>
+                  <td>{t('concept.Concept.121')}</td>
+                  <td>{t('concept.Concept.122')}</td>
                 </tr>
                 <tr>
-                  <td>Quartier Visuel</td>
+                  <td>{t('concept.Concept.123')}</td>
                   <td>
-                    <kbd>v</kbd> <kbd>Maj</kbd>+<kbd>v</kbd> <kbd>Ctrl</kbd>+<kbd>v</kbd>, <kbd>p</kbd>,{' '}
-                    <kbd>&gt;</kbd>
+                    <kbd>v</kbd> <kbd>{t('concept.Concept.124')}</kbd>+<kbd>v</kbd>{' '}
+                    <kbd>{t('concept.Concept.125')}</kbd>+<kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd>
                   </td>
-                  <td>Déplacer des pans entiers d’immeubles</td>
-                  <td>Le Bloc-Golem</td>
+                  <td>{t('concept.Concept.126')}</td>
+                  <td>{t('concept.Concept.127')}</td>
                 </tr>
                 <tr>
-                  <td>Coffres des Registres</td>
+                  <td>{t('concept.Concept.128')}</td>
                   <td>
-                    <kbd>"</kbd>
-                    <kbd>a</kbd>, macros <kbd>q</kbd>
-                    <kbd>a</kbd>…<kbd>@</kbd>
-                    <kbd>a</kbd>, marques <kbd>m</kbd>
-                    <kbd>a</kbd>
+                    <Trans i18nKey="concept.Concept.129" components={{ kbd: <kbd /> }} />
                   </td>
-                  <td>Mémoires nommées, drone qui rejoue vos gestes</td>
-                  <td>L’Archiviste</td>
+                  <td>{t('concept.Concept.130')}</td>
+                  <td>{t('concept.Concept.131')}</td>
                 </tr>
                 <tr>
-                  <td>Spire de Commande</td>
+                  <td>{t('concept.Concept.132')}</td>
                   <td>
-                    <kbd>/</kbd>, <code>:s</code>, <code>:g</code>, <code>:normal</code>
+                    <kbd>/</kbd>, <code>:s</code>, <code>:g</code>, <code>{t('concept.Concept.133')}</code>
                   </td>
-                  <td>Se téléporter par recherche, réécrire tout un quartier</td>
-                  <td>Don Puntatore</td>
+                  <td>{t('concept.Concept.134')}</td>
+                  <td>{t('concept.Concept.135')}</td>
                 </tr>
               </tbody>
             </table>
@@ -471,102 +362,74 @@ export default function Concept() {
 
         {/* ============ IDENTITÉ ============ */}
         <section className="section" aria-labelledby="h-identite">
-          <h2 id="h-identite">Direction artistique</h2>
-          <p className="intro">
-            Une ville de nuit en vue de dessus, construite en formes simples qui brillent sur un fond bleu
-            nuit. Chaque couleur néon a un seul sens dans le jeu, pour qu’un coup d’œil suffise à lire
-            l’écran. L’écran du jeu reste sombre dans les deux thèmes de la page.
-          </p>
+          <h2 id="h-identite">{t('concept.Concept.136')}</h2>
+          <p className="intro">{t('concept.Concept.137')}</p>
           <div className="nuancier">
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-cyan)' }}></i>
               <div>
-                <b>Cyan</b>
-                <span>vous, votre curseur, votre intégrité</span>
+                <b>{t('concept.Concept.138')}</b>
+                <span>{t('concept.Concept.139')}</span>
                 <code>{TOKENS.neon.cyan}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-magenta)' }}></i>
               <div>
-                <b>Magenta</b>
-                <span>les glitchs et la corruption</span>
+                <b>{t('concept.Concept.140')}</b>
+                <span>{t('concept.Concept.141')}</span>
                 <code>{TOKENS.neon.magenta}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-ambre)' }}></i>
               <div>
-                <b>Ambre</b>
-                <span>ce qui s’active&nbsp;: portes, clés, délai</span>
+                <b>{t('concept.Concept.142')}</b>
+                <span>{t('concept.Concept.143')}</span>
                 <code>{TOKENS.neon.ambre}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-violet)' }}></i>
               <div>
-                <b>Violet</b>
-                <span>les alliés et les simulateurs</span>
+                <b>{t('concept.Concept.144')}</b>
+                <span>{t('concept.Concept.145')}</span>
                 <code>{TOKENS.neon.violet}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-lime)' }}></i>
               <div>
-                <b>Lime</b>
-                <span>la réussite, le mode Insertion</span>
+                <b>{t('concept.Concept.146')}</b>
+                <span>{t('concept.Concept.147')}</span>
                 <code>{TOKENS.neon.lime}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-rouge)' }}></i>
               <div>
-                <b>Rouge</b>
-                <span>la Famiglia Puntatore et les dégâts</span>
+                <b>{t('concept.Concept.148')}</b>
+                <span>{t('concept.Concept.149')}</span>
                 <code>{TOKENS.neon.rouge}</code>
               </div>
             </div>
           </div>
           <div className="deux">
             <div className="bloc-texte">
-              <h3>Formes et mouvement</h3>
+              <h3>{t('concept.Concept.150')}</h3>
               <ul>
-                <li>
-                  Cursy est un bloc qui clignote, comme dans un vrai terminal. Les glitchs sont des amas de
-                  pixels qui tremblent et se dédoublent.
-                </li>
-                <li>
-                  Les rues sont bordées de néons, le flux de données coule en traits lumineux, les immeubles
-                  s’allument fenêtre par fenêtre.
-                </li>
-                <li>
-                  Des lignes de balayage couvrent l’écran, et la ligne de mode reprend la barre d’état de Vim,
-                  colorée selon le mode.
-                </li>
-                <li>
-                  Avec «&nbsp;réduire les animations&nbsp;», le néon reste mais rien ne tremble ni ne
-                  clignote.
-                </li>
+                <li>{t('concept.Concept.151')}</li>
+                <li>{t('concept.Concept.152')}</li>
+                <li>{t('concept.Concept.153')}</li>
+                <li>{t('concept.Concept.154')}</li>
               </ul>
             </div>
             <div className="bloc-texte">
-              <h3>Ton et écriture</h3>
+              <h3>{t('concept.Concept.155')}</h3>
               <ul>
-                <li>
-                  Le jeu parle comme un terminal de rue&nbsp;: «&nbsp;Patch appliqué&nbsp;», «&nbsp;Délai
-                  dépassé&nbsp;», «&nbsp;Crash système… Entrée pour rebooter&nbsp;».
-                </li>
-                <li>
-                  Les alliés vous tutoient, l’interface vous vouvoie. Don Puntatore parle comme un parrain de
-                  film («&nbsp;capisce&nbsp;?&nbsp;», «&nbsp;piccolo&nbsp;»), Ping en farmeur de MMO
-                  («&nbsp;mon spot&nbsp;», «&nbsp;loot&nbsp;»), Root en vieux geek («&nbsp;Néko-chan l’avait
-                  prédit&nbsp;») et la camarade Katia en bricoleuse qui n’a peur de rien («&nbsp;davaï&nbsp;»,
-                  «&nbsp;tovarich&nbsp;»).
-                </li>
-                <li>
-                  Les jeux de mots viennent de l’informatique (Root, Ping, octet, flux), jamais au détriment
-                  de la consigne&nbsp;: chaque réplique contient la touche à essayer.
-                </li>
+                <li>{t('concept.Concept.156')}</li>
+                <li>{t('concept.Concept.157')}</li>
+                <li>{t('concept.Concept.158')}</li>
               </ul>
             </div>
           </div>
@@ -574,44 +437,24 @@ export default function Concept() {
 
         {/* ============ PRODUCTION ============ */}
         <section className="section" aria-labelledby="h-prod">
-          <h2 id="h-prod">Pourquoi ça marche, et la suite</h2>
+          <h2 id="h-prod">{t('concept.Concept.159')}</h2>
           <div className="deux">
             <div className="bloc-texte">
-              <h3>Pourquoi ça marche</h3>
+              <h3>{t('concept.Concept.160')}</h3>
               <ul>
-                <li>
-                  Le RPG donne une raison de revenir&nbsp;: une ville à libérer, des alliés, un ennemi qu’on a
-                  envie de faire taire. Les simulateurs apportent la variété sans casser le rythme.
-                </li>
-                <li>
-                  Chaque commande sert deux fois&nbsp;: comme routine dans la ville et comme arme en combat.
-                  On la retient parce qu’on s’en sert.
-                </li>
-                <li>
-                  Les combats entraînent exactement ce qu’on fait dans un vrai éditeur&nbsp;: corriger un
-                  texte vite et proprement.
-                </li>
-                <li>
-                  L’intégrité et l’objectif de frappes laissent chacun jouer à son niveau, sans échec
-                  bloquant.
-                </li>
+                <li>{t('concept.Concept.161')}</li>
+                <li>{t('concept.Concept.162')}</li>
+                <li>{t('concept.Concept.163')}</li>
+                <li>{t('concept.Concept.164')}</li>
               </ul>
             </div>
             <div className="bloc-texte">
-              <h3>Prochaines étapes</h3>
+              <h3>{t('concept.Concept.165')}</h3>
               <ul>
-                <li>Faire tester ce chapitre à cinq débutants et mesurer où ils bloquent.</li>
-                <li>
-                  Remplacer l’émulation maison par Neovim embarqué (ou vim.wasm) pour les combats, afin d’être
-                  fidèle à 100&nbsp;%.
-                </li>
-                <li>
-                  Ajouter au District Insertion son simulateur, le Réacteur, puis écrire le Marché des
-                  Opérateurs.
-                </li>
-                <li>
-                  Composer une bande-son synthwave qui change avec le mode&nbsp;: Normal, Insertion, combat.
-                </li>
+                <li>{t('concept.Concept.166')}</li>
+                <li>{t('concept.Concept.167')}</li>
+                <li>{t('concept.Concept.168')}</li>
+                <li>{t('concept.Concept.169')}</li>
               </ul>
             </div>
           </div>

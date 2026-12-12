@@ -1,5 +1,7 @@
+import { Trans, useTranslation } from 'react-i18next';
 /* L’aide-mémoire des contrôles. */
 export function Controles() {
+  const { t } = useTranslation();
   return (
     <div className="controles">
       <div>
@@ -9,28 +11,28 @@ export function Controles() {
           <kbd>k</kbd>
           <kbd>l</kbd>
         </span>
-        <span>se déplacer (flèches confisquées)</span>
+        <span>{t('interface.mission.controles.Controles.1')}</span>
       </div>
       <div>
         <span>
           <kbd>4</kbd>
           <kbd>j</kbd>
         </span>
-        <span>un nombre répète la commande</span>
+        <span>{t('interface.mission.controles.Controles.2')}</span>
       </div>
       <div>
         <span>
-          <kbd>Maj</kbd>+<kbd>k</kbd>
+          <kbd>{t('interface.mission.controles.Controles.3')}</kbd>+<kbd>k</kbd>
         </span>
         <span>
-          ouvrir le canal, lire, entrer (ou <kbd>Entrée</kbd>)
+          <Trans i18nKey="interface.mission.controles.Controles.4" components={{ kbd: <kbd /> }} />
         </span>
       </div>
       <div>
         <span>
           <kbd>j</kbd>
         </span>
-        <span>faire défiler un dialogue</span>
+        <span>{t('interface.mission.controles.Controles.5')}</span>
       </div>
       <div>
         <span>
@@ -39,7 +41,7 @@ export function Controles() {
           <kbd>o</kbd>
         </span>
         <span>
-          zone 2&nbsp;: écrire dans le vide, puis <kbd>Échap</kbd>
+          <Trans i18nKey="interface.mission.controles.Controles.6" components={{ kbd: <kbd /> }} />
         </span>
       </div>
       <div>
@@ -48,13 +50,13 @@ export function Controles() {
           <kbd>q</kbd>
           <kbd>!</kbd>
         </span>
-        <span>se déconnecter d’un combat</span>
+        <span>{t('interface.mission.controles.Controles.7')}</span>
       </div>
       <div>
         <span>
           <kbd>⌨</kbd>
         </span>
-        <span>sur mobile, bouton «&nbsp;Ouvrir le clavier&nbsp;» sous l’écran</span>
+        <span>{t('interface.mission.controles.Controles.8')}</span>
       </div>
     </div>
   );

@@ -9,30 +9,9 @@ import { visage } from './visage';
 import { TOKENS, alpha } from '../../../design/tokens';
 
 export const PUNTATORE: Perso = {
-  nom: 'Don Puntatore',
   c: COULEURS.rouge,
-  forme: 'flèche',
-  role: 'Antagoniste · parrain de la Famiglia Puntatore',
-  essence:
-    'Le pointeur de souris devenu parrain. Il a confisqué les flèches du clavier et vend des clics. Poli, menaçant, très content de lui. « Capisce ? »',
-  signes: [
-    ['Flèche', 'son corps entier est le pointeur classique, plus massif que les alliés'],
-    ['Le fedora', 'en feutre, calotte pincée et ruban rouge, enfoncé sur la pointe jusqu’à la cacher'],
-    ['L’air suffisant', 'paupières mi-closes « - u - » par défaut ; la colère, il la garde pour vous'],
-    ['Une ombre en pointeur', 'même son ombre au sol a la forme d’une flèche'],
-    [
-      'Sur le portrait',
-      'deux sbires-flèches dans son dos, cravate rouge inclinée dans l’axe du pointeur, qui se balance, chaussures bicolores'
-    ]
-  ],
-  palette: [
-    [TOKENS.neon.rouge, 'rouge'],
-    [TOKENS.perso.costume, 'costume'],
-    [TOKENS.perso.feutre, 'feutre'],
-    [TOKENS.perso.rougeSombre, 'sbires']
-  ],
+  palette: [TOKENS.neon.rouge, TOKENS.perso.costume, TOKENS.perso.feutre, TOKENS.perso.rougeSombre],
   expr: 'suffisant',
-  ligne: 'Les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Capisce ?',
   dessin(e) {
     const fleche = () => polygone(FLECHE),
       FEUTRE = TOKENS.perso.feutre;

@@ -3,33 +3,44 @@
 import { UI } from './interface';
 import { aideMenu } from './menu-zones';
 import { JEU, enTouches } from '../../logique';
+import { t } from '../../logique/i18n';
 
 export function indicationClavier() {
   const c = UI.clavier;
   if (Date.now() - c.neuf < 3500 && c.neuves.length)
     return (
-      'Nouvelle touche : ' +
+      t('interface.etat.indication.indicationClavier.1') +
       c.neuves
-        .map(k => enTouches(({ '<Esc>': 'Échap', '<CR>': 'Entrée' } as Record<string, string>)[k] || k))
+        .map(k =>
+          enTouches(
+            (
+              {
+                /* noms canoniques du balisage {…} : l’affichage les traduit */
+                '<Esc>': 'Échap',
+                '<CR>': 'Entrée'
+              } as Record<string, string>
+            )[k] || k
+          )
+        )
         .join(' ')
     );
   const ins = (JEU.combat && JEU.combat.vim.mode === 'insert') || (JEU.mode === 'monde' && !!JEU.ins),
     a = UI.accueil.vue;
   return a === 'splash'
-    ? 'Une touche pour commencer'
+    ? t('interface.etat.indication.indicationClavier.4')
     : a === 'menu'
-      ? '{j} {k} choisir · {Entrée} valider'
+      ? t('interface.etat.indication.indicationClavier.5')
       : a === 'code'
-        ? 'Collez votre code puis {Entrée}'
+        ? t('interface.etat.indication.indicationClavier.6')
         : UI.menu.ouvert
           ? aideMenu()
           : JEU.mode === 'dialogue'
-            ? '{j} ou {Entrée} pour continuer'
+            ? t('interface.etat.indication.indicationClavier.7')
             : ins
-              ? '-- INSERTION -- · {Échap} pour sortir'
+              ? t('interface.etat.indication.indicationClavier.8')
               : JEU.mode === 'combat'
-                ? 'combat : {f} {x} {w} {d} {r}…'
+                ? t('interface.etat.indication.indicationClavier.9')
                 : JEU.mode === 'enigme'
-                  ? 'simulation : {w} {b} {e}'
-                  : '{hjkl} pour bouger · {K} pour parler';
+                  ? t('interface.etat.indication.indicationClavier.10')
+                  : t('interface.etat.indication.indicationClavier.11');
 }

@@ -7,10 +7,12 @@ import { EnTeteEcran } from './EnTeteEcran';
 import { LigneMode } from './LigneMode';
 import { Journal } from './Journal';
 import { Scene } from '../scene/Scene';
+import { useTranslation } from 'react-i18next';
 
 /* L’écran du jeu : en-tête (lieu, HUD, boutons), scène, ligne de mode et journal.
    Il prend le clavier quand il a le focus. */
 export function Ecran() {
+  const { t } = useTranslation();
   useJeu();
   const ecran = useRef<HTMLDivElement>(null);
 
@@ -42,7 +44,7 @@ export function Ecran() {
       id="ecran"
       ref={ecran}
       tabIndex={0}
-      aria-label="Démo du RPG Curseur, avec Cursy. Cliquez puis jouez au clavier avec les touches de Vim."
+      aria-label={t('interface.ecran.ecran.Ecran.1')}
       onKeyDown={e => {
         /* La saisie du code de progression garde ses touches. */
         if ((e.target as HTMLElement).closest('input, button')) return;
@@ -57,7 +59,7 @@ export function Ecran() {
       <LigneMode />
       <Journal />
       <div className="voile">
-        <span>Cliquez pour brancher le clavier</span>
+        <span>{t('interface.ecran.ecran.Ecran.2')}</span>
       </div>
     </div>
   );

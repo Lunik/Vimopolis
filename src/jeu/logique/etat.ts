@@ -1,5 +1,6 @@
 /* L’état de la partie, et les outils que tout le moteur partage. */
 
+import { texte } from './i18n';
 import type { DefCombat, Effets, Jeu, RegleZone, Texte, Ton } from './types';
 
 /* Les effets visuels : l’affichage remplace ces crochets vides par les siens. */
@@ -23,9 +24,13 @@ export const frappeCompte = () =>
     (JEU.mode === 'combat' && !JEU.combat.fini) ||
     (JEU.mode === 'enigme' && !JEU.enig.fini));
 
-/* Ouvre un dialogue ; ensuite est appelé après la dernière réplique. */
-export function dire(nom: string, lignes: string[], ensuite?: () => void) {
-  JEU.dlg = { nom, lignes, i: 0, ensuite: ensuite || null };
+/* Le nom affiché de qui parle : un personnage (jeu.locuteurs) ou un glitch (« glitch:c1 »). */
+export const nomDe = (qui: string) =>
+  qui.startsWith('glitch:') ? COMBATS[qui.slice(7)].nom : texte('jeu.locuteurs.' + qui);
+
+/* Ouvre un dialogue ; ensuite est appelé après la dernière réplique. qui désigne celui qui parle. */
+export function dire(qui: string, lignes: string[], ensuite?: () => void) {
+  JEU.dlg = { nom: nomDe(qui), qui, lignes, i: 0, ensuite: ensuite || null };
   JEU.mode = 'dialogue';
 }
 

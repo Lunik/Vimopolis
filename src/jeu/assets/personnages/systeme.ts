@@ -19,11 +19,10 @@ import {
 import { TOKENS, alpha } from '../../../design/tokens';
 
 export const SYSTEME: Perso = {
-  nom: 'Système',
   c: COULEURS.cyan,
   expr: 'neutre',
   dessin() {
-    const glyphe = glypheDe(opts.nom || '');
+    const glyphe = glypheDe(opts.qui || '');
     ctx.save();
     ctx.translate(0, 16); /* sans pied : l’écran flotte, centré */
     /* Écran : cadre, dalle, reflet, lignes de balayage, menton avec diode. */
@@ -81,10 +80,5 @@ export const SYSTEME: Perso = {
 };
 
 /* Le signe affiché à l’écran, selon le nom de qui parle. */
-export function glypheDe(nom) {
-  if (/Borne/.test(nom)) return 'i';
-  if (/Simulateur/.test(nom)) return '[w]';
-  if (/Butin/.test(nom)) return '+1';
-  if (/Sas/.test(nom)) return '#';
-  return '>_';
-}
+const GLYPHES: Record<string, string> = { borne: 'i', simulateur: '[w]', butin: '+1', sas: '#' };
+export const glypheDe = (qui: string) => GLYPHES[qui] ?? '>_';

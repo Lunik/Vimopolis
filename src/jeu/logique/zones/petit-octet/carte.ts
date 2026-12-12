@@ -74,9 +74,9 @@ export function carteDePetitOctet() {
 export const DEPART_PETIT_OCTET = { r: 11, c: 6 };
 
 export const ALLIES_PETIT_OCTET = [
-  { id: 'doyenne', nom: 'Root', r: 12, c: 4, genre: 'root' },
-  { id: 'forge', nom: 'Camarade Katia', r: 12, c: 10, genre: 'kea' },
-  { id: 'passeur', nom: 'Ping, farmeur', r: 6, c: 12, genre: 'ping' }
+  { id: 'doyenne', qui: 'root', r: 12, c: 4, genre: 'root' },
+  { id: 'forge', qui: 'katia', r: 12, c: 10, genre: 'kea' },
+  { id: 'passeur', qui: 'ping', r: 6, c: 12, genre: 'ping' }
 ];
 
 export const GLITCHS_PETIT_OCTET = [

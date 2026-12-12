@@ -9,27 +9,9 @@ import { visage } from './visage';
 import { TOKENS, alpha } from '../../../design/tokens';
 
 export const NEKO: Perso = {
-  nom: 'Néko-chan',
   c: COULEURS.violet,
-  forme: 'triangle',
-  role: 'Alliée · intelligence holographique de Root',
-  essence:
-    'La seule à pouvoir dire à Root d’aller dormir. Douce, inquiète pour lui, toujours en projection. « Ganbatte ! »',
-  signes: [
-    ['Triangle', 'une robe triangulaire, des couettes qui tombent droit le long du corps'],
-    ['Hologramme', 'translucide, lignes de balayage sur la robe, elle scintille'],
-    ['Oreilles de chat', 'deux triangles au-dessus de la tête, visibles à 44 px'],
-    [
-      'Sur le portrait',
-      'faisceau et socle de projecteur, nœud dans les cheveux, mèches, joues violettes, volants, cœur et étincelles en ASCII'
-    ]
-  ],
-  palette: [
-    [TOKENS.neon.glace, 'glace'],
-    [TOKENS.neon.violet, 'violet']
-  ],
+  palette: [TOKENS.neon.glace, TOKENS.neon.violet],
   expr: 'joie',
-  ligne: 'Ganbatte, Cursy ! Root-senpai compte sur toi <3',
   dessin(e) {
     const a0 = RM ? 0.82 : 0.74 + 0.1 * Math.sin(opts.t / 260);
     if (enDetail() || opts.seule) {

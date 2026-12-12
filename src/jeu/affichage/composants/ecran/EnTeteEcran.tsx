@@ -2,15 +2,17 @@ import { JEU, zoneCourante } from '../../../logique';
 import { UI } from '../../etat/interface';
 import { ouvrirMenu, basculerSauve } from '../../etat/menu-zones';
 import { Hud } from './Hud';
+import { useTranslation } from 'react-i18next';
 
 /* Le haut de l’écran : le lieu, le HUD, et les boutons du menu des zones. */
 export function EnTeteEcran() {
+  const { t } = useTranslation();
   const { accueil, menu } = UI;
   const lieu =
     JEU.mode === 'combat'
-      ? 'Combat · débogage'
+      ? t('interface.ecran.enTeteEcran.EnTeteEcran.1')
       : JEU.mode === 'enigme'
-        ? 'Simulateur de bond'
+        ? t('interface.ecran.enTeteEcran.EnTeteEcran.2')
         : zoneCourante().lieu();
 
   return (
@@ -30,7 +32,9 @@ export function EnTeteEcran() {
           basculerSauve(!menu.sauve);
         }}
       >
-        {menu.sauve ? '← Zones' : '⇩ Sauvegarde'}
+        {menu.sauve
+          ? t('interface.ecran.enTeteEcran.EnTeteEcran.3')
+          : t('interface.ecran.enTeteEcran.EnTeteEcran.4')}
       </button>
       <button
         type="button"
@@ -43,7 +47,7 @@ export function EnTeteEcran() {
           if (!menu.depart) ouvrirMenu(!menu.ouvert);
         }}
       >
-        ☰ Zones
+        {t('interface.ecran.enTeteEcran.EnTeteEcran.5')}
       </button>
     </div>
   );

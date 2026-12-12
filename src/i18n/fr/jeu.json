@@ -1,0 +1,646 @@
+{
+  "locuteurs": {
+    "root": "Root",
+    "root-holo": "Root · holo",
+    "terminal-root": "Terminal de Root",
+    "katia": "Camarade Katia",
+    "ping": "Ping, farmeur",
+    "neko-holo": "Néko-chan · holo",
+    "puntatore": "Don Puntatore",
+    "puntatore-holo": "Don Puntatore · holo",
+    "systeme": "// Système",
+    "borne": "Borne holo",
+    "simulateur": "Simulateur de bond",
+    "butin": "Butin",
+    "sas": "Sas de la tour",
+    "ascenseur": "Ascenseur de la Famiglia"
+  },
+  "combat": {
+    "combat": {
+      "lancerCombat": {
+        "1": "Connexion établie. Chaque frappe compte."
+      },
+      "toucheCombat": {
+        "1": "Déconnexion d’urgence. {Entrée} pour continuer.",
+        "2": "{{enTouches}} ne fait rien en combat. {:q!} pour vous déconnecter.",
+        "3": "Pas de flèches ici non plus : {h} et {l} déplacent le curseur.",
+        "4": "Patch appliqué ! −{{corrections}} corruption.",
+        "5": "{{parfait}}Le glitch se désagrège en pixels. {{frappes}} frappes sur {{par}}, +{{gain}} XP.",
+        "6": " Niveau {{niv}} ! Intégrité max : {{pvMax}}.",
+        "7": " {Entrée} pour continuer.",
+        "8": "Délai dépassé : le glitch ronge votre intégrité ! −1",
+        "9": "Crash système… {Entrée} pour rebooter."
+      },
+      "terminerCombat": {
+        "1": "Déconnecté. Le glitch vous attend toujours."
+      },
+      "parfait": "Débogage parfait ! "
+    }
+  },
+  "simulateur": {
+    "simulateur": {
+      "ouvrirSimulateur": {
+        "1": "Le curseur est sur la première plateforme."
+      },
+      "toucheSimulateur": {
+        "1": "Vous quittez le simulateur.",
+        "2": "{{enTouches}} ne fait rien ici. {:q} pour sortir.",
+        "3": "{{enTouches}} n’est pas permis ici : {h} {j} {k} {l} {w} {b} {e}.",
+        "4": "{{enTouches}} : rien par là.",
+        "5": "Trois chutes : la simulation redémarre.",
+        "6": "Chute dans le vide ! {{enTouches}} vous a lâché hors plateforme. ({{plongeons}}/3)",
+        "7": "Clé {{size}}/{{length}} récupérée !",
+        "8": "La sortie exige les deux clés.",
+        "9": "Simulation réussie : {{coups}} bonds sur {{objectif}} {{etoiles}}. {Entrée} pour continuer."
+      },
+      "quitterSimulateur": {
+        "1": [
+          "Nouvelle routine : {w} et {b}.",
+          "Dans la ville, {w} vous fait bondir vers l’est par-dessus le flux, {b} vers l’ouest. Deux cases au plus : cherchez le relais."
+        ],
+        "2": "Vous quittez le simulateur."
+      }
+    }
+  },
+  "ville": {
+    "deplacement": {
+      "marcher": {
+        "1": "{{enTouches}} : arrêt après {{pas}} pas.",
+        "2": "Le flux de données. {w} ou {b} pour bondir, deux cases au plus.",
+        "3": "Le flux de données. Y tomber, c’est se faire effacer.",
+        "4": "Bloqué.",
+        "5": "{{enTouches}} : arrêt après {{pas}} pas."
+      },
+      "bondir": {
+        "1": "Trop large : {{largeur}} cases de flux. Vous bondissez au plus par-dessus deux. Cherchez un relais.",
+        "2": "Pas de sol où atterrir.",
+        "3": "{{enTouches}} : rien à franchir de ce côté.",
+        "4": "{{enTouches}} : vous bondissez par-dessus le flux.",
+        "5": "{{enTouches}} : sprint jusqu’au bout de la rue."
+      }
+    },
+    "insertion": {
+      "messageLigneVide": {
+        "1": "Une ligne vide : rien n’est encore écrit ici. Katia, sur le quai, sait comment l’écrire.",
+        "2": "Une ligne vide : on ne la traverse pas, on l’écrit. Au bord, {a} pour écrire vers l’est.",
+        "3": "Une ligne vide : on ne la traverse pas, on l’écrit. Au bord, {i} pour écrire vers l’ouest.",
+        "4": "Le vide, en dessous. {o} ouvre une ligne sous vos pieds.",
+        "5": "Le vide, en dessous. Aucune rue ne descend.",
+        "6": "Le vide, au-dessus. {O} ouvre une ligne au-dessus de vous.",
+        "7": "Le vide, au-dessus."
+      },
+      "entrerEnInsertion": {
+        "1": "{{enTouches}} : routine non installée. {{quiEnseigne}}",
+        "2": "{{enTouches}} : impossible d’ouvrir une ligne ici, {{cote}} est déjà construit. Cherchez le bord du vide.",
+        "3": "Chaque lettre tapée pose une dalle. {Échap} pour revenir en mode Normal."
+      },
+      "toucheInsertion": {
+        "1": "Mode Normal. {{bilan}}{{indice}}",
+        "2": "Flèches confisquées, même en Insertion. {Échap} d’abord, puis {h} {j} {k} {l}.",
+        "3": "Rien à effacer dans cette insertion.",
+        "4": "Dalle effacée. « {{txt}} »",
+        "5": "{Entrée} n’ouvre rien en ville : c’est {o} qui ouvre une ligne. {Échap} pour revenir en mode Normal.",
+        "6": "La passerelle touche la rive ! « {{txt}} ». {Échap} pour revenir en mode Normal.",
+        "7": "« {{txt}} »",
+        "8": "Vous êtes en mode Insertion : {{enTouches}} s’écrit au lieu de vous déplacer. {Échap} d’abord !",
+        "9": "La passerelle touche déjà la rive. {Échap} pour revenir en mode Normal, puis avancez.",
+        "10": "Rien à écrire par ici : ce n’est pas une ligne vide. {Échap} pour revenir en mode Normal."
+      },
+      "quiEnseigne": {
+        "ia": "Katia, sur le quai, vous l’installera.",
+        "AI": "Ping, au nord, vous l’installera.",
+        "o": "Le terminal de Root, sur la place, vous l’apprendra."
+      },
+      "dessous": "le dessous",
+      "dessus": "le dessus",
+      "dalles_one": "{{count}} dalle écrite.",
+      "dalles_other": "{{count}} dalles écrites.",
+      "rienEcrit": "Rien d’écrit."
+    },
+    "interactions": {
+      "indice": {
+        "1": "Tapez {K} pour ouvrir le canal.",
+        "2": "Une borne holo. Tapez {K} pour la lire.",
+        "3": "Un accès. Tapez {K} pour entrer.",
+        "4": "Une porte. Tapez {K} pour frapper.",
+        "5": "Vous êtes sur un bloc corrompu. Tapez {x} pour le désintégrer.",
+        "6": "Un bloc corrompu vous retient. Impossible de passer."
+      },
+      "interagir": {
+        "1": "Rien sous le curseur. Placez-vous sur un allié, une borne ou un accès, puis tapez {K}."
+      },
+      "terminerZone": {
+        "1": "Zone terminée en {{frappes}} frappes."
+      }
+    },
+    "touches": {
+      "jouerTouche": {
+        "1": "{{enTouches}} : routine de comptes non installée. Root, à la planque, vous l’apprendra."
+      },
+      "toucheVille": {
+        "1": "Flèches confisquées par la Famiglia Puntatore. Utilisez {h} ← {j} ↓ {k} ↑ {l} →.",
+        "2": "Aucun module de désintégration installé.",
+        "3": "{x} : le bloc corrompu se désintègre sous vous.",
+        "4": "{x} désintègre ce qui est sous le curseur : placez-vous sur un bloc corrompu.",
+        "5": "{{enTouches}} : routine de bond non installée. Le Simulateur l’enseigne.",
+        "6": "La ligne de commande s’ouvrira dans la Spire. Ici, {:q!} sert à vous déconnecter d’un combat.",
+        "7": "{{enTouches}} ne fait rien ici."
+      }
+    }
+  },
+  "zones": {
+    "districtInsertion": {
+      "acces": {
+        "P": {
+          "1": [
+            "« District Insertion. Les lignes vides, marquées « ~ », ne se traversent pas : elles s’écrivent. »",
+            "En dessous, une pub de la Famiglia : « Passerelle en kit, 99 crédits. Livraison en six semaines. » Quelqu’un a tagué par-dessus : « {a} + 3 lettres. »"
+          ],
+          "2": [
+            "*slurp* La Boucle, c’est juste en dessous de la place. Mets-toi au bord, {o}, quelques lettres, {Échap}."
+          ],
+          "3": [
+            "Tu sais ce que fait une boucle sans sortie ? Elle chauffe. Néko-chan a dû refroidir le serveur avec un ventilateur de bureau."
+          ],
+          "4": [
+            "En Vim, on passe plus de temps en Normal qu’en Insertion. On entre, on écrit, on ressort. Comme un bon raid."
+          ],
+          "5": ["Le terminal s’allume. Une odeur de nouilles sort du ventilateur."],
+          "6": [
+            "*slurp* Cursy ! Tu es arrivé jusqu’à la place. Néko-chan surveille les caméras du district, elle t’a vu passer.",
+            "La Boucle infinie s’est terrée en contrebas, sur une ligne que la Famiglia a coupée du reste. Aucune rue n’y descend.",
+            "Alors tu vas en ouvrir une. {o} ouvre une nouvelle ligne sous tes pieds et passe en Insertion : ensuite, tu écris vers l’est.",
+            "Place-toi au bord sud-est de la place : moins tu écris, moins tu tapes."
+          ],
+          "7": "Nouvelle routine : {o}, ouvrir une ligne en dessous",
+          "8": ["Et {O} ouvre une ligne au-dessus ! Root-senpai oublie toujours de le dire ♡"]
+        },
+        "E": {
+          "1": [
+            "Les portes restent closes. Un écran clignote : « tant que vrai… tant que vrai… »",
+            "La Boucle infinie bloque le mécanisme."
+          ],
+          "2": ["Les portes s’ouvrent sur un « ding » très poli."],
+          "3": [
+            "Tou écris, maintenant. Insérer, ajouter, ouvrir des lignes… Pas mal, pour un petit curseur.",
+            "Ma au Marché des Opérateurs, il faudra couper, copier, recoller. Et là, piccolo, mes gars t’attendent avec des ciseaux.",
+            "Arrivederci… — Fin du chapitre 2."
+          ]
+        }
+      },
+      "introduction": {
+        "demarrerDistrictInsertion": {
+          "1": [
+            "District Insertion, 04 h 02. Ici, la Famiglia Puntatore a effacé la moitié des rues.",
+            "Là où il n’y a plus rien, la ville affiche une ligne vide, marquée « ~ ». Comme dans Vim, après la fin du fichier."
+          ],
+          "2": [
+            "Benvenuto au District Insertion, piccolo. Ici, on avance pas en marchant. On avance en écrivant.",
+            "Et toi, tou sais même pas écrire. Mon associée, la Boucle infinie, t’attend au fond du quartier.",
+            "Elle tourne depuis 1987. Elle a jamais su s’arrêter. Capisce ?"
+          ],
+          "3": [
+            "Vos routines de Petit-Octet sont toujours installées : {hjkl}, les comptes, {x}, {w} et {b}.",
+            "La camarade Katia a monté un atelier mobile sur le quai, juste à côté. Placez-vous sur elle, puis {K}."
+          ]
+        }
+      },
+      "katia": {
+        "parlerAKatia": {
+          "1": [
+            "Davaï, Cursy ! Tu as vu ce quartier ? La moitié des rues a été effacée. Il ne reste que des lignes vides.",
+            "Ici, on ne répare pas avec un marteau : on écrit. Je t’installe le module d’insertion.",
+            "{i} écrit juste avant le curseur, vers l’ouest. {a} écrit juste après, vers l’est. Chaque lettre tapée pose une dalle.",
+            "Et quand tu as fini : {Échap}. Sinon tu restes en Insertion, et tout ce que tu tapes devient du texte. Même {h}, {j}, {k} et {l}.",
+            "Va au bout du quai, à l’est, et tape {a}. Trois lettres, {Échap}, et tu passes."
+          ],
+          "2": "Nouvelles routines : {i} et {a}, puis {Échap} pour revenir en Normal",
+          "3": [
+            "En Insertion, tu deviens une barre, comme le curseur de Vim. Une barre, ça n’avance pas : ça écrit.",
+            "Tant que la ligne du bas dit « -- INSERTION -- », {Échap} d’abord."
+          ],
+          "4": [
+            "Une lettre de trop ? {Effacer} la retire, tant que tu es en Insertion. Chez nous, on ne jette rien, mais on ne gaspille pas non plus."
+          ],
+          "5": [
+            "Ma grand-mère disait : « On ne laisse jamais un chantier ouvert. » En Vim, le chantier, c’est le mode Insertion. On le ferme avec {Échap}."
+          ],
+          "6": [
+            "Puntatore a effacé ces rues pour vendre des passerelles en kit. Quatre-vingt-dix-neuf crédits la passerelle.",
+            "Nous, on les écrit en trois lettres. Gratuitement, camarade."
+          ]
+        }
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy ! Bienvenue sur mon nouveau spot. Ici, le loot, c’est des lettres.",
+            "Regarde : la rue s’arrête à l’est. Toi, tu filerais avec {w}, puis {a}. Deux frappes avant même d’écrire.",
+            "Moi, je fais {A}. Une seule frappe : {A} t’envoie au bout de la ligne et passe en Insertion. {I} fait pareil, au début de la ligne.",
+            "Je te les installe. Farm optimisé, zéro pas perdu. Xièxie !"
+          ],
+          "2": "Nouvelles routines : {A} et {I}, au bout et au début de la ligne",
+          "3": [
+            "La Boucle s’est arrêtée ? Mes serveurs ont refroidi de dix degrés. Je farme deux fois plus vite.",
+            "Je te dois encore une faveur. Je les note, tu sais. Dans un tableur."
+          ],
+          "4": ["{A} pour la fin de la ligne, {I} pour le début. Le milieu, c’est pour les touristes."],
+          "5": [
+            "Le bloc corrompu, sur la route du nord ? Tu as toujours {x}. Une frappe, et il n’existe plus."
+          ],
+          "6": [
+            "La Boucle infinie tourne au fond du quartier depuis 1987. Personne ne lui a jamais appris à sortir.",
+            "Quand tu la croiseras, pense qu’il lui manque une ligne."
+          ],
+          "7": [
+            "Root dit qu’à la Spire, on se téléporte en tapant un mot. En attendant, je farme des lettres."
+          ]
+        }
+      },
+      "quete": {
+        "queteDistrictInsertion": {
+          "1": "Chapitre 2 terminé. Prochain quartier : le Marché des Opérateurs.",
+          "2": "Mode Insertion : écrivez, puis {Échap}",
+          "3": "Retrouver la camarade Katia, sur le quai ({K})",
+          "4": "Écrire une passerelle vers l’est : au bord, {a}, trois lettres, {Échap}",
+          "5": "Déboguer le glitch lacune",
+          "6": "Rejoindre Ping, au nord",
+          "7": "Écrire la passerelle au bout de la rue ({A})",
+          "8": "Désintégrer le bloc corrompu, au nord ({x})",
+          "9": "Franchir le flux ({b}) et déboguer le glitch tronqueur",
+          "10": "Rejoindre la place à l’ouest ({I})",
+          "11": "Lire le terminal de Root, sur la place ({K})",
+          "12": "Ouvrir une ligne vers la tanière de la Boucle ({o})",
+          "13": "Déboguer la Boucle infinie",
+          "14": "Prendre l’ascenseur de la Famiglia"
+        },
+        "indiceDistrictInsertion": {
+          "1": "Une ligne vide à l’est : {a} pour l’écrire.",
+          "2": "Une ligne vide à l’est. Katia, sur le quai, sait comment l’écrire.",
+          "3": "Une ligne vide à l’ouest : {i} pour l’écrire.",
+          "4": "Une ligne vide à l’ouest.",
+          "5": "Le vide, juste en dessous : {o} ouvre une ligne.",
+          "6": "Le vide, juste en dessous. Aucune rue ne descend."
+        },
+        "lieuDistrictInsertion": {
+          "1": "District Insertion · le quai",
+          "2": "Rue des farmeurs",
+          "3": "Tanière de la Boucle",
+          "4": "Ligne ouverte",
+          "5": "Place du Terminal",
+          "6": "Rue Haute"
+        }
+      },
+      "rencontres": {
+        "rencontreDistrictInsertion": {
+          "1": [
+            "Alerte : glitch lacune détecté !",
+            "Il mange des lettres et laisse des trous dans les mots. Insérez ce qui manque, puis {Échap} pour valider."
+          ],
+          "2": [
+            "Alerte : glitch tronqueur détecté !",
+            "Il coupe les mots par les deux bouts. Recollez le début et la fin, sans parcourir toute la ligne."
+          ],
+          "3": [
+            "Ah, te voilà dans la tanière. Je te présente mon associée, la Boucle infinie.",
+            "Elle tourne depuis 1987. Elle a jamais échappé. Elle échappera jamais. Comme toi, piccolo."
+          ],
+          "4": [
+            "tant que vrai… tant que vrai… tant que vrai…",
+            "Il lui manque une condition et une sortie. Écrivez-les, et n’oubliez pas {Échap} : elle, elle ne l’a jamais trouvée."
+          ]
+        },
+        "victoireDistrictInsertion": {
+          "1": [
+            "Tou sais insérer une lettre. Bravo. Mon neveu de trois ans aussi.",
+            "Ma plus loin, les rues sont longues, et les doigts se fatiguent. Prends une souris, piccolo."
+          ],
+          "2": "Glitch lacune débogué ! Ping vous attend au nord.",
+          "3": "Glitch tronqueur débogué ! La rue Haute est libre jusqu’au bout, à l’ouest.",
+          "4": [
+            "Mamma mia… Elle s’est arrêtée. Trente-neuf ans de travail.",
+            "Va, prends mon ascenseur. On verra au Marché si tou sais couper aussi bien que tou écris."
+          ],
+          "5": "La Boucle infinie est déboguée ! L’ascenseur de la Famiglia est déverrouillé."
+        },
+        "defaiteDistrictInsertion": {
+          "1": ["Ah, ah ! Tou vois ? Écrire, c’est fatigant. Cliquer, c’est reposant."],
+          "2": [
+            "On t’a rapatrié sur le quai, camarade. Ton intégrité est recompilée, et tes passerelles tiennent toujours.",
+            "Écris juste ce qu’il faut, et n’oublie pas {Échap} à la fin."
+          ]
+        }
+      },
+      "regles": {
+        "conseil": "Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide."
+      }
+    },
+    "petitOctet": {
+      "acces": {
+        "P": {
+          "1": [
+            "« Un nombre devant une commande la répète. {4k} : quatre cases vers le nord, en un seul ordre. »",
+            "En dessous, une pub de la Famiglia : « Pourquoi taper quand on peut cliquer ? » Quelqu’un a tagué par-dessus : « {hjkl} ou rien. »"
+          ],
+          "2": [
+            "« Flux de données. Un seul relais permet de le franchir, sur la 8ᵉ ligne. »",
+            "« Le Simulateur, au nord-ouest, installe la routine de bond. »"
+          ]
+        },
+        "S": {
+          "1": ["Le simulateur ronronne encore. Relancez l’épreuve pour viser l’objectif de bonds."],
+          "2": [
+            "Une voix synthétique : « Prouvez que vous savez bondir de mot en mot. »",
+            "Épreuve : récupérez deux clés, puis atteignez la sortie. Ici, {w}, {b} et {e} sont permis."
+          ]
+        },
+        "E": {
+          "1": [
+            "Le sas est verrouillé. L’interphone grésille : « Personne entre chez Don Puntatore sans rendez-vous. »",
+            "Le glitch écho, sur la rue, garde la clé."
+          ],
+          "2": [
+            "Mamma mia… Guarda chi c’è. Le petit Cursy sait marcher, désintégrer et bondir.",
+            "Tou as abîmé mon Écho. Ça, c’est pas très respectueux envers la Famiglia, capisce ?",
+            "Ma les étages de ma tour, ils s’ouvrent qu’en mode Insertion. Et toi, piccolo, tou sais même pas écrire.",
+            "On se reverra au District Insertion. Arrivederci… — Fin du chapitre 1."
+          ]
+        },
+        "D": {
+          "1": "La planque de Root. Ça sent les nouilles et le café froid. La porte ne s’ouvre que sur mot de passe.",
+          "2": "L’atelier de Katia. Une pancarte : « Ici, on répare. On ne vend pas. »"
+        }
+      },
+      "introduction": {
+        "demarrerPetitOctet": {
+          "1": [
+            "Vimopolis, 03 h 14. La Famiglia Puntatore a mis la main sur le réseau. Depuis, des glitchs rongent les mots et coupent les rues.",
+            "Message holo entrant…"
+          ],
+          "2": [
+            "Buonasera, Vimopolis. Ici, c’est Don Puntatore qui parle, capisce ?",
+            "À partir d’aujourd’hui, les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Et vous payez la Famiglia.",
+            "Et si quelqu’un tape encore au clavier… mes petits glitchs vont lui faire une offre qu’il peut pas refuser."
+          ],
+          "3": [
+            "Quelque part dans Petit-Octet, un petit curseur clignote encore. Il s’appelle Cursy, et il n’a aucune intention de s’éteindre.",
+            "Sans flèches, Cursy se déplace avec {h} ← {j} ↓ {k} ↑ {l} →.",
+            "Root vous attend juste en bas à gauche. Placez-vous sur lui, puis tapez {K} pour ouvrir le canal."
+          ]
+        }
+      },
+      "katia": {
+        "parlerAKatia": {
+          "1": [
+            "Davaï, Cursy, entre ! Bloc corrompu sur la rue du Nord ? Nu, pas de problème. Ici, on répare tout avec un marteau et du ruban adhésif.",
+            "Je t’installe le module {x}. Matériel de l’ancien temps : moche, lourd, indestructible. Comme moi.",
+            "Monte sur le bloc et tape {x}. Bam ! Il se désintègre sous toi.",
+            "Dans un texte, {x} efface le caractère sous le curseur. Contre les glitchs, ça marche aussi, tovarich."
+          ],
+          "2": "Nouvelle routine : {x}",
+          "3": [
+            "Eh, camarade Katia… Toujours à bricoler dans ton petit atelier ?",
+            "Tou installes des modules sans licence de la Famiglia. Ça, c’est très mauvais pour la santé de ton atelier, capisce ?"
+          ],
+          "4": [
+            "Nu, va cliquer ailleurs, Puntatore ! Mon atelier a survécu à des coupures de courant plus terribles que toi.",
+            "Toi, Cursy, file. Et désintègre-moi ce bloc."
+          ],
+          "5": [
+            "Le module {x}, c’est ta lame, camarade. Vise d’abord le caractère fautif avec {f}, puis frappe.",
+            "Une frappe, un glitch. Pas de gaspillage. Chez nous, on ne jette rien, on répare."
+          ],
+          "6": [
+            "Tu t’es trompé de touche ? {u}, et on annule. Même moi, je rate un coup de marteau, parfois.",
+            "On ne pleure pas, on recommence. C’est ça, le travail."
+          ],
+          "7": [
+            "Puntatore vend des souris à crédit. Moi, je répare les claviers gratuitement.",
+            "Devine qui les gens viennent voir à trois heures du matin."
+          ],
+          "8": [
+            "Ma grand-mère avait un terminal de l’ancien temps. Quarante ans, jamais une panne. Elle disait : « Ce qui est simple ne casse pas. »",
+            "Vim, c’est pareil, camarade. Simple. Et ça ne casse pas."
+          ],
+          "9": [
+            "Root ? Il mange des nouilles sur mon établi et il laisse des miettes dans mes condensateurs.",
+            "Mais quand le réseau tombe, c’est lui qui le relève. Alors je le laisse faire. On est une équipe."
+          ]
+        }
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy ! Moi, je farme des paquets dans le flux, vingt heures par jour. Le loot est bon ce soir.",
+            "Mais toi, tu passes pas : le flux est trop large, un pas de travers et tu te fais effacer.",
+            "Va au Simulateur, au nord, installer la routine de bond. Après, reviens : je te montre mon spot."
+          ],
+          "2": [
+            "Toujours pas la routine de bond ? Le Simulateur est au nord, sur le chemin du haut. Moi, j’attends : je suis payé au paquet, pas à l’heure."
+          ],
+          "3": [
+            "Tu vois ce flux ? Des millions de paquets par seconde. La Famiglia trouve ça sale.",
+            "Moi, je trouve ça rentable."
+          ],
+          "4": [
+            "Bien joué, tu as la routine de bond ! Mon spot secret, c’est le relais, ligne 8. Place-toi au bord, puis {w}, et encore {w}.",
+            "Avec l’implant relatif, la marge te dit combien de lignes descendre. Pas de frais pour toi, cette fois.",
+            "De l’autre côté, le glitch écho bégaie : {dw} efface un mot entier, {r} puis une lettre remplace un caractère.",
+            "Débarrasse-moi de lui : il fait fuir les clients. Xièxie !"
+          ],
+          "5": [
+            "Tu as débogué l’Écho ! Mes clients reviennent, mon rendement remonte de quarante pour cent.",
+            "Je te dois une faveur. Un jour, je te montrerai les macros de Root. Le vrai farm, c’est là."
+          ],
+          "6": [
+            "Règle numéro un du farmeur : jamais un pas de trop. Douze pas à pied, ou deux bonds avec {w} ? Fais le calcul.",
+            "C’est pour ça que j’aime Vim. Vim, c’est du farm optimisé."
+          ],
+          "7": [
+            "Avant, je farmais pour la Famiglia. Vingt heures par jour, et Puntatore gardait quatre-vingt-dix pour cent du loot.",
+            "Un jour, Root m’a montré les macros. Maintenant, je farme pour moi. Et pour la résistance."
+          ],
+          "8": ["Ma latence ? Trois cents millisecondes. Mais quand je réponds, je réponds juste."],
+          "9": [
+            "Katia m’a réparé mon antenne avec un trombone. Elle n’a rien voulu en échange.",
+            "Dans ce métier, c’est la première fois qu’on me fait un prix pareil."
+          ]
+        }
+      },
+      "quete": {
+        "quetePetitOctet": {
+          "1": "Chapitre 1 terminé. Prochain quartier : le District Insertion.",
+          "2": "Contacter Root ({K})",
+          "3": "Trouver la camarade Katia, à l’atelier de patchs, à l’est",
+          "4": "Désintégrer le bloc corrompu, au nord ({x})",
+          "5": "Déboguer le glitch parasite, rue du Nord",
+          "6": "Réussir le Simulateur de bond",
+          "7": "Franchir le flux par le relais ({w})",
+          "8": "Déboguer le glitch écho",
+          "9": "Infiltrer la tour Puntatore"
+        },
+        "lieuPetitOctet": {
+          "1": "Rive est · tour Puntatore",
+          "2": "Rue du Nord",
+          "3": "Petit-Octet · la planque"
+        }
+      },
+      "rencontres": {
+        "rencontrePetitOctet": {
+          "1": [
+            "Alerte : glitch parasite détecté !",
+            "Il a corrompu un mot. Réparez-le avec les commandes de Vim pour le déboguer."
+          ],
+          "2": [
+            "Eh, eh, eh… Le petit Cursy arrive jusqu’à ma porte. Bravo, piccolo.",
+            "Je te présente l’Écho, mon meilleur homme de main. Il répète tout, il oublie rien. Capisce ?"
+          ],
+          "3": [
+            "Le glitch écho se dresse devant la tour !",
+            "Il répète et déforme tout ce qu’il touche. Restez proche de l’objectif de frappes, sinon il ronge votre intégrité."
+          ]
+        },
+        "victoirePetitOctet": {
+          "1": [
+            "Le glitch laisse tomber un implant relatif.",
+            "Implant installé : set relativenumber. La marge de gauche affiche désormais la distance de chaque ligne.",
+            "Repérez une ligne, tapez ce nombre puis {j} ou {k} : vous y êtes en une commande."
+          ],
+          "2": "Implant : numéros relatifs",
+          "3": [
+            "Tou as cassé un de mes petits glitchs, Cursy. C’est pas grave, j’en ai mille.",
+            "Ma toi, tou n’as qu’une seule intégrité. Réfléchis bien avant de continuer, piccolo."
+          ],
+          "4": "Glitch écho débogué ! Le sas de la tour est déverrouillé."
+        },
+        "defaitePetitOctet": {
+          "1": [
+            "Ah, ah, ah ! Tou vois, piccolo ? Le clavier, c’est trop compliqué pour toi.",
+            "Prends une souris. C’est plus simple. Et c’est seulement neuf crédits par mois."
+          ],
+          "2": [
+            "On t’a récupéré de justesse. J’ai recompilé ton intégrité entre deux bouchées de nouilles.",
+            "N’écoute pas ce vendeur de tapis de souris. Corrige avec le moins de frappes possible : {f} puis une lettre t’y emmène directement."
+          ]
+        }
+      },
+      "root": {
+        "parlerARoot": {
+          "1": [
+            "*slurp* Ah, Cursy ! Pardon, je finissais mes nouilles. Néko-chan m’avait dit que tu passerais ce soir.",
+            "Don Puntatore s’est barricadé dans sa tour, de l’autre côté du flux, au nord-est. Et un bloc corrompu ferme la rue du Nord.",
+            "Va voir la camarade Katia, à l’atelier de patchs, à l’est. Elle a de quoi le désintégrer.",
+            "Tiens, je t’installe la routine de comptes. Un nombre devant une commande la répète : {6l}, et tu es chez elle. Une frappe gâchée, c’est une frappe de trop."
+          ],
+          "2": "Nouvelle routine : les comptes ({4j}, {6l}…)",
+          "3": ["Ganbatte, Cursy ! Root-senpai compte sur toi ♡"],
+          "4": [
+            "*slurp* Tiens, Cursy ! Katia t’a déjà équipé, à ce que je vois. Personne ne t’a appris les comptes ?",
+            "Je t’installe la routine. Un nombre devant une commande la répète : {4k}, et tu montes de quatre cases en un seul ordre."
+          ],
+          "5": "Nouvelle routine : les comptes ({4j}, {6l}…)",
+          "6": [
+            "Katia, c’est à l’est. Elle est sur ta ligne : {6l}. Moi, je reste ici : quelqu’un doit surveiller le réseau. Et les nouilles."
+          ],
+          "7": [
+            "Tu sais pourquoi on m’appelle Root ? Parce que j’ai tous les droits sur cette ville.",
+            "Et parce que mon vrai nom tient sur trop de caractères."
+          ],
+          "8": [
+            "La rue du Nord est infestée. Un glitch parasite y monte la garde : Néko-chan l’a repéré sur les caméras.",
+            "Si le combat tourne mal, tape {:q!} pour te déconnecter. Même les meilleurs ont déjà fait un rage quit."
+          ],
+          "9": [
+            "Un glitch, c’est juste une faute qui a pris confiance en elle. Vise-la avec {f}, efface-la avec {x}. Pas besoin de taper fort.",
+            "Taper fort, c’est pour les gens qui cliquent."
+          ],
+          "10": [
+            "Pas mal du tout. Néko-chan est impressionnée, et crois-moi, elle est difficile.",
+            "Ping, le farmeur, campe près du flux : il connaît le relais."
+          ],
+          "11": [
+            "Tu veux un secret ? J’ai écrit le premier pilote clavier de Vimopolis. En une nuit, avec Néko-chan qui me lisait la doc à voix haute.",
+            "Puntatore, je l’ai connu quand ce n’était qu’une petite flèche de souris dans un coin de l’écran. Il voulait déjà tout contrôler."
+          ],
+          "12": [
+            "Les gens se moquent de ma queue de cheval. Puis ils voient mes macros. Après, ils ne disent plus rien.",
+            "Garde tes doigts sur {hjkl}, Cursy. Les miens n’en sont pas sortis depuis vingt ans."
+          ],
+          "13": [
+            "Katia a réparé mon clavier avec une cuillère et du ruban adhésif. Il tape mieux qu’avant. Je n’ai jamais compris comment elle fait."
+          ],
+          "14": [
+            "Néko-chan dit que je devrais dormir. Néko-chan a raison. Néko-chan a toujours raison.",
+            "Mais tant que la Famiglia tient le réseau, je reste devant mon écran."
+          ],
+          "15": ["Il n’a pas dormi depuis 72 heures… Cursy, finis vite, s’il te plaît. Pour lui."]
+        }
+      },
+      "regles": {
+        "conseil": "Comptes, bonds, {f} : tout est permis.",
+        "suite": "La zone suivante, le District Insertion, est ouverte."
+      }
+    },
+    "liste": {
+      "bas-tampon": {
+        "nom": "Petit-Octet",
+        "notions": "{h}{j}{k}{l}, comptes, {x}, {f}, {w} {b} {e}, {d}{w}, {r}"
+      },
+      "insertion": {
+        "nom": "District Insertion",
+        "notions": "{i} {a}, {A} {I}, {o}, {Échap}"
+      },
+      "operateurs": {
+        "nom": "Marché des Opérateurs",
+        "notions": "{d} {c} {y} + mouvements, {.}"
+      },
+      "visuel": {
+        "nom": "Quartier Visuel",
+        "notions": "{v} {V}, {p}, {>}"
+      },
+      "registres": {
+        "nom": "Coffres des Registres",
+        "notions": "{\"}{a}, {q}{a}…{@}{a}, {m}{a}"
+      },
+      "spire": {
+        "nom": "Spire de Commande",
+        "notions": "{/}, {:}{s}, {:}{g}"
+      }
+    }
+  },
+  "combats": {
+    "c1": {
+      "nom": "Glitch parasite",
+      "src": "le chqat doort",
+      "tgt": "le chat dort",
+      "lecon": "{f} puis une lettre place le curseur sur cette lettre. {x} efface le caractère sous le curseur."
+    },
+    "c2": {
+      "nom": "Glitch écho",
+      "src": "le pont pont est soljde",
+      "tgt": "le pont est solide",
+      "lecon": "{w} saute au mot suivant, {dw} efface un mot entier. {r} puis une lettre remplace le caractère sous le curseur."
+    },
+    "i1": {
+      "nom": "Glitch lacune",
+      "src": "la ue est vde",
+      "tgt": "la rue est vide",
+      "lecon": "{i} insère avant le curseur, {a} juste après. Le glitch n’est débogué qu’une fois revenu en mode Normal : {Échap}."
+    },
+    "i2": {
+      "nom": "Glitch tronqueur",
+      "src": "ue sans fi",
+      "tgt": "rue sans fin",
+      "lecon": "{I} insère au début de la ligne, {A} à la fin, où que soit le curseur."
+    },
+    "boucle": {
+      "nom": "Glitch · la Boucle infinie",
+      "src": "tant que vrai\ntourner",
+      "tgt": "tant que vrai :\n  tourner\nsortir",
+      "lecon": "{A} ajoute en fin de ligne, {I} au début, {o} ouvre une ligne en dessous. {Échap} entre chaque insertion."
+    }
+  },
+  "progression": {
+    "codeRefuse": "Code invalide. Vérifiez-le caractère par caractère : il doit commencer par CRSR et compter 40 signes après."
+  }
+}

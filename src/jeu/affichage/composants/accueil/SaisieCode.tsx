@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { UI, FOCUS } from '../../etat/interface';
 import { retourAccueil, validerCodeAccueil } from '../../etat/accueil';
+import { useTranslation } from 'react-i18next';
 
 /* « Continuer une partie » : on colle son code de progression ; Échap ou « Retour » ramène aux choix. */
 export function SaisieCode() {
+  const { t } = useTranslation();
   const a = UI.accueil,
     saisie = useRef<HTMLInputElement>(null);
   const [code, setCode] = useState('');
@@ -14,8 +16,8 @@ export function SaisieCode() {
 
   return (
     <section className="ac-code" aria-labelledby="ac-code-titre">
-      <h2 id="ac-code-titre">Continuer une partie</h2>
-      <p>Collez le code de progression copié depuis le menu des zones (il commence par CRSR).</p>
+      <h2 id="ac-code-titre">{t('interface.accueil.saisieCode.SaisieCode.1')}</h2>
+      <p>{t('interface.accueil.saisieCode.SaisieCode.2')}</p>
       <form
         onSubmit={e => {
           e.preventDefault();
@@ -23,7 +25,7 @@ export function SaisieCode() {
         }}
       >
         <label htmlFor="ac-saisie" className="sr">
-          Code de progression
+          {t('interface.accueil.saisieCode.SaisieCode.3')}
         </label>
         <input
           id="ac-saisie"
@@ -33,7 +35,7 @@ export function SaisieCode() {
           autoComplete="off"
           spellCheck={false}
           autoCapitalize="characters"
-          placeholder="CRSR-…"
+          placeholder={t('interface.accueil.saisieCode.SaisieCode.4')}
           onKeyDown={e => {
             if (e.key === 'Escape') {
               e.preventDefault();
@@ -41,9 +43,9 @@ export function SaisieCode() {
             }
           }}
         />
-        <button type="submit">Valider</button>
+        <button type="submit">{t('interface.accueil.saisieCode.SaisieCode.5')}</button>
         <button type="button" onClick={retourAccueil}>
-          Retour
+          {t('interface.accueil.saisieCode.SaisieCode.6')}
         </button>
       </form>
       <p className={'ac-msg' + (a.ton ? ' ' + a.ton : '')} aria-live="polite">

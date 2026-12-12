@@ -1,6 +1,6 @@
 # Vimopolis · Curseur
 
-**Curseur** est un RPG néon où l’on apprend Vim en jouant. Vous incarnez **Cursy**, un petit curseur, le dernier programme qui clignote encore dans **Vimopolis**, une ville-terminal tenue par la Famiglia Puntatore. Vous traversez la ville avec les touches de Vim, vous déboguez les glitchs en réparant leurs mots, et des simulateurs cachés installent de nouvelles routines.
+**Curseur** est un RPG néon, en français et en anglais, où l’on apprend Vim en jouant. Vous incarnez **Cursy**, un petit curseur, le dernier programme qui clignote encore dans **Vimopolis**, une ville-terminal tenue par la Famiglia Puntatore. Vous traversez la ville avec les touches de Vim, vous déboguez les glitchs en réparant leurs mots, et des simulateurs cachés installent de nouvelles routines.
 
 ▶ **Jouer** : <https://lunik.github.io/Vimopolis/jeu/>
 
@@ -12,6 +12,7 @@
 | [`src/jeu/logique/`](src/jeu/logique/) | La logique du jeu : Vim, ville, combats, simulateur, zones, code de progression. Sans accès au DOM, pour être testée dans Node. |
 | [`src/jeu/assets/`](src/jeu/assets/) | Les dessins du jeu : les personnages, et les tuiles, glitchs et décors de la ville. |
 | [`src/jeu/affichage/`](src/jeu/affichage/) | L’affichage du jeu : composants React, état de l’interface, rendu canvas, calques SVG, styles. |
+| [`src/i18n/`](src/i18n/) | Tous les textes affichés, en français et en anglais (i18next). La langue suit le navigateur, ou le choix FR/EN de la navigation. |
 | [`src/pages/`](src/pages/) | Les pages annexes : accueil, concept, design, planche de personnages. |
 | [`design/`](design/) | Les jetons de design au format DTCG (couleurs, thèmes, polices) et le script qui en dérive tout le style du site. |
 | [`public/`](public/) | Les icônes de l’application, générées depuis `public/icone.svg`. |
@@ -37,7 +38,7 @@ npm run tokens     # régénère les styles après un changement dans design/tok
 npm test
 ```
 
-Les tests rejouent le moteur dans Node. Ils vérifient le parcours complet des deux zones, les combats (fuite et défaite), la rotation des dialogues, que les objectifs des combats du District Insertion sont minimaux, que le minimum de frappes de chaque zone (48 et 78, les seuils de l’étoile d’or) est juste en le recalculant par un solveur, et que les codes de progression de l’ancien site restent valides.
+Les tests rejouent le moteur dans Node. Ils vérifient le parcours complet des deux zones, les combats (fuite et défaite), la rotation des dialogues, que les objectifs des combats du District Insertion sont minimaux, que le minimum de frappes de chaque zone (48 et 78, les seuils de l’étoile d’or) est juste en le recalculant par un solveur, que les codes de progression de l’ancien site restent valides, que tout se joue aussi en anglais, et que les textes français et anglais se correspondent.
 
 ## Publier
 

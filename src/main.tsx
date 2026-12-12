@@ -12,10 +12,13 @@ import './design/tokens.css';
 import './styles/base.css';
 import './styles/nav.css';
 import './styles/commun.css';
+import { detecterLangue } from './i18n/detection';
 import { App } from './App';
 
 /* L’application se met à jour d’elle-même : une nouvelle version publiée remplace l’ancienne au prochain chargement. */
 registerSW({ immediate: true });
+
+detecterLangue();
 
 createRoot(document.getElementById('racine')!).render(
   <StrictMode>

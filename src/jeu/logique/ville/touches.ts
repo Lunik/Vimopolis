@@ -6,13 +6,14 @@ import { toucheSimulateur } from '../simulateur/simulateur';
 import { bondir, marcher } from './deplacement';
 import { entrerEnInsertion, toucheInsertion } from './insertion';
 import { interagir } from './interactions';
+import { texte } from '../i18n';
 
 /* L’entrée du moteur : une touche tapée par le joueur, comme « j », « K », « <Esc> » ou « <CR> ». */
 export function jouerTouche(k: string) {
   if (frappeCompte()) JEU.frappes++;
   /* Les comptes sont une routine que Root installe : avant lui, un chiffre ne fait rien. */
   if (/^[1-9]$/.test(k) && !JEU.chiffres && JEU.mode !== 'dialogue') {
-    const t = `${enTouches(k)} : routine de comptes non installée. Root, à la planque, vous l’apprendra.`;
+    const t = texte('jeu.ville.touches.jouerTouche.1', { enTouches: enTouches(k) });
     if (JEU.mode === 'combat') {
       JEU.combat.msg = t;
       JEU.combat.ton = 'ko';
@@ -49,8 +50,7 @@ export function toucheDialogue(k: string) {
 }
 
 export function toucheVille(k: string) {
-  if (k === '<Fleche>')
-    return annoncer('Flèches confisquées par la Famiglia Puntatore. Utilisez {h} ← {j} ↓ {k} ↑ {l} →.', 'ko');
+  if (k === '<Fleche>') return annoncer(texte('jeu.ville.touches.toucheVille.1'), 'ko');
   if (k === '<Esc>') {
     JEU.pend = '';
     return;
@@ -71,28 +71,25 @@ export function toucheVille(k: string) {
   if (DIRS[k]) return marcher(DIRS[k], n, txt);
   if (k === 'K') return interagir();
   if (k === 'x') {
-    if (!JEU.cap.has('x')) return annoncer('Aucun module de désintégration installé.', 'ko');
+    if (!JEU.cap.has('x')) return annoncer(texte('jeu.ville.touches.toucheVille.2'), 'ko');
     if (JEU.M[JEU.r][JEU.c] === 'o') {
       JEU.M[JEU.r][JEU.c] = ',';
       JEU.entree = null;
       FX.eclat(JEU.r, JEU.c);
       FX.label('x', JEU.r, JEU.c);
-      return annoncer('{x} : le bloc corrompu se désintègre sous vous.', 'ok');
+      return annoncer(texte('jeu.ville.touches.toucheVille.3'), 'ok');
     }
 
-    return annoncer('{x} désintègre ce qui est sous le curseur : placez-vous sur un bloc corrompu.', 'ko');
+    return annoncer(texte('jeu.ville.touches.toucheVille.4'), 'ko');
   }
 
   if (k === 'w' || k === 'b') {
     if (!JEU.cap.has('w'))
-      return annoncer(`${enTouches(k)} : routine de bond non installée. Le Simulateur l’enseigne.`, 'ko');
+      return annoncer(texte('jeu.ville.touches.toucheVille.5', { enTouches: enTouches(k) }), 'ko');
     return bondir(k === 'w' ? 1 : -1, n, txt);
   }
 
   if ('iaAIoO'.includes(k) && zoneCourante().insertion) return entrerEnInsertion(k, txt);
-  if (k === ':')
-    return annoncer(
-      'La ligne de commande s’ouvrira dans la Spire. Ici, {:q!} sert à vous déconnecter d’un combat.'
-    );
-  return annoncer(`${enTouches(txt)} ne fait rien ici.`, 'ko');
+  if (k === ':') return annoncer(texte('jeu.ville.touches.toucheVille.6'));
+  return annoncer(texte('jeu.ville.touches.toucheVille.7', { enTouches: enTouches(txt) }), 'ko');
 }

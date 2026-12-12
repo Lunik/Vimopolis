@@ -16,9 +16,13 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "outDir": "./node_modules/.tmp/moteur",
-    "noUnusedLocals": true
+    "noUnusedLocals": true,
+    "resolveJsonModule": true
   },
   "include": [
-    "src/jeu/logique"
+    "src/jeu/logique",
+    "src/i18n/ressources.ts",
+    "src/i18n/fr/*.json",
+    "src/i18n/en/*.json"
   ]
 }

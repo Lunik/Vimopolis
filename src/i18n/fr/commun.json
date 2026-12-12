@@ -1,0 +1,14 @@
+{
+  "nav": {
+    "titre": "Navigation du site",
+    "jouer": "Jouer",
+    "personnages": "Personnages",
+    "design": "Design",
+    "concept": "Concept"
+  },
+  "langue": {
+    "groupe": "Langue",
+    "fr": "Français",
+    "en": "English"
+  }
+}

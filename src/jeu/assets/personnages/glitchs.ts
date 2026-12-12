@@ -3,33 +3,15 @@
 import { RM } from '../../../commun/mouvement';
 import { mot } from './formes';
 import type { Perso } from './types';
+import { t } from '../../logique/i18n';
 import { COULEURS, MAGENTA_SOMBRE } from './palette';
 import { ctx, enDetail, lueur, opts, remplir, sansLueur } from './pinceau';
 import { TOKENS } from '../../../design/tokens';
 
 export const GLITCHS: Perso = {
-  nom: 'Les glitchs',
   c: COULEURS.magenta,
-  forme: 'grille',
-  role: 'Ennemis · fautes de frappe qui ont pris confiance en elles',
-  essence:
-    'Le parasite ronge les lettres, l’écho répète tout ce qu’il touche. Ils ne parlent pas : ils déforment.',
-  signes: [
-    ['Grilles de pixels', 'le parasite est une tique à pattes, l’écho une onde sonore en losange'],
-    ['Dédoublement en magenta sombre', 'jamais en cyan, la couleur du joueur'],
-    ['Yeux glacés', 'deux pixels clairs, la seule chose fixe chez eux'],
-    [
-      'Sur le portrait',
-      'l’écho traîne deux copies fantômes ; chacun porte au-dessus de lui le mot qu’il a corrompu'
-    ]
-  ],
-  palette: [
-    [TOKENS.neon.magenta, 'magenta'],
-    [TOKENS.perso.magentaSombre, 'magenta sombre'],
-    [TOKENS.neon.glace, 'glace']
-  ],
+  palette: [TOKENS.neon.magenta, TOKENS.perso.magentaSombre, TOKENS.neon.glace],
   expr: 'neutre',
-  ligne: 'Le pont pont est est soljde soljde…',
   dessin() {
     const motif = (P, ox, oy, px, alpha, yeux) => {
       const w = P[0].length,
@@ -86,8 +68,8 @@ export const GLITCHS: Perso = {
       const j = RM ? 0 : Math.floor(opts.t / 140) % 5 === 0 ? 1.5 : 0;
       mot('chqat', 24 - j, 38, 7, MAGENTA_SOMBRE);
       mot('chqat', 24 + j, 38, 7, COULEURS.magenta);
-      mot('pont pont', 68 - j, 26, 7, MAGENTA_SOMBRE);
-      mot('pont pont', 68 + j, 26, 7, COULEURS.magenta);
+      mot(t('personnages.dessins.echo'), 68 - j, 26, 7, MAGENTA_SOMBRE);
+      mot(t('personnages.dessins.echo'), 68 + j, 26, 7, COULEURS.magenta);
       remplir(COULEURS.magenta);
       for (let i = 0; i < 7; i++) {
         const x = ((i * 37 + Math.floor(opts.t / 300) * 11) % 90) + 5,

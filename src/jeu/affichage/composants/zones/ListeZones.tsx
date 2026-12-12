@@ -5,9 +5,11 @@ import { jouerZone, pointerZone } from '../../etat/menu-zones';
 import { ZONES_SAUVEES } from '../../etat/sauvegarde';
 import { Texte } from '../Texte';
 import { Etoiles } from './Etoiles';
+import { Trans, useTranslation } from 'react-i18next';
 
 /* La liste des zones : numéro, nom, notions, record et étoiles, et le bouton pour (re)jouer. */
 export function ListeZones() {
+  const { t } = useTranslation();
   const m = UI.menu,
     liste = useRef<HTMLOListElement>(null);
 
@@ -35,11 +37,13 @@ export function ListeZones() {
               {z.jouable && (
                 <div className="zn-record">
                   {sauvee ? (
-                    <>
-                      Record : <b>{sauvee.record}</b> frappes <span>· minimum {z.min}</span>
-                    </>
+                    <Trans
+                      i18nKey="interface.zones.listeZones.record"
+                      values={{ record: sauvee.record, min: z.min }}
+                      components={{ b: <b />, span: <span /> }}
+                    />
                   ) : (
-                    <span>Pas encore terminée · minimum {z.min} frappes</span>
+                    <span>{t('interface.zones.listeZones.ListeZones.4', { min: z.min })}</span>
                   )}
                 </div>
               )}
@@ -48,10 +52,10 @@ export function ListeZones() {
               <Etoiles id={z.id} record={sauvee ? sauvee.record : 0} />
               {z.jouable ? (
                 <button type="button" onClick={() => jouerZone(i)}>
-                  {sauvee ? 'Rejouer' : 'Jouer'}
+                  {t(sauvee ? 'interface.zones.listeZones.rejouer' : 'interface.zones.listeZones.jouer')}
                 </button>
               ) : (
-                <span className="bientot">À venir</span>
+                <span className="bientot">{t('interface.zones.listeZones.ListeZones.5')}</span>
               )}
             </div>
           </li>

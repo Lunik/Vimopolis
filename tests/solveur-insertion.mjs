@@ -1,13 +1,10 @@
 // Solveur : nombre minimal de frappes pour finir le District Insertion (Dijkstra sur l’état du moteur).
 // Les combats se jouent avec leur solution minimale, prouvée par combats-insertion.js.
+import { SOLUTION } from './langue.mjs';
 import * as X from '../src/jeu/logique/index.ts';
 
 const { JEU } = X;
-const COMBATS_OPT = {
-  i1: ['w', 'i', 'r', '<Esc>', 'w', 'w', 'a', 'i', '<Esc>'],
-  i2: ['I', 'r', '<Esc>', 'A', 'n', '<Esc>'],
-  boucle: ['A', ' ', ':', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'sortir', '<Esc>']
-};
+const COMBATS_OPT = { i1: SOLUTION.i1, i2: SOLUTION.i2, boucle: SOLUTION.boucle };
 const passe = () => {
   let i = 0;
   while (JEU.mode === 'dialogue' && i++ < 60) X.jouerTouche('j');

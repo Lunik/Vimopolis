@@ -1,6 +1,7 @@
 /* Progression gardée dans le navigateur. Les clés et leur format ne changent pas depuis le site statique :
    les records et profils déjà enregistrés sur lunik.github.io restent lisibles. */
 import { codeLire, etoiles } from '../../logique';
+import { t } from '../../logique/i18n';
 
 export interface ZoneSauvee {
   argent: boolean;
@@ -80,7 +81,7 @@ export function restaurerCode(texte: string): { ok: boolean; message: string } {
   return {
     ok: true,
     message: n
-      ? `Progression restaurée : ${n} zone${n > 1 ? 's' : ''} terminée${n > 1 ? 's' : ''}.`
-      : 'Code valide, mais il ne contient aucune zone terminée.'
+      ? t('interface.etat.sauvegarde.restaurerCode.1', { count: n })
+      : t('interface.etat.sauvegarde.restaurerCode.2')
   };
 }

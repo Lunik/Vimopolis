@@ -1,0 +1,199 @@
+{
+  "page": {
+    "titre": "Curseur characters",
+    "description": "Curseur’s character design sheet: Cursy, Root, Katia, Ping, Don Puntatore, Néko-chan and the glitches."
+  },
+  "fiches": {
+    "cursy": {
+      "nom": "Cursy",
+      "forme": "rectangle",
+      "role": "The hero · a cursor the Famiglia failed to erase",
+      "essence": "Small, stubborn, always blinking. He doesn’t talk: he acts, one keystroke at a time.",
+      "signes": [
+        ["Solid rectangle", "the only character in reverse video: cyan body, dark face"],
+        ["The blink", "his whole body fades once every three seconds, like a real cursor"],
+        ["The underline", "a “_” stroke at his feet, a leftover from his old form"],
+        [
+          "On the portrait",
+          "a trail of his past positions and his four keys, each floating to its own rhythm, slightly askew: k on top, j below, h on the left, l on the right"
+        ]
+      ],
+      "palette": ["cyan", "night"],
+      "ligne": "*blinks* No arrow keys? No problem. I’ve got {h}{j}{k}{l}.",
+      "court": "Cursy"
+    },
+    "root": {
+      "nom": "Root",
+      "forme": "circle",
+      "role": "Ally · legendary engineer, leader of the Little Byte resistance",
+      "essence": "Big, slow to get up, unbeatable at the keyboard. He lives on noodles and cold coffee, under Néko-chan’s watchful eye.",
+      "signes": [
+        ["Circle", "a ball sitting on the ground, the widest of the crew, topped with a big headset"],
+        ["Headset and round glasses", "no screen: his ASCII eyes sit right in the lenses"],
+        [
+          "The noodle bowl",
+          "chopsticks stuck in the noodles, steam rippling on the portrait, reduced to a bowl on the map"
+        ],
+        [
+          "On the portrait",
+          "short arms, three-day stubble, headset cable, coffee stain, and Néko-chan floating to his right, mirroring his expressions"
+        ]
+      ],
+      "palette": ["violet", "body", "ice"],
+      "ligne": "Old hand’s tip: a number in front of a command repeats it. {6l}, and you’re at her place.",
+      "court": "Root"
+    },
+    "kea": {
+      "nom": "Comrade Katia",
+      "forme": "trapezoid",
+      "role": "Ally · tinkerer at the patch workshop",
+      "essence": "She fixes everything with a hammer and duct tape. Blunt, warm, afraid of nothing. “Davaï!”",
+      "signes": [
+        ["Trapezoid", "a body that flares out towards the bottom, topped with an ushanka"],
+        ["Ushanka", "domed crown, fur band and flaps hanging down along the cheeks"],
+        ["Welding goggles", "two circles around the ASCII eyes, no screen"],
+        [
+          "The wrench",
+          "a real one, held diagonally: fixed jaw, movable jaw, thumbwheel and a hole at the end of the handle"
+        ],
+        ["On the portrait", "overalls, tool belt, boots, sparks"]
+      ],
+      "palette": ["violet", "fur", "ice"],
+      "ligne": "Davaï, Cursy, come in! Here, we fix everything with a hammer and duct tape.",
+      "court": "Katia"
+    },
+    "ping": {
+      "nom": "Ping",
+      "forme": "oval",
+      "role": "Ally · packet farmer, camped by the stream",
+      "essence": "A former MMO player, he farms twenty hours a day and knows every relay in the stream. Counts everything in loot. “Nǐ hǎo!”",
+      "signes": [
+        ["Oval", "a round head on a rounded body, leaning on his bag"],
+        ["Hiking backpack", "a narrow backpack sticking up above his shoulders"],
+        ["Diode antenna", "screwed onto the headset band, the diode blinks on the portrait as on the map"],
+        [
+          "On the portrait",
+          "one-piece call-centre headset with boom mic and dangling cable, straps and chest strap, sneakers, rising loot"
+        ]
+      ],
+      "palette": ["violet", "bag", "ice"],
+      "ligne": "Nǐ hǎo, Cursy! Me, I farm packets in the stream, twenty hours a day. The loot is good tonight.",
+      "court": "Ping"
+    },
+    "puntatore": {
+      "nom": "Don Puntatore",
+      "forme": "arrow",
+      "role": "Antagonist · godfather of the Famiglia Puntatore",
+      "essence": "The mouse pointer turned godfather. He confiscated the keyboard’s arrow keys and sells clicks. Polite, menacing, very pleased with himself. “Capisce?”",
+      "signes": [
+        ["Arrow", "his whole body is the classic pointer, bulkier than the allies"],
+        ["The fedora", "felt, pinched crown and red band, pulled down over the tip until it hides it"],
+        ["The smug look", "half-closed eyelids “- u -” by default; his anger, he saves for you"],
+        ["A pointer-shaped shadow", "even his shadow on the ground is shaped like an arrow"],
+        [
+          "On the portrait",
+          "two arrow henchmen behind him, a red tie angled along the pointer’s axis, swinging, two-tone shoes"
+        ]
+      ],
+      "palette": ["red", "suit", "felt", "henchmen"],
+      "ligne": "The keyboard’s arrow keys, they belong to me. You want to move? You click. Capisce?",
+      "court": "Don Puntatore"
+    },
+    "neko": {
+      "nom": "Néko-chan",
+      "forme": "triangle",
+      "role": "Ally · Root’s holographic intelligence",
+      "essence": "The only one who can tell Root to go to sleep. Gentle, worried about him, always projected. “Ganbatte!”",
+      "signes": [
+        ["Triangle", "a triangular dress, pigtails falling straight along the body"],
+        ["Hologram", "translucent, scanlines across the dress, she flickers"],
+        ["Cat ears", "two triangles above the head, visible at 44 px"],
+        [
+          "On the portrait",
+          "projector beam and base, a bow in her hair, strands, violet cheeks, frills, an ASCII heart and sparkles"
+        ]
+      ],
+      "palette": ["ice", "violet"],
+      "ligne": "Ganbatte, Cursy! Root-senpai is counting on you <3",
+      "court": "Néko-chan"
+    },
+    "glitchs": {
+      "nom": "The glitches",
+      "forme": "grid",
+      "role": "Enemies · typos that grew confident",
+      "essence": "The parasite gnaws at letters, the echo repeats everything it touches. They don’t talk: they distort.",
+      "signes": [
+        ["Pixel grids", "the parasite is a tick with legs, the echo a diamond-shaped sound wave"],
+        ["Doubling in dark magenta", "never in cyan, the player’s colour"],
+        ["Icy eyes", "two light pixels, the only fixed thing about them"],
+        ["On the portrait", "the echo trails two ghost copies; each carries above it the word it corrupted"]
+      ],
+      "palette": ["magenta", "dark magenta", "ice"],
+      "ligne": "The bridge bridge is is soljd soljd…",
+      "court": "The glitches"
+    }
+  },
+  "expressions": {
+    "neutre": "Neutral",
+    "joie": "Joy",
+    "colere": "Anger",
+    "surprise": "Surprise",
+    "suffisant": "Smug"
+  },
+  "holos": {
+    "root-holo": "Root · holo",
+    "katia": "Comrade Katia · holo",
+    "ping": "Ping · holo",
+    "puntatore-holo": "Don Puntatore · holo",
+    "neko-holo": "Néko-chan · holo",
+    "systeme": "// System",
+    "borne": "Holo kiosk",
+    "simulateur": "Jump simulator",
+    "butin": "Loot",
+    "sas": "Tower airlock"
+  },
+  "signe": "<b>{{nom}}</b>: {{texte}}",
+  "holo": " · holo",
+  "portraitDe": "Portrait of {{nom}}",
+  "surLaCarteDe": "{{nom}} on the map",
+  "carteAgrandieDe": "{{nom}}, enlarged map version",
+  "silhouetteDe": "Silhouette of {{nom}}",
+  "expressionDe": "{{nom}}, {{expression}}",
+  "transmission": "transmission",
+  "voixSysteme": "system voice",
+  "Apercu": {
+    "1": "<kbd>j</kbd> or <kbd>Enter</kbd> ▾",
+    "2": "Holo transmission"
+  },
+  "Personnages": {
+    "1": "Curseur characters",
+    "2": "Every inhabitant of Vimopolis is a program: a block for a body, a screen for a face, an accessory you can recognise at 44 pixels. The dialogue portrait and the map sprite come from the same drawing.",
+    "3": "Four rules of the line",
+    "4": "One drawing",
+    "5": "The map sprite is the simplified portrait: same body, same head, same signature accessory, thicker lines. Arms, textures, mouth and scenery only appear at large size.",
+    "6": "One primary shape",
+    "7": "Each one fits in a simple shape that must read as a flat silhouette at 44 px: rectangle (Cursy), circle (Root), trapezoid (Katia), oval (Ping), arrow (Puntatore), triangle (Néko), grid (glitches).",
+    "8": "One role colour",
+    "9": "The outline says who you are: cyan for Cursy, violet for allies, red for the Famiglia, magenta for glitches. Allies’ eyes and accessories are ice. Amber (interactive) and lime (success) belong to the interface: no character wears them.",
+    "10": "An ASCII face",
+    "11": "No skin: characters, set on a shared 26 × 16 grid, eyes on the same third, the same font for everyone. <code>o_o</code> neutral, <code>^_^</code> joy, <code>\\o n o/</code> anger, <code>O o O</code> surprise, <code>-u-</code> smug, <code>-_-</code> blinking. No screen: the glyphs sit directly on the character. On the map, only the two eyes remain.",
+    "12": "Sheets",
+    "13": "on the map",
+    "14": "map ×2",
+    "15": "silhouette",
+    "16": "In transmission",
+    "17": "When a character speaks from afar, in the middle of someone else’s dialogue, they appear as a hologram: the same drawing, but tinted with their colour, crossed by scanlines and a band of light, with a flicker, slices that jump like a disturbed signal, a beam and a projector base. The dialogue box switches to dotted lines. Néko-chan is already a hologram: she keeps her own rendering. Faceless voices speak through a monitor, itself projected when it’s a holo kiosk.",
+    "18": "The crew to scale",
+    "19": "All the characters at map size",
+    "20": "At the actual size of a map tile (44 px). Root spills over his tile, Cursy is the smallest and the only one in reverse video.",
+    "21": "All the silhouettes at map size",
+    "22": "The primary-shape test: as a flat shape, at 44 px, each must read on its own. Rectangle, circle with headset, trapezoid with ushanka, oval with backpack, arrow with fedora, triangle with ears, pixel grid.",
+    "23": "All the characters at portrait size",
+    "24": "The same, at dialogue portrait size."
+  },
+  "groupePersonnage": "Character",
+  "groupeExpression": "Expression",
+  "dessins": {
+    "echo": "bridge bridge"
+  }
+}

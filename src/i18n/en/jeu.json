@@ -1,0 +1,642 @@
+{
+  "locuteurs": {
+    "root": "Root",
+    "root-holo": "Root · holo",
+    "terminal-root": "Root’s terminal",
+    "katia": "Comrade Katia",
+    "ping": "Ping, gold farmer",
+    "neko-holo": "Néko-chan · holo",
+    "puntatore": "Don Puntatore",
+    "puntatore-holo": "Don Puntatore · holo",
+    "systeme": "// System",
+    "borne": "Holo kiosk",
+    "simulateur": "Jump simulator",
+    "butin": "Loot",
+    "sas": "Tower airlock",
+    "ascenseur": "Famiglia elevator"
+  },
+  "combat": {
+    "combat": {
+      "lancerCombat": {
+        "1": "Connection established. Every keystroke counts."
+      },
+      "toucheCombat": {
+        "1": "Emergency disconnect. {Entrée} to continue.",
+        "2": "{{enTouches}} does nothing in combat. {:q!} to disconnect.",
+        "3": "No arrows here either: {h} and {l} move the cursor.",
+        "4": "Patch applied! −{{corrections}} corruption.",
+        "5": "{{parfait}}The glitch crumbles into pixels. {{frappes}} keystrokes out of {{par}}, +{{gain}} XP.",
+        "6": " Level {{niv}}! Max integrity: {{pvMax}}.",
+        "7": " {Entrée} to continue.",
+        "8": "Time’s up: the glitch is eating your integrity! −1",
+        "9": "System crash… {Entrée} to reboot."
+      },
+      "terminerCombat": {
+        "1": "Disconnected. The glitch is still waiting for you."
+      },
+      "parfait": "Flawless debug! "
+    }
+  },
+  "simulateur": {
+    "simulateur": {
+      "ouvrirSimulateur": {
+        "1": "The cursor is on the first platform."
+      },
+      "toucheSimulateur": {
+        "1": "You leave the simulator.",
+        "2": "{{enTouches}} does nothing here. {:q} to exit.",
+        "3": "{{enTouches}} is not allowed here: {h} {j} {k} {l} {w} {b} {e}.",
+        "4": "{{enTouches}}: nothing that way.",
+        "5": "Three falls: the simulation restarts.",
+        "6": "Into the void! {{enTouches}} dropped you off the platform. ({{plongeons}}/3)",
+        "7": "Key {{size}}/{{length}} collected!",
+        "8": "The exit needs both keys.",
+        "9": "Simulation complete: {{coups}} jumps out of {{objectif}} {{etoiles}}. {Entrée} to continue."
+      },
+      "quitterSimulateur": {
+        "1": [
+          "New routine: {w} and {b}.",
+          "In the city, {w} makes you jump east over the stream, {b} west. Two tiles at most: look for the relay."
+        ],
+        "2": "You leave the simulator."
+      }
+    }
+  },
+  "ville": {
+    "deplacement": {
+      "marcher": {
+        "1": "{{enTouches}}: stopped after {{pas}} steps.",
+        "2": "The data stream. {w} or {b} to jump, two tiles at most.",
+        "3": "The data stream. Fall in and you get erased.",
+        "4": "Blocked.",
+        "5": "{{enTouches}}: stopped after {{pas}} steps."
+      },
+      "bondir": {
+        "1": "Too wide: {{largeur}} tiles of stream. You can jump over two at most. Look for a relay.",
+        "2": "No ground to land on.",
+        "3": "{{enTouches}}: nothing to cross on this side.",
+        "4": "{{enTouches}}: you jump over the stream.",
+        "5": "{{enTouches}}: sprint to the end of the street."
+      }
+    },
+    "insertion": {
+      "messageLigneVide": {
+        "1": "An empty line: nothing is written here yet. Katia, on the quay, knows how to write it.",
+        "2": "An empty line: you don’t cross it, you write it. At the edge, {a} to write eastward.",
+        "3": "An empty line: you don’t cross it, you write it. At the edge, {i} to write westward.",
+        "4": "The void, below. {o} opens a line under your feet.",
+        "5": "The void, below. No street goes down.",
+        "6": "The void, above. {O} opens a line above you.",
+        "7": "The void, above."
+      },
+      "entrerEnInsertion": {
+        "1": "{{enTouches}}: routine not installed. {{quiEnseigne}}",
+        "2": "{{enTouches}}: you can’t open a line here, {{cote}} is already built. Look for the edge of the void.",
+        "3": "Every letter you type lays a tile. {Échap} to go back to Normal mode."
+      },
+      "toucheInsertion": {
+        "1": "Normal mode. {{bilan}}{{indice}}",
+        "2": "Arrows confiscated, even in Insert mode. {Échap} first, then {h} {j} {k} {l}.",
+        "3": "Nothing to erase in this insertion.",
+        "4": "Tile erased. “{{txt}}”",
+        "5": "{Entrée} opens nothing in the city: {o} is what opens a line. {Échap} to go back to Normal mode.",
+        "6": "The footbridge reaches the bank! “{{txt}}”. {Échap} to go back to Normal mode.",
+        "7": "“{{txt}}”",
+        "8": "You’re in Insert mode: {{enTouches}} gets typed instead of moving you. {Échap} first!",
+        "9": "The footbridge already reaches the bank. {Échap} to go back to Normal mode, then move on.",
+        "10": "Nothing to write here: this isn’t an empty line. {Échap} to go back to Normal mode."
+      },
+      "quiEnseigne": {
+        "ia": "Katia, on the quay, will install it for you.",
+        "AI": "Ping, up north, will install it for you.",
+        "o": "Root’s terminal, on the square, will teach it to you."
+      },
+      "dessous": "the space below",
+      "dessus": "the space above",
+      "dalles_one": "{{count}} tile written.",
+      "dalles_other": "{{count}} tiles written.",
+      "rienEcrit": "Nothing written."
+    },
+    "interactions": {
+      "indice": {
+        "1": "Type {K} to open the channel.",
+        "2": "A holo kiosk. Type {K} to read it.",
+        "3": "An entrance. Type {K} to go in.",
+        "4": "A door. Type {K} to knock.",
+        "5": "You’re on a corrupted block. Type {x} to disintegrate it.",
+        "6": "A corrupted block holds you back. You can’t get through."
+      },
+      "interagir": {
+        "1": "Nothing under the cursor. Stand on an ally, a kiosk or an entrance, then type {K}."
+      },
+      "terminerZone": {
+        "1": "Zone cleared in {{frappes}} keystrokes."
+      }
+    },
+    "touches": {
+      "jouerTouche": {
+        "1": "{{enTouches}}: count routine not installed. Root, at the hideout, will teach it to you."
+      },
+      "toucheVille": {
+        "1": "Arrows confiscated by the Famiglia Puntatore. Use {h} ← {j} ↓ {k} ↑ {l} →.",
+        "2": "No disintegration module installed.",
+        "3": "{x}: the corrupted block disintegrates beneath you.",
+        "4": "{x} disintegrates what’s under the cursor: stand on a corrupted block.",
+        "5": "{{enTouches}}: jump routine not installed. The Simulator teaches it.",
+        "6": "The command line will open in the Spire. Here, {:q!} disconnects you from a combat.",
+        "7": "{{enTouches}} does nothing here."
+      }
+    }
+  },
+  "zones": {
+    "districtInsertion": {
+      "acces": {
+        "P": {
+          "1": [
+            "“Insert District. Empty lines, marked “~”, can’t be crossed: they get written.”",
+            "Below it, a Famiglia ad: “Flat-pack footbridge, 99 credits. Delivery in six weeks.” Someone tagged over it: “{a} + 3 letters.”"
+          ],
+          "2": ["*slurp* The Loop is just below the square. Stand at the edge, {o}, a few letters, {Échap}."],
+          "3": [
+            "You know what a loop with no exit does? It heats up. Néko-chan had to cool the server with a desk fan."
+          ],
+          "4": [
+            "In Vim, you spend more time in Normal than in Insert. You go in, you write, you come out. Like a good raid."
+          ],
+          "5": ["The terminal lights up. A smell of noodles comes out of the fan."],
+          "6": [
+            "*slurp* Cursy! You made it to the square. Néko-chan is watching the district cameras, she saw you go by.",
+            "The Infinite Loop has gone to ground down below, on a line the Famiglia cut off from everything else. No street goes down there.",
+            "So you’ll open one. {o} opens a new line under your feet and switches to Insert: then you write eastward.",
+            "Stand at the south-east edge of the square: the less you write, the less you type."
+          ],
+          "7": "New routine: {o}, open a line below",
+          "8": ["And {O} opens a line above! Root-senpai always forgets to say so ♡"]
+        },
+        "E": {
+          "1": [
+            "The doors stay shut. A screen blinks: “while true… while true…”",
+            "The Infinite Loop is jamming the mechanism."
+          ],
+          "2": ["The doors open with a very polite “ding”."],
+          "3": [
+            "So you write now. Insert, append, open lines… Not bad, for a little cursor.",
+            "But at the Operators’ Market, you’ll have to cut, copy, paste. And there, piccolo, my boys are waiting for you with scissors.",
+            "Arrivederci… — End of chapter 2."
+          ]
+        }
+      },
+      "introduction": {
+        "demarrerDistrictInsertion": {
+          "1": [
+            "Insert District, 4:02 a.m. Here, the Famiglia Puntatore has erased half the streets.",
+            "Where nothing is left, the city shows an empty line, marked “~”. Like in Vim, after the end of the file."
+          ],
+          "2": [
+            "Benvenuto to the Insert District, piccolo. Here, you don’t get ahead by walking. You get ahead by writing.",
+            "And you, you can’t even write. My associate, the Infinite Loop, is waiting for you at the far end of the district.",
+            "She’s been spinning since 1987. She never learned how to stop. Capisce?"
+          ],
+          "3": [
+            "Your Little Byte routines are still installed: {hjkl}, counts, {x}, {w} and {b}.",
+            "Comrade Katia has set up a mobile workshop on the quay, right next to you. Stand on her, then {K}."
+          ]
+        }
+      },
+      "katia": {
+        "parlerAKatia": {
+          "1": [
+            "Davaï, Cursy! Have you seen this district? Half the streets have been erased. Only empty lines are left.",
+            "Here, we don’t repair with a hammer: we write. I’m installing the insertion module for you.",
+            "{i} writes just before the cursor, westward. {a} writes just after, eastward. Every letter you type lays a tile.",
+            "And when you’re done: {Échap}. Otherwise you stay in Insert, and everything you type becomes text. Even {h}, {j}, {k} and {l}.",
+            "Go to the end of the quay, to the east, and type {a}. Three letters, {Échap}, and you’re through."
+          ],
+          "2": "New routines: {i} and {a}, then {Échap} to go back to Normal",
+          "3": [
+            "In Insert, you become a bar, like Vim’s cursor. A bar doesn’t move forward: it writes.",
+            "As long as the bottom line says “-- INSERT --”, {Échap} first."
+          ],
+          "4": [
+            "One letter too many? {Effacer} removes it, as long as you’re in Insert. Where I come from, we throw nothing away, but we don’t waste either."
+          ],
+          "5": [
+            "My grandmother used to say: “Never leave a job site open.” In Vim, the job site is Insert mode. You close it with {Échap}."
+          ],
+          "6": [
+            "Puntatore erased these streets to sell flat-pack footbridges. Ninety-nine credits a footbridge.",
+            "We write them in three letters. For free, comrade."
+          ]
+        }
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy! Welcome to my new spot. Here, the loot is letters.",
+            "Look: the street stops to the east. You’d dash with {w}, then {a}. Two keystrokes before you even write.",
+            "Me, I do {A}. One keystroke: {A} sends you to the end of the line and switches to Insert. {I} does the same, at the start of the line.",
+            "I’ll install them for you. Optimized farming, zero wasted steps. Xièxie!"
+          ],
+          "2": "New routines: {A} and {I}, at the end and the start of the line",
+          "3": [
+            "The Loop has stopped? My servers cooled down by ten degrees. I farm twice as fast.",
+            "I still owe you a favor. I keep track, you know. In a spreadsheet."
+          ],
+          "4": ["{A} for the end of the line, {I} for the start. The middle is for tourists."],
+          "5": [
+            "The corrupted block, on the north road? You still have {x}. One keystroke, and it no longer exists."
+          ],
+          "6": [
+            "The Infinite Loop has been spinning at the far end of the district since 1987. Nobody ever taught her how to get out.",
+            "When you meet her, remember she’s missing a line."
+          ],
+          "7": ["Root says that in the Spire, you teleport by typing a word. Until then, I farm letters."]
+        }
+      },
+      "quete": {
+        "queteDistrictInsertion": {
+          "1": "Chapter 2 complete. Next district: the Operators’ Market.",
+          "2": "Insert mode: write, then {Échap}",
+          "3": "Find comrade Katia, on the quay ({K})",
+          "4": "Write a footbridge eastward: at the edge, {a}, three letters, {Échap}",
+          "5": "Debug the gap glitch",
+          "6": "Join Ping, up north",
+          "7": "Write the footbridge at the end of the street ({A})",
+          "8": "Disintegrate the corrupted block, to the north ({x})",
+          "9": "Cross the stream ({b}) and debug the truncator glitch",
+          "10": "Reach the square to the west ({I})",
+          "11": "Read Root’s terminal, on the square ({K})",
+          "12": "Open a line to the Loop’s lair ({o})",
+          "13": "Debug the Infinite Loop",
+          "14": "Take the Famiglia elevator"
+        },
+        "indiceDistrictInsertion": {
+          "1": "An empty line to the east: {a} to write it.",
+          "2": "An empty line to the east. Katia, on the quay, knows how to write it.",
+          "3": "An empty line to the west: {i} to write it.",
+          "4": "An empty line to the west.",
+          "5": "The void, just below: {o} opens a line.",
+          "6": "The void, just below. No street goes down."
+        },
+        "lieuDistrictInsertion": {
+          "1": "Insert District · the quay",
+          "2": "Farmers’ Street",
+          "3": "The Loop’s lair",
+          "4": "Open line",
+          "5": "Terminal Square",
+          "6": "High Street"
+        }
+      },
+      "rencontres": {
+        "rencontreDistrictInsertion": {
+          "1": [
+            "Alert: gap glitch detected!",
+            "It eats letters and leaves holes in words. Insert what’s missing, then {Échap} to confirm."
+          ],
+          "2": [
+            "Alert: truncator glitch detected!",
+            "It chops words at both ends. Stick the start and the end back on, without crossing the whole line."
+          ],
+          "3": [
+            "Ah, there you are in the lair. Let me introduce my associate, the Infinite Loop.",
+            "She’s been spinning since 1987. She never escaped. She never will. Just like you, piccolo."
+          ],
+          "4": [
+            "while true… while true… while true…",
+            "It’s missing a condition and an exit. Write them, and don’t forget {Échap}: she never found it."
+          ]
+        },
+        "victoireDistrictInsertion": {
+          "1": [
+            "You can insert a letter. Bravo. So can my three-year-old nephew.",
+            "But further on, the streets are long, and fingers get tired. Get a mouse, piccolo."
+          ],
+          "2": "Gap glitch debugged! Ping is waiting for you up north.",
+          "3": "Truncator glitch debugged! High Street is clear all the way to the end, to the west.",
+          "4": [
+            "Mamma mia… She stopped. Thirty-nine years of work.",
+            "Go on, take my elevator. We’ll see at the Market if you can cut as well as you write."
+          ],
+          "5": "The Infinite Loop is debugged! The Famiglia elevator is unlocked."
+        },
+        "defaiteDistrictInsertion": {
+          "1": ["Ha, ha! You see? Writing is tiring. Clicking is restful."],
+          "2": [
+            "We brought you back to the quay, comrade. Your integrity is recompiled, and your footbridges are still standing.",
+            "Write just what’s needed, and don’t forget {Échap} at the end."
+          ]
+        }
+      },
+      "regles": {
+        "conseil": "Think of {A} and {I}, dash with {w} and {b}, and open the line as close to the void as you can."
+      }
+    },
+    "petitOctet": {
+      "acces": {
+        "P": {
+          "1": [
+            "“A number in front of a command repeats it. {4k}: four tiles north, in a single order.”",
+            "Below it, a Famiglia ad: “Why type when you can click?” Someone tagged over it: “{hjkl} or nothing.”"
+          ],
+          "2": [
+            "“Data stream. A single relay lets you cross it, on line 8.”",
+            "“The Simulator, to the north-west, installs the jump routine.”"
+          ]
+        },
+        "S": {
+          "1": ["The simulator is still humming. Run the trial again to hit the jump target."],
+          "2": [
+            "A synthetic voice: “Prove you can jump from word to word.”",
+            "Trial: collect two keys, then reach the exit. Here, {w}, {b} and {e} are allowed."
+          ]
+        },
+        "E": {
+          "1": [
+            "The airlock is locked. The intercom crackles: “Nobody gets into Don Puntatore’s without an appointment.”",
+            "The echo glitch, out on the street, holds the key."
+          ],
+          "2": [
+            "Mamma mia… Guarda chi c’è. Little Cursy can walk, disintegrate and jump.",
+            "You broke my Echo. That’s not very respectful toward the Famiglia, capisce?",
+            "But the floors of my tower, they only open in Insert mode. And you, piccolo, you can’t even write.",
+            "We meet again in the Insert District. Arrivederci… — End of chapter 1."
+          ]
+        },
+        "D": {
+          "1": "Root’s hideout. It smells of noodles and cold coffee. The door only opens with a password.",
+          "2": "Katia’s workshop. A sign: “Here, we repair. We don’t sell.”"
+        }
+      },
+      "introduction": {
+        "demarrerPetitOctet": {
+          "1": [
+            "Vimopolis, 3:14 a.m. The Famiglia Puntatore has seized the network. Ever since, glitches have been eating words and cutting off streets.",
+            "Incoming holo message…"
+          ],
+          "2": [
+            "Buonasera, Vimopolis. This is Don Puntatore speaking, capisce?",
+            "From today, the arrow keys, they belong to me. You want to move? You click. And you pay the Famiglia.",
+            "And if anybody still types on a keyboard… my little glitches will make him an offer he can’t refuse."
+          ],
+          "3": [
+            "Somewhere in Little Byte, a little cursor is still blinking. His name is Cursy, and he has no intention of switching off.",
+            "Without arrows, Cursy moves with {h} ← {j} ↓ {k} ↑ {l} →.",
+            "Root is waiting for you just down to the left. Stand on him, then type {K} to open the channel."
+          ]
+        }
+      },
+      "katia": {
+        "parlerAKatia": {
+          "1": [
+            "Davaï, Cursy, come in! Corrupted block on North Street? Nu, no problem. Here, we fix everything with a hammer and duct tape.",
+            "I’m installing the {x} module for you. Old-school hardware: ugly, heavy, indestructible. Like me.",
+            "Step onto the block and type {x}. Bam! It disintegrates beneath you.",
+            "In a text, {x} deletes the character under the cursor. Against glitches, it works too, tovarich."
+          ],
+          "2": "New routine: {x}",
+          "3": [
+            "Eh, comrade Katia… Still tinkering in your little workshop?",
+            "You install modules without a Famiglia license. That’s very bad for the health of your workshop, capisce?"
+          ],
+          "4": [
+            "Nu, go click somewhere else, Puntatore! My workshop has survived power cuts far worse than you.",
+            "You, Cursy, off you go. And disintegrate that block for me."
+          ],
+          "5": [
+            "The {x} module is your blade, comrade. First aim at the faulty character with {f}, then strike.",
+            "One strike, one glitch. No waste. Where I come from, we throw nothing away, we repair."
+          ],
+          "6": [
+            "Hit the wrong key? {u}, and we undo. Even I miss a hammer blow sometimes.",
+            "We don’t cry, we start over. That’s what work is."
+          ],
+          "7": [
+            "Puntatore sells mice on credit. Me, I repair keyboards for free.",
+            "Guess who people come to see at three in the morning."
+          ],
+          "8": [
+            "My grandmother had an old-school terminal. Forty years, never once broke down. She used to say: “What is simple doesn’t break.”",
+            "Vim is the same, comrade. Simple. And it doesn’t break."
+          ],
+          "9": [
+            "Root? He eats noodles on my workbench and leaves crumbs in my capacitors.",
+            "But when the network goes down, he’s the one who brings it back up. So I let him. We’re a team."
+          ]
+        }
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy! Me, I farm packets in the stream, twenty hours a day. The loot is good tonight.",
+            "But you can’t get across: the stream is too wide, one wrong step and you get erased.",
+            "Go to the Simulator, up north, and install the jump routine. Then come back: I’ll show you my spot."
+          ],
+          "2": [
+            "Still no jump routine? The Simulator is up north, on the high road. I’ll wait: I get paid by the packet, not by the hour."
+          ],
+          "3": [
+            "See this stream? Millions of packets a second. The Famiglia thinks it’s dirty.",
+            "I think it’s profitable."
+          ],
+          "4": [
+            "Well done, you’ve got the jump routine! My secret spot is the relay, line 8. Stand at the edge, then {w}, and {w} again.",
+            "With the relative implant, the margin tells you how many lines to go down. No fee for you, this time.",
+            "On the other side, the echo glitch stutters: {dw} deletes a whole word, {r} then a letter replaces a character.",
+            "Get rid of him for me: he scares off the customers. Xièxie!"
+          ],
+          "5": [
+            "You debugged the Echo! My customers are coming back, my yield is up forty percent.",
+            "I owe you a favor. One day, I’ll show you Root’s macros. That’s where the real farming is."
+          ],
+          "6": [
+            "Farmer’s rule number one: never one step too many. Twelve steps on foot, or two jumps with {w}? Do the math.",
+            "That’s why I love Vim. Vim is optimized farming."
+          ],
+          "7": [
+            "I used to farm for the Famiglia. Twenty hours a day, and Puntatore kept ninety percent of the loot.",
+            "One day, Root showed me macros. Now I farm for myself. And for the resistance."
+          ],
+          "8": ["My latency? Three hundred milliseconds. But when I answer, I answer right."],
+          "9": [
+            "Katia fixed my antenna with a paperclip. She didn’t want anything in return.",
+            "In this business, that’s the first time anyone gave me a price like that."
+          ]
+        }
+      },
+      "quete": {
+        "quetePetitOctet": {
+          "1": "Chapter 1 complete. Next district: the Insert District.",
+          "2": "Contact Root ({K})",
+          "3": "Find comrade Katia, at the patch workshop, to the east",
+          "4": "Disintegrate the corrupted block, to the north ({x})",
+          "5": "Debug the parasite glitch, North Street",
+          "6": "Pass the Jump simulator",
+          "7": "Cross the stream by the relay ({w})",
+          "8": "Debug the echo glitch",
+          "9": "Infiltrate the Puntatore tower"
+        },
+        "lieuPetitOctet": {
+          "1": "East bank · Puntatore tower",
+          "2": "North Street",
+          "3": "Little Byte · the hideout"
+        }
+      },
+      "rencontres": {
+        "rencontrePetitOctet": {
+          "1": [
+            "Alert: parasite glitch detected!",
+            "It has corrupted a word. Fix it with Vim commands to debug it."
+          ],
+          "2": [
+            "Eh, eh, eh… Little Cursy makes it all the way to my door. Bravo, piccolo.",
+            "Let me introduce the Echo, my best henchman. He repeats everything, he forgets nothing. Capisce?"
+          ],
+          "3": [
+            "The echo glitch rises in front of the tower!",
+            "It repeats and twists everything it touches. Stay close to the keystroke target, or it will eat your integrity."
+          ]
+        },
+        "victoirePetitOctet": {
+          "1": [
+            "The glitch drops a relative implant.",
+            "Implant installed: set relativenumber. The left margin now shows how far away each line is.",
+            "Spot a line, type that number then {j} or {k}: you get there in one command."
+          ],
+          "2": "Implant: relative numbers",
+          "3": [
+            "You broke one of my little glitches, Cursy. No matter, I have a thousand.",
+            "But you, you only have one integrity. Think hard before you go on, piccolo."
+          ],
+          "4": "Echo glitch debugged! The tower airlock is unlocked."
+        },
+        "defaitePetitOctet": {
+          "1": [
+            "Ha, ha, ha! You see, piccolo? The keyboard is too complicated for you.",
+            "Get a mouse. It’s simpler. And it’s only nine credits a month."
+          ],
+          "2": [
+            "We got you back just in time. I recompiled your integrity between two mouthfuls of noodles.",
+            "Don’t listen to that mouse-pad salesman. Fix it with as few keystrokes as possible: {f} then a letter takes you straight there."
+          ]
+        }
+      },
+      "root": {
+        "parlerARoot": {
+          "1": [
+            "*slurp* Ah, Cursy! Sorry, I was finishing my noodles. Néko-chan told me you’d come by tonight.",
+            "Don Puntatore has barricaded himself in his tower, across the stream, to the north-east. And a corrupted block shuts off North Street.",
+            "Go see comrade Katia, at the patch workshop, to the east. She has what it takes to disintegrate it.",
+            "Here, I’m installing the count routine for you. A number in front of a command repeats it: {6l}, and you’re at her place. A wasted keystroke is one keystroke too many."
+          ],
+          "2": "New routine: counts ({4j}, {6l}…)",
+          "3": ["Ganbatte, Cursy! Root-senpai is counting on you ♡"],
+          "4": [
+            "*slurp* Hey, Cursy! Katia already kitted you out, I see. Nobody taught you counts?",
+            "I’ll install the routine. A number in front of a command repeats it: {4k}, and you go up four tiles in a single order."
+          ],
+          "5": "New routine: counts ({4j}, {6l}…)",
+          "6": [
+            "Katia is to the east. She’s on your line: {6l}. I’m staying here: someone has to watch the network. And the noodles."
+          ],
+          "7": [
+            "You know why they call me Root? Because I have every permission in this city.",
+            "And because my real name takes too many characters."
+          ],
+          "8": [
+            "North Street is infested. A parasite glitch is standing guard there: Néko-chan spotted it on the cameras.",
+            "If the combat goes badly, type {:q!} to disconnect. Even the best of us have rage-quit."
+          ],
+          "9": [
+            "A glitch is just a typo that got confident. Aim at it with {f}, delete it with {x}. No need to type hard.",
+            "Typing hard is for people who click."
+          ],
+          "10": [
+            "Not bad at all. Néko-chan is impressed, and believe me, she’s hard to please.",
+            "Ping, the gold farmer, camps by the stream: he knows the relay."
+          ],
+          "11": [
+            "Want a secret? I wrote the first keyboard driver in Vimopolis. In one night, with Néko-chan reading me the docs out loud.",
+            "Puntatore, I knew him when he was just a little mouse arrow in a corner of the screen. He already wanted to control everything."
+          ],
+          "12": [
+            "People make fun of my ponytail. Then they see my macros. After that, they don’t say a word.",
+            "Keep your fingers on {hjkl}, Cursy. Mine haven’t left them in twenty years."
+          ],
+          "13": [
+            "Katia fixed my keyboard with a spoon and duct tape. It types better than before. I’ve never understood how she does it."
+          ],
+          "14": [
+            "Néko-chan says I should sleep. Néko-chan is right. Néko-chan is always right.",
+            "But as long as the Famiglia holds the network, I’m staying at my screen."
+          ],
+          "15": ["He hasn’t slept in 72 hours… Cursy, please finish quickly. For him."]
+        }
+      },
+      "regles": {
+        "conseil": "Counts, jumps, {f}: anything goes.",
+        "suite": "The next zone, the Insert District, is open."
+      }
+    },
+    "liste": {
+      "bas-tampon": {
+        "nom": "Little Byte",
+        "notions": "{h}{j}{k}{l}, counts, {x}, {f}, {w} {b} {e}, {d}{w}, {r}"
+      },
+      "insertion": {
+        "nom": "Insert District",
+        "notions": "{i} {a}, {A} {I}, {o}, {Échap}"
+      },
+      "operateurs": {
+        "nom": "Operators’ Market",
+        "notions": "{d} {c} {y} + motions, {.}"
+      },
+      "visuel": {
+        "nom": "Visual Quarter",
+        "notions": "{v} {V}, {p}, {>}"
+      },
+      "registres": {
+        "nom": "Register Vaults",
+        "notions": "{\"}{a}, {q}{a}…{@}{a}, {m}{a}"
+      },
+      "spire": {
+        "nom": "Command Spire",
+        "notions": "{/}, {:}{s}, {:}{g}"
+      }
+    }
+  },
+  "combats": {
+    "c1": {
+      "nom": "Parasite glitch",
+      "src": "the caqt sleeeps",
+      "tgt": "the cat sleeps",
+      "lecon": "{f} then a letter puts the cursor on that letter. {x} deletes the character under the cursor."
+    },
+    "c2": {
+      "nom": "Echo glitch",
+      "src": "the bridge bridge is sjlid",
+      "tgt": "the bridge is solid",
+      "lecon": "{w} jumps to the next word, {dw} deletes a whole word. {r} then a letter replaces the character under the cursor."
+    },
+    "i1": {
+      "nom": "Gap glitch",
+      "src": "the oad is emty",
+      "tgt": "the road is empty",
+      "lecon": "{i} inserts before the cursor, {a} just after. The glitch is only debugged once you’re back in Normal mode: {Échap}."
+    },
+    "i2": {
+      "nom": "Truncator glitch",
+      "src": "oad without en",
+      "tgt": "road without end",
+      "lecon": "{I} inserts at the start of the line, {A} at the end, wherever the cursor is."
+    },
+    "boucle": {
+      "nom": "Glitch · the Infinite Loop",
+      "src": "while true\nloop",
+      "tgt": "while true do\n  loop\nbreak",
+      "lecon": "{A} appends at the end of the line, {I} at the start, {o} opens a line below. {Échap} between each insertion."
+    }
+  },
+  "progression": {
+    "codeRefuse": "Invalid code. Check it character by character: it must start with CRSR and have 40 characters after that."
+  }
+}

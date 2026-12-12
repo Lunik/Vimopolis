@@ -1,19 +1,16 @@
 import { JEU } from '../../../logique';
-
-const NOMS_DES_MODES = {
-  monde: 'NORMAL',
-  dialogue: 'CANAL',
-  combat: 'NORMAL · COMBAT',
-  enigme: 'NORMAL · SIMULATION'
-};
+import { useTranslation } from 'react-i18next';
 
 /* La ligne de mode, comme celle de Vim : le mode, la commande en cours de frappe, la position de Cursy. */
 export function LigneMode() {
+  const { t } = useTranslation();
   const insertion = (JEU.combat && JEU.combat.vim.mode === 'insert') || (JEU.mode === 'monde' && !!JEU.ins);
   return (
     <div className="ligne-mode">
       <span className="m" data-m={insertion ? 'insert' : JEU.mode}>
-        {insertion ? '-- INSERTION --' : NOMS_DES_MODES[JEU.mode]}
+        {insertion
+          ? t('interface.ecran.ligneMode.LigneMode.1')
+          : t('interface.ecran.ligneMode.modes.' + JEU.mode)}
       </span>
       <span className="pend">{commandeEnCours()}</span>
       <span className="droite">

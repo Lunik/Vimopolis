@@ -16,7 +16,10 @@ export type Ton = '' | 'ok' | 'ko' | 'ins';
 export type Texte = string;
 
 export interface Dialogue {
+  /** Le nom affiché, dans la langue du moment où le dialogue s’ouvre. */
   nom: string;
+  /** Qui parle : un identifiant de jeu.locuteurs, ou « glitch:<combat> ». */
+  qui: string;
   lignes: Texte[];
   /** Index de la réplique affichée. */
   i: number;
@@ -27,7 +30,8 @@ export interface Dialogue {
 /** Un allié posé sur la carte. Le genre dit quel personnage dessiner. */
 export interface Pnj {
   id: string;
-  nom: string;
+  /** Qui parle quand on lui parle (jeu.locuteurs). */
+  qui: string;
   r: number;
   c: number;
   genre: string;

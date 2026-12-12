@@ -20,26 +20,9 @@ import { visage } from './visage';
 import { TOKENS, alpha } from '../../../design/tokens';
 
 export const CURSY: Perso = {
-  nom: 'Cursy',
   c: COULEURS.cyan,
-  forme: 'rectangle',
-  role: 'Le héros · un curseur que la Famiglia n’a pas réussi à effacer',
-  essence: 'Petit, têtu, toujours en train de clignoter. Il ne parle pas : il agit, une frappe à la fois.',
-  signes: [
-    ['Rectangle plein', 'le seul personnage en inverse vidéo : corps cyan, visage sombre'],
-    ['Le clignement', 'tout son corps pâlit une fois toutes les trois secondes, comme un vrai curseur'],
-    ['Le soulignement', 'un trait « _ » à ses pieds, reste de son ancienne forme'],
-    [
-      'Sur le portrait',
-      'une traînée de ses positions passées et ses quatre touches qui flottent chacune à son rythme, un peu de travers : k en haut, j en bas, h à gauche, l à droite'
-    ]
-  ],
-  palette: [
-    [TOKENS.neon.cyan, 'cyan'],
-    [TOKENS.nuit.profonde, 'nuit']
-  ],
+  palette: [TOKENS.neon.cyan, TOKENS.nuit.profonde],
   expr: 'neutre',
-  ligne: '*clignote* Pas de flèches ? Pas grave. J’ai {h}{j}{k}{l}.',
   dessin(e) {
     const dy = enDetail() ? -6 : 0,
       chemin = () => rectArrondi(34, 24 + dy, 32, 64, 7);

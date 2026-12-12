@@ -1,0 +1,263 @@
+{
+  "page": {
+    "titre": "Curseur · jouer à Vimopolis",
+    "description": "Un RPG néon pour apprendre Vim en jouant : Petit-Octet et le District Insertion, jouables dans le navigateur."
+  },
+  "jeu": {
+    "Jeu": {
+      "1": "Curseur<span></span>",
+      "2": "Zone {{numero}} : {{nom}}",
+      "3": "Zone 1 : Petit-Octet",
+      "4": "Découvrir le concept →"
+    }
+  },
+  "accueil": {
+    "choixAccueil": {
+      "ChoixAccueil": {
+        "1": "Bienvenue à Vimopolis"
+      }
+    },
+    "saisieCode": {
+      "SaisieCode": {
+        "1": "Continuer une partie",
+        "2": "Collez le code de progression copié depuis le menu des zones (il commence par CRSR).",
+        "3": "Code de progression",
+        "4": "CRSR-…",
+        "5": "Valider",
+        "6": "Retour"
+      }
+    },
+    "splash": {
+      "Splash": {
+        "1": "Curseur<span></span>",
+        "2": "Un RPG néon pour apprendre Vim",
+        "3": "Appuyez sur une touche"
+      }
+    },
+    "choix": {
+      "nouvelle": {
+        "titre": "Nouvelle partie",
+        "texte": "Commencer l’aventure de Cursy à Petit-Octet."
+      },
+      "continuer": {
+        "titre": "Continuer une partie",
+        "texte": "Reprendre avec votre code de progression."
+      }
+    }
+  },
+  "clavier": {
+    "boutonClavier": {
+      "BoutonClavier": {
+        "1": "Fermer le clavier",
+        "2": "Ouvrir le clavier"
+      }
+    },
+    "clavierVirtuel": {
+      "ClavierVirtuel": {
+        "1": "Clavier virtuel",
+        "2": "<b>Clavier</b> · Vim",
+        "3": "Fermer ✕"
+      }
+    }
+  },
+  "combat": {
+    "combat": {
+      "Combat": {
+        "1": "Code source sain",
+        "2": "Flux corrompu"
+      }
+    },
+    "jaugesCombat": {
+      "JaugesCombat": {
+        "1": "Corruption <span><i></i></span><span2>{{corruption}}</span2>",
+        "2": "Intégrité <span><i></i></span><span2>{{pv}}/{{pvMax}}</span2>",
+        "3": "Délai"
+      },
+      "frappes_one": "{{count}} frappe sur {{par}}",
+      "frappes_other": "{{count}} frappes sur {{par}}"
+    }
+  },
+  "ecran": {
+    "ecran": {
+      "Ecran": {
+        "1": "Démo du RPG Curseur, avec Cursy. Cliquez puis jouez au clavier avec les touches de Vim.",
+        "2": "Cliquez pour brancher le clavier"
+      }
+    },
+    "enTeteEcran": {
+      "EnTeteEcran": {
+        "1": "Combat · débogage",
+        "2": "Simulateur de bond",
+        "3": "← Zones",
+        "4": "⇩ Sauvegarde",
+        "5": "☰ Zones"
+      }
+    },
+    "hud": {
+      "Hud": {
+        "1": "Niv. <b>{{niv}}</b>",
+        "2": "Intégrité {{pv}} sur {{pvMax}}",
+        "3": "INT",
+        "4": "XP <b>{{xp}}</b>",
+        "5": "Frappes <b>{{frappes}}</b>",
+        "6": "Sim "
+      }
+    },
+    "ligneMode": {
+      "LigneMode": {
+        "1": "-- INSERTION --"
+      },
+      "modes": {
+        "monde": "NORMAL",
+        "dialogue": "CANAL",
+        "combat": "NORMAL · COMBAT",
+        "enigme": "NORMAL · SIMULATION"
+      }
+    }
+  },
+  "mission": {
+    "controles": {
+      "Controles": {
+        "1": "se déplacer (flèches confisquées)",
+        "2": "un nombre répète la commande",
+        "3": "Maj",
+        "4": "ouvrir le canal, lire, entrer (ou <kbd>Entrée</kbd>)",
+        "5": "faire défiler un dialogue",
+        "6": "zone 2 : écrire dans le vide, puis <kbd>Échap</kbd>",
+        "7": "se déconnecter d’un combat",
+        "8": "sur mobile, bouton « Ouvrir le clavier » sous l’écran"
+      }
+    },
+    "grimoire": {
+      "toujours": "se déplacer",
+      "comptes": "comptes",
+      "x": "désintégrer",
+      "w": "bondir",
+      "rel": "implant relatif",
+      "ia": "écrire",
+      "AI": "début et fin de rue",
+      "o": "ouvrir une ligne"
+    },
+    "panneauMission": {
+      "PanneauMission": {
+        "1": "Mission",
+        "2": "Routines installées",
+        "3": "Contrôles"
+      }
+    }
+  },
+  "scene": {
+    "dialogue": {
+      "Dialogue": {
+        "1": "<kbd>j</kbd> ou <kbd>Entrée</kbd> ▾"
+      }
+    }
+  },
+  "simulateur": {
+    "simulateur": {
+      "Simulateur": {
+        "1": "Simulateur de bond",
+        "2": "Clés <b>{{cles}}/{{total}}</b>",
+        "3": "Bonds <b>{{coups}}</b> sur {{objectif}}",
+        "4": "Chutes <b>{{plongeons}}/3</b>",
+        "5": "Récupérez les deux clés, puis atteignez la sortie. Ici, <kbd>w</kbd> saute à la plateforme suivante, <kbd>b</kbd> revient, <kbd>e</kbd> file au bout de la plateforme. Le cyan et le violet sont deux sortes de mots. Tapez <kbd>:</kbd><kbd>q</kbd> puis <kbd>Entrée</kbd> pour sortir."
+      }
+    }
+  },
+  "zones": {
+    "bilan": {
+      "Bilan": {
+        "1": " Nouveau record (ancien : {{ancien}}).",
+        "2": "Étoile d’or !",
+        "3": "Zone terminée : étoile d’argent",
+        "4": "<span>{{frappes}}</span> frappes · minimum possible {{min}}",
+        "5": "Vous avez trouvé une route parfaite. Pas une frappe de trop.",
+        "7": "Zone suivante : {{nom}} (Entrée)",
+        "8": "Curseur · {{nom}} : {{frappes}} frappes {{etoile}} (minimum {{min}}). Ferez-vous mieux ?",
+        "9": "Score copié !",
+        "6_one": "Encore {{count}} frappe à économiser pour l’or. {{conseil}}",
+        "6_other": "Encore {{count}} frappes à économiser pour l’or. {{conseil}}"
+      },
+      "etoileOr": "★ or",
+      "etoileArgent": "★ argent"
+    },
+    "etoiles": {
+      "Etoiles": {
+        "1": "Étoiles d’argent et d’or",
+        "2": "Étoile d’argent",
+        "3": "Aucune étoile"
+      }
+    },
+    "listeZones": {
+      "ListeZones": {
+        "4": "Pas encore terminée · minimum {{min}} frappes",
+        "5": "À venir"
+      },
+      "record": "Record : <b>{{record}}</b> frappes <span>· minimum {{min}}</span>",
+      "rejouer": "Rejouer",
+      "jouer": "Jouer"
+    },
+    "menuZones": {
+      "MenuZones": {
+        "1": "Copier mon score",
+        "2": "Zones de Vimopolis",
+        "3": "<span>★</span> argent : zone terminée. <span2>★</span2> or : terminée avec le minimum de frappes possible. Seules les frappes en ville, en combat et en simulation comptent ; lire un dialogue est gratuit."
+      }
+    },
+    "panneauSauvegarde": {
+      "PanneauSauvegarde": {
+        "1": "Copier mon code",
+        "2": "Sauvegarde",
+        "3": "Votre progression reste dans ce navigateur. Pour la retrouver ailleurs, copiez votre code de progression, puis collez-le ici sur l’autre appareil.",
+        "4": "Code de progression",
+        "5": "CRSR-…",
+        "6": "Restaurer"
+      },
+      "exporterLeCode": {
+        "1": "Code copié !",
+        "2": "Gardez ce code en lieu sûr : il restaure vos records, vos étoiles et vos stats sur n’importe quel navigateur."
+      }
+    }
+  },
+  "etat": {
+    "indication": {
+      "indicationClavier": {
+        "1": "Nouvelle touche : ",
+        "4": "Une touche pour commencer",
+        "5": "{j} {k} choisir · {Entrée} valider",
+        "6": "Collez votre code puis {Entrée}",
+        "7": "{j} ou {Entrée} pour continuer",
+        "8": "-- INSERTION -- · {Échap} pour sortir",
+        "9": "combat : {f} {x} {w} {d} {r}…",
+        "10": "simulation : {w} {b} {e}",
+        "11": "{hjkl} pour bouger · {K} pour parler"
+      }
+    },
+    "menuZones": {
+      "aideMenu": {
+        "1": "{Échap} retour aux zones",
+        "2": "{Entrée} zone suivante · {Échap} toutes les zones",
+        "3": "{j} {k} choisir · {Entrée} jouer",
+        "4": " · {Échap} fermer"
+      }
+    },
+    "sauvegarde": {
+      "restaurerCode": {
+        "2": "Code valide, mais il ne contient aucune zone terminée.",
+        "1_one": "Progression restaurée : {{count}} zone terminée.",
+        "1_other": "Progression restaurée : {{count}} zones terminées."
+      }
+    }
+  },
+  "touches": {
+    "Entrée": "Entrée",
+    "Échap": "Échap",
+    "Espace": "Espace",
+    "Maj": "Maj",
+    "Ctrl": "Ctrl",
+    "Tab": "Tab",
+    "Effacer": "Effacer",
+    "espace": "espace",
+    "majusculeAide": "Majuscule (⇧ puis k pour parler)"
+  }
+}

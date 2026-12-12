@@ -2,120 +2,118 @@ import { Link } from 'react-router-dom';
 import { usePage } from '../../commun/page';
 import { Nav } from '../../commun/Nav';
 import { TOKENS, alpha } from '../../design/tokens';
+import { Trans, useTranslation } from 'react-i18next';
 import './design.css';
 
 export default function Design() {
-  usePage(
-    'Design de Curseur',
-    'Identité visuelle de Curseur : palette néon à sens unique, typographies, touches, boîtes de dialogue, ligne de mode, étoiles, mouvement et accessibilité.'
-  );
+  const { t } = useTranslation();
+  usePage('design.page');
   return (
     <div className="p-commun p-design">
       <Nav variante="site" />
       <main className="wrap">
         <header className="titre">
-          <h1>Design de Curseur</h1>
-          <p className="intro">
-            Une ville de nuit vue de dessus, construite en formes simples qui brillent sur un fond bleu nuit.
-            Chaque couleur néon a un seul sens dans le jeu, pour qu’un coup d’œil suffise à lire l’écran.
-            L’écran du jeu reste sombre dans les deux thèmes de la page.
-          </p>
-          <nav className="sommaire" aria-label="Sommaire">
-            <a href="#palette">Palette</a>
-            <a href="#typo">Typographies</a>
-            <a href="#touches">Touches</a>
-            <a href="#dialogues">Dialogues</a>
-            <a href="#interface">Interface</a>
-            <a href="#personnages">Personnages</a>
-            <a href="#mouvement">Mouvement et accessibilité</a>
-            <a href="#ecriture">Écriture</a>
+          <h1>{t('design.Design.1')}</h1>
+          <p className="intro">{t('design.Design.2')}</p>
+          <nav className="sommaire" aria-label={t('design.sommaire')}>
+            <a href="#palette">{t('design.Design.3')}</a>
+            <a href="#typo">{t('design.Design.4')}</a>
+            <a href="#touches">{t('design.Design.5')}</a>
+            <a href="#dialogues">{t('design.Design.6')}</a>
+            <a href="#interface">{t('design.Design.7')}</a>
+            <a href="#personnages">{t('design.Design.8')}</a>
+            <a href="#mouvement">{t('design.Design.9')}</a>
+            <a href="#ecriture">{t('design.Design.10')}</a>
           </nav>
         </header>
 
         <section className="section" id="palette" aria-labelledby="h-palette">
-          <h2 id="h-palette">Une couleur, un seul sens</h2>
-          <p className="intro">
-            Le joueur apprend les couleurs comme il apprend les touches : une fois pour toutes. Une couleur ne
-            change jamais de sens, ni dans la ville, ni en combat, ni dans l’interface.
-          </p>
+          <h2 id="h-palette">{t('design.Design.11')}</h2>
+          <p className="intro">{t('design.Design.12')}</p>
           <div className="nuancier">
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-cyan)' }}></i>
               <div>
-                <b>Cyan</b>
-                <span>vous : Cursy, votre curseur, votre intégrité, les touches</span>
+                <b>{t('design.Design.13')}</b>
+                <span>{t('design.Design.14')}</span>
                 <code>{TOKENS.neon.cyan}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-magenta)' }}></i>
               <div>
-                <b>Magenta</b>
-                <span>les glitchs et la corruption</span>
+                <b>{t('design.Design.15')}</b>
+                <span>{t('design.Design.16')}</span>
                 <code>{TOKENS.neon.magenta}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-ambre)' }}></i>
               <div>
-                <b>Ambre</b>
-                <span>ce qui s’active : portes, indices, délai, étoile d’or</span>
+                <b>{t('design.Design.17')}</b>
+                <span>{t('design.Design.18')}</span>
                 <code>{TOKENS.neon.ambre}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-violet)' }}></i>
               <div>
-                <b>Violet</b>
-                <span>les alliés et les simulateurs</span>
+                <b>{t('design.Design.19')}</b>
+                <span>{t('design.Design.20')}</span>
                 <code>{TOKENS.neon.violet}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-lime)' }}></i>
               <div>
-                <b>Lime</b>
-                <span>la réussite, le mode Insertion, une touche gagnée</span>
+                <b>{t('design.Design.21')}</b>
+                <span>{t('design.Design.22')}</span>
                 <code>{TOKENS.neon.lime}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-rouge)' }}></i>
               <div>
-                <b>Rouge</b>
-                <span>la Famiglia Puntatore et les dégâts</span>
+                <b>{t('design.Design.23')}</b>
+                <span>{t('design.Design.24')}</span>
                 <code>{TOKENS.neon.rouge}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--neon-glace)' }}></i>
               <div>
-                <b>Glace</b>
-                <span>yeux et accessoires des personnages, étoile d’argent</span>
+                <b>{t('design.Design.25')}</b>
+                <span>{t('design.Design.26')}</span>
                 <code>{TOKENS.neon.glace}</code>
               </div>
             </div>
             <div className="teinte">
               <i style={{ '--c': 'var(--nuit-profonde)' }}></i>
               <div>
-                <b>Nuit</b>
-                <span>le fond de l’écran, toujours sombre</span>
+                <b>{t('design.Design.27')}</b>
+                <span>{t('design.Design.28')}</span>
                 <code>{TOKENS.nuit.profonde}</code>
               </div>
             </div>
           </div>
           <p className="note">
-            L’ambre et le lime appartiennent à l’interface : aucun personnage ne les porte. Les corps des
-            personnages utilisent trois bleus de structure : corps <code>{TOKENS.perso.corps}</code>, corps
-            clair <code>{TOKENS.perso.corpsClair}</code>, fourrure <code>{TOKENS.perso.fourrure}</code>.
+            <Trans
+              i18nKey="design.Design.29"
+              values={{
+                corps: TOKENS.perso.corps,
+                corpsClair: TOKENS.perso.corpsClair,
+                fourrure: TOKENS.perso.fourrure
+              }}
+              components={{ code: <code /> }}
+            />
           </p>
         </section>
 
         <section className="section" id="typo" aria-labelledby="h-typo">
-          <h2 id="h-typo">Typographies</h2>
+          <h2 id="h-typo">{t('design.Design.30')}</h2>
           <div className="grille2">
             <div className="specimen">
-              <span className="nom">Chakra Petch · titres</span>
+              <span className="nom">{t('design.Design.31')}</span>
               <span
                 className="grand"
                 style={{
@@ -125,70 +123,59 @@ export default function Design() {
                   letterSpacing: '.04em'
                 }}
               >
-                Vimopolis
+                {t('design.Design.32')}
               </span>
-              <p className="legende">
-                Titres, noms de zones et de glitchs, boutons. Toujours en capitales espacées.
-              </p>
+              <p className="legende">{t('design.Design.33')}</p>
             </div>
             <div className="specimen">
-              <span className="nom">Atkinson Hyperlegible · texte</span>
+              <span className="nom">{t('design.Design.34')}</span>
               <span className="grand" style={{ fontFamily: 'var(--police-texte)' }}>
-                Un petit curseur clignote encore.
+                {t('design.Design.35')}
               </span>
-              <p className="legende">
-                Dialogues, consignes, documentation. Choisie pour sa lisibilité, y compris pour les lecteurs
-                dyslexiques.
-              </p>
+              <p className="legende">{t('design.Design.36')}</p>
             </div>
             <div className="specimen">
-              <span className="nom">JetBrains Mono · interface</span>
+              <span className="nom">{t('design.Design.37')}</span>
               <span className="grand" style={{ fontFamily: 'var(--police-mono)' }}>
                 o_o ^_^ -u-
               </span>
-              <p className="legende">
-                HUD, ligne de mode, touches, code des combats et visages des personnages.
-              </p>
+              <p className="legende">{t('design.Design.38')}</p>
             </div>
           </div>
         </section>
 
         <section className="section" id="touches" aria-labelledby="h-touches">
-          <h2 id="h-touches">Une touche, une brique</h2>
+          <h2 id="h-touches">{t('design.Design.39')}</h2>
           <p className="intro">
-            Chaque fois qu’une touche est citée, elle est dans sa propre boîte. Un compte suivi d’une commande
-            fait deux boîtes, une majuscule s’écrit avec <kbd>Maj</kbd>.
+            <Trans i18nKey="design.Design.40" components={{ kbd: <kbd /> }} />
           </p>
           <div className="ecran">
             <div className="grille2">
               <p>
                 <kbd>6</kbd>
-                <kbd>j</kbd> <span className="legende">: deux boîtes, le compte puis la commande.</span>
+                <kbd>j</kbd> <span className="legende">{t('design.Design.41')}</span>
               </p>
               <p>
-                <kbd>Entrée</kbd>{' '}
-                <span className="legende">: une touche nommée tient dans une seule boîte.</span>
+                <kbd>{t('design.Design.42')}</kbd> <span className="legende">{t('design.Design.43')}</span>
               </p>
               <p>
-                <kbd>Maj</kbd>
-                <kbd>k</kbd> <span className="legende">: jamais de K majuscule seul.</span>
+                <kbd>{t('design.Design.44')}</kbd>
+                <kbd>k</kbd> <span className="legende">{t('design.Design.45')}</span>
               </p>
               <p>
                 <kbd>d</kbd>
                 <kbd>w</kbd> · <kbd>:</kbd>
                 <kbd>q</kbd>
-                <kbd>!</kbd> <span className="legende">: les suites se lisent touche par touche.</span>
+                <kbd>!</kbd> <span className="legende">{t('design.Design.46')}</span>
               </p>
             </div>
           </div>
         </section>
 
         <section className="section" id="dialogues" aria-labelledby="h-dialogues">
-          <h2 id="h-dialogues">Boîtes de dialogue</h2>
+          <h2 id="h-dialogues">{t('design.Design.47')}</h2>
           <p className="intro">
-            Une seule boîte pour tout le monde : portrait à gauche, nom en capitales, texte en machine à
-            écrire, invite <kbd>j</kbd> ou <kbd>Entrée</kbd> en bas à droite. La bordure et le nom prennent la
-            couleur de qui parle. Une transmission à distance passe en pointillés.
+            <Trans i18nKey="design.Design.48" components={{ kbd: <kbd /> }} />
           </p>
           <div className="ecran">
             <div className="dlg" style={{ '--c': 'var(--neon-violet)' }}>
@@ -233,10 +220,10 @@ export default function Design() {
                   ^
                 </text>
               </svg>
-              <b>Root</b>Conseil de vieux briscard : un nombre devant une commande la répète. <kbd>6</kbd>
-              <kbd>l</kbd>, et tu es chez elle.
+              <b>{t('design.Design.49')}</b>
+              <Trans i18nKey="design.Design.50" components={{ kbd: <kbd /> }} />
               <span className="suite">
-                <kbd>j</kbd> ou <kbd>Entrée</kbd> ▾
+                <Trans i18nKey="design.Design.52" components={{ kbd: <kbd /> }} />
               </span>
             </div>
             <div className="dlg holo" style={{ '--c': 'var(--neon-rouge)' }}>
@@ -260,9 +247,10 @@ export default function Design() {
                   strokeWidth="1.2"
                 />
               </svg>
-              <b>Don Puntatore · holo</b>Buonasera, Vimopolis. Ici, c’est Don Puntatore qui parle, capisce ?
+              <b>{t('design.Design.53')}</b>
+              {t('design.Design.54')}
               <span className="suite">
-                <kbd>j</kbd> ou <kbd>Entrée</kbd> ▾
+                <Trans i18nKey="design.Design.55" components={{ kbd: <kbd /> }} />
               </span>
             </div>
             <div className="dlg" style={{ '--c': 'var(--neon-cyan)' }}>
@@ -290,76 +278,65 @@ export default function Design() {
                   &gt;_
                 </text>
               </svg>
-              <b>// Système</b>Quelque part dans Petit-Octet, un petit curseur clignote encore.
+              <b>{t('design.Design.56')}</b>
+              {t('design.Design.57')}
               <span className="suite">
-                <kbd>j</kbd> ou <kbd>Entrée</kbd> ▾
+                <Trans i18nKey="design.Design.58" components={{ kbd: <kbd /> }} />
               </span>
             </div>
             <p className="legende">
-              Les voix sans visage (système, bornes, simulateur, butin, sas) parlent par un moniteur flottant,
-              avec un signe sur l’écran : <code>&gt;_</code>, <code>i</code>, <code>[w]</code>,{' '}
-              <code>+1</code>, <code>#</code>.
+              <Trans i18nKey="design.Design.59" components={{ code: <code /> }} />
             </p>
           </div>
         </section>
 
         <section className="section" id="interface" aria-labelledby="h-interface">
-          <h2 id="h-interface">Interface de jeu</h2>
+          <h2 id="h-interface">{t('design.Design.60')}</h2>
           <div className="ecran">
             <div className="hud">
               <span>
-                Niv. <b>1</b>
+                <Trans i18nKey="design.Design.61" components={{ b: <b /> }} />
               </span>
               <span>
-                INT
-                <span className="int">
-                  <i></i>
-                  <i></i>
-                  <i></i>
-                  <i></i>
-                  <i className="vide"></i>
-                </span>
+                <Trans
+                  i18nKey="design.Design.62"
+                  components={{ span: <span className="int" />, i: <i />, i2: <i className="vide" /> }}
+                />
               </span>
               <span>
-                XP <b>15</b>
+                <Trans i18nKey="design.Design.63" components={{ b: <b /> }} />
               </span>
               <span>
-                Frappes <b>24</b>
+                <Trans i18nKey="design.Design.64" components={{ b: <b /> }} />
               </span>
             </div>
-            <p className="legende">
-              Le HUD : niveau, intégrité en segments cyan, expérience et compteur de frappes de la zone. Lire
-              un dialogue ne coûte aucune frappe.
-            </p>
+            <p className="legende">{t('design.Design.65')}</p>
             <div className="ligne-mode" style={{ '--c': 'var(--neon-cyan)' }}>
-              <span className="m">NORMAL</span>
+              <span className="m">{t('design.Design.66')}</span>
               <span className="pos">12,7</span>
             </div>
             <div className="ligne-mode" style={{ '--c': 'var(--neon-magenta)' }}>
-              <span className="m">COMBAT</span>
-              <span className="pos">6 frappes sur 6</span>
+              <span className="m">{t('design.Design.67')}</span>
+              <span className="pos">{t('design.Design.68')}</span>
             </div>
             <div className="ligne-mode" style={{ '--c': 'var(--neon-lime)' }}>
-              <span className="m">INSERTION</span>
+              <span className="m">{t('design.Design.69')}</span>
               <span className="pos">1,4</span>
             </div>
             <div className="ligne-mode" style={{ '--c': 'var(--neon-ambre)' }}>
-              <span className="m">CANAL</span>
-              <span className="pos">dialogue</span>
+              <span className="m">{t('design.Design.70')}</span>
+              <span className="pos">{t('design.Design.71')}</span>
             </div>
-            <p className="legende">
-              La ligne de mode reprend la barre d’état de Vim, colorée selon le mode. En combat, elle affiche
-              l’objectif : « 6 frappes sur 6 ».
-            </p>
+            <p className="legende">{t('design.Design.72')}</p>
             <div className="etoiles">
               <span>
-                <span className="et argent">★</span> argent : zone terminée
+                <Trans i18nKey="design.Design.73" components={{ span: <span className="et argent" /> }} />
               </span>
               <span>
-                <span className="et or">★</span> or : terminée avec le minimum de frappes
+                <Trans i18nKey="design.Design.74" components={{ span: <span className="et or" /> }} />
               </span>
               <span>
-                <span className="et">★</span> pas encore
+                <Trans i18nKey="design.Design.75" components={{ span: <span className="et" /> }} />
               </span>
             </div>
             <div className="touches">
@@ -372,97 +349,71 @@ export default function Design() {
               <span className="touche">q</span>
               <span className="touche">z</span>
             </div>
-            <p className="legende">
-              Le clavier virtuel : les touches apprises s’allument en cyan, une touche tout juste gagnée pulse
-              en lime, la touche attendue est cerclée d’ambre, les autres restent éteintes.
-            </p>
+            <p className="legende">{t('design.Design.76')}</p>
           </div>
         </section>
 
         <section className="section" id="personnages" aria-labelledby="h-perso">
-          <h2 id="h-perso">Le trait des personnages</h2>
+          <h2 id="h-perso">{t('design.Design.77')}</h2>
           <div className="regles">
             <div className="regle">
-              <h3>Un seul dessin</h3>
-              <p>
-                Le sprite de la carte est le portrait simplifié : même corps, même tête, même accessoire,
-                traits plus épais. Bras, textures et décor n’apparaissent qu’en grand.
-              </p>
+              <h3>{t('design.Design.78')}</h3>
+              <p>{t('design.Design.79')}</p>
             </div>
             <div className="regle">
-              <h3>Une forme primaire</h3>
-              <p>
-                Rectangle (Cursy), cercle (Root), trapèze (Katia), ovale (Ping), flèche (Don Puntatore),
-                triangle (Néko-chan), grille (glitchs). Chacun se reconnaît en aplat à 44 px.
-              </p>
+              <h3>{t('design.Design.80')}</h3>
+              <p>{t('design.Design.81')}</p>
             </div>
             <div className="regle">
-              <h3>Une couleur de rôle</h3>
-              <p>
-                Le contour dit qui l’on est : cyan pour Cursy, violet pour les alliés, rouge pour la Famiglia,
-                magenta pour les glitchs.
-              </p>
+              <h3>{t('design.Design.82')}</h3>
+              <p>{t('design.Design.83')}</p>
             </div>
             <div className="regle">
-              <h3>Un visage en ASCII</h3>
+              <h3>{t('design.Design.84')}</h3>
               <p>
-                Pas de peau : des caractères sur une grille commune de 26 × 16. <code>o_o</code> neutre,{' '}
-                <code>^_^</code> joie, <code>\o n o/</code> colère, <code>O o O</code> surprise,{' '}
-                <code>-u-</code> suffisant.
+                <Trans i18nKey="design.Design.85" components={{ code: <code /> }} />
               </p>
             </div>
           </div>
           <p>
-            <Link to="/personnages/">Voir la planche complète des personnages →</Link>
+            <Link to="/personnages/">{t('design.Design.86')}</Link>
           </p>
         </section>
 
         <section className="section" id="mouvement" aria-labelledby="h-mouvement">
-          <h2 id="h-mouvement">Mouvement et accessibilité</h2>
+          <h2 id="h-mouvement">{t('design.Design.87')}</h2>
           <div className="tableau">
             <table>
               <thead>
                 <tr>
-                  <th>Règle</th>
-                  <th>Application</th>
+                  <th>{t('design.Design.88')}</th>
+                  <th>{t('design.Design.89')}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Mouvement réduit</td>
-                  <td>
-                    Avec « réduire les animations », le néon reste mais rien ne tremble, ne clignote ni ne
-                    défile : hologrammes fixes, glitchs immobiles, texte affiché d’un coup.
-                  </td>
+                  <td>{t('design.Design.90')}</td>
+                  <td>{t('design.Design.91')}</td>
                 </tr>
                 <tr>
-                  <td>Parallaxe</td>
-                  <td>
-                    La ville glisse en couches quand Cursy se déplace, pour donner du relief sans gêner la
-                    lecture des cases.
-                  </td>
+                  <td>{t('design.Design.92')}</td>
+                  <td>{t('design.Design.93')}</td>
                 </tr>
                 <tr>
-                  <td>Couleur jamais seule</td>
-                  <td>
-                    Chaque état a aussi une forme ou un texte : étoile pleine ou vide, nom du mode, pointillés
-                    des transmissions.
-                  </td>
+                  <td>{t('design.Design.94')}</td>
+                  <td>{t('design.Design.95')}</td>
                 </tr>
                 <tr>
-                  <td>Contraste</td>
-                  <td>
-                    Texte clair sur nuit, texte nuit sur couleur vive (ligne de mode, boutons) : au moins
-                    4,5:1 pour le texte.
-                  </td>
+                  <td>{t('design.Design.96')}</td>
+                  <td>{t('design.Design.97')}</td>
                 </tr>
                 <tr>
-                  <td>Cibles tactiles</td>
-                  <td>Boutons et touches du clavier virtuel d’au moins 44 px.</td>
+                  <td>{t('design.Design.98')}</td>
+                  <td>{t('design.Design.99')}</td>
                 </tr>
                 <tr>
-                  <td>Lignes de balayage</td>
-                  <td>Un voile très léger sur l’écran du jeu, jamais sur le texte des pages.</td>
+                  <td>{t('design.Design.100')}</td>
+                  <td>{t('design.Design.101')}</td>
                 </tr>
               </tbody>
             </table>
@@ -470,29 +421,25 @@ export default function Design() {
         </section>
 
         <section className="section" id="ecriture" aria-labelledby="h-ecriture">
-          <h2 id="h-ecriture">Écriture</h2>
+          <h2 id="h-ecriture">{t('design.Design.102')}</h2>
           <div className="regles">
             <div className="regle">
-              <h3>Typographie française</h3>
+              <h3>{t('design.Design.103')}</h3>
               <p>
-                Guillemets « » avec espaces insécables, apostrophe ’, espace insécable avant{' '}
-                <code>: ; ? !</code>.
+                <Trans i18nKey="design.Design.104" components={{ code: <code /> }} />
               </p>
             </div>
             <div className="regle">
-              <h3>Qui tutoie qui</h3>
-              <p>Les alliés tutoient Cursy, l’interface vous vouvoie, Don Puntatore dit « piccolo ».</p>
+              <h3>{t('design.Design.105')}</h3>
+              <p>{t('design.Design.106')}</p>
             </div>
             <div className="regle">
-              <h3>Le terminal parle</h3>
-              <p>« Patch appliqué », « Délai dépassé », « Crash système… Entrée pour rebooter ».</p>
+              <h3>{t('design.Design.107')}</h3>
+              <p>{t('design.Design.108')}</p>
             </div>
             <div className="regle">
-              <h3>Chaque réplique enseigne</h3>
-              <p>
-                Les jeux de mots viennent de l’informatique, jamais au détriment de la consigne : la touche à
-                essayer est toujours dans la réplique.
-              </p>
+              <h3>{t('design.Design.109')}</h3>
+              <p>{t('design.Design.110')}</p>
             </div>
           </div>
         </section>
@@ -500,8 +447,10 @@ export default function Design() {
 
       <footer className="pied">
         <div className="wrap">
-          Curseur · <Link to="/">Vimopolis</Link> ·{' '}
-          <a href="https://github.com/Lunik/Vimopolis">code source</a>
+          <Trans
+            i18nKey="design.Design.111"
+            components={{ lien: <Link to="/" />, a: <a href="https://github.com/Lunik/Vimopolis" /> }}
+          />
         </div>
       </footer>
     </div>

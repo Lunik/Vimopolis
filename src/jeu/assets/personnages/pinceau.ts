@@ -8,7 +8,7 @@ import { COULEURS } from './palette';
 
 /* Options d’un dessin : t (horloge en ms), mini (sprite de carte), sil (silhouette en aplat),
    compagne (Néko-chan à côté de Root), seule (Néko-chan dessinée pour elle-même), cligne (yeux fermés),
-   nom (qui parle : il choisit le signe du moniteur des voix sans visage). */
+   qui (qui parle, voir jeu.locuteurs : il choisit le signe du moniteur des voix sans visage). */
 export interface OptionsDessin {
   t: number;
   mini?: boolean;
@@ -16,7 +16,7 @@ export interface OptionsDessin {
   compagne?: boolean;
   seule?: boolean;
   cligne?: boolean;
-  nom?: string;
+  qui?: string;
 }
 
 export let ctx: any;

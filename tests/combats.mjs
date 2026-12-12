@@ -1,3 +1,4 @@
+import './langue.mjs';
 import * as X from '../src/jeu/logique/index.ts';
 const { JEU } = X;
 X.lancerZone();

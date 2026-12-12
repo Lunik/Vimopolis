@@ -2,6 +2,7 @@
 // Les cibles ne demandent que des ajouts : chaque frappe réduit la distance d’édition d’au plus 1,
 // ce qui fait de cette distance une borne admissible. On exclut donc les suppressions,
 // et une lettre tapée en Insertion doit rapprocher le texte de la cible.
+import './langue.mjs';
 import * as X from '../src/jeu/logique/index.ts';
 
 const { Vim, COMBATS } = X;

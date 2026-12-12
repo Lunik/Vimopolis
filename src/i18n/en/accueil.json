@@ -1,0 +1,36 @@
+{
+  "page": {
+    "titre": "Vimopolis · Curseur, the RPG to learn Vim",
+    "description": "Curseur is a neon RPG where you learn Vim by playing. Cross Vimopolis with h j k l, debug the glitches and silence Don Puntatore."
+  },
+  "Accueil": {
+    "1": "<b>:</b>e ~/vimopolis/curseur.vim",
+    "2": "Curseur<span></span>",
+    "3": "The city is a terminal. Don Puntatore wants to force the mouse on you.",
+    "4": "A neon RPG where you learn Vim by playing. You are <strong>Cursy</strong>, a little cursor, the last program still blinking in <strong>Vimopolis</strong>. Cross the city with <kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd>, debug the glitches by repairing their words, and install Vim’s routines one by one.",
+    "5": "▶ Play",
+    "6": "Read the concept",
+    "7": "<b>Genre</b>top-down adventure RPG, cyberpunk",
+    "8": "<b>Audience</b>complete beginners to intermediate",
+    "9": "<b>Demo</b>2 zones, about 25 minutes",
+    "10": "<b>Platform</b>browser, physical or virtual keyboard",
+    "11": "Explore",
+    "12": "Playable demo",
+    "13": "The game",
+    "14": "Little Byte: Root’s hideout, Katia’s workshop, two glitches, a simulator and the crossing of the stream. Then the Insert District, where you rewrite erased streets in Insert mode, all the way to the Infinite Loop.",
+    "15": "play →",
+    "16": "Character design",
+    "17": "The characters",
+    "18": "One drawing, two scales: the dialogue portrait and the map sprite. Primary shapes, ASCII faces, holo versions.",
+    "19": "see the sheet →",
+    "20": "Visual identity",
+    "21": "The design",
+    "22": "A “one colour, one meaning” palette, typefaces, keys, dialogue boxes, mode line, stars, motion and accessibility.",
+    "23": "see the design →",
+    "24": "Design document",
+    "25": "The concept",
+    "26": "Pitch, lore, characters, gameplay, zones, art direction, writing, tech and roadmap, in Markdown (in French).",
+    "27": "read on GitHub →",
+    "28": "Curseur · a game to learn Vim · <a>source code on GitHub</a>"
+  }
+}

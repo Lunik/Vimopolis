@@ -11,9 +11,11 @@ import { Texte } from '../Texte';
 import { JaugesCombat } from './JaugesCombat';
 import { CodeSain } from './CodeSain';
 import { FluxCorrompu } from './FluxCorrompu';
+import { useTranslation } from 'react-i18next';
 
 /* Le combat : le glitch, les jauges, le code source sain et le flux corrompu à réparer. */
 export function Combat() {
+  const { t } = useTranslation();
   useJeu();
   const cb = JEU.mode === 'combat' ? JEU.combat : null;
   const toile = useRef<HTMLCanvasElement>(null),
@@ -62,11 +64,11 @@ export function Combat() {
         <JaugesCombat combat={cb} texte={texte} />
       </div>
       <div>
-        <div className="etiq">Code source sain</div>
+        <div className="etiq">{t('interface.combat.combat.Combat.1')}</div>
         <CodeSain code={cb.def.tgt} justes={justesDuCode} />
       </div>
       <div>
-        <div className="etiq">Flux corrompu</div>
+        <div className="etiq">{t('interface.combat.combat.Combat.2')}</div>
         <FluxCorrompu combat={cb} justes={justesDuFlux} />
       </div>
       <p className={'cb-msg' + (cb.ton ? ' ' + cb.ton : '')}>

@@ -21,29 +21,9 @@ import { visage } from './visage';
 import { TOKENS, alpha } from '../../../design/tokens';
 
 export const KATIA: Perso = {
-  nom: 'Camarade Katia',
   c: COULEURS.violet,
-  forme: 'trapèze',
-  role: 'Alliée · bricoleuse de l’atelier de patchs',
-  essence:
-    'Elle répare tout avec un marteau et du ruban adhésif. Directe, chaleureuse, n’a peur de rien. « Davaï ! »',
-  signes: [
-    ['Trapèze', 'un corps qui s’évase vers le bas, coiffé d’une chapka'],
-    ['Chapka', 'calotte bombée, bandeau de fourrure et rabats qui tombent le long des joues'],
-    ['Lunettes de soudeuse', 'deux cercles autour des yeux ASCII, sans écran'],
-    [
-      'La clé à molette',
-      'une vraie, tenue en diagonale : mâchoire fixe, mâchoire mobile, molette et trou au bout du manche'
-    ],
-    ['Sur le portrait', 'salopette, ceinture à outils, bottes, étincelles']
-  ],
-  palette: [
-    [TOKENS.neon.violet, 'violet'],
-    [TOKENS.perso.fourrure, 'fourrure'],
-    [TOKENS.neon.glace, 'glace']
-  ],
+  palette: [TOKENS.neon.violet, TOKENS.perso.fourrure, TOKENS.neon.glace],
   expr: 'joie',
-  ligne: 'Davaï, Cursy, entre ! Ici, on répare tout avec un marteau et du ruban adhésif.',
   dessin(e) {
     if (enDetail()) {
       remplir(COULEURS.fourrure);

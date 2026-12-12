@@ -11,7 +11,8 @@ Le site est une application React 19 écrite en TypeScript, construite par Vite 
 | `src/jeu/logique/` | la logique du jeu, sans DOM |
 | `src/jeu/assets/` | les dessins : personnages, tuiles et glitchs de la ville |
 | `src/jeu/affichage/` | l’affichage du jeu : composants, état de l’interface, rendu, styles |
-| `src/commun/` | ce que les pages partagent : navigation, titre de page, petits outils |
+| `src/commun/` | ce que les pages partagent : navigation, sélecteur de langue, titre de page, petits outils |
+| `src/i18n/` | les textes affichés, en français et en anglais, et la détection de la langue |
 | `src/styles/` | styles globaux, navigation, styles partagés par l’accueil et le design |
 | `design/` | les jetons de design (DTCG) et leur générateur ; `src/design/` reçoit ce qui en est tiré |
 | `public/icone.svg` | l’icône d’où `npx pwa-assets-generator` tire favicon et icônes d’application |
@@ -31,6 +32,19 @@ Toutes les couleurs et les polices du site viennent de jetons au format DTCG, da
 - `public/favicon.svg` et `public/icone.svg`, depuis les modèles de `design/icones/`.
 
 La couleur du navigateur (`index.html`, manifeste de l’application) et le fond des icônes viennent aussi de `TOKENS`. Aucune couleur n’est écrite en dur ailleurs : pour en changer une, on modifie le jeton puis on relance `npm run tokens`. La CI échoue si les fichiers générés ne sont plus à jour (`npm run tokens:check`). Les tailles, marges et espacements, eux, restent dans les feuilles de style de chaque page.
+
+## Les langues
+
+Aucun texte affiché n’est écrit dans le code : tous sont dans `src/i18n/fr/` et `src/i18n/en/`, un fichier JSON par partie du site (`jeu` pour la logique, `interface` pour l’écran du jeu, `commun` pour la navigation, puis `accueil`, `concept`, `design` et `personnages`). Le site utilise i18next avec react-i18next :
+
+- la logique du jeu traduit avec `texte(cle, valeurs)` et `lignes(cle)` (`src/jeu/logique/i18n.ts`), sans DOM, et traduit au moment d’émettre : un texte déjà à l’écran garde sa langue jusqu’au prochain ;
+- les composants utilisent `useTranslation()`, et `<Trans>` quand un texte contient des balises (`<kbd>`, `<b>`, liens) ;
+- les touches restent marquées entre accolades dans les textes (`{x}`, `{Maj}{k}`) ; les touches nommées gardent leur nom français dans le balisage (`{Entrée}`, `{Échap}`, `{Effacer}`) et l’affichage traduit leur libellé (`interface.touches`) ;
+- les pluriels utilisent les suffixes `_one` et `_other` d’i18next.
+
+La langue vient du choix fait dans la navigation (boutons FR et EN, gardés dans le `localStorage` sous `vimopolis.langue`), sinon des langues du navigateur (`navigator.languages`). Une langue ni française ni anglaise donne l’anglais. Les énigmes des combats ont leur version anglaise, avec le même objectif de frappes ; les tests le vérifient.
+
+Pour ajouter un texte : écrire la clé dans les deux langues. `tests/textes.mjs` échoue si une clé manque d’un côté, ou si les touches `{…}`, les valeurs `{{…}}` ou les balises diffèrent entre les deux versions.
 
 ## Le jeu
 
@@ -68,6 +82,9 @@ Une émulation de Vim sur une ou plusieurs lignes : mouvements, opérateurs <kbd
 | `solveur-insertion.mjs` | le minimum de frappes du District Insertion (78), puis la route rejouée |
 | `code.mjs` | l’écriture et la lecture du code de progression |
 | `compat.mjs` | que les codes produits par l’ancien site (`codes-v1.json`) se relisent à l’identique |
+| `textes.mjs` | que les textes français et anglais ont les mêmes clés, touches, valeurs et balises |
+
+Le parcours, les combats et les deux solveurs sont relancés en anglais (`LANGUE=en`, solutions dans `tests/langue.mjs`) : aucune règle ne dépend de la langue.
 
 ```sh
 npm ci

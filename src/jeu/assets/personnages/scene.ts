@@ -7,7 +7,6 @@ import { TOKENS, alpha } from '../../../design/tokens';
 
 export interface OptionsScene extends OptionsDessin {
   expr?: string;
-  nom?: string;
   phase?: number;
   decalCligne?: number;
   k?: number;

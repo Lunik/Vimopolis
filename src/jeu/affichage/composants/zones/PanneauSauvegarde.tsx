@@ -5,12 +5,14 @@ import { notifier } from '../../etat/abonnement';
 import { messageSauvegarde, restaurerDepuisMenu } from '../../etat/partie';
 import { profilCourant } from '../../etat/sauvegarde';
 import { useCopie } from './useCopie';
+import { useTranslation } from 'react-i18next';
 
 /* Le sous-menu Sauvegarde : copier son code de progression, ou en coller un pour restaurer. */
 export function PanneauSauvegarde() {
+  const { t } = useTranslation();
   const exporter = useRef<HTMLButtonElement>(null);
   const [saisie, setSaisie] = useState('');
-  const [etiquetteCode, copierCode] = useCopie('Copier mon code');
+  const [etiquetteCode, copierCode] = useCopie(t('interface.zones.panneauSauvegarde.PanneauSauvegarde.1'));
 
   useEffect(() => {
     FOCUS.exporter = () => setTimeout(() => exporter.current?.focus({ preventScroll: true }), 0);
@@ -19,19 +21,14 @@ export function PanneauSauvegarde() {
   const exporterLeCode = () => {
     const code = codeEcrire(profilCourant());
     UI.sauve.code = code;
-    copierCode(code, 'Code copié !');
-    messageSauvegarde(
-      'Gardez ce code en lieu sûr : il restaure vos records, vos étoiles et vos stats sur n’importe quel navigateur.'
-    );
+    copierCode(code, t('interface.zones.panneauSauvegarde.exporterLeCode.1'));
+    messageSauvegarde(t('interface.zones.panneauSauvegarde.exporterLeCode.2'));
   };
 
   return (
     <section className="zn-sauve" aria-labelledby="zn-sauve-titre">
-      <h3 id="zn-sauve-titre">Sauvegarde</h3>
-      <p>
-        Votre progression reste dans ce navigateur. Pour la retrouver ailleurs, copiez votre code de
-        progression, puis collez-le ici sur l’autre appareil.
-      </p>
+      <h3 id="zn-sauve-titre">{t('interface.zones.panneauSauvegarde.PanneauSauvegarde.2')}</h3>
+      <p>{t('interface.zones.panneauSauvegarde.PanneauSauvegarde.3')}</p>
       <div className="zn-sauve-ligne">
         <button type="button" ref={exporter} onClick={exporterLeCode}>
           {etiquetteCode}
@@ -49,7 +46,7 @@ export function PanneauSauvegarde() {
         }}
       >
         <label htmlFor="zn-saisie" className="sr">
-          Code de progression
+          {t('interface.zones.panneauSauvegarde.PanneauSauvegarde.4')}
         </label>
         <input
           id="zn-saisie"
@@ -58,9 +55,9 @@ export function PanneauSauvegarde() {
           autoComplete="off"
           spellCheck={false}
           autoCapitalize="characters"
-          placeholder="CRSR-…"
+          placeholder={t('interface.zones.panneauSauvegarde.PanneauSauvegarde.5')}
         />
-        <button type="submit">Restaurer</button>
+        <button type="submit">{t('interface.zones.panneauSauvegarde.PanneauSauvegarde.6')}</button>
       </form>
       <p className={'zn-sauve-msg ' + UI.sauve.ton} aria-live="polite">
         {UI.sauve.msg}

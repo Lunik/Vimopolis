@@ -39,3 +39,34 @@
   background: var(--neon-magenta);
   display: inline-block;
 }
+
+/* Le choix de la langue, au bout de la barre (sombre ou du site). */
+.langues {
+  display: inline-flex;
+  gap: 2px;
+}
+.langues button {
+  font: 700 11px var(--police-mono);
+  letter-spacing: 0.06em;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--terminal-attenue);
+  cursor: pointer;
+}
+.langues button[aria-pressed='true'] {
+  color: var(--neon-cyan);
+  border-color: rgb(var(--neon-cyan-rgb) / 0.45);
+}
+.langues button:focus-visible {
+  outline: 2px solid var(--neon-magenta);
+  outline-offset: 1px;
+}
+.p-commun .langues button {
+  color: var(--ui-attenue);
+}
+.p-commun .langues button[aria-pressed='true'] {
+  color: var(--ui-accent-2);
+  border-color: var(--ui-filet);
+}

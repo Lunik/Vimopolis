@@ -1,33 +1,56 @@
 /* Les glitchs du District Insertion : la lacune (i, a), le tronqueur (I, A) et la Boucle infinie (o). */
 
 import type { DefCombat } from '../../types';
+import { texte } from '../../i18n';
 
 /* Les glitchs du district ; regles.ts les ajoute à COMBATS une fois tous les modules chargés. */
 export const COMBATS_DISTRICT_INSERTION: Record<string, DefCombat> = {
   i1: {
-    nom: 'Glitch lacune',
-    src: 'la ue est vde',
-    tgt: 'la rue est vide',
+    get nom() {
+      return texte('jeu.combats.i1.nom');
+    },
+    get src() {
+      return texte('jeu.combats.i1.src');
+    },
+    get tgt() {
+      return texte('jeu.combats.i1.tgt');
+    },
     par: 9,
     xp: 15,
-    lecon:
-      '{i} insère avant le curseur, {a} juste après. Le glitch n’est débogué qu’une fois revenu en mode Normal : {Échap}.'
+    get lecon() {
+      return texte('jeu.combats.i1.lecon');
+    }
   },
   i2: {
-    nom: 'Glitch tronqueur',
-    src: 'ue sans fi',
-    tgt: 'rue sans fin',
+    get nom() {
+      return texte('jeu.combats.i2.nom');
+    },
+    get src() {
+      return texte('jeu.combats.i2.src');
+    },
+    get tgt() {
+      return texte('jeu.combats.i2.tgt');
+    },
     par: 6,
     xp: 15,
-    lecon: '{I} insère au début de la ligne, {A} à la fin, où que soit le curseur.'
+    get lecon() {
+      return texte('jeu.combats.i2.lecon');
+    }
   },
   boucle: {
-    nom: 'Glitch · la Boucle infinie',
-    src: 'tant que vrai\ntourner',
-    tgt: 'tant que vrai :\n  tourner\nsortir',
+    get nom() {
+      return texte('jeu.combats.boucle.nom');
+    },
+    get src() {
+      return texte('jeu.combats.boucle.src');
+    },
+    get tgt() {
+      return texte('jeu.combats.boucle.tgt');
+    },
     par: 17,
     xp: 25,
-    lecon:
-      '{A} ajoute en fin de ligne, {I} au début, {o} ouvre une ligne en dessous. {Échap} entre chaque insertion.'
+    get lecon() {
+      return texte('jeu.combats.boucle.lecon');
+    }
   }
 };

@@ -2,6 +2,7 @@
 
 import { JEU, dire } from '../../etat';
 import { DEPART_PETIT_OCTET, carteDePetitOctet } from './carte';
+import { lignes } from '../../i18n';
 
 export function demarrerPetitOctet() {
   Object.assign(JEU, {
@@ -36,26 +37,9 @@ export function demarrerPetitOctet() {
     ton: ''
   });
 
-  dire(
-    '// Système',
-    [
-      'Vimopolis, 03 h 14. La Famiglia Puntatore a mis la main sur le réseau. Depuis, des glitchs rongent les mots et coupent les rues.',
-      'Message holo entrant…'
-    ],
-    () =>
-      dire(
-        'Don Puntatore · holo',
-        [
-          'Buonasera, Vimopolis. Ici, c’est Don Puntatore qui parle, capisce ?',
-          'À partir d’aujourd’hui, les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Et vous payez la Famiglia.',
-          'Et si quelqu’un tape encore au clavier… mes petits glitchs vont lui faire une offre qu’il peut pas refuser.'
-        ],
-        () =>
-          dire('// Système', [
-            'Quelque part dans Petit-Octet, un petit curseur clignote encore. Il s’appelle Cursy, et il n’a aucune intention de s’éteindre.',
-            'Sans flèches, Cursy se déplace avec {h} ← {j} ↓ {k} ↑ {l} →.',
-            'Root vous attend juste en bas à gauche. Placez-vous sur lui, puis tapez {K} pour ouvrir le canal.'
-          ])
-      )
+  dire('systeme', lignes('jeu.zones.petitOctet.introduction.demarrerPetitOctet.1'), () =>
+    dire('puntatore-holo', lignes('jeu.zones.petitOctet.introduction.demarrerPetitOctet.2'), () =>
+      dire('systeme', lignes('jeu.zones.petitOctet.introduction.demarrerPetitOctet.3'))
+    )
   );
 }

@@ -5,6 +5,7 @@ import { FX, JEU, annoncer, enTouches } from '../etat';
 import { LARGEUR_CARTE, SOLIDES, estBloquee, glitchEn, retenuParLeBloc } from './carte';
 import { messageLigneVide } from './insertion';
 import { indice, rencontre } from './interactions';
+import { texte } from '../i18n';
 
 export function marcher(d, n, txt) {
   JEU.dir = d;
@@ -14,7 +15,7 @@ export function marcher(d, n, txt) {
       nc = JEU.c + d[1];
     if (retenuParLeBloc(nr, nc)) {
       if (pas === 0) annoncer(indice(), 'ko');
-      else annoncer(`${enTouches(txt)} : arrêt après ${pas} pas.`);
+      else annoncer(texte('jeu.ville.deplacement.marcher.1', { enTouches: enTouches(txt), pas }));
       return;
     }
 
@@ -25,12 +26,12 @@ export function marcher(d, n, txt) {
         else if (t === '~')
           annoncer(
             JEU.cap.has('w')
-              ? 'Le flux de données. {w} ou {b} pour bondir, deux cases au plus.'
-              : 'Le flux de données. Y tomber, c’est se faire effacer.',
+              ? texte('jeu.ville.deplacement.marcher.2')
+              : texte('jeu.ville.deplacement.marcher.3'),
             'ko'
           );
-        else annoncer('Bloqué.', 'ko');
-      } else annoncer(`${enTouches(txt)} : arrêt après ${pas} pas.`);
+        else annoncer(texte('jeu.ville.deplacement.marcher.4'), 'ko');
+      } else annoncer(texte('jeu.ville.deplacement.marcher.5', { enTouches: enTouches(txt), pas }));
       return;
     }
 
@@ -92,15 +93,12 @@ export function bondir(sens, n, txt) {
     if (largeur > 2) {
       JEU.c = p;
       FX.label(txt, r, p);
-      return annoncer(
-        `Trop large : ${largeur} cases de flux. Vous bondissez au plus par-dessus deux. Cherchez un relais.`,
-        'ko'
-      );
+      return annoncer(texte('jeu.ville.deplacement.bondir.1', { largeur }), 'ko');
     }
 
     if (solide(q)) {
       JEU.c = p;
-      return annoncer('Pas de sol où atterrir.', 'ko');
+      return annoncer(texte('jeu.ville.deplacement.bondir.2'), 'ko');
     }
 
     if (sens < 0)
@@ -114,14 +112,15 @@ export function bondir(sens, n, txt) {
     if (glitchEn(r, JEU.c)) break;
   }
 
-  if (!franchi && !couru) return annoncer(`${enTouches(txt)} : rien à franchir de ce côté.`, 'ko');
+  if (!franchi && !couru)
+    return annoncer(texte('jeu.ville.deplacement.bondir.3', { enTouches: enTouches(txt) }), 'ko');
   FX.label(txt, JEU.r, JEU.c);
   if (glitchEn(JEU.r, JEU.c)) return rencontre(glitchEn(JEU.r, JEU.c).id);
   if (indice()) return annoncer(`${enTouches(txt)} · ${indice()}`);
   annoncer(
     franchi
-      ? `${enTouches(txt)} : vous bondissez par-dessus le flux.`
-      : `${enTouches(txt)} : sprint jusqu’au bout de la rue.`,
+      ? texte('jeu.ville.deplacement.bondir.4', { enTouches: enTouches(txt) })
+      : texte('jeu.ville.deplacement.bondir.5', { enTouches: enTouches(txt) }),
     franchi ? 'ok' : ''
   );
 }

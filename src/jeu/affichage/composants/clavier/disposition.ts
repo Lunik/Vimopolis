@@ -19,11 +19,14 @@ export const RANGEES: [string, string, string?][][] = [
   ]
 ];
 
-/* Les noms lus par les lecteurs d’écran, quand le libellé ne suffit pas. */
+/* Les libellés écrits en toutes lettres, traduits à l’affichage (interface.touches). */
+export const LIBELLES_TRADUITS = new Set(['Échap', 'espace', 'Entrée']);
+
+/* Les noms lus par les lecteurs d’écran, quand le libellé ne suffit pas (clés de interface.touches). */
 export const NOMS_ACCESSIBLES: Record<string, string> = {
   '<Esc>': 'Échap',
   '<BS>': 'Effacer',
   '<CR>': 'Entrée',
   ' ': 'Espace',
-  '<Maj>': 'Majuscule (⇧ puis k pour parler)'
+  '<Maj>': 'majusculeAide'
 };

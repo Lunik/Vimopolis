@@ -1,0 +1,29 @@
+/* La langue des tests : français par défaut (les sorties de référence), anglais avec LANGUE=en.
+   Les combats changent de phrase selon la langue ; leurs solutions sont rangées ici. */
+import { i18n } from '../src/jeu/logique/i18n.ts';
+
+export const LANGUE = process.env.LANGUE === 'en' ? 'en' : 'fr';
+if (LANGUE !== 'fr') i18n.changeLanguage(LANGUE);
+
+/* Une solution minimale de chaque combat, touche par touche. */
+const SOLUTIONS = {
+  fr: {
+    c1: ['f', 'q', 'x', 'f', 'o', 'x'],
+    c2: ['w', 'd', 'w', 'f', 'j', 'r', 'i'],
+    i1: ['w', 'i', 'r', '<Esc>', 'w', 'w', 'a', 'i', '<Esc>'],
+    i2: ['I', 'r', '<Esc>', 'A', 'n', '<Esc>'],
+    boucle: ['A', ' ', ':', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'sortir', '<Esc>']
+  },
+  en: {
+    c1: ['f', 'q', 'x', 'f', 'e', 'x'],
+    c2: ['w', 'd', 'w', 'f', 'j', 'r', 'o'],
+    i1: ['w', 'i', 'r', '<Esc>', 'f', 't', 'i', 'p', '<Esc>'],
+    i2: ['I', 'r', '<Esc>', 'A', 'd', '<Esc>'],
+    boucle: ['A', ' ', 'd', 'o', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'break', '<Esc>']
+  }
+};
+export const SOLUTION = SOLUTIONS[LANGUE];
+/* Le parcours du District Insertion recolle le tronqueur par un détour (A, puis 0 et i) : ce n’est pas sa solution minimale. */
+export const DETOUR_TRONQUEUR = LANGUE === 'en' ? 'A d <Esc> 0 i r <Esc>' : 'A n <Esc> 0 i r <Esc>';
+/* La même, écrite comme les tests de parcours l’envoient (touches séparées par des espaces). */
+export const solutionTapee = id => SOLUTION[id].join(' ');

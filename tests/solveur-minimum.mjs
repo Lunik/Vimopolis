@@ -1,4 +1,5 @@
 // Solveur : nombre minimal de frappes pour finir Bas-Tampon (Dijkstra sur l’état du moteur).
+import { SOLUTION } from './langue.mjs';
 import * as X from '../src/jeu/logique/index.ts';
 
 const { JEU } = X;
@@ -37,7 +38,7 @@ function simMin() {
   return best;
 }
 const SIM = simMin();
-const COMBATS_OPT = { c1: 'fqxfox', c2: 'wdwfjri' };
+const COMBATS_OPT = { c1: SOLUTION.c1.join(''), c2: SOLUTION.c2.join('') };
 const passe = () => {
   let i = 0;
   while (JEU.mode === 'dialogue' && i++ < 60) X.jouerTouche('j');

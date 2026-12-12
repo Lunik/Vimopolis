@@ -5,10 +5,12 @@ import { useImage } from '../../rendu/boucle';
 import { dessinerSimulateur, dessinerCursyDuSimulateur } from '../../rendu/simulateur';
 import { CalqueSvg } from '../../svg/CalqueSvg';
 import { Texte } from '../Texte';
+import { Trans, useTranslation } from 'react-i18next';
 
 /* Le Simulateur de bond : trois rangées de plateformes, deux clés, une sortie.
    Sa toile est créée par la scène, qui la dimensionne avec celles de la ville. */
 export function Simulateur({ toile }: { toile: RefObject<HTMLCanvasElement | null> }) {
+  const { t } = useTranslation();
   useJeu();
   const e = JEU.mode === 'enigme' ? JEU.enig : null;
   useImage(
@@ -25,20 +27,29 @@ export function Simulateur({ toile }: { toile: RefObject<HTMLCanvasElement | nul
   return (
     <div className="calque" id="enig" hidden={!e}>
       <div className="enig-haut">
-        <b>Simulateur de bond</b>
+        <b>{t('interface.simulateur.simulateur.Simulateur.1')}</b>
         {e && (
           <span className="hud">
             <span>
-              Clés{' '}
-              <b>
-                {e.perles.size}/{SIMULATEUR_CLES.length}
-              </b>
+              <Trans
+                i18nKey="interface.simulateur.simulateur.Simulateur.2"
+                values={{ cles: e.perles.size, total: SIMULATEUR_CLES.length }}
+                components={{ b: <b /> }}
+              />
             </span>
             <span>
-              Bonds <b>{e.coups}</b> sur {SIMULATEUR_OBJECTIF}
+              <Trans
+                i18nKey="interface.simulateur.simulateur.Simulateur.3"
+                values={{ coups: e.coups, objectif: SIMULATEUR_OBJECTIF }}
+                components={{ b: <b /> }}
+              />
             </span>
             <span>
-              Chutes <b>{e.plongeons}/3</b>
+              <Trans
+                i18nKey="interface.simulateur.simulateur.Simulateur.4"
+                values={{ plongeons: e.plongeons }}
+                components={{ b: <b /> }}
+              />
             </span>
           </span>
         )}
@@ -48,10 +59,7 @@ export function Simulateur({ toile }: { toile: RefObject<HTMLCanvasElement | nul
         style={{ fontFamily: 'var(--police-texte)', fontSize: 14, color: 'var(--terminal-attenue)' }}
         id="en-lecon"
       >
-        Récupérez les deux clés, puis atteignez la sortie. Ici, <kbd>w</kbd> saute à la plateforme suivante,{' '}
-        <kbd>b</kbd> revient, <kbd>e</kbd> file au bout de la plateforme. Le cyan et le violet sont deux
-        sortes de mots. Tapez <kbd>:</kbd>
-        <kbd>q</kbd> puis <kbd>Entrée</kbd> pour sortir.
+        <Trans i18nKey="interface.simulateur.simulateur.Simulateur.5" components={{ kbd: <kbd /> }} />
       </p>
       <div className="enig-scene">
         <div className="en-cadre" style={{ width: largeur || undefined, height: hauteur || undefined }}>

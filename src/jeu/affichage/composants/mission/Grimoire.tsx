@@ -1,32 +1,34 @@
+import { useTranslation } from 'react-i18next';
 import { JEU } from '../../../logique';
 
-/* Les routines du grimoire : leurs touches, leur nom, et la capacité qui les débloque. */
-const ROUTINES: [string[], string, string][] = [
-  [['h', 'j', 'k', 'l'], 'se déplacer', 'toujours'],
-  [['4', 'j'], 'comptes', 'comptes'],
-  [['x'], 'désintégrer', 'x'],
-  [['w', 'b'], 'bondir', 'w'],
-  [['rel'], 'implant relatif', 'rel'],
-  [['i', 'a'], 'écrire', 'ia'],
-  [['I', 'A'], 'début et fin de rue', 'AI'],
-  [['o', 'O'], 'ouvrir une ligne', 'o']
+/* Les routines du grimoire : leurs touches, et la capacité qui les débloque (son nom : interface.mission.grimoire.<capacité>). */
+const ROUTINES: [string[], string][] = [
+  [['h', 'j', 'k', 'l'], 'toujours'],
+  [['4', 'j'], 'comptes'],
+  [['x'], 'x'],
+  [['w', 'b'], 'w'],
+  [['rel'], 'rel'],
+  [['i', 'a'], 'ia'],
+  [['I', 'A'], 'AI'],
+  [['o', 'O'], 'o']
 ];
 
 /* Une routine pas encore installée garde ses touches grisées et son nom caché. */
 export function Grimoire() {
+  const { t } = useTranslation();
   return (
     <div className="grim">
-      {ROUTINES.map(([touches, nom, capacite]) => {
+      {ROUTINES.map(([touches, capacite]) => {
         const installee = capacite === 'toujours' || JEU.cap.has(capacite);
         return (
           <span key={capacite} style={{ display: 'contents' }}>
-            {touches.map(t => (
-              <kbd key={t} className={installee ? '' : 'verrou'}>
-                {t === 'rel' ? '12' : t}
+            {touches.map(touche => (
+              <kbd key={touche} className={installee ? '' : 'verrou'}>
+                {touche === 'rel' ? '12' : touche}
               </kbd>
             ))}
             <span style={{ fontSize: '.85rem', color: 'var(--ui-attenue)', margin: '0 8px 0 2px' }}>
-              {installee ? nom : '???'}
+              {installee ? t('interface.mission.grimoire.' + capacite) : '???'}
             </span>
           </span>
         );

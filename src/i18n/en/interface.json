@@ -1,0 +1,263 @@
+{
+  "page": {
+    "titre": "Curseur · play Vimopolis",
+    "description": "A neon RPG to learn Vim by playing: Little Byte and the Insert District, playable in the browser."
+  },
+  "jeu": {
+    "Jeu": {
+      "1": "Curseur<span></span>",
+      "2": "Zone {{numero}}: {{nom}}",
+      "3": "Zone 1: Little Byte",
+      "4": "Discover the concept →"
+    }
+  },
+  "accueil": {
+    "choixAccueil": {
+      "ChoixAccueil": {
+        "1": "Welcome to Vimopolis"
+      }
+    },
+    "saisieCode": {
+      "SaisieCode": {
+        "1": "Continue a game",
+        "2": "Paste the progress code copied from the zones menu (it starts with CRSR).",
+        "3": "Progress code",
+        "4": "CRSR-…",
+        "5": "Confirm",
+        "6": "Back"
+      }
+    },
+    "splash": {
+      "Splash": {
+        "1": "Curseur<span></span>",
+        "2": "A neon RPG to learn Vim",
+        "3": "Press any key"
+      }
+    },
+    "choix": {
+      "nouvelle": {
+        "titre": "New game",
+        "texte": "Start Cursy’s adventure in Little Byte."
+      },
+      "continuer": {
+        "titre": "Continue a game",
+        "texte": "Pick up where you left off with your progress code."
+      }
+    }
+  },
+  "clavier": {
+    "boutonClavier": {
+      "BoutonClavier": {
+        "1": "Close the keyboard",
+        "2": "Open the keyboard"
+      }
+    },
+    "clavierVirtuel": {
+      "ClavierVirtuel": {
+        "1": "Virtual keyboard",
+        "2": "<b>Keyboard</b> · Vim",
+        "3": "Close ✕"
+      }
+    }
+  },
+  "combat": {
+    "combat": {
+      "Combat": {
+        "1": "Clean source code",
+        "2": "Corrupted stream"
+      }
+    },
+    "jaugesCombat": {
+      "JaugesCombat": {
+        "1": "Corruption <span><i></i></span><span2>{{corruption}}</span2>",
+        "2": "Integrity <span><i></i></span><span2>{{pv}}/{{pvMax}}</span2>",
+        "3": "Timer"
+      },
+      "frappes_one": "{{count}} keystroke of {{par}}",
+      "frappes_other": "{{count}} keystrokes of {{par}}"
+    }
+  },
+  "ecran": {
+    "ecran": {
+      "Ecran": {
+        "1": "Demo of the Curseur RPG, starring Cursy. Click, then play on the keyboard with Vim’s keys.",
+        "2": "Click to plug in the keyboard"
+      }
+    },
+    "enTeteEcran": {
+      "EnTeteEcran": {
+        "1": "Combat · debugging",
+        "2": "Jump simulator",
+        "3": "← Zones",
+        "4": "⇩ Save",
+        "5": "☰ Zones"
+      }
+    },
+    "hud": {
+      "Hud": {
+        "1": "Lvl <b>{{niv}}</b>",
+        "2": "Integrity {{pv}} of {{pvMax}}",
+        "3": "INT",
+        "4": "XP <b>{{xp}}</b>",
+        "5": "Keystrokes <b>{{frappes}}</b>",
+        "6": "Sim "
+      }
+    },
+    "ligneMode": {
+      "LigneMode": {
+        "1": "-- INSERT --"
+      },
+      "modes": {
+        "monde": "NORMAL",
+        "dialogue": "CHANNEL",
+        "combat": "NORMAL · COMBAT",
+        "enigme": "NORMAL · SIMULATION"
+      }
+    }
+  },
+  "mission": {
+    "controles": {
+      "Controles": {
+        "1": "move (arrow keys confiscated)",
+        "2": "a number repeats the command",
+        "3": "Shift",
+        "4": "open the channel, read, enter (or <kbd>Enter</kbd>)",
+        "5": "scroll through a dialogue",
+        "6": "zone 2: write into the void, then <kbd>Esc</kbd>",
+        "7": "disconnect from a combat",
+        "8": "on mobile, the “Open the keyboard” button below the screen"
+      }
+    },
+    "grimoire": {
+      "toujours": "move",
+      "comptes": "counts",
+      "x": "disintegrate",
+      "w": "leap",
+      "rel": "relative implant",
+      "ia": "write",
+      "AI": "start and end of street",
+      "o": "open a line"
+    },
+    "panneauMission": {
+      "PanneauMission": {
+        "1": "Mission",
+        "2": "Installed routines",
+        "3": "Controls"
+      }
+    }
+  },
+  "scene": {
+    "dialogue": {
+      "Dialogue": {
+        "1": "<kbd>j</kbd> or <kbd>Enter</kbd> ▾"
+      }
+    }
+  },
+  "simulateur": {
+    "simulateur": {
+      "Simulateur": {
+        "1": "Jump simulator",
+        "2": "Keys <b>{{cles}}/{{total}}</b>",
+        "3": "Jumps <b>{{coups}}</b> of {{objectif}}",
+        "4": "Falls <b>{{plongeons}}/3</b>",
+        "5": "Grab both keys, then reach the exit. Here, <kbd>w</kbd> jumps to the next platform, <kbd>b</kbd> goes back, <kbd>e</kbd> runs to the end of the platform. Cyan and violet are two kinds of words. Type <kbd>:</kbd><kbd>q</kbd> then <kbd>Enter</kbd> to leave."
+      }
+    }
+  },
+  "zones": {
+    "bilan": {
+      "Bilan": {
+        "1": " New record (previous: {{ancien}}).",
+        "2": "Gold star!",
+        "3": "Zone complete: silver star",
+        "4": "<span>{{frappes}}</span> keystrokes · best possible {{min}}",
+        "5": "You found a perfect route. Not a single keystroke wasted.",
+        "7": "Next zone: {{nom}} (Enter)",
+        "8": "Curseur · {{nom}}: {{frappes}} keystrokes {{etoile}} (best {{min}}). Can you beat it?",
+        "9": "Score copied!",
+        "6_one": "{{count}} more keystroke to save for gold. {{conseil}}",
+        "6_other": "{{count}} more keystrokes to save for gold. {{conseil}}"
+      },
+      "etoileOr": "★ gold",
+      "etoileArgent": "★ silver"
+    },
+    "etoiles": {
+      "Etoiles": {
+        "1": "Silver and gold stars",
+        "2": "Silver star",
+        "3": "No stars"
+      }
+    },
+    "listeZones": {
+      "ListeZones": {
+        "4": "Not finished yet · best {{min}} keystrokes",
+        "5": "Coming soon"
+      },
+      "record": "Record: <b>{{record}}</b> keystrokes <span>· best {{min}}</span>",
+      "rejouer": "Replay",
+      "jouer": "Play"
+    },
+    "menuZones": {
+      "MenuZones": {
+        "1": "Copy my score",
+        "2": "Zones of Vimopolis",
+        "3": "<span>★</span> silver: zone complete. <span2>★</span2> gold: complete with the fewest keystrokes possible. Only keystrokes in the city, in combat and in simulation count; reading a dialogue is free."
+      }
+    },
+    "panneauSauvegarde": {
+      "PanneauSauvegarde": {
+        "1": "Copy my code",
+        "2": "Save",
+        "3": "Your progress stays in this browser. To get it back elsewhere, copy your progress code, then paste it here on the other device.",
+        "4": "Progress code",
+        "5": "CRSR-…",
+        "6": "Restore"
+      },
+      "exporterLeCode": {
+        "1": "Code copied!",
+        "2": "Keep this code somewhere safe: it restores your records, stars and stats in any browser."
+      }
+    }
+  },
+  "etat": {
+    "indication": {
+      "indicationClavier": {
+        "1": "New key: ",
+        "4": "Press a key to start",
+        "5": "{j} {k} choose · {Entrée} confirm",
+        "6": "Paste your code then {Entrée}",
+        "7": "{j} or {Entrée} to continue",
+        "8": "-- INSERT -- · {Échap} to leave",
+        "9": "combat: {f} {x} {w} {d} {r}…",
+        "10": "simulation: {w} {b} {e}",
+        "11": "{hjkl} to move · {K} to talk"
+      }
+    },
+    "menuZones": {
+      "aideMenu": {
+        "1": "{Échap} back to the zones",
+        "2": "{Entrée} next zone · {Échap} all zones",
+        "3": "{j} {k} choose · {Entrée} play",
+        "4": " · {Échap} close"
+      }
+    },
+    "sauvegarde": {
+      "restaurerCode": {
+        "2": "Valid code, but it contains no completed zone.",
+        "1_one": "Progress restored: {{count}} zone completed.",
+        "1_other": "Progress restored: {{count}} zones completed."
+      }
+    }
+  },
+  "touches": {
+    "Entrée": "Enter",
+    "Échap": "Esc",
+    "Espace": "Space",
+    "Maj": "Shift",
+    "Ctrl": "Ctrl",
+    "Tab": "Tab",
+    "Effacer": "Backspace",
+    "espace": "space",
+    "majusculeAide": "Shift (⇧ then k to talk)"
+  }
+}

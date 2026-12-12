@@ -21,31 +21,9 @@ import { visage } from './visage';
 import { TOKENS, alpha } from '../../../design/tokens';
 
 export const ROOT: Perso = {
-  nom: 'Root',
   c: COULEURS.violet,
-  forme: 'cercle',
-  role: 'Allié · ingénieur légendaire, chef de la résistance de Petit-Octet',
-  essence:
-    'Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan.',
-  signes: [
-    ['Cercle', 'une boule posée au sol, la plus large de la troupe, coiffée d’un gros casque'],
-    ['Casque et lunettes rondes', 'pas d’écran : ses yeux ASCII sont directement dans les verres'],
-    [
-      'Le bol de nouilles',
-      'baguettes plantées dans les nouilles, vapeur qui ondule sur le portrait, réduit à un bol sur la carte'
-    ],
-    [
-      'Sur le portrait',
-      'bras courts, barbe de trois jours, câble de casque, tache de café, et Néko-chan qui flotte à sa droite en prenant les mêmes expressions que lui'
-    ]
-  ],
-  palette: [
-    [TOKENS.neon.violet, 'violet'],
-    [TOKENS.perso.corps, 'corps'],
-    [TOKENS.neon.glace, 'glace']
-  ],
+  palette: [TOKENS.neon.violet, TOKENS.perso.corps, TOKENS.neon.glace],
   expr: 'joie',
-  ligne: 'Conseil de vieux briscard : un nombre devant une commande la répète. {6l}, et tu es chez elle.',
   dessin(e) {
     bras(21, 74, 7, 11, 0.5);
     corps(() => ellipse(52, 63, 34, 32), COULEURS.violet, [40, 46, 26, 22]);

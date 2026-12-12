@@ -1,4 +1,5 @@
 // Parcours complet du District Insertion, frappe par frappe, avec les cas d’erreur de l’insertion.
+import { DETOUR_TRONQUEUR, SOLUTION, solutionTapee } from './langue.mjs';
 import * as X from '../src/jeu/logique/index.ts';
 
 const { JEU } = X;
@@ -61,7 +62,7 @@ T('d e <Esc>');
 etat('passerelle');
 if (JEU.M[12][9] !== 'L' || JEU.ins) echec('passerelle du quai');
 T('3l');
-combat('w i r <Esc> w w a i <Esc>');
+combat(solutionTapee('i1'));
 etat('lacune');
 T('3l 3k');
 etat('sur Ping');
@@ -78,7 +79,7 @@ etat('bloc');
 T('x 2k');
 etat('rue Haute');
 T('b');
-combat('A n <Esc> 0 i r <Esc>');
+combat(DETOUR_TRONQUEUR);
 etat('tronqueur');
 T('I');
 etat('I');
@@ -99,8 +100,7 @@ if (JEU.M[7][8] !== 'L') echec('ligne vers la tanière');
 T('l 4l');
 passe();
 if (JEU.mode !== 'combat') echec('pas de combat contre la Boucle');
-for (const k of ['A', ' ', ':', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'sortir', '<Esc>'])
-  X.jouerTouche(k);
+for (const k of SOLUTION.boucle) X.jouerTouche(k);
 if (JEU.combat.fini !== 'victoire') echec('Boucle : ' + JSON.stringify(JEU.combat.vim.L));
 X.jouerTouche('<CR>');
 passe();

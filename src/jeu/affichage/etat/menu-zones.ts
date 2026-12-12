@@ -6,6 +6,7 @@ import { rejouer } from './partie';
 import { PROFIL_SAUVE, ZONES_SAUVEES, ecrireProfil, ecrireZones } from './sauvegarde';
 import { rafraichir } from './touches';
 import { JEU, ZONES } from '../../logique';
+import { t } from '../../logique/i18n';
 
 /* Une zone vient d’être terminée : on garde le record et l’étoile, on compte les stats, et on ouvre le bilan. */
 export function enregistrerResultat() {
@@ -74,10 +75,11 @@ export function basculerSauve(oui: boolean) {
 /* La ligne d’aide en haut du menu. */
 export const aideMenu = () =>
   UI.menu.sauve
-    ? '{Échap} retour aux zones'
+    ? t('interface.etat.menuZones.aideMenu.1')
     : UI.menu.suite !== null
-      ? '{Entrée} zone suivante · {Échap} toutes les zones'
-      : '{j} {k} choisir · {Entrée} jouer' + (UI.menu.depart ? '' : ' · {Échap} fermer');
+      ? t('interface.etat.menuZones.aideMenu.2')
+      : t('interface.etat.menuZones.aideMenu.3') +
+        (UI.menu.depart ? '' : t('interface.etat.menuZones.aideMenu.4'));
 
 /* Les touches dans le menu : {j} {k} choisir, Entrée jouer, Échap fermer ou revenir. */
 export function toucheMenu(k: string) {

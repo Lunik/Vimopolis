@@ -2,6 +2,7 @@
 
 import { JEU, dire } from '../../etat';
 import { CARTE_DISTRICT_INSERTION, DEPART_DISTRICT_INSERTION } from './carte';
+import { lignes } from '../../i18n';
 
 export function demarrerDistrictInsertion() {
   Object.assign(JEU, {
@@ -36,25 +37,11 @@ export function demarrerDistrictInsertion() {
     ton: ''
   });
 
-  dire(
-    '// Système',
-    [
-      'District Insertion, 04 h 02. Ici, la Famiglia Puntatore a effacé la moitié des rues.',
-      'Là où il n’y a plus rien, la ville affiche une ligne vide, marquée « ~ ». Comme dans Vim, après la fin du fichier.'
-    ],
-    () =>
-      dire(
-        'Don Puntatore · holo',
-        [
-          'Benvenuto au District Insertion, piccolo. Ici, on avance pas en marchant. On avance en écrivant.',
-          'Et toi, tou sais même pas écrire. Mon associée, la Boucle infinie, t’attend au fond du quartier.',
-          'Elle tourne depuis 1987. Elle a jamais su s’arrêter. Capisce ?'
-        ],
-        () =>
-          dire('// Système', [
-            'Vos routines de Petit-Octet sont toujours installées : {hjkl}, les comptes, {x}, {w} et {b}.',
-            'La camarade Katia a monté un atelier mobile sur le quai, juste à côté. Placez-vous sur elle, puis {K}.'
-          ])
-      )
+  dire('systeme', lignes('jeu.zones.districtInsertion.introduction.demarrerDistrictInsertion.1'), () =>
+    dire(
+      'puntatore-holo',
+      lignes('jeu.zones.districtInsertion.introduction.demarrerDistrictInsertion.2'),
+      () => dire('systeme', lignes('jeu.zones.districtInsertion.introduction.demarrerDistrictInsertion.3'))
+    )
   );
 }

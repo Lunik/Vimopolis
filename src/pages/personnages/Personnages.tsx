@@ -6,28 +6,41 @@ import { PERSOS } from '../../jeu/assets/personnages';
 import { Perso, type PropsPerso } from '../../jeu/affichage/personnages/Perso';
 import { useImage } from '../../jeu/affichage/rendu/boucle';
 import { TOKENS, alpha } from '../../design/tokens';
+import { Trans, useTranslation } from 'react-i18next';
 import './personnages.css';
 
 const ORDRE = ['cursy', 'root', 'kea', 'ping', 'puntatore', 'neko', 'glitchs'];
-const EXPRS = [
-  ['neutre', 'Neutre'],
-  ['joie', 'Joie'],
-  ['colere', 'Colère'],
-  ['surprise', 'Surprise'],
-  ['suffisant', 'Suffisant']
-];
+/* Les expressions ; leur nom : personnages.expressions.<expression>. */
+const EXPRS = ['neutre', 'joie', 'colere', 'surprise', 'suffisant'];
+/* [personnage, qui parle (sa voix dans le jeu, et la clé de son nom : personnages.holos.<qui>), en hologramme] */
 const HOLOS: [string, string, boolean][] = [
-  ['root', 'Root · holo', true],
-  ['kea', 'Camarade Katia · holo', true],
-  ['ping', 'Ping · holo', true],
-  ['puntatore', 'Don Puntatore · holo', true],
-  ['neko', 'Néko-chan · holo', true],
-  ['systeme', '// Système', false],
-  ['systeme', 'Borne holo', true],
-  ['systeme', 'Simulateur de bond', false],
-  ['systeme', 'Butin', false],
-  ['systeme', 'Sas de la tour', false]
+  ['root', 'root-holo', true],
+  ['kea', 'katia', true],
+  ['ping', 'ping', true],
+  ['puntatore', 'puntatore-holo', true],
+  ['neko', 'neko-holo', true],
+  ['systeme', 'systeme', false],
+  ['systeme', 'borne', true],
+  ['systeme', 'simulateur', false],
+  ['systeme', 'butin', false],
+  ['systeme', 'sas', false]
 ];
+
+/* Les textes de la fiche d’un personnage (personnages.fiches.<id>). */
+interface Fiche {
+  nom: string;
+  court: string;
+  forme: string;
+  role: string;
+  essence: string;
+  signes: [string, string][];
+  palette: string[];
+  ligne: string;
+}
+function useFiches() {
+  const { t } = useTranslation();
+  return (id: string) => t(`personnages.fiches.${id}`, { returnObjects: true }) as unknown as Fiche;
+}
 
 /* L’horloge des dessins, à 30 images par seconde au plus, et seulement tant que l’élément est à l’écran. */
 function useHorloge<T extends Element>() {
@@ -150,13 +163,16 @@ function Replique({ txt, n }: { txt: string; n: number }) {
 
 /* L’aperçu : le portrait en grand au-dessus de la vraie boîte de dialogue du jeu. */
 function Apercu() {
+  const { t: tr } = useTranslation(),
+    fiche = useFiches();
   const [choix, setChoix] = useState('cursy'),
     [expr, setExpr] = useState(PERSOS.cursy.expr),
     [holo, setHolo] = useState(false);
   const [t0, setT0] = useState(() => performance.now());
   const [ref, t] = useHorloge<HTMLDivElement>();
   useEffect(() => setT0(performance.now()), [choix, expr, holo]);
-  const p = PERSOS[choix];
+  const p = PERSOS[choix],
+    f = fiche(choix);
   return (
     <>
       <div className={'apercu' + (holo ? ' holo' : '')} ref={ref} style={{ '--couleur-perso': p.c }}>
@@ -168,20 +184,20 @@ function Apercu() {
           expr={expr}
           seule
           holo={holo}
-          titre={`Portrait de ${p.nom}`}
+          titre={tr('personnages.portraitDe', { nom: f.nom })}
         />
         <div className="dlg">
-          <b>{p.nom + (holo ? ' · holo' : '')}</b>
+          <b>{f.nom + (holo ? tr('personnages.holo') : '')}</b>
           <p>
-            <Replique txt={p.ligne!} n={RM ? Infinity : Math.floor((t - t0) / 22)} />
+            <Replique txt={f.ligne} n={RM ? Infinity : Math.floor((t - t0) / 22)} />
           </p>
           <span className="suite">
-            <kbd>j</kbd> ou <kbd>Entrée</kbd> ▾
+            <Trans i18nKey="personnages.Apercu.1" components={{ kbd: <kbd /> }} />
           </span>
         </div>
       </div>
       <div className="commandes">
-        <div className="groupe" role="group" aria-label="Personnage">
+        <div className="groupe" role="group" aria-label={tr('personnages.groupePersonnage')}>
           {ORDRE.map(id => (
             <button
               key={id}
@@ -193,12 +209,12 @@ function Apercu() {
               }}
             >
               <Vivant id={id} mini compagne={false} />
-              {PERSOS[id].nom.replace('Camarade ', '')}
+              {fiche(id).court}
             </button>
           ))}
         </div>
-        <div className="groupe" role="group" aria-label="Expression">
-          {EXPRS.map(([e, n]) => (
+        <div className="groupe" role="group" aria-label={tr('personnages.groupeExpression')}>
+          {EXPRS.map(e => (
             <button
               key={e}
               type="button"
@@ -206,13 +222,13 @@ function Apercu() {
               disabled={choix === 'glitchs'}
               onClick={() => setExpr(e)}
             >
-              {n}
+              {tr('personnages.expressions.' + e)}
             </button>
           ))}
         </div>
         <div className="groupe">
           <button type="button" aria-pressed={holo} onClick={() => setHolo(!holo)}>
-            Transmission holo
+            {tr('personnages.Apercu.2')}
           </button>
         </div>
       </div>
@@ -221,10 +237,9 @@ function Apercu() {
 }
 
 export default function Personnages() {
-  usePage(
-    'Personnages de Curseur',
-    'Planche de character design de Curseur : Cursy, Root, Katia, Ping, Don Puntatore, Néko-chan et les glitchs.'
-  );
+  usePage('personnages.page');
+  const { t: tr } = useTranslation(),
+    fiche = useFiches();
   return (
     <div className="p-personnages">
       <Nav variante="jeu" />
@@ -232,12 +247,8 @@ export default function Personnages() {
         <div className="wrap">
           <div className="tete">
             <div>
-              <h1>Personnages de Curseur</h1>
-              <p>
-                Chaque habitant de Vimopolis est un programme&nbsp;: un corps en bloc, un écran pour visage,
-                un accessoire qu’on reconnaît à 44&nbsp;pixels. Le portrait de dialogue et le sprite de la
-                carte sortent du même dessin.
-              </p>
+              <h1>{tr('personnages.Personnages.1')}</h1>
+              <p>{tr('personnages.Personnages.2')}</p>
             </div>
           </div>
           <Apercu />
@@ -246,40 +257,24 @@ export default function Personnages() {
 
       <section className="band" style={{ paddingTop: 8 }}>
         <div className="wrap">
-          <h2>Quatre règles du trait</h2>
+          <h2>{tr('personnages.Personnages.3')}</h2>
           <div className="regles">
             <div className="regle">
-              <h3>Un seul dessin</h3>
-              <p>
-                Le sprite de la carte est le portrait simplifié&nbsp;: même corps, même tête, même accessoire
-                signature, traits plus épais. Bras, textures, bouche et décor n’apparaissent qu’en grand.
-              </p>
+              <h3>{tr('personnages.Personnages.4')}</h3>
+              <p>{tr('personnages.Personnages.5')}</p>
             </div>
             <div className="regle">
-              <h3>Une forme primaire</h3>
-              <p>
-                Chacun tient dans une forme simple, qui doit se reconnaître en aplat à 44&nbsp;px&nbsp;:
-                rectangle (Cursy), cercle (Root), trapèze (Katia), ovale (Ping), flèche (Puntatore), triangle
-                (Néko), grille (glitchs).
-              </p>
+              <h3>{tr('personnages.Personnages.6')}</h3>
+              <p>{tr('personnages.Personnages.7')}</p>
             </div>
             <div className="regle">
-              <h3>Une couleur de rôle</h3>
-              <p>
-                Le contour dit qui l’on est&nbsp;: cyan pour Cursy, violet pour les alliés, rouge pour la
-                Famiglia, magenta pour les glitchs. Yeux et accessoires des alliés sont en glace. L’ambre
-                (interactif) et le lime (réussite) appartiennent à l’interface&nbsp;: aucun personnage ne les
-                porte.
-              </p>
+              <h3>{tr('personnages.Personnages.8')}</h3>
+              <p>{tr('personnages.Personnages.9')}</p>
             </div>
             <div className="regle">
-              <h3>Un visage en ASCII</h3>
+              <h3>{tr('personnages.Personnages.10')}</h3>
               <p>
-                Pas de peau&nbsp;: des caractères, posés sur une grille commune de 26&nbsp;×&nbsp;16, yeux au
-                même tiers, même police pour tous. <code>o_o</code> neutre, <code>^_^</code> joie,{' '}
-                <code>{'\\o n o/'}</code> colère, <code>O o O</code> surprise, <code>-u-</code> suffisant,{' '}
-                <code>-_-</code> au clignement. Aucun écran&nbsp;: les caractères se posent directement sur le
-                personnage. Sur la carte, seuls les deux yeux restent.
+                <Trans i18nKey="personnages.Personnages.11" components={{ code: <code /> }} />
               </p>
             </div>
           </div>
@@ -288,29 +283,34 @@ export default function Personnages() {
 
       <section className="band" style={{ paddingTop: 8 }}>
         <div className="wrap">
-          <h2>Fiches</h2>
+          <h2>{tr('personnages.Personnages.12')}</h2>
           <div className="fiches">
             {ORDRE.map(id => {
-              const p = PERSOS[id];
+              const p = PERSOS[id],
+                f = fiche(id);
               return (
                 <article key={id} className="fiche" style={{ '--c': p.c }}>
-                  <Vivant className="grand" id={id} titre={`Portrait de ${p.nom}`} />
+                  <Vivant className="grand" id={id} titre={tr('personnages.portraitDe', { nom: f.nom })} />
                   <div>
-                    <h3>{p.nom}</h3>
-                    <div className="role">{p.role}</div>
-                    <p>{p.essence}</p>
+                    <h3>{f.nom}</h3>
+                    <div className="role">{f.role}</div>
+                    <p>{f.essence}</p>
                     <ul>
-                      {p.signes!.map(([a, b]) => (
+                      {f.signes.map(([a, b]) => (
                         <li key={a}>
-                          <b>{a}</b> : {b}
+                          <Trans
+                            i18nKey="personnages.signe"
+                            values={{ nom: a, texte: b }}
+                            components={{ b: <b /> }}
+                          />
                         </li>
                       ))}
                     </ul>
                     <div className="palette">
-                      {p.palette!.map(([c, n]) => (
+                      {p.palette!.map((c, i) => (
                         <span key={c}>
                           <i style={{ background: c }}></i>
-                          {n} {c}
+                          {f.palette[i]} {c}
                         </span>
                       ))}
                     </div>
@@ -318,24 +318,48 @@ export default function Personnages() {
                   <div className="echelles">
                     <div className="echelle">
                       <span className="boite">
-                        <Vivant className="tuile" id={id} mini tuile titre={`${p.nom} sur la carte`} />
+                        <Vivant
+                          className="tuile"
+                          id={id}
+                          mini
+                          tuile
+                          titre={tr('personnages.surLaCarteDe', { nom: f.nom })}
+                        />
                       </span>
-                      sur la carte
+                      {tr('personnages.Personnages.13')}
                     </div>
                     <div className="echelle">
-                      <Vivant className="x3" id={id} mini titre={`${p.nom}, version carte agrandie`} />
-                      carte ×2
+                      <Vivant
+                        className="x3"
+                        id={id}
+                        mini
+                        titre={tr('personnages.carteAgrandieDe', { nom: f.nom })}
+                      />
+                      {tr('personnages.Personnages.14')}
                     </div>
                     <div className="echelle">
-                      <Vivant className="x3" id={id} mini sil titre={`Silhouette de ${p.nom}`} />
-                      silhouette
+                      <Vivant
+                        className="x3"
+                        id={id}
+                        mini
+                        sil
+                        titre={tr('personnages.silhouetteDe', { nom: f.nom })}
+                      />
+                      {tr('personnages.Personnages.15')}
                     </div>
                     {id !== 'glitchs' && (
                       <div className="expr">
-                        {EXPRS.map(([e, n]) => (
+                        {EXPRS.map(e => (
                           <div key={e} className="echelle">
-                            <Vivant id={id} expr={e} titre={`${p.nom}, ${n.toLowerCase()}`} />
-                            {n}
+                            <Vivant
+                              id={id}
+                              expr={e}
+                              titre={tr('personnages.expressionDe', {
+                                nom: f.nom,
+                                expression: tr('personnages.expressions.' + e).toLowerCase()
+                              })}
+                            />
+                            {tr('personnages.expressions.' + e)}
                           </div>
                         ))}
                       </div>
@@ -350,21 +374,18 @@ export default function Personnages() {
 
       <section className="band" style={{ paddingTop: 8 }}>
         <div className="wrap">
-          <h2>En transmission</h2>
-          <p className="legende">
-            Quand un personnage intervient à distance, au milieu du dialogue d’un autre, il apparaît en
-            hologramme&nbsp;: même dessin, mais teinté de sa couleur, traversé de lignes de balayage et d’une
-            bande lumineuse, avec un scintillement, des tranches qui sautent comme un signal perturbé, un
-            faisceau et un socle de projecteur. La boîte de dialogue passe en pointillés. Néko-chan est déjà
-            un hologramme&nbsp;: elle garde son rendu. Les voix sans visage parlent par un moniteur, projeté
-            lui aussi quand c’est une borne holo.
-          </p>
+          <h2>{tr('personnages.Personnages.16')}</h2>
+          <p className="legende">{tr('personnages.Personnages.17')}</p>
           <div className="holos">
-            {HOLOS.map(([id, nom, h]) => (
-              <div key={nom} className={'holo-carte' + (h ? '' : ' plein')} style={{ '--c': PERSOS[id].c }}>
-                <Vivant id={id} holo={h} nom={nom} titre={nom} />
-                <b>{nom}</b>
-                {h ? 'transmission' : 'voix du système'}
+            {HOLOS.map(([id, locuteur, h]) => (
+              <div
+                key={locuteur}
+                className={'holo-carte' + (h ? '' : ' plein')}
+                style={{ '--c': PERSOS[id].c }}
+              >
+                <Vivant id={id} holo={h} qui={locuteur} titre={tr('personnages.holos.' + locuteur)} />
+                <b>{tr('personnages.holos.' + locuteur)}</b>
+                {tr(h ? 'personnages.transmission' : 'personnages.voixSysteme')}
               </div>
             ))}
           </div>
@@ -373,21 +394,14 @@ export default function Personnages() {
 
       <section className="band" style={{ paddingTop: 8 }}>
         <div className="wrap">
-          <h2>La troupe à l’échelle</h2>
+          <h2>{tr('personnages.Personnages.18')}</h2>
           <div className="troupe">
-            <Rang taille={44} mini label="Tous les personnages à la taille de la carte" />
-            <p className="legende">
-              À la taille réelle d’une case de la carte (44&nbsp;px). Root déborde de sa case, Cursy est le
-              plus petit et le seul en inverse vidéo.
-            </p>
-            <Rang taille={44} mini sil label="Toutes les silhouettes à la taille de la carte" />
-            <p className="legende">
-              Le test des formes primaires&nbsp;: en aplat, à 44&nbsp;px, chacun doit se lire seul. Rectangle,
-              cercle à casque, trapèze à chapka, ovale à sac à dos, flèche à feutre, triangle à oreilles,
-              grille de pixels.
-            </p>
-            <Rang taille={140} mini={false} label="Tous les personnages à la taille des portraits" />
-            <p className="legende">Les mêmes, à la taille des portraits de dialogue.</p>
+            <Rang taille={44} mini label={tr('personnages.Personnages.19')} />
+            <p className="legende">{tr('personnages.Personnages.20')}</p>
+            <Rang taille={44} mini sil label={tr('personnages.Personnages.21')} />
+            <p className="legende">{tr('personnages.Personnages.22')}</p>
+            <Rang taille={140} mini={false} label={tr('personnages.Personnages.23')} />
+            <p className="legende">{tr('personnages.Personnages.24')}</p>
           </div>
         </div>
       </section>

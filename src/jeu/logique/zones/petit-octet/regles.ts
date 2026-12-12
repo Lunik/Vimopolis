@@ -10,6 +10,7 @@ import { parlerAPing } from './ping';
 import { lieuPetitOctet, quetePetitOctet } from './quete';
 import { defaitePetitOctet, rencontrePetitOctet, victoirePetitOctet } from './rencontres';
 import { parlerARoot } from './root';
+import { texte } from '../../i18n';
 
 export const REGLES_PETIT_OCTET: RegleZone = {
   reset: demarrerPetitOctet,
@@ -29,6 +30,10 @@ export const REGLES_PETIT_OCTET: RegleZone = {
   sasFerme: () => JEU.vivants.c2,
   logo: [20.95, 1.15],
   relais: [7, 16],
-  conseil: 'Comptes, bonds, {f} : tout est permis.',
-  suite: 'La zone suivante, le District Insertion, est ouverte.'
+  get conseil() {
+    return texte('jeu.zones.petitOctet.regles.conseil');
+  },
+  get suite() {
+    return texte('jeu.zones.petitOctet.regles.suite');
+  }
 };

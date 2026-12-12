@@ -5,6 +5,7 @@ import type { Combat } from '../types';
 import { COMBATS, FX, JEU, annoncer, enTouches, zoneCourante } from '../etat';
 import { Vim } from '../vim/Vim';
 import { distanceEdition } from '../vim/distance';
+import { texte } from '../i18n';
 
 /* L’XP qu’il faut pour atteindre chaque niveau. */
 export const PALIERS_XP = [0, 10, 25, 45, 70];
@@ -19,7 +20,7 @@ export function lancerCombat(id: string) {
     frappes: 0,
     cmd: null,
     fini: null,
-    msg: 'Connexion établie. Chaque frappe compte.',
+    msg: texte('jeu.combat.combat.lancerCombat.1'),
     ton: '',
     fautes0: distanceEdition(def.src, def.tgt)
   };
@@ -46,9 +47,9 @@ export function toucheCombat(k: string) {
       cb.cmd = null;
       if (c === 'q!' || c === 'q') {
         cb.fini = 'fuite';
-        cb.msg = 'Déconnexion d’urgence. {Entrée} pour continuer.';
+        cb.msg = texte('jeu.combat.combat.toucheCombat.1');
       } else {
-        cb.msg = `${enTouches(':' + c)} ne fait rien en combat. {:q!} pour vous déconnecter.`;
+        cb.msg = texte('jeu.combat.combat.toucheCombat.2', { enTouches: enTouches(':' + c) });
         cb.ton = 'ko';
       }
 
@@ -70,7 +71,7 @@ export function toucheCombat(k: string) {
   }
 
   if (k === '<Fleche>') {
-    cb.msg = 'Pas de flèches ici non plus : {h} et {l} déplacent le curseur.';
+    cb.msg = texte('jeu.combat.combat.toucheCombat.3');
     cb.ton = 'ko';
     return;
   }
@@ -89,7 +90,7 @@ export function toucheCombat(k: string) {
   const apres = distanceEdition(texteCombat(cb), cb.def.tgt);
   if (apres < avant) {
     FX.coup();
-    cb.msg = `Patch appliqué ! −${avant - apres} corruption.`;
+    cb.msg = texte('jeu.combat.combat.toucheCombat.4', { corrections: avant - apres });
     cb.ton = 'ok';
   } else if (cb.frappes <= patience(cb)) {
     cb.msg = '';
@@ -104,14 +105,19 @@ export function toucheCombat(k: string) {
     JEU.xp += gain;
     const avantNiv = JEU.niv;
     while (JEU.niv < PALIERS_XP.length && JEU.xp >= PALIERS_XP[JEU.niv]) JEU.niv++;
-    let t = `${parfait ? 'Débogage parfait ! ' : ''}Le glitch se désagrège en pixels. ${cb.frappes} frappes sur ${cb.def.par}, +${gain} XP.`;
+    let t = texte('jeu.combat.combat.toucheCombat.5', {
+      parfait: parfait ? texte('jeu.combat.combat.parfait') : '',
+      frappes: cb.frappes,
+      par: cb.def.par,
+      gain
+    });
     if (JEU.niv > avantNiv) {
       JEU.pvMax = 3 + 2 * JEU.niv;
       JEU.pv = JEU.pvMax;
-      t += ` Niveau ${JEU.niv} ! Intégrité max : ${JEU.pvMax}.`;
+      t += texte('jeu.combat.combat.toucheCombat.6', { niv: JEU.niv, pvMax: JEU.pvMax });
     }
 
-    cb.msg = t + ' {Entrée} pour continuer.';
+    cb.msg = t + texte('jeu.combat.combat.toucheCombat.7');
     cb.ton = 'ok';
     return;
   }
@@ -121,11 +127,11 @@ export function toucheCombat(k: string) {
   if (exces > 0 && exces % 2 === 0) {
     JEU.pv--;
     FX.morsure();
-    cb.msg = 'Délai dépassé : le glitch ronge votre intégrité ! −1';
+    cb.msg = texte('jeu.combat.combat.toucheCombat.8');
     cb.ton = 'ko';
     if (JEU.pv <= 0) {
       cb.fini = 'defaite';
-      cb.msg = 'Crash système… {Entrée} pour rebooter.';
+      cb.msg = texte('jeu.combat.combat.toucheCombat.9');
     }
   }
 }
@@ -153,5 +159,5 @@ export function terminerCombat() {
 
   JEU.r -= JEU.dir[0];
   JEU.c -= JEU.dir[1];
-  annoncer('Déconnecté. Le glitch vous attend toujours.');
+  annoncer(texte('jeu.combat.combat.terminerCombat.1'));
 }

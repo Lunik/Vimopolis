@@ -1,0 +1,205 @@
+{
+  "page": {
+    "titre": "Personnages de Curseur",
+    "description": "Planche de character design de Curseur : Cursy, Root, Katia, Ping, Don Puntatore, Néko-chan et les glitchs."
+  },
+  "fiches": {
+    "cursy": {
+      "nom": "Cursy",
+      "forme": "rectangle",
+      "role": "Le héros · un curseur que la Famiglia n’a pas réussi à effacer",
+      "essence": "Petit, têtu, toujours en train de clignoter. Il ne parle pas : il agit, une frappe à la fois.",
+      "signes": [
+        ["Rectangle plein", "le seul personnage en inverse vidéo : corps cyan, visage sombre"],
+        ["Le clignement", "tout son corps pâlit une fois toutes les trois secondes, comme un vrai curseur"],
+        ["Le soulignement", "un trait « _ » à ses pieds, reste de son ancienne forme"],
+        [
+          "Sur le portrait",
+          "une traînée de ses positions passées et ses quatre touches qui flottent chacune à son rythme, un peu de travers : k en haut, j en bas, h à gauche, l à droite"
+        ]
+      ],
+      "palette": ["cyan", "nuit"],
+      "ligne": "*clignote* Pas de flèches ? Pas grave. J’ai {h}{j}{k}{l}.",
+      "court": "Cursy"
+    },
+    "root": {
+      "nom": "Root",
+      "forme": "cercle",
+      "role": "Allié · ingénieur légendaire, chef de la résistance de Petit-Octet",
+      "essence": "Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan.",
+      "signes": [
+        ["Cercle", "une boule posée au sol, la plus large de la troupe, coiffée d’un gros casque"],
+        ["Casque et lunettes rondes", "pas d’écran : ses yeux ASCII sont directement dans les verres"],
+        [
+          "Le bol de nouilles",
+          "baguettes plantées dans les nouilles, vapeur qui ondule sur le portrait, réduit à un bol sur la carte"
+        ],
+        [
+          "Sur le portrait",
+          "bras courts, barbe de trois jours, câble de casque, tache de café, et Néko-chan qui flotte à sa droite en prenant les mêmes expressions que lui"
+        ]
+      ],
+      "palette": ["violet", "corps", "glace"],
+      "ligne": "Conseil de vieux briscard : un nombre devant une commande la répète. {6l}, et tu es chez elle.",
+      "court": "Root"
+    },
+    "kea": {
+      "nom": "Camarade Katia",
+      "forme": "trapèze",
+      "role": "Alliée · bricoleuse de l’atelier de patchs",
+      "essence": "Elle répare tout avec un marteau et du ruban adhésif. Directe, chaleureuse, n’a peur de rien. « Davaï ! »",
+      "signes": [
+        ["Trapèze", "un corps qui s’évase vers le bas, coiffé d’une chapka"],
+        ["Chapka", "calotte bombée, bandeau de fourrure et rabats qui tombent le long des joues"],
+        ["Lunettes de soudeuse", "deux cercles autour des yeux ASCII, sans écran"],
+        [
+          "La clé à molette",
+          "une vraie, tenue en diagonale : mâchoire fixe, mâchoire mobile, molette et trou au bout du manche"
+        ],
+        ["Sur le portrait", "salopette, ceinture à outils, bottes, étincelles"]
+      ],
+      "palette": ["violet", "fourrure", "glace"],
+      "ligne": "Davaï, Cursy, entre ! Ici, on répare tout avec un marteau et du ruban adhésif.",
+      "court": "Katia"
+    },
+    "ping": {
+      "nom": "Ping",
+      "forme": "ovale",
+      "role": "Allié · farmeur de paquets, campé près du flux",
+      "essence": "Joueur de MMO reconverti, il farme vingt heures par jour et connaît chaque relais du flux. Calcule tout en loot. « Nǐ hǎo ! »",
+      "signes": [
+        ["Ovale", "une tête ronde sur un corps arrondi, adossé à son sac"],
+        ["Sac de randonnée", "un sac à dos étroit qui dépasse au-dessus des épaules"],
+        [
+          "Antenne à diode",
+          "vissée sur l’arceau du casque, la diode clignote sur le portrait comme sur la carte"
+        ],
+        [
+          "Sur le portrait",
+          "casque de téléopérateur d’un seul tenant avec micro-perche et câble qui pend, bretelles et sangle de poitrine, baskets, butin qui monte"
+        ]
+      ],
+      "palette": ["violet", "sac", "glace"],
+      "ligne": "Nǐ hǎo, Cursy ! Moi, je farme des paquets dans le flux, vingt heures par jour. Le loot est bon ce soir.",
+      "court": "Ping"
+    },
+    "puntatore": {
+      "nom": "Don Puntatore",
+      "forme": "flèche",
+      "role": "Antagoniste · parrain de la Famiglia Puntatore",
+      "essence": "Le pointeur de souris devenu parrain. Il a confisqué les flèches du clavier et vend des clics. Poli, menaçant, très content de lui. « Capisce ? »",
+      "signes": [
+        ["Flèche", "son corps entier est le pointeur classique, plus massif que les alliés"],
+        ["Le fedora", "en feutre, calotte pincée et ruban rouge, enfoncé sur la pointe jusqu’à la cacher"],
+        ["L’air suffisant", "paupières mi-closes « - u - » par défaut ; la colère, il la garde pour vous"],
+        ["Une ombre en pointeur", "même son ombre au sol a la forme d’une flèche"],
+        [
+          "Sur le portrait",
+          "deux sbires-flèches dans son dos, cravate rouge inclinée dans l’axe du pointeur, qui se balance, chaussures bicolores"
+        ]
+      ],
+      "palette": ["rouge", "costume", "feutre", "sbires"],
+      "ligne": "Les flèches du clavier, elles sont à moi. Vous voulez bouger ? Vous cliquez. Capisce ?",
+      "court": "Don Puntatore"
+    },
+    "neko": {
+      "nom": "Néko-chan",
+      "forme": "triangle",
+      "role": "Alliée · intelligence holographique de Root",
+      "essence": "La seule à pouvoir dire à Root d’aller dormir. Douce, inquiète pour lui, toujours en projection. « Ganbatte ! »",
+      "signes": [
+        ["Triangle", "une robe triangulaire, des couettes qui tombent droit le long du corps"],
+        ["Hologramme", "translucide, lignes de balayage sur la robe, elle scintille"],
+        ["Oreilles de chat", "deux triangles au-dessus de la tête, visibles à 44 px"],
+        [
+          "Sur le portrait",
+          "faisceau et socle de projecteur, nœud dans les cheveux, mèches, joues violettes, volants, cœur et étincelles en ASCII"
+        ]
+      ],
+      "palette": ["glace", "violet"],
+      "ligne": "Ganbatte, Cursy ! Root-senpai compte sur toi <3",
+      "court": "Néko-chan"
+    },
+    "glitchs": {
+      "nom": "Les glitchs",
+      "forme": "grille",
+      "role": "Ennemis · fautes de frappe qui ont pris confiance en elles",
+      "essence": "Le parasite ronge les lettres, l’écho répète tout ce qu’il touche. Ils ne parlent pas : ils déforment.",
+      "signes": [
+        ["Grilles de pixels", "le parasite est une tique à pattes, l’écho une onde sonore en losange"],
+        ["Dédoublement en magenta sombre", "jamais en cyan, la couleur du joueur"],
+        ["Yeux glacés", "deux pixels clairs, la seule chose fixe chez eux"],
+        [
+          "Sur le portrait",
+          "l’écho traîne deux copies fantômes ; chacun porte au-dessus de lui le mot qu’il a corrompu"
+        ]
+      ],
+      "palette": ["magenta", "magenta sombre", "glace"],
+      "ligne": "Le pont pont est est soljde soljde…",
+      "court": "Les glitchs"
+    }
+  },
+  "expressions": {
+    "neutre": "Neutre",
+    "joie": "Joie",
+    "colere": "Colère",
+    "surprise": "Surprise",
+    "suffisant": "Suffisant"
+  },
+  "holos": {
+    "root-holo": "Root · holo",
+    "katia": "Camarade Katia · holo",
+    "ping": "Ping · holo",
+    "puntatore-holo": "Don Puntatore · holo",
+    "neko-holo": "Néko-chan · holo",
+    "systeme": "// Système",
+    "borne": "Borne holo",
+    "simulateur": "Simulateur de bond",
+    "butin": "Butin",
+    "sas": "Sas de la tour"
+  },
+  "signe": "<b>{{nom}}</b> : {{texte}}",
+  "holo": " · holo",
+  "portraitDe": "Portrait de {{nom}}",
+  "surLaCarteDe": "{{nom}} sur la carte",
+  "carteAgrandieDe": "{{nom}}, version carte agrandie",
+  "silhouetteDe": "Silhouette de {{nom}}",
+  "expressionDe": "{{nom}}, {{expression}}",
+  "transmission": "transmission",
+  "voixSysteme": "voix du système",
+  "Apercu": {
+    "1": "<kbd>j</kbd> ou <kbd>Entrée</kbd> ▾",
+    "2": "Transmission holo"
+  },
+  "Personnages": {
+    "1": "Personnages de Curseur",
+    "2": "Chaque habitant de Vimopolis est un programme : un corps en bloc, un écran pour visage, un accessoire qu’on reconnaît à 44 pixels. Le portrait de dialogue et le sprite de la carte sortent du même dessin.",
+    "3": "Quatre règles du trait",
+    "4": "Un seul dessin",
+    "5": "Le sprite de la carte est le portrait simplifié : même corps, même tête, même accessoire signature, traits plus épais. Bras, textures, bouche et décor n’apparaissent qu’en grand.",
+    "6": "Une forme primaire",
+    "7": "Chacun tient dans une forme simple, qui doit se reconnaître en aplat à 44 px : rectangle (Cursy), cercle (Root), trapèze (Katia), ovale (Ping), flèche (Puntatore), triangle (Néko), grille (glitchs).",
+    "8": "Une couleur de rôle",
+    "9": "Le contour dit qui l’on est : cyan pour Cursy, violet pour les alliés, rouge pour la Famiglia, magenta pour les glitchs. Yeux et accessoires des alliés sont en glace. L’ambre (interactif) et le lime (réussite) appartiennent à l’interface : aucun personnage ne les porte.",
+    "10": "Un visage en ASCII",
+    "11": "Pas de peau : des caractères, posés sur une grille commune de 26 × 16, yeux au même tiers, même police pour tous. <code>o_o</code> neutre, <code>^_^</code> joie, <code>\\o n o/</code> colère, <code>O o O</code> surprise, <code>-u-</code> suffisant, <code>-_-</code> au clignement. Aucun écran : les caractères se posent directement sur le personnage. Sur la carte, seuls les deux yeux restent.",
+    "12": "Fiches",
+    "13": "sur la carte",
+    "14": "carte ×2",
+    "15": "silhouette",
+    "16": "En transmission",
+    "17": "Quand un personnage intervient à distance, au milieu du dialogue d’un autre, il apparaît en hologramme : même dessin, mais teinté de sa couleur, traversé de lignes de balayage et d’une bande lumineuse, avec un scintillement, des tranches qui sautent comme un signal perturbé, un faisceau et un socle de projecteur. La boîte de dialogue passe en pointillés. Néko-chan est déjà un hologramme : elle garde son rendu. Les voix sans visage parlent par un moniteur, projeté lui aussi quand c’est une borne holo.",
+    "18": "La troupe à l’échelle",
+    "19": "Tous les personnages à la taille de la carte",
+    "20": "À la taille réelle d’une case de la carte (44 px). Root déborde de sa case, Cursy est le plus petit et le seul en inverse vidéo.",
+    "21": "Toutes les silhouettes à la taille de la carte",
+    "22": "Le test des formes primaires : en aplat, à 44 px, chacun doit se lire seul. Rectangle, cercle à casque, trapèze à chapka, ovale à sac à dos, flèche à feutre, triangle à oreilles, grille de pixels.",
+    "23": "Tous les personnages à la taille des portraits",
+    "24": "Les mêmes, à la taille des portraits de dialogue."
+  },
+  "groupePersonnage": "Personnage",
+  "groupeExpression": "Expression",
+  "dessins": {
+    "echo": "pont pont"
+  }
+}

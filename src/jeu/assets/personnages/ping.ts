@@ -20,32 +20,9 @@ import { visage } from './visage';
 import { TOKENS, alpha } from '../../../design/tokens';
 
 export const PING: Perso = {
-  nom: 'Ping',
   c: COULEURS.violet,
-  forme: 'ovale',
-  role: 'Allié · farmeur de paquets, campé près du flux',
-  essence:
-    'Joueur de MMO reconverti, il farme vingt heures par jour et connaît chaque relais du flux. Calcule tout en loot. « Nǐ hǎo ! »',
-  signes: [
-    ['Ovale', 'une tête ronde sur un corps arrondi, adossé à son sac'],
-    ['Sac de randonnée', 'un sac à dos étroit qui dépasse au-dessus des épaules'],
-    [
-      'Antenne à diode',
-      'vissée sur l’arceau du casque, la diode clignote sur le portrait comme sur la carte'
-    ],
-    [
-      'Sur le portrait',
-      'casque de téléopérateur d’un seul tenant avec micro-perche et câble qui pend, bretelles et sangle de poitrine, baskets, butin qui monte'
-    ]
-  ],
-  palette: [
-    [TOKENS.neon.violet, 'violet'],
-    [TOKENS.perso.corpsClair, 'sac'],
-    [TOKENS.neon.glace, 'glace']
-  ],
+  palette: [TOKENS.neon.violet, TOKENS.perso.corpsClair, TOKENS.neon.glace],
   expr: 'joie',
-  ligne:
-    'Nǐ hǎo, Cursy ! Moi, je farme des paquets dans le flux, vingt heures par jour. Le loot est bon ce soir.',
   dessin(e) {
     /* Sac à dos, plus étroit, qui dépasse au-dessus des épaules. */
     remplir(COULEURS.corpsHl);

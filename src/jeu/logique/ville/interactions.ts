@@ -4,6 +4,7 @@
 import { JEU, REGLES, annoncer, zoneCourante } from '../etat';
 import { pnjEn } from './carte';
 import { ZONES } from '../zones/liste';
+import { texte } from '../i18n';
 
 export function lancerZone(zone?: string) {
   (REGLES[zone] || REGLES['bas-tampon']).reset();
@@ -16,14 +17,14 @@ export function quete() {
 export function indice() {
   const t = JEU.M[JEU.r][JEU.c];
   if (zoneCourante().indice && !pnjEn(JEU.r, JEU.c) && !'PEo'.includes(t)) return zoneCourante().indice();
-  if (pnjEn(JEU.r, JEU.c)) return 'Tapez {K} pour ouvrir le canal.';
-  if (t === 'P') return 'Une borne holo. Tapez {K} pour la lire.';
-  if (t === 'S' || t === 'E') return 'Un accès. Tapez {K} pour entrer.';
-  if (t === 'D') return 'Une porte. Tapez {K} pour frapper.';
+  if (pnjEn(JEU.r, JEU.c)) return texte('jeu.ville.interactions.indice.1');
+  if (t === 'P') return texte('jeu.ville.interactions.indice.2');
+  if (t === 'S' || t === 'E') return texte('jeu.ville.interactions.indice.3');
+  if (t === 'D') return texte('jeu.ville.interactions.indice.4');
   if (t === 'o')
     return JEU.cap.has('x')
-      ? 'Vous êtes sur un bloc corrompu. Tapez {x} pour le désintégrer.'
-      : 'Un bloc corrompu vous retient. Impossible de passer.';
+      ? texte('jeu.ville.interactions.indice.5')
+      : texte('jeu.ville.interactions.indice.6');
   return '';
 }
 
@@ -34,7 +35,7 @@ export function interagir() {
     acces = zoneCourante().acces[t];
   if (acces) return acces();
   if (t === 'o') return annoncer(indice(), 'ko');
-  annoncer('Rien sous le curseur. Placez-vous sur un allié, une borne ou un accès, puis tapez {K}.');
+  annoncer(texte('jeu.ville.interactions.interagir.1'));
 }
 
 export function parler(p) {
@@ -52,5 +53,5 @@ export function terminerZone() {
   JEU.fin = true;
   const z = ZONES.find(x => x.id === JEU.zone);
   JEU.resultat = { zone: z.id, frappes: JEU.frappes, min: z.min, or: JEU.frappes <= z.min };
-  annoncer(`Zone terminée en ${JEU.frappes} frappes.`, 'ok');
+  annoncer(texte('jeu.ville.interactions.terminerZone.1', { frappes: JEU.frappes }), 'ok');
 }

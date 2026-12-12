@@ -3,11 +3,13 @@ import { useJeu } from '../../etat/abonnement';
 import { touchesApprises, ouvrirClavier, toucheVirtuelle } from '../../etat/clavier-virtuel';
 import { indicationClavier } from '../../etat/indication';
 import { Texte } from '../Texte';
-import { RANGEES, NOMS_ACCESSIBLES } from './disposition';
+import { LIBELLES_TRADUITS, RANGEES, NOMS_ACCESSIBLES } from './disposition';
+import { Trans, useTranslation } from 'react-i18next';
 
 /* Le clavier virtuel (mobile), aux couleurs de l’écran du jeu : les touches déjà apprises
    s’allument, une touche tout juste gagnée pulse. */
 export function ClavierVirtuel() {
+  const { t } = useTranslation();
   useJeu();
   const c = UI.clavier,
     apprises = touchesApprises();
@@ -24,16 +26,22 @@ export function ClavierVirtuel() {
       .join(' ');
 
   return (
-    <div className="clavier" id="clavier" role="group" aria-label="Clavier virtuel" hidden={!c.ouvert}>
+    <div
+      className="clavier"
+      id="clavier"
+      role="group"
+      aria-label={t('interface.clavier.clavierVirtuel.ClavierVirtuel.1')}
+      hidden={!c.ouvert}
+    >
       <div className="entete">
         <span>
-          <b>Clavier</b> · Vim
+          <Trans i18nKey="interface.clavier.clavierVirtuel.ClavierVirtuel.2" components={{ b: <b /> }} />
         </span>
         <span className="indic">
           <Texte t={indicationClavier()} />
         </span>
         <button type="button" className="fermer" onClick={() => ouvrirClavier(false)}>
-          Fermer ✕
+          {t('interface.clavier.clavierVirtuel.ClavierVirtuel.3')}
         </button>
       </div>
 
@@ -46,11 +54,17 @@ export function ClavierVirtuel() {
                 key={touche + (c.neuves.includes(touche) ? c.eclair : '')}
                 type="button"
                 className={classesDe(touche, classes)}
-                aria-label={NOMS_ACCESSIBLES[touche] || libelle}
+                aria-label={
+                  NOMS_ACCESSIBLES[touche] ? t('interface.touches.' + NOMS_ACCESSIBLES[touche]) : libelle
+                }
                 aria-pressed={touche === '<Maj>' ? c.majuscule : undefined}
                 onClick={() => toucheVirtuelle(touche)}
               >
-                {/^[a-z]$/.test(touche) && c.majuscule ? touche.toUpperCase() : libelle}
+                {/^[a-z]$/.test(touche) && c.majuscule
+                  ? touche.toUpperCase()
+                  : LIBELLES_TRADUITS.has(libelle)
+                    ? t('interface.touches.' + libelle)
+                    : libelle}
               </button>
             ))}
           </div>

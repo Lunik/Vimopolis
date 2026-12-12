@@ -19,7 +19,8 @@
     "noImplicitAny": false,
     "noEmit": true,
     "skipLibCheck": true,
-    "noUnusedLocals": true
+    "noUnusedLocals": true,
+    "resolveJsonModule": true
   },
   "include": [
     "src"

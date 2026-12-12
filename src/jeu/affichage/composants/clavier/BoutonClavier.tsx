@@ -1,9 +1,11 @@
 import { RM } from '../../../../commun/mouvement';
 import { UI } from '../../etat/interface';
 import { ouvrirClavier } from '../../etat/clavier-virtuel';
+import { useTranslation } from 'react-i18next';
 
 /* Le bouton sous l’écran qui ouvre le clavier virtuel ; en l’ouvrant, on remonte l’écran en vue. */
 export function BoutonClavier() {
+  const { t } = useTranslation();
   const ouvert = UI.clavier.ouvert;
   return (
     <button
@@ -23,7 +25,11 @@ export function BoutonClavier() {
         <rect x="2" y="6" width="20" height="12" rx="2" />
         <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
       </svg>
-      <span>{ouvert ? 'Fermer le clavier' : 'Ouvrir le clavier'}</span>
+      <span>
+        {ouvert
+          ? t('interface.clavier.boutonClavier.BoutonClavier.1')
+          : t('interface.clavier.boutonClavier.BoutonClavier.2')}
+      </span>
     </button>
   );
 }
