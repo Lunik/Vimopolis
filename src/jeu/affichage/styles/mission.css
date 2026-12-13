@@ -85,11 +85,30 @@
 }
 
 .p-jeu .controles div {
-  display: flex;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
   gap: 8px;
   align-items: baseline;
 }
 
+.p-jeu .controles div[hidden] {
+  display: none;
+}
+
 .p-jeu .controles div span:first-child {
-  min-width: 62px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: baseline;
+}
+
+.p-jeu .controles kbd svg {
+  display: block;
+}
+
+/* Le bouton du clavier virtuel n’existe que sur un écran tactile. */
+@media (hover: hover) and (pointer: fine) {
+  .p-jeu .controles .ctrl-mobile {
+    display: none;
+  }
 }

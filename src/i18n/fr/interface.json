@@ -124,9 +124,9 @@
         "3": "Maj",
         "4": "ouvrir le canal, lire, entrer (ou <kbd>Entrée</kbd>)",
         "5": "faire défiler un dialogue",
-        "6": "zone 2 : écrire dans le vide, puis <kbd>Échap</kbd>",
+        "6": "écrire dans le vide, puis <kbd>Échap</kbd>",
         "7": "se déconnecter d’un combat",
-        "8": "sur mobile, bouton « Ouvrir le clavier » sous l’écran"
+        "8": "bouton « Ouvrir le clavier » sous l’écran"
       }
     },
     "grimoire": {
