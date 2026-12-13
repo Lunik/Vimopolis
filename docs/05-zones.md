@@ -118,7 +118,7 @@ On démarre avec toutes les routines des deux premières zones (comptes, <kbd>x<
  Ascenseur ── Katia (d, 0, $) ── caisses (d $) ── Swap       Serre : Ping (.)
 ```
 
-Une faille traverse le marché du nord au sud. Sur le belvédère, un vieux panneau d’affichage (case `B`, lu avec <kbd>K</kbd>) raconte le marché d’avant : une affichette de plus à chaque lecture, sans rien d’obligatoire. Le joueur la franchit trois fois : vers l’est en posant « PONT », vers l’ouest en le reposant sur la passerelle haute, et vers l’est encore par l’allée des CLIC. Chaque rive est faite de blocs d’immeubles et de petites places, et chaque obstacle est une courte file de 3 ou 4 cases, pas une rue entière.
+Une faille traverse le marché du nord au sud. Sur le belvédère, un vieux panneau d’affichage (case `B`, dessinée comme les bornes holo, lue avec <kbd>K</kbd>) raconte le marché d’avant : une affichette de plus à chaque lecture, sans rien d’obligatoire. Le joueur la franchit trois fois : vers l’est en posant « PONT », vers l’ouest en le reposant sur la passerelle haute, et vers l’est encore par l’allée des CLIC. Chaque rive est faite de blocs d’immeubles et de petites places, et chaque obstacle est une courte file de 3 ou 4 cases, pas une rue entière.
 
 ![Carte du Marché des Opérateurs](maquettes/zone3-carte.png)
 

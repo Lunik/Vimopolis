@@ -41,7 +41,7 @@ export function dessinerVille(now: number) {
   for (let r = 0; r < HAUTEUR_CARTE; r++)
     for (let c = 0; c < LARGEUR_CARTE; c++) {
       const t = JEU.M[r][c];
-      if ('~oPS'.includes(t)) dessinerTuileAnimee(g, t, r, c, now, T);
+      if ('~oPSB'.includes(t)) dessinerTuileAnimee(g, t, r, c, now, T);
     }
 
   if (bond.enCours && !RM) dessinerTrainee(g);

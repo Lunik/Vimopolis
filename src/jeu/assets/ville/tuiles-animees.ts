@@ -50,7 +50,7 @@ export function dessinerTuileAnimee(
       const k = hash(tick, i);
       g.fillRect(bx + dx + ((k % 5) * s) / 6, by + (i * s) / 4 + 2, s / 3, Math.max(1.5, s / 10));
     }
-  } else if (t === 'P') {
+  } else if (t === 'P' || t === 'B') {
     const a = RM
       ? 0.85
       : 0.65 + 0.35 * Math.abs(Math.sin(now / 900 + c)) * (hash(Math.floor(now / 90), c) % 9 === 0 ? 0.3 : 1);

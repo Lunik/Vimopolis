@@ -443,28 +443,8 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.fillRect(x + T * 0.36, y + T * 0.36, T * 0.28, T * 0.64);
       break;
     /* Une borne holo (son écran est animé). */
-    case 'B': {
-      /* Un panneau d’affichage, planté sur la place : un poteau, un cadre ambre, des affichettes. */
-      sol();
-      g.fillStyle = COULEURS_VILLE.edge;
-      g.fillRect(x + T * 0.47, y + T * 0.5, T * 0.06, T * 0.42);
-      g.fillStyle = COULEURS_VILLE.bldg2;
-      g.fillRect(x + T * 0.16, y + T * 0.14, T * 0.68, T * 0.4);
-      g.strokeStyle = COULEURS_VILLE.amber;
-      g.lineWidth = 1.5;
-      lueur(g, COULEURS_VILLE.amber, 5);
-      g.strokeRect(x + T * 0.16, y + T * 0.14, T * 0.68, T * 0.4);
-      eteindre(g);
-      g.fillStyle = COULEURS_VILLE.ice;
-      g.globalAlpha = 0.8;
-      g.fillRect(x + T * 0.22, y + T * 0.2, T * 0.24, T * 0.16);
-      g.fillStyle = COULEURS_VILLE.magenta;
-      g.fillRect(x + T * 0.52, y + T * 0.22, T * 0.26, T * 0.12);
-      g.fillStyle = COULEURS_VILLE.amber;
-      g.fillRect(x + T * 0.24, y + T * 0.42, T * 0.5, T * 0.04);
-      g.globalAlpha = 1;
-      break;
-    }
+    /* Une borne holo, ou un panneau d’affichage : tous les panneaux ont le même écran bleu (animé à part). */
+    case 'B':
     case 'P':
       sol();
       g.fillStyle = COULEURS_VILLE.edge;
