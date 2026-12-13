@@ -295,7 +295,7 @@ fermer()</pre></div>
 etal("clavier")
 etal("clavier")
 ouvrir()</pre></div>
-      <div class="hud"><span>objectif <b>28 frappes</b></span><span>registre <b>"</b> etal("souris")</span><span>route : dd · ci"clavier⎋ · j. · j. · j0 · cwouvrir⎋</span></div>
+      <div class="hud"><span>objectif <b>27 frappes</b></span><span>registre <b>"</b> etal("souris")</span><span>route : dd · ci"clavier⎋ · j. · j. · G · cwouvrir⎋</span></div>
     </div>
   </div>`;
   dessinerCarte(document.getElementById('carte') as HTMLCanvasElement, 44, 3);
@@ -337,6 +337,6 @@ ouvrir()</pre></div>
   ajoute(glitchsEl, 'swap', '<b>Swap</b><br>le tarvail paie<br>objectif 4 · <code>xp</code>');
   ajoute(glitchsEl, 'usurpateur', '<b>Usurpateur</b><br>le mulot gagne<br>objectif 11 · <code>cw</code>');
   ajoute(glitchsEl, 'botnet', '<b>Botnet</b><br>clic ×4<br>objectif 8 · <code>.</code>');
-  ajoute(glitchsEl, 'repetiteur', '<b>Le Répétiteur</b> (boss)<br>commissaire-priseur<br>objectif 28');
+  ajoute(glitchsEl, 'repetiteur', '<b>Le Répétiteur</b> (boss)<br>commissaire-priseur<br>objectif 27');
 }
 page();

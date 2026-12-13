@@ -638,6 +638,30 @@
       "src": "tant que vrai\ntourner",
       "tgt": "tant que vrai :\n  tourner\nsortir",
       "lecon": "{A} ajoute en fin de ligne, {I} au début, {o} ouvre une ligne en dessous. {Échap} entre chaque insertion."
+    },
+    "o1": {
+      "nom": "Glitch Swap",
+      "src": "le tarvail paie",
+      "tgt": "le travail paie",
+      "lecon": "{x} retire un caractère et le garde dans le registre ; {p} le recolle juste après le curseur. {xp} échange deux lettres."
+    },
+    "o2": {
+      "nom": "Glitch Usurpateur",
+      "src": "le mulot gagne",
+      "tgt": "le clavier gagne",
+      "lecon": "{cw} efface la fin du mot et passe en Insertion : on réécrit le mot d’un seul geste, sans le désintégrer lettre à lettre."
+    },
+    "o3": {
+      "nom": "Glitch Botnet",
+      "src": "clic ouvrir\nclic lire\nclic copier\nclic fermer",
+      "tgt": "ouvrir\nlire\ncopier\nfermer",
+      "lecon": "{.} rejoue le dernier changement. Un {dw}, puis {j} {.} sur chaque ligne : la même réparation, une frappe à chaque fois."
+    },
+    "repetiteur": {
+      "nom": "Glitch · le Répétiteur",
+      "src": "etal(\"souris\")\netal(\"souris\")\netal(\"souris\")\netal(\"souris\")\nfermer()",
+      "tgt": "etal(\"clavier\")\netal(\"clavier\")\netal(\"clavier\")\nouvrir()",
+      "lecon": "{ci\"} change ce qui est entre guillemets, {.} le rejoue sur la ligne suivante, {dd} retire une ligne entière, {G} file à la dernière."
     }
   },
   "progression": {

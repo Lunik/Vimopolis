@@ -43,7 +43,7 @@ Un combat est une petite émulation de Vim, sur une ligne ou sur plusieurs pour 
 | Usurpateur | un mot remplacé | le mulot gagne → le clavier gagne | <kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd> | zone 3, prévu, objectif 11 frappes |
 | Inverti | la casse retournée | pARIS → Paris | <kbd>~</kbd> | |
 | Botnet | la même faute sur plusieurs lignes | clic ouvrir, clic lire… → ouvrir, lire… | <kbd>.</kbd>, plus tard <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> | zone 3, prévu, objectif 8 frappes |
-| Le Répétiteur (boss) | des annonces répétées | etal("souris") ×4 → etal("clavier") ×3 | <kbd>d</kbd><kbd>d</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd> | zone 3, prévu, objectif 28 frappes |
+| Le Répétiteur (boss) | des annonces répétées | etal("souris") ×4 → etal("clavier") ×3 | <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd>, <kbd>d</kbd><kbd>d</kbd> ou <kbd>c</kbd><kbd>j</kbd> | zone 3, prévu, objectif 27 frappes |
 
 ## Les simulateurs
 

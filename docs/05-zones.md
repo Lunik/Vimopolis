@@ -134,7 +134,7 @@ La maquette est dessinée par le rendu du jeu, avec les caisses, les dalles CLIC
 8. **Déboguer le glitch Usurpateur** : *le mulot gagne* → *le clavier gagne*, objectif 11 frappes (<kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> clavier <kbd>Échap</kbd>). Il lâche le **module de recâblage**, <kbd>c</kbd>, comme le parasite lâchait l’implant relatif.
 9. **Recâbler l’allée des CLIC** : <kbd>c</kbd><kbd>w</kbd>, un mot, <kbd>Échap</kbd> sur la première dalle, puis <kbd>.</kbd> sur les suivantes.
 10. **Déboguer le Botnet**, qui garde l’entrée de la Halle : *clic ouvrir / clic lire / clic copier / clic fermer* → *ouvrir / lire / copier / fermer*, objectif 8 frappes (<kbd>d</kbd><kbd>w</kbd> puis trois fois <kbd>j</kbd> <kbd>.</kbd>).
-11. **Déboguer le Répétiteur**, le commissaire-priseur de la Halle, qui répète chaque annonce : un combat sur plusieurs lignes (voir plus bas), objectif 28 frappes.
+11. **Déboguer le Répétiteur**, le commissaire-priseur de la Halle, qui répète chaque annonce : un combat sur plusieurs lignes (voir plus bas), objectif 27 frappes.
 12. **Prendre le monte-charge**. Fin du chapitre 3 ; Don Puntatore donne rendez-vous au Quartier Visuel : « Tou sais couper, piccolo. Ma tou vois même pas ce que tou coupes. »
 
 ### Le Répétiteur, le boss
@@ -149,22 +149,36 @@ etal("souris")          ouvrir()
 fermer()
 ```
 
-Une route en 28 frappes, vérifiée dans un vrai Vim :
+Le minimum est de 27 frappes. Le solveur trouve deux routes, vérifiées aussi dans un vrai Vim :
 
 ```
-dd | ci"clavier⎋ | j. | j. | j0 | cwouvrir⎋
+dd | ci"clavier⎋ | j. | j. | G | cwouvrir⎋
+ci"clavier⎋ | j. | j. | j | cjouvrir()⎋
 ```
 
-Il réunit tout le quartier : <kbd>d</kbd><kbd>d</kbd> pour la ligne en trop, l’objet de texte <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd> (qui cherche les guillemets plus loin sur la ligne), <kbd>.</kbd> pour les annonces répétées, <kbd>c</kbd><kbd>w</kbd> pour finir.
+Il réunit tout le quartier : l’objet de texte <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd> (qui cherche les guillemets plus loin sur la ligne), <kbd>.</kbd> pour les annonces répétées, et pour la ligne en trop, soit <kbd>d</kbd><kbd>d</kbd> suivi de <kbd>G</kbd> (la dernière ligne), soit <kbd>c</kbd><kbd>j</kbd>, qui remplace deux lignes par une.
+
+En anglais, le texte est *stall("mouse")* → *stall("keypad")* et *close()* → *restart()*. Le nouveau mot ne dépasse pas l’ancien de plus d’une lettre : sinon, après <kbd>j</kbd>, le curseur tomberait derrière les guillemets et <kbd>.</kbd> ne trouverait plus rien à changer, en vrai Vim comme dans l’émulateur.
 
 ### Les objectifs
 
 | Combat | Objectif | État |
 |---|---|---|
-| Swap | 4 | prouvé minimal par une recherche exhaustive sur le moteur actuel |
-| Botnet | 8 | prouvé minimal de la même façon |
-| Usurpateur | 11 | minimal à la main : 7 lettres, <kbd>Échap</kbd>, un opérateur de 2 frappes, un mouvement ; à prouver par le solveur |
-| Le Répétiteur | 28 | route vérifiée dans Vim et dans l’émulateur ; minimum à prouver par le solveur |
+| Swap | 4 | prouvé, retouches partielles comprises |
+| Usurpateur | 11 | prouvé, retouches partielles comprises |
+| Botnet | 8 | prouvé ligne par ligne |
+| Le Répétiteur | 27 | prouvé ligne par ligne |
+
+Les quatre combats sont écrits (`src/jeu/logique/zones/marche-operateurs/combats.ts`), en français et en anglais, avec les mêmes objectifs dans les deux langues. `tests/combats-operateurs.test.ts` les prouve avec un solveur qui cherche de changement en changement (`tests/aide/solveur-changements.ts`) :
+
+- Entre deux changements, il calcule exactement le plus court chemin du curseur vers chaque position, avec tous les mouvements et leurs comptes.
+- Il essaie toutes les commandes de l’émulateur depuis chaque position. Une recherche A\* s’arrête au premier texte sain ; sa borne inférieure compte les caractères qui manquent encore au texte.
+- La preuve est relative à quatre règles, qui bornent la recherche :
+  1. chaque changement rapproche le texte de la cible ;
+  2. chaque lettre tapée en Insertion l’en rapproche aussi ;
+  3. une copie prend un morceau de la cible ;
+  4. ce qu’on tape d’une traite est un morceau d’une ligne de la cible.
+- Sur plusieurs lignes, ces règles ne suffisent pas : l’espace des retouches partielles est trop grand. Le Botnet et le Répétiteur sont donc prouvés **ligne par ligne**, où chaque changement termine une ligne de la cible ou retire une ligne en trop. Le test vérifie aussi, sur la première et la dernière ligne de chaque combat, que les retouches partielles ne font pas mieux qu’un seul changement.
 
 L’étoile d’or se calculera comme pour les deux premières zones, une fois la carte fixée.
 
