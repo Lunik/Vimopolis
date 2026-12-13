@@ -446,13 +446,28 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.fillRect(x, y, T, T);
       g.fillStyle = COULEURS_VILLE.bldg;
       for (let i = 1; i < 3; i++) g.fillRect(x, y + (i * T) / 3 - 1, T, 1);
-      const col = COULEURS_VILLE.violet;
-      g.fillStyle = col;
-      lueur(g, col, 10);
-      g.fillRect(x, y + T * 0.7, T, Math.max(2, T * 0.12));
-      eteindre(g);
-      /* Une antenne au milieu du faîte : une par toit, pas une par case. */
+      /* Le néon ne court qu’au bas d’un toit, là où il surplombe la rue : un toit sur plusieurs rangées n’en a qu’un.
+         Chaque maison a sa couleur ; le long d’un grand toit, seule une enseigne au milieu s’allume, le reste n’est
+         qu’une corniche. */
       const [debut, fin] = rangee(r, c, 'R');
+      if (M[r + 1]?.[c] !== 'R') {
+        const col = [
+          COULEURS_VILLE.violet,
+          COULEURS_VILLE.cyan,
+          COULEURS_VILLE.amber,
+          COULEURS_VILLE.magenta
+        ][(debut + r) % 4];
+        const milieu = (debut + fin) / 2,
+          enseigne = fin - debut < 3 || Math.abs(c - milieu) <= Math.floor((fin - debut + 1) / 6);
+        g.fillStyle = col;
+        g.globalAlpha = enseigne ? 1 : 0.3;
+        if (enseigne) lueur(g, col, 10);
+        g.fillRect(x, y + T * 0.7, T, enseigne ? Math.max(2, T * 0.12) : Math.max(1, T * 0.05));
+        eteindre(g);
+        g.globalAlpha = 1;
+      }
+
+      /* Une antenne au milieu du faîte : une par toit, pas une par case. */
       if (M[r - 1]?.[c] !== 'R' && c === (debut + fin) >> 1) antenne(g, x + T * 0.5, y + T * 0.5, T);
       break;
     }
