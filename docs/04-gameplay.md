@@ -39,10 +39,11 @@ Un combat est une petite émulation de Vim, sur une ligne ou sur plusieurs pour 
 | Lacune | des lettres mangées | la ue est vde → la rue est vide | <kbd>i</kbd>, <kbd>a</kbd>, <kbd>Échap</kbd> | zone 2, objectif 9 frappes |
 | Tronqueur | un mot coupé aux deux bouts | ue sans fi → rue sans fin | <kbd>Maj</kbd><kbd>i</kbd>, <kbd>Maj</kbd><kbd>a</kbd> | zone 2, objectif 6 frappes |
 | La Boucle infinie (boss) | une boucle sans condition ni sortie | tant que vrai → … sortir | <kbd>Maj</kbd><kbd>a</kbd>, <kbd>Maj</kbd><kbd>i</kbd>, <kbd>o</kbd> | zone 2, objectif 17 frappes |
-| Swap | deux caractères échangés | tarvail → travail | <kbd>x</kbd><kbd>p</kbd> | |
-| Usurpateur | un mot remplacé | le chien miaule → le chat miaule | <kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd> | |
+| Swap | deux caractères échangés | tarvail → travail | <kbd>x</kbd><kbd>p</kbd> | zone 3, prévu, objectif 4 frappes |
+| Usurpateur | un mot remplacé | le mulot gagne → le clavier gagne | <kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd> | zone 3, prévu, objectif 11 frappes |
 | Inverti | la casse retournée | pARIS → Paris | <kbd>~</kbd> | |
-| Botnet | la même faute sur dix lignes | var ×10 → let ×10 | <kbd>.</kbd>, <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> | |
+| Botnet | la même faute sur plusieurs lignes | clic ouvrir, clic lire… → ouvrir, lire… | <kbd>.</kbd>, plus tard <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> | zone 3, prévu, objectif 8 frappes |
+| Le Répétiteur (boss) | des annonces répétées | etal("souris") ×4 → etal("clavier") ×3 | <kbd>d</kbd><kbd>d</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd> | zone 3, prévu, objectif 28 frappes |
 
 ## Les simulateurs
 

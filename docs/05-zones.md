@@ -6,7 +6,7 @@ Chaque quartier enseigne une famille de commandes et la transforme en routine. L
 |---|---|---|---|---|---|
 | 1 | **Petit-Octet** | <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>f</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>r</kbd> | se déplacer, désintégrer, bondir par-dessus le flux | le glitch écho | jouable |
 | 2 | **District Insertion** | <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd>, <kbd>Échap</kbd> | écrire des passerelles dans les lignes vides, ouvrir des lignes | la Boucle infinie, qui n’échappe jamais | jouable |
-| 3 | Marché des Opérateurs | <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, objets de texte, <kbd>.</kbd> | découper, recâbler, rejouer un geste | le Répétiteur | à venir |
+| 3 | Marché des Opérateurs | <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, objets de texte, <kbd>.</kbd> | découper, recâbler, rejouer un geste | le Répétiteur | en conception |
 | 4 | Quartier Visuel | <kbd>v</kbd> <kbd>Maj</kbd><kbd>v</kbd> <kbd>Ctrl</kbd><kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd> | déplacer des pans entiers d’immeubles | le Bloc-Golem | à venir |
 | 5 | Coffres des Registres | <kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd> | mémoires nommées, drone qui rejoue vos gestes | l’Archiviste | à venir |
 | 6 | Spire de Commande | <kbd>/</kbd>, `:s`, `:g`, `:normal` | se téléporter par recherche, réécrire tout un quartier | Don Puntatore | à venir |
@@ -72,3 +72,107 @@ Calculé comme pour Petit-Octet, par un solveur qui rejoue le moteur. Les trois 
 ```
 
 Les combats se déclenchent sur les <kbd>w</kbd> et <kbd>b</kbd> marqués, et se jouent en 9, 6 et 17 frappes. Comme à Petit-Octet, <kbd>w</kbd> et <kbd>b</kbd> filent jusqu’au bout de la rue quand il n’y a pas de flux à franchir. Parler à Ping coûte une frappe et en rend deux : <kbd>Maj</kbd><kbd>a</kbd> remplace <kbd>w</kbd> <kbd>a</kbd>, <kbd>Maj</kbd><kbd>i</kbd> remplace <kbd>b</kbd> <kbd>i</kbd>. Pour la dernière ligne, il faut se placer au bord sud-est de la place : chaque case plus à l’ouest coûte une lettre de plus.
+
+## Le Marché des Opérateurs, la zone 3 (en conception)
+
+Le marché couvert de Vimopolis, où l’on échangeait autrefois des routines à la criée. La Famiglia l’a racheté : les allées croulent sous des caisses de souris invendues, ses gars ont coupé les passerelles aux ciseaux, et des dalles « CLIC » barrent les passages. Don Puntatore l’avait annoncé : « il faudra couper, copier, recoller ».
+
+Le quartier enseigne la grammaire de Vim : une commande se compose d’un **opérateur**, ce qu’on fait, suivi d’un **mouvement**, jusqu’où on le fait.
+
+### La règle de la zone
+
+> **Un opérateur agit sur tout ce que son mouvement aurait traversé.**
+
+Dans la ville, une **file de caisses** contiguës est un **mot**. On monte sur la première caisse : comme le bloc corrompu de Petit-Octet, elle retient Cursy. De là, <kbd>x</kbd> n’en retire qu’une, <kbd>d</kbd><kbd>w</kbd> efface la file entière.
+
+| Touche | Dans la ville |
+|---|---|
+| <kbd>d</kbd> + mouvement | désintégrer ce que le mouvement traverse : <kbd>d</kbd><kbd>w</kbd> une file de caisses, <kbd>3</kbd><kbd>d</kbd><kbd>w</kbd> trois files de suite |
+| <kbd>d</kbd><kbd>d</kbd> | vider toute la rue où se tient Cursy, d’un mur à l’autre |
+| <kbd>y</kbd> + mouvement, <kbd>y</kbd><kbd>y</kbd> | copier ce que le mouvement traverse (dalles écrites, caisses) dans le **registre**, sans y toucher |
+| <kbd>p</kbd> / <kbd>Maj</kbd><kbd>p</kbd> | poser le contenu du registre sur la ligne vide, à l’est / à l’ouest de Cursy ; posé à plat, tout se traverse |
+| <kbd>c</kbd> + mouvement | arracher ce que le mouvement traverse et passer aussitôt en Insertion pour écrire à sa place |
+| <kbd>.</kbd> | rejouer le dernier changement depuis la case de Cursy : un <kbd>d</kbd><kbd>w</kbd>, un <kbd>p</kbd>, un <kbd>c</kbd><kbd>w</kbd> avec son texte |
+
+Le HUD affiche le registre (`"` suivi de son contenu) et la touche en attente d’un mouvement (« d… », comme un compte). Comme dans Vim, <kbd>d</kbd> remplit lui aussi le registre : désintégrer une file de caisses puis <kbd>p</kbd>, c’est **déplacer** les caisses pour combler une coupure. Mais un <kbd>d</kbd> de trop écrase ce qu’on venait de copier : un piège voulu, qui prépare les Coffres des Registres.
+
+Les dalles « CLIC » de la Famiglia sont posées sur le vide et on ne marche pas dessus. <kbd>d</kbd><kbd>w</kbd> les arrache mais laisse une ligne vide à écrire (<kbd>a</kbd>, lettres, <kbd>Échap</kbd>) ; <kbd>c</kbd><kbd>w</kbd> fait les deux d’un coup. Et une fois un <kbd>c</kbd><kbd>w</kbd> tapé avec son texte, <kbd>.</kbd> le rejoue en une frappe sur la dalle suivante : c’est la leçon du quartier.
+
+On démarre avec toutes les routines des deux premières zones (comptes, <kbd>x</kbd>, <kbd>w</kbd> et <kbd>b</kbd>, l’implant relatif, le mode Insertion au complet), au niveau 5.
+
+### Le plan
+
+```
+ Halle aux enchères ─── monte-charge (sortie)
+   │  Le Répétiteur
+   │
+ Allée des CLIC (c, .) ─── Botnet
+   │
+ La Criée : terminal de Root (y, p, P) ─── passerelle coupée (y p) ─── Usurpateur
+   │
+ Serre hydroponique : Ping (.) ─── allée aux trois étals (d w, puis . .)
+   │
+ Ascenseur (arrivée) ─── étal de Katia (d) ─── allée des caisses (d w) ─── Swap
+```
+
+On remonte le marché du sud au nord ; chaque allée se ferme sur une routine qu’il reste à installer.
+
+### Déroulé
+
+1. **Sortir de l’ascenseur de la Famiglia** et retrouver la camarade Katia, qui tient un étal de pièces détachées. Elle installe <kbd>d</kbd> : « <kbd>x</kbd>, c’est le marteau. <kbd>d</kbd>, c’est la scie. Tu dis quoi, et jusqu’où. »
+2. **Désintégrer l’allée des caisses** : monter sur la première caisse, <kbd>d</kbd><kbd>w</kbd>. La file est assez longue pour que <kbd>x</kbd> répété coûte cher.
+3. **Déboguer le glitch Swap** : *le tarvail paie* → *le travail paie*, objectif 4 frappes (<kbd>f</kbd><kbd>a</kbd> <kbd>x</kbd> <kbd>p</kbd>). Il apprend que ce qu’on retire part au registre.
+4. **Rejoindre Ping à la Serre hydroponique**, le simulateur du quartier : tailler des rangées identiques sans toucher aux jeunes pousses. Ping y farme et installe <kbd>.</kbd> : « Un geste rejoué, c’est du loot gratuit. »
+5. **Vider l’allée aux trois étals** : trois files de caisses alignées, une par rangée. <kbd>d</kbd><kbd>w</kbd>, puis <kbd>j</kbd> <kbd>.</kbd> et <kbd>j</kbd> <kbd>.</kbd>.
+6. **Lire le terminal de Root** à la Criée. Il installe <kbd>y</kbd> et <kbd>p</kbd> ; Néko-chan ajoute <kbd>Maj</kbd><kbd>p</kbd>.
+7. **Réparer la passerelle coupée** : sur la rive, un tronçon intact, gravé « PONT ». <kbd>y</kbd><kbd>w</kbd> dessus, puis <kbd>p</kbd> au bord de la coupure. Le réécrire lettre à lettre marche aussi, mais coûte plus cher.
+8. **Déboguer le glitch Usurpateur** : *le mulot gagne* → *le clavier gagne*, objectif 11 frappes (<kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> clavier <kbd>Échap</kbd>). Il lâche le **module de recâblage**, <kbd>c</kbd>, comme le parasite lâchait l’implant relatif.
+9. **Recâbler l’allée des CLIC** : <kbd>c</kbd><kbd>w</kbd>, un mot, <kbd>Échap</kbd> sur la première dalle, puis <kbd>.</kbd> sur les suivantes.
+10. **Déboguer le Botnet**, qui garde l’entrée de la Halle : *clic ouvrir / clic lire / clic copier / clic fermer* → *ouvrir / lire / copier / fermer*, objectif 8 frappes (<kbd>d</kbd><kbd>w</kbd> puis trois fois <kbd>j</kbd> <kbd>.</kbd>).
+11. **Déboguer le Répétiteur**, le commissaire-priseur de la Halle, qui répète chaque annonce : un combat sur plusieurs lignes (voir plus bas), objectif 28 frappes.
+12. **Prendre le monte-charge**. Fin du chapitre 3 ; Don Puntatore donne rendez-vous au Quartier Visuel : « Tou sais couper, piccolo. Ma tou vois même pas ce que tou coupes. »
+
+### Le Répétiteur, le boss
+
+Le texte corrompu, puis le texte sain :
+
+```
+etal("souris")          etal("clavier")
+etal("souris")          etal("clavier")
+etal("souris")          etal("clavier")
+etal("souris")          ouvrir()
+fermer()
+```
+
+Une route en 28 frappes, vérifiée dans un vrai Vim :
+
+```
+dd | ci"clavier⎋ | j. | j. | j0 | cwouvrir⎋
+```
+
+Il réunit tout le quartier : <kbd>d</kbd><kbd>d</kbd> pour la ligne en trop, l’objet de texte <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd> (qui cherche les guillemets plus loin sur la ligne), <kbd>.</kbd> pour les annonces répétées, <kbd>c</kbd><kbd>w</kbd> pour finir.
+
+### Les objectifs
+
+| Combat | Objectif | État |
+|---|---|---|
+| Swap | 4 | prouvé minimal par une recherche exhaustive sur le moteur actuel |
+| Botnet | 8 | prouvé minimal de la même façon |
+| Usurpateur | 11 | minimal à la main : 7 lettres, <kbd>Échap</kbd>, un opérateur de 2 frappes, un mouvement ; à prouver par le solveur |
+| Le Répétiteur | 28 | route vérifiée dans Vim ; à prouver une fois <kbd>d</kbd><kbd>d</kbd> et <kbd>y</kbd> émulés |
+
+L’étoile d’or se calculera comme pour les deux premières zones, une fois la carte fixée.
+
+### Ce que ça demande au moteur
+
+- **Combats** : un vrai <kbd>d</kbd><kbd>d</kbd> qui retire la ligne (aujourd’hui, il la vide), <kbd>y</kbd> avec mouvements, objets de texte et <kbd>y</kbd><kbd>y</kbd>, <kbd>Maj</kbd><kbd>p</kbd>, et un registre qui distingue les lignes entières des morceaux de ligne.
+- **Ville** : un opérateur en attente de son mouvement, le registre et le dernier changement dans l’état du jeu (et dans le code de progression), trois cases nouvelles (caisse, dalle CLIC, tronçon de passerelle copiable).
+- **Solveurs** : le registre et le dernier changement agrandissent l’espace des états ; c’est la question ouverte de la feuille de route sur les quartiers trop grands.
+- **Dessins et son** : les sprites de Swap, de l’Usurpateur, du Botnet et du Répétiteur, les caisses et les dalles CLIC, le thème du marché.
+
+### Questions ouvertes
+
+- Faut-il un personnage propre au Marché (un marchand de la résistance), ou garder la troupe actuelle ?
+- Faut-il donner <kbd>0</kbd> et <kbd>$</kbd> à la ville, pour <kbd>d</kbd><kbd>$</kbd> « jusqu’au bout de l’étal » ?
+- Les objets de texte en ville : des étals entre parenthèses qu’on vide avec <kbd>d</kbd><kbd>i</kbd><kbd>(</kbd> depuis le bord, ou seulement en combat ?
+- Le registre écrasé par <kbd>d</kbd> : piège voulu, ou registre de copie protégé jusqu’à la zone 5 ?
