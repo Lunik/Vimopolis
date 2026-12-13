@@ -374,12 +374,8 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
         g.fillRect(x, y + T - 1.5, T, 1.5);
       }
 
-      if (!nord && h % 7 === 0) {
-        g.fillStyle = COULEURS_VILLE.red;
-        lueur(g, COULEURS_VILLE.red, 6);
-        g.fillRect(x + T * 0.48, y + T * 0.12, 2.5, 2.5);
-        eteindre(g);
-      }
+      /* Une antenne sur le bord nord d’un toit, jamais sur l’enceinte de la carte : un mât, et son feu rouge au bout. */
+      if (!nord && h % 7 === 0 && !surLEnceinte(r, c)) antenne(g, x + T * 0.5, y + T * 0.42, T);
       break;
     }
     /* Le flux de données (le courant est animé par-dessus). */
@@ -417,10 +413,9 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       lueur(g, col, 10);
       g.fillRect(x, y + T * 0.7, T, Math.max(2, T * 0.12));
       eteindre(g);
-      if (c === 3 || c === 10) {
-        g.fillStyle = COULEURS_VILLE.red;
-        g.fillRect(x + T * 0.48, y + T * 0.12, 2, 2);
-      }
+      /* Une antenne au milieu du faîte : une par toit, pas une par case. */
+      const [debut, fin] = rangee(r, c, 'R');
+      if (M[r - 1]?.[c] !== 'R' && c === (debut + fin) >> 1) antenne(g, x + T * 0.5, y + T * 0.5, T);
       break;
     }
     /* Une façade. */
@@ -527,6 +522,40 @@ export function dessinerLogoPuntatore(g, x, y, s) {
   g.lineTo(x + s * 0.42, y + s * 0.68);
   g.lineTo(x + s * 0.76, y + s * 0.66);
   g.closePath();
+  g.fill();
+  eteindre(g);
+}
+
+/* L’enceinte : la rangée de cases qui borde la carte. */
+const surLEnceinte = (r: number, c: number) =>
+  r === 0 || c === 0 || r === JEU.M.length - 1 || c === JEU.M[0].length - 1;
+
+/* Les colonnes de début et de fin de la suite de cases t qui passe par (r, c), sur sa ligne. */
+function rangee(r: number, c: number, t: string): [number, number] {
+  const L = JEU.M[r];
+  let debut = c,
+    fin = c;
+  while (L[debut - 1] === t) debut--;
+  while (L[fin + 1] === t) fin++;
+  return [debut, fin];
+}
+
+/* Une antenne posée en (x, y) : un socle, un mât, un feu rouge qui luit à son sommet. */
+function antenne(g: CanvasRenderingContext2D, x: number, y: number, T: number) {
+  g.fillStyle = COULEURS_VILLE.roof2;
+  g.fillRect(x - T * 0.09, y - T * 0.04, T * 0.18, T * 0.08);
+  g.strokeStyle = COULEURS_VILLE['roof-hl'];
+  g.lineWidth = Math.max(1, T / 24);
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x, y - T * 0.3);
+  g.moveTo(x - T * 0.08, y - T * 0.18);
+  g.lineTo(x + T * 0.08, y - T * 0.18);
+  g.stroke();
+  g.fillStyle = COULEURS_VILLE.red;
+  lueur(g, COULEURS_VILLE.red, 8);
+  g.beginPath();
+  g.arc(x, y - T * 0.32, Math.max(1.4, T * 0.05), 0, 7);
   g.fill();
   eteindre(g);
 }
