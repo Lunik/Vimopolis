@@ -21,26 +21,36 @@ const ROUTINES: [string[], string][] = [
 /* La capacité derrière chaque nom : « point » est la routine {.}. */
 const capaciteDe = (nom: string) => (nom === 'point' ? '.' : nom);
 
-/* Une routine pas encore installée garde ses touches grisées et son nom caché. */
+/* Une ligne par routine installée : ses touches, puis son nom. Les routines à venir ne s’affichent pas une à une
+   (une liste de « ??? » ne disait rien) : une seule ligne les compte, avec une case vide par routine. */
 export function Grimoire() {
   const { t } = useTranslation();
+  const installees = ROUTINES.filter(
+    ([, capacite]) => capacite === 'toujours' || JEU.cap.has(capaciteDe(capacite))
+  );
+  const reste = ROUTINES.length - installees.length;
   return (
     <div className="grim">
-      {ROUTINES.map(([touches, capacite]) => {
-        const installee = capacite === 'toujours' || JEU.cap.has(capaciteDe(capacite));
-        return (
-          <span key={capacite} style={{ display: 'contents' }}>
+      {installees.map(([touches, capacite]) => (
+        <div key={capacite}>
+          <span>
             {touches.map(touche => (
-              <kbd key={touche} className={installee ? '' : 'verrou'}>
-                {touche === 'rel' ? '12' : touche}
-              </kbd>
+              <kbd key={touche}>{touche === 'rel' ? '12' : touche}</kbd>
             ))}
-            <span style={{ fontSize: '.85rem', color: 'var(--ui-attenue)', margin: '0 8px 0 2px' }}>
-              {installee ? t('interface.mission.grimoire.' + capacite) : '???'}
-            </span>
           </span>
-        );
-      })}
+          <span>{t('interface.mission.grimoire.' + capacite)}</span>
+        </div>
+      ))}
+      {reste > 0 ? (
+        <p className="a-venir">
+          <span aria-hidden="true">
+            {Array.from({ length: reste }, (_, i) => (
+              <i key={i}></i>
+            ))}
+          </span>
+          {t('interface.mission.grimoire.aDecouvrir', { n: reste })}
+        </p>
+      ) : null}
     </div>
   );
 }

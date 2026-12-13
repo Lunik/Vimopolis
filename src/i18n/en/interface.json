@@ -142,7 +142,8 @@
       "point": "replay",
       "y": "copy, lay",
       "P": "lay to the west",
-      "c": "change"
+      "c": "change",
+      "aDecouvrir": "{{n}} more to discover"
     },
     "panneauMission": {
       "PanneauMission": {

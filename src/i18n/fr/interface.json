@@ -142,7 +142,8 @@
       "point": "rejouer",
       "y": "copier, poser",
       "P": "poser à l’ouest",
-      "c": "changer"
+      "c": "changer",
+      "aDecouvrir": "Encore {{n}} à découvrir"
     },
     "panneauMission": {
       "PanneauMission": {

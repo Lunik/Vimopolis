@@ -36,14 +36,46 @@
 }
 
 .p-jeu .grim {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  align-items: center;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
 }
 
-.p-jeu .grim kbd.verrou {
-  opacity: 0.35;
+.p-jeu .grim div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.p-jeu .grim div span:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.p-jeu .grim .a-venir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ui-filet);
+  color: var(--ui-attenue);
+  font-size: 0.85rem;
+}
+
+.p-jeu .grim .a-venir span {
+  display: flex;
+  gap: 3px;
+}
+
+.p-jeu .grim .a-venir i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ui-filet);
+  border-radius: 2px;
 }
 
 .p-jeu .controles {
