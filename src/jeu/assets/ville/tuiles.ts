@@ -114,34 +114,51 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
     /* Une caisse de souris invendues (Marché des Opérateurs) : bois sombre, ruban magenta de la Famiglia,
        une souris au pochoir. */
     case '=': {
+      /* Pas deux caisses pareilles : le ruban court en long ou en large, la souris est d’un côté ou de l’autre,
+         certaines sont deux petites caisses empilées. Le cadre ambré reste discret, pour ne pas crier sur toute l’allée. */
       rue();
+      const v = hash(r, c),
+        large = v % 2 === 0,
+        gauche = (v >> 1) % 2 === 0,
+        double = (v >> 2) % 3 === 0;
       g.fillStyle = COULEURS_VILLE.bldg2;
       rectArrondi(g, x + T * 0.1, y + T * 0.12, T * 0.8, T * 0.76, 3);
       g.fill();
       g.strokeStyle = COULEURS_VILLE.amber;
       g.lineWidth = 1.5;
-      lueur(g, COULEURS_VILLE.amber, 6);
+      g.globalAlpha = 0.75;
+      lueur(g, COULEURS_VILLE.amber, 3);
       g.stroke();
       eteindre(g);
+      g.globalAlpha = 1;
       g.strokeStyle = COULEURS_VILLE.edge;
       g.lineWidth = 1;
       g.beginPath();
-      g.moveTo(x + T * 0.1, y + T * 0.5);
-      g.lineTo(x + T * 0.9, y + T * 0.5);
+      if (double) {
+        g.moveTo(x + T * 0.5, y + T * 0.12);
+        g.lineTo(x + T * 0.5, y + T * 0.88);
+      } else {
+        g.moveTo(x + T * 0.1, y + T * 0.5);
+        g.lineTo(x + T * 0.9, y + T * 0.5);
+      }
       g.stroke();
       g.fillStyle = COULEURS_VILLE.magenta;
-      g.globalAlpha = 0.8;
-      g.fillRect(x + T * 0.44, y + T * 0.12, T * 0.12, T * 0.76);
+      g.globalAlpha = 0.75;
+      if (large) g.fillRect(x + T * 0.1, y + T * 0.44, T * 0.8, T * 0.12);
+      else g.fillRect(x + T * 0.44, y + T * 0.12, T * 0.12, T * 0.76);
       g.globalAlpha = 0.9;
+      const sx = gauche ? 1 : -1,
+        mx = x + T * (gauche ? 0.27 : 0.73),
+        my = y + T * (large ? 0.28 : 0.33);
       g.fillStyle = COULEURS_VILLE.red;
       g.beginPath();
-      g.ellipse(x + T * 0.27, y + T * 0.33, T * 0.09, T * 0.06, 0, 0, 7);
-      g.arc(x + T * 0.21, y + T * 0.27, T * 0.03, 0, 7);
+      g.ellipse(mx, my, T * 0.09, T * 0.06, 0, 0, 7);
+      g.arc(mx - sx * T * 0.06, my - T * 0.06, T * 0.03, 0, 7);
       g.fill();
       g.strokeStyle = COULEURS_VILLE.red;
       g.beginPath();
-      g.moveTo(x + T * 0.36, y + T * 0.33);
-      g.quadraticCurveTo(x + T * 0.42, y + T * 0.42, x + T * 0.38, y + T * 0.44);
+      g.moveTo(mx + sx * T * 0.09, my);
+      g.quadraticCurveTo(mx + sx * T * 0.15, my + T * 0.09, mx + sx * T * 0.11, my + T * 0.11);
       g.stroke();
       g.globalAlpha = 1;
       break;
