@@ -179,8 +179,6 @@ L’étoile d’or se calculera comme pour les deux premières zones, une fois l
 
 - On garde la troupe actuelle : Katia, Ping, Root et Néko-chan, sans personnage propre au Marché.
 - La ville gagne <kbd>0</kbd> et <kbd>$</kbd>, pour <kbd>d</kbd><kbd>$</kbd>, <kbd>y</kbd><kbd>$</kbd> et <kbd>c</kbd><kbd>$</kbd>.
+- Les objets de texte (<kbd>i</kbd><kbd>w</kbd>, <kbd>i</kbd><kbd>"</kbd>…) restent dans les combats : la ville n’a pas d’étals à vider de l’intérieur.
+- Le piège du registre est voulu : un seul registre, que <kbd>d</kbd> et <kbd>c</kbd> écrasent comme <kbd>y</kbd>. Le jeu ne gronde pas : quand <kbd>p</kbd> pose autre chose que ce qu’on venait de copier, le journal montre ce qu’a écrasé le dernier <kbd>d</kbd>. Le tronçon « PONT » reste en place, il suffit de le recopier. Les Coffres des Registres (zone 5) apporteront la vraie parade, les registres nommés.
 
-### Questions ouvertes
-
-- Les objets de texte en ville : des étals entre parenthèses qu’on vide avec <kbd>d</kbd><kbd>i</kbd><kbd>(</kbd> depuis le bord, ou seulement en combat ?
-- Le registre écrasé par <kbd>d</kbd> : piège voulu, ou registre de copie protégé jusqu’à la zone 5 ?
