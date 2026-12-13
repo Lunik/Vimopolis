@@ -12,9 +12,12 @@ export function dessinerBulles(g: CanvasRenderingContext2D, now: number) {
   const T = tailleCase,
     ambre = COULEURS_VILLE.amber;
 
+  /* Le « ! » reste affiché et flotte doucement : clignotant, il disparaissait une image sur deux. */
   for (const p of pnjs())
-    if (aQuelqueChoseADire(p) && (RM || Math.floor(now / 500) % 2 === 0))
-      dessinerBulle(g, (p.c + 0.5) * T, p.r * T - T * 0.3, '!', ambre, T);
+    if (aQuelqueChoseADire(p)) {
+      const flotte = RM ? 0 : Math.sin(now / 380 + p.c) * T * 0.07;
+      dessinerBulle(g, (p.c + 0.5) * T, p.r * T - T * 0.3 + flotte, '!', ambre, T);
+    }
 
   const { x, y } = positionAffichee,
     sousCursy = JEU.M[JEU.r][JEU.c],

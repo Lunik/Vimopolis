@@ -11,6 +11,10 @@ export function usePage(cle: string) {
     document.title = titre;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [titre, description]);
-  /* Une nouvelle page s’ouvre en haut ; changer de langue ne fait pas remonter. */
-  useEffect(() => window.scrollTo(0, 0), [cle]);
+  /* Une nouvelle page s’ouvre en haut ; changer de langue ne fait pas remonter.
+     Entre accolades : scrollTo renvoie une promesse dans les navigateurs récents, et un effet ne doit rien renvoyer
+     d’autre qu’une fonction de nettoyage. */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [cle]);
 }

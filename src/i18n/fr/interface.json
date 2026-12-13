@@ -101,7 +101,9 @@
         "4": "XP <b>{{xp}}</b>",
         "5": "Frappes <b>{{frappes}}</b>",
         "6": "Sim ",
-        "7": "Registre : {{reg}}"
+        "7": "Registre : {{reg}}",
+        "8": "Reg.",
+        "9": "vide"
       }
     },
     "ligneMode": {
@@ -124,9 +126,9 @@
         "3": "Maj",
         "4": "ouvrir le canal, lire, entrer (ou <kbd>Entrée</kbd>)",
         "5": "faire défiler un dialogue",
-        "6": "zone 2 : écrire dans le vide, puis <kbd>Échap</kbd>",
+        "6": "écrire dans le vide, puis <kbd>Échap</kbd>",
         "7": "se déconnecter d’un combat",
-        "8": "sur mobile, bouton « Ouvrir le clavier » sous l’écran"
+        "8": "bouton « Ouvrir le clavier » sous l’écran"
       }
     },
     "grimoire": {
@@ -142,7 +144,8 @@
       "point": "rejouer",
       "y": "copier, poser",
       "P": "poser à l’ouest",
-      "c": "changer"
+      "c": "changer",
+      "aDecouvrir": "Encore {{n}} à découvrir"
     },
     "panneauMission": {
       "PanneauMission": {

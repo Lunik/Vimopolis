@@ -114,34 +114,51 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
     /* Une caisse de souris invendues (Marché des Opérateurs) : bois sombre, ruban magenta de la Famiglia,
        une souris au pochoir. */
     case '=': {
+      /* Pas deux caisses pareilles : le ruban court en long ou en large, la souris est d’un côté ou de l’autre,
+         certaines sont deux petites caisses empilées. Le cadre ambré reste discret, pour ne pas crier sur toute l’allée. */
       rue();
+      const v = hash(r, c),
+        large = v % 2 === 0,
+        gauche = (v >> 1) % 2 === 0,
+        double = (v >> 2) % 3 === 0;
       g.fillStyle = COULEURS_VILLE.bldg2;
       rectArrondi(g, x + T * 0.1, y + T * 0.12, T * 0.8, T * 0.76, 3);
       g.fill();
       g.strokeStyle = COULEURS_VILLE.amber;
       g.lineWidth = 1.5;
-      lueur(g, COULEURS_VILLE.amber, 6);
+      g.globalAlpha = 0.75;
+      lueur(g, COULEURS_VILLE.amber, 3);
       g.stroke();
       eteindre(g);
+      g.globalAlpha = 1;
       g.strokeStyle = COULEURS_VILLE.edge;
       g.lineWidth = 1;
       g.beginPath();
-      g.moveTo(x + T * 0.1, y + T * 0.5);
-      g.lineTo(x + T * 0.9, y + T * 0.5);
+      if (double) {
+        g.moveTo(x + T * 0.5, y + T * 0.12);
+        g.lineTo(x + T * 0.5, y + T * 0.88);
+      } else {
+        g.moveTo(x + T * 0.1, y + T * 0.5);
+        g.lineTo(x + T * 0.9, y + T * 0.5);
+      }
       g.stroke();
       g.fillStyle = COULEURS_VILLE.magenta;
-      g.globalAlpha = 0.8;
-      g.fillRect(x + T * 0.44, y + T * 0.12, T * 0.12, T * 0.76);
+      g.globalAlpha = 0.75;
+      if (large) g.fillRect(x + T * 0.1, y + T * 0.44, T * 0.8, T * 0.12);
+      else g.fillRect(x + T * 0.44, y + T * 0.12, T * 0.12, T * 0.76);
       g.globalAlpha = 0.9;
+      const sx = gauche ? 1 : -1,
+        mx = x + T * (gauche ? 0.27 : 0.73),
+        my = y + T * (large ? 0.28 : 0.33);
       g.fillStyle = COULEURS_VILLE.red;
       g.beginPath();
-      g.ellipse(x + T * 0.27, y + T * 0.33, T * 0.09, T * 0.06, 0, 0, 7);
-      g.arc(x + T * 0.21, y + T * 0.27, T * 0.03, 0, 7);
+      g.ellipse(mx, my, T * 0.09, T * 0.06, 0, 0, 7);
+      g.arc(mx - sx * T * 0.06, my - T * 0.06, T * 0.03, 0, 7);
       g.fill();
       g.strokeStyle = COULEURS_VILLE.red;
       g.beginPath();
-      g.moveTo(x + T * 0.36, y + T * 0.33);
-      g.quadraticCurveTo(x + T * 0.42, y + T * 0.42, x + T * 0.38, y + T * 0.44);
+      g.moveTo(mx + sx * T * 0.09, my);
+      g.quadraticCurveTo(mx + sx * T * 0.15, my + T * 0.09, mx + sx * T * 0.11, my + T * 0.11);
       g.stroke();
       g.globalAlpha = 1;
       break;
@@ -191,31 +208,46 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
         g.fill();
       }
       eteindre(g);
-      g.font = policeMono(T * 0.22);
-      g.textAlign = 'center';
+      /* Sur le comptoir, une touche à vendre : une vraie touche claire, assez grande pour se lire. */
+      const touches = 'dcyp.wbe',
+        cy = haut ? y + T * 0.74 : y + T * 0.22;
       g.fillStyle = COULEURS_VILLE.window;
-      g.globalAlpha = 0.85;
-      const touches = 'dcyp.wbe';
-      g.fillText(touches[hash(c, r) % 8], x + T * 0.3, haut ? y + T * 0.72 : y + T * 0.2);
-      g.fillText(touches[hash(r, c + 3) % 8], x + T * 0.7, haut ? y + T * 0.72 : y + T * 0.2);
-      g.globalAlpha = 1;
+      rectArrondi(g, x + T * 0.29, cy - T * 0.17, T * 0.42, T * 0.34, 2);
+      g.fill();
+      g.fillStyle = COULEURS_VILLE.roof2;
+      g.fillRect(x + T * 0.29, cy + T * 0.13, T * 0.42, T * 0.04);
+      g.font = policeMono(T * 0.3);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = COULEURS_VILLE.bldg;
+      g.fillText(touches[hash(c, r) % 8], x + T / 2, cy - T * 0.01);
       break;
     }
-    /* Une fleur de néon. */
+    /* Un réverbère : un mât courbé, une lanterne, et la flaque de lumière qu’elle pose au sol. */
     case 'F': {
       sol();
-      const cx = x + T * (0.35 + (h % 3) * 0.12),
-        cy = y + T * 0.55;
-      g.fillStyle = COULEURS_VILLE.edge;
-      g.fillRect(cx - 1, cy - T * 0.22, 2, T * 0.32);
-      g.fillStyle = COULEURS_VILLE.window;
-      g.globalAlpha = 0.8;
-      lueur(g, COULEURS_VILLE.window, 6);
+      const cx = x + T * (0.3 + (h % 3) * 0.1),
+        sy = y + T * 0.82;
+      const flaque = g.createRadialGradient(cx + T * 0.16, sy, 0, cx + T * 0.16, sy, T * 0.46);
+      flaque.addColorStop(0, COULEURS_VILLE.amber);
+      flaque.addColorStop(1, 'transparent');
+      g.fillStyle = flaque;
+      g.globalAlpha = 0.4;
       g.beginPath();
-      g.arc(cx, cy - T * 0.24, T * 0.06, 0, 7);
+      g.ellipse(cx + T * 0.16, sy, T * 0.46, T * 0.2, 0, 0, 7);
       g.fill();
-      eteindre(g);
       g.globalAlpha = 1;
+      g.strokeStyle = COULEURS_VILLE.edge;
+      g.lineWidth = Math.max(1.5, T / 16);
+      g.beginPath();
+      g.moveTo(cx, sy);
+      g.lineTo(cx, y + T * 0.3);
+      g.quadraticCurveTo(cx, y + T * 0.18, cx + T * 0.16, y + T * 0.2);
+      g.stroke();
+      g.fillStyle = COULEURS_VILLE.amber;
+      lueur(g, COULEURS_VILLE.amber, 10);
+      g.fillRect(cx + T * 0.1, y + T * 0.2, T * 0.14, T * 0.07);
+      eteindre(g);
       break;
     }
     /* Une rue ; le bloc corrompu (« o ») pose son sol de rue, il s’anime par-dessus. */
@@ -226,9 +258,13 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
     case ' ': {
       /* Une ligne vide, comme après la fin d’un fichier dans Vim : un « ~ » en tête de ligne. */
       g.clearRect(x, y, T, T);
-      g.strokeStyle = COULEURS_VILLE.grid;
-      g.globalAlpha = 0.7;
-      g.setLineDash([2, 4]);
+      /* Un voile violet très léger : la ligne attend qu’on l’écrive, elle n’est pas un trou du décor. */
+      g.fillStyle = COULEURS_VILLE.violet;
+      g.globalAlpha = 0.07;
+      g.fillRect(x, y, T, T);
+      g.strokeStyle = COULEURS_VILLE.violet;
+      g.globalAlpha = 0.55;
+      g.setLineDash([3, 4]);
       g.lineWidth = 1;
       if (M[r - 1]?.[c] !== ' ') {
         g.beginPath();
@@ -247,12 +283,12 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.setLineDash([]);
       g.globalAlpha = 1;
       if (M[r][c - 1] !== ' ') {
-        g.font = policeMono(T * 0.6);
+        g.font = policeMono(T * 0.85);
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.fillStyle = COULEURS_VILLE.violet;
-        lueur(g, COULEURS_VILLE.violet, 6);
-        g.fillText('~', x + T * 0.3, y + T * 0.5);
+        lueur(g, COULEURS_VILLE.violet, 10);
+        g.fillText('~', x + T * 0.4, y + T * 0.5);
         eteindre(g);
       }
       break;
@@ -264,14 +300,16 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.fillStyle = COULEURS_VILLE.void;
       g.fillRect(x, y, T, T);
       const bord = (rr: number, cc: number) => M[rr]?.[cc] !== 'V';
+      /* Une fêlure plutôt qu’une scie : moins de dents, plus basses, irrégulières, et un trait moins vif. */
       g.strokeStyle = COULEURS_VILLE.red;
-      g.lineWidth = 1.5;
-      lueur(g, COULEURS_VILLE.red, 6);
+      g.lineWidth = 1.2;
+      g.globalAlpha = 0.8;
+      lueur(g, COULEURS_VILLE.red, 4);
       const zigzag = (x0: number, y0: number, x1: number, y1: number) => {
         g.beginPath();
-        for (let i = 0; i <= 6; i++) {
-          const k = i / 6,
-            d = i % 2 ? T * 0.05 : -T * 0.05,
+        for (let i = 0; i <= 4; i++) {
+          const k = i / 4,
+            d = ((hash(r * 5 + i, c * 3 + x0 + y0) % 5) - 2) * T * 0.012,
             hz = y0 === y1;
           g.lineTo(x0 + (x1 - x0) * k + (hz ? 0 : d), y0 + (y1 - y0) * k + (hz ? d : 0));
         }
@@ -282,6 +320,7 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       if (bord(r, c - 1)) zigzag(x + T * 0.06, y, x + T * 0.06, y + T);
       if (bord(r, c + 1)) zigzag(x + T * 0.94, y, x + T * 0.94, y + T);
       eteindre(g);
+      g.globalAlpha = 1;
       /* Quelques éclats, toujours aux mêmes endroits pour une case donnée. */
       g.fillStyle = COULEURS_VILLE.violet;
       for (let i = 0; i < 3; i++) {
@@ -324,6 +363,21 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
         rh = T - fh;
       g.fillStyle = COULEURS_VILLE.roof;
       g.fillRect(x, y, T, rh);
+      /* Les grands toits se découpent en immeubles : chacun son ton, et un joint entre deux voisins. */
+      const ici = immeuble(r, c);
+      if (ici % 3 !== 2) {
+        g.fillStyle = ici % 3 ? COULEURS_VILLE['roof-hl'] : COULEURS_VILLE.roof2;
+        g.globalAlpha = 0.16;
+        g.fillRect(x, y, T, rh);
+        g.globalAlpha = 1;
+      }
+
+      if (!surLEnceinte(r, c)) {
+        g.fillStyle = COULEURS_VILLE.roof2;
+        if (est && !surLEnceinte(r, c + 1) && immeuble(r, c + 1) !== ici) g.fillRect(x + T - 1.5, y, 1.5, rh);
+        if (sud && !surLEnceinte(r + 1, c) && immeuble(r + 1, c) !== ici) g.fillRect(x, y + T - 1.5, T, 1.5);
+      }
+
       g.strokeStyle = COULEURS_VILLE['roof-hl'];
       g.lineWidth = Math.max(1.5, T / 14);
       g.beginPath();
@@ -349,37 +403,46 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       }
 
       g.stroke();
-      if (rh > T * 0.6 && h % 4 === 0) {
-        g.fillStyle = COULEURS_VILLE.roof2;
-        g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, T * 0.24);
-        g.fillStyle = COULEURS_VILLE['roof-hl'];
-        g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, 1.5);
-      }
+      if (rh > T * 0.6 && !surLEnceinte(r, c)) equipementDeToit(g, x, y, T, h % 11);
 
       if (fh) {
         g.fillStyle = COULEURS_VILLE.facade;
         g.fillRect(x, y + rh, T, fh);
         if (!ouest) g.fillRect(x, y + rh, 1, fh);
+        /* Chaque immeuble a sa lumière : la plupart blanche, certains ambrés ou bleutés. */
+        const lumiere = [
+          COULEURS_VILLE.window,
+          COULEURS_VILLE.amber,
+          COULEURS_VILLE.window,
+          COULEURS_VILLE.ice
+        ][hash(c, r >> 1) % 4];
         const fw = T * 0.16,
           fhh = Math.max(2, fh * 0.24);
         for (let ligne = 0; ligne < 2; ligne++)
           for (let col = 0; col < 3; col++) {
             const allume = hash(r * 7 + ligne, c * 5 + col) % 10 < 6;
-            g.fillStyle = allume ? COULEURS_VILLE.window : COULEURS_VILLE.roof2;
+            g.fillStyle = allume ? lumiere : COULEURS_VILLE.roof2;
             g.globalAlpha = allume ? 0.8 : 1;
             g.fillRect(x + T * (0.11 + col * 0.31), y + rh + fh * (0.2 + ligne * 0.42), fw, fhh);
           }
         g.globalAlpha = 1;
         g.fillStyle = COULEURS_VILLE.void;
         g.fillRect(x, y + T - 1.5, T, 1.5);
+        /* Une enseigne verticale au coin de quelques façades. */
+        if (!ouest && M[r][c] === 'T' && hash(r, c) % 3 === 0) {
+          const neon = [COULEURS_VILLE.magenta, COULEURS_VILLE.cyan, COULEURS_VILLE.lime][hash(c, r) % 3];
+          g.fillStyle = COULEURS_VILLE.void;
+          g.fillRect(x + T * 0.02, y + rh - T * 0.1, T * 0.18, fh * 0.96);
+          g.fillStyle = neon;
+          lueur(g, neon, 8);
+          for (let i = 0; i < 3; i++)
+            g.fillRect(x + T * 0.05, y + rh - T * 0.06 + i * fh * 0.3, T * 0.12, fh * 0.22);
+          eteindre(g);
+        }
       }
 
-      if (!nord && h % 7 === 0) {
-        g.fillStyle = COULEURS_VILLE.red;
-        lueur(g, COULEURS_VILLE.red, 6);
-        g.fillRect(x + T * 0.48, y + T * 0.12, 2.5, 2.5);
-        eteindre(g);
-      }
+      /* Une antenne sur le bord nord d’un toit, jamais sur l’enceinte de la carte : un mât, et son feu rouge au bout. */
+      if (!nord && h % 7 === 0 && !surLEnceinte(r, c)) antenne(g, x + T * 0.5, y + T * 0.42, T);
       break;
     }
     /* Le flux de données (le courant est animé par-dessus). */
@@ -412,15 +475,29 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.fillRect(x, y, T, T);
       g.fillStyle = COULEURS_VILLE.bldg;
       for (let i = 1; i < 3; i++) g.fillRect(x, y + (i * T) / 3 - 1, T, 1);
-      const col = COULEURS_VILLE.violet;
-      g.fillStyle = col;
-      lueur(g, col, 10);
-      g.fillRect(x, y + T * 0.7, T, Math.max(2, T * 0.12));
-      eteindre(g);
-      if (c === 3 || c === 10) {
-        g.fillStyle = COULEURS_VILLE.red;
-        g.fillRect(x + T * 0.48, y + T * 0.12, 2, 2);
+      /* Le néon ne court qu’au bas d’un toit, là où il surplombe la rue : un toit sur plusieurs rangées n’en a qu’un.
+         Chaque maison a sa couleur ; le long d’un grand toit, seule une enseigne au milieu s’allume, le reste n’est
+         qu’une corniche. */
+      const [debut, fin] = rangee(r, c, 'R');
+      if (M[r + 1]?.[c] !== 'R') {
+        const col = [
+          COULEURS_VILLE.violet,
+          COULEURS_VILLE.cyan,
+          COULEURS_VILLE.amber,
+          COULEURS_VILLE.magenta
+        ][(debut + r) % 4];
+        const milieu = (debut + fin) / 2,
+          enseigne = fin - debut < 3 || Math.abs(c - milieu) <= Math.floor((fin - debut + 1) / 6);
+        g.fillStyle = col;
+        g.globalAlpha = enseigne ? 1 : 0.3;
+        if (enseigne) lueur(g, col, 10);
+        g.fillRect(x, y + T * 0.7, T, enseigne ? Math.max(2, T * 0.12) : Math.max(1, T * 0.05));
+        eteindre(g);
+        g.globalAlpha = 1;
       }
+
+      /* Une antenne au milieu du faîte : une par toit, pas une par case. */
+      if (M[r - 1]?.[c] !== 'R' && c === (debut + fin) >> 1) antenne(g, x + T * 0.5, y + T * 0.5, T);
       break;
     }
     /* Une façade. */
@@ -529,4 +606,82 @@ export function dessinerLogoPuntatore(g, x, y, s) {
   g.closePath();
   g.fill();
   eteindre(g);
+}
+
+/* L’enceinte : la rangée de cases qui borde la carte. */
+const surLEnceinte = (r: number, c: number) =>
+  r === 0 || c === 0 || r === JEU.M.length - 1 || c === JEU.M[0].length - 1;
+
+/* Les colonnes de début et de fin de la suite de cases t qui passe par (r, c), sur sa ligne. */
+function rangee(r: number, c: number, t: string): [number, number] {
+  const L = JEU.M[r];
+  let debut = c,
+    fin = c;
+  while (L[debut - 1] === t) debut--;
+  while (L[fin + 1] === t) fin++;
+  return [debut, fin];
+}
+
+/* Une antenne posée en (x, y) : un socle, un mât, un feu rouge qui luit à son sommet. */
+function antenne(g: CanvasRenderingContext2D, x: number, y: number, T: number) {
+  g.fillStyle = COULEURS_VILLE.roof2;
+  g.fillRect(x - T * 0.09, y - T * 0.04, T * 0.18, T * 0.08);
+  g.strokeStyle = COULEURS_VILLE['roof-hl'];
+  g.lineWidth = Math.max(1, T / 24);
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x, y - T * 0.3);
+  g.moveTo(x - T * 0.08, y - T * 0.18);
+  g.lineTo(x + T * 0.08, y - T * 0.18);
+  g.stroke();
+  g.fillStyle = COULEURS_VILLE.red;
+  lueur(g, COULEURS_VILLE.red, 8);
+  g.beginPath();
+  g.arc(x, y - T * 0.32, Math.max(1.4, T * 0.05), 0, 7);
+  g.fill();
+  eteindre(g);
+}
+
+/* L’immeuble auquel appartient une case de toit : des blocs de trois rangées sur quatre colonnes, décalés d’une
+   rangée de blocs à l’autre, pour que les grands toits ne soient pas un seul aplat. */
+const immeuble = (r: number, c: number) => {
+  const bloc = Math.floor(r / 3);
+  return hash(bloc, Math.floor((c + (bloc % 2) * 2) / 4));
+};
+
+/* Ce qui encombre un toit, selon k : un climatiseur, une verrière, deux cheminées d’aération, ou rien. */
+function equipementDeToit(g: CanvasRenderingContext2D, x: number, y: number, T: number, k: number) {
+  const ombre = COULEURS_VILLE.roof2,
+    reflet = COULEURS_VILLE['roof-hl'];
+  if (k === 0) {
+    g.fillStyle = ombre;
+    g.fillRect(x + T * 0.26, y + T * 0.3, T * 0.42, T * 0.34);
+    g.fillStyle = reflet;
+    g.fillRect(x + T * 0.26, y + T * 0.3, T * 0.42, 1.5);
+    g.strokeStyle = reflet;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.arc(x + T * 0.47, y + T * 0.48, T * 0.11, 0, 7);
+    g.moveTo(x + T * 0.36, y + T * 0.48);
+    g.lineTo(x + T * 0.58, y + T * 0.48);
+    g.stroke();
+  } else if (k === 1) {
+    g.fillStyle = ombre;
+    g.fillRect(x + T * 0.2, y + T * 0.28, T * 0.56, T * 0.4);
+    g.fillStyle = COULEURS_VILLE.window;
+    g.globalAlpha = 0.22;
+    for (let i = 0; i < 3; i++) g.fillRect(x + T * (0.24 + i * 0.17), y + T * 0.32, T * 0.13, T * 0.32);
+    g.globalAlpha = 1;
+  } else if (k === 2) {
+    for (const dx of [0.32, 0.62]) {
+      g.fillStyle = ombre;
+      g.beginPath();
+      g.arc(x + T * dx, y + T * 0.5, T * 0.09, 0, 7);
+      g.fill();
+      g.fillStyle = reflet;
+      g.beginPath();
+      g.arc(x + T * dx, y + T * 0.48, T * 0.045, 0, 7);
+      g.fill();
+    }
+  }
 }

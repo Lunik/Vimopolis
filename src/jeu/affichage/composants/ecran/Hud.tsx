@@ -2,7 +2,7 @@ import { JEU, texteRegistre, zoneCourante } from '../../../logique';
 import { Trans, useTranslation } from 'react-i18next';
 
 /* Le HUD : niveau, intégrité (une case par point), expérience, frappes, étoiles du simulateur,
-   et au Marché des Opérateurs le registre, comme Vim l’écrit : « " » puis son contenu. */
+   et au Marché des Opérateurs le registre, nommé en toutes lettres : « " ∅ » ne se comprenait pas. */
 export function Hud() {
   const { t } = useTranslation();
   return (
@@ -33,7 +33,7 @@ export function Hud() {
           className="registre"
           aria-label={t('interface.ecran.hud.Hud.7', { reg: texteRegistre(JEU.reg) })}
         >
-          <kbd>"</kbd> <b>{texteRegistre(JEU.reg) || '∅'}</b>
+          {t('interface.ecran.hud.Hud.8')} <b>{texteRegistre(JEU.reg) || t('interface.ecran.hud.Hud.9')}</b>
         </span>
       ) : null}
       {JEU.etoiles ? (
