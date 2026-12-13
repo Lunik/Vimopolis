@@ -164,13 +164,13 @@ Il réunit tout le quartier : <kbd>d</kbd><kbd>d</kbd> pour la ligne en trop, l�
 | Swap | 4 | prouvé minimal par une recherche exhaustive sur le moteur actuel |
 | Botnet | 8 | prouvé minimal de la même façon |
 | Usurpateur | 11 | minimal à la main : 7 lettres, <kbd>Échap</kbd>, un opérateur de 2 frappes, un mouvement ; à prouver par le solveur |
-| Le Répétiteur | 28 | route vérifiée dans Vim ; à prouver une fois <kbd>d</kbd><kbd>d</kbd> et <kbd>y</kbd> émulés |
+| Le Répétiteur | 28 | route vérifiée dans Vim et dans l’émulateur ; minimum à prouver par le solveur |
 
 L’étoile d’or se calculera comme pour les deux premières zones, une fois la carte fixée.
 
 ### Ce que ça demande au moteur
 
-- **Combats** : un vrai <kbd>d</kbd><kbd>d</kbd> qui retire la ligne (aujourd’hui, il la vide), <kbd>y</kbd> avec mouvements, objets de texte et <kbd>y</kbd><kbd>y</kbd>, <kbd>Maj</kbd><kbd>p</kbd>, et un registre qui distingue les lignes entières des morceaux de ligne.
+- **Combats** : fait. L’émulateur retire les lignes avec <kbd>d</kbd><kbd>d</kbd> (et <kbd>d</kbd><kbd>j</kbd>, <kbd>d</kbd><kbd>G</kbd>…), copie avec <kbd>y</kbd> et <kbd>y</kbd><kbd>y</kbd>, colle avec <kbd>p</kbd> et <kbd>Maj</kbd><kbd>p</kbd>, et son registre distingue les lignes entières des morceaux de ligne.
 - **Ville** : un opérateur en attente de son mouvement, le registre et le dernier changement dans l’état du jeu (et dans le code de progression), trois cases nouvelles (caisse, dalle CLIC, tronçon de passerelle copiable), et <kbd>0</kbd> et <kbd>$</kbd> en ville, qui reprennent la course de <kbd>Maj</kbd><kbd>i</kbd> et <kbd>Maj</kbd><kbd>a</kbd>.
 - **Solveurs** : le registre et le dernier changement agrandissent l’espace des états ; c’est la question ouverte de la feuille de route sur les quartiers trop grands.
 - **Dessins et son** : les sprites de Swap, de l’Usurpateur, du Botnet et du Répétiteur, les caisses et les dalles CLIC, le thème du marché.

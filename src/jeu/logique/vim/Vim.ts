@@ -1,5 +1,5 @@
-/* Un petit Vim, assez complet pour les combats : mode Normal et Insertion, opérateurs d et c,
-   r, x, ~, p, annulation (u) et répétition (.). */
+/* Un petit Vim, assez complet pour les combats : mode Normal et Insertion, opérateurs d, c et y,
+   r, x, ~, p et P, annulation (u) et répétition (.). */
 
 import { analyserCommande } from './analyse';
 import { classeCaractere, derniereColonne, premierNonBlanc } from './caracteres';
@@ -21,8 +21,10 @@ export class Vim {
   last: string[] | null = null;
   rec: string[] | null = null;
   replay = false;
-  /* Le registre : ce que d, c et x ont retiré, pour p. */
+  /* Le registre : ce que d, c, x et y ont pris, pour p et P. regLignes : il tient des lignes entières
+     (dd, yy, dj…), séparées par « \n », que p et P posent comme des lignes. */
   reg = '';
+  regLignes = false;
 
   constructor(lines: string[]) {
     this.reset(lines);
@@ -41,6 +43,7 @@ export class Vim {
     this.rec = null;
     this.replay = false;
     this.reg = '';
+    this.regLignes = false;
   }
 
   setPos(r: number, c: number, want?: number) {
@@ -93,6 +96,9 @@ export class Vim {
       return true;
     }
 
+    /* Copier ne change pas le texte : ni annulation, ni « . ». */
+    if (p.type === 'Y' || (p.type === 'op' && p.op === 'y')) return this.copier(p);
+
     this.undo.push({ L: L.slice(), r, c });
     let ok = true;
     switch (p.type) {
@@ -104,7 +110,7 @@ export class Vim {
         }
 
         const n = Math.min(p.n || 1, line.length - c);
-        this.reg = line.slice(c, c + n);
+        this.prendre(line.slice(c, c + n));
         L[r] = line.slice(0, c) + line.slice(c + n);
         this.setPos(r, Math.min(c, derniereColonne(L, r)));
         break;
@@ -116,21 +122,15 @@ export class Vim {
         }
 
         const n = Math.min(p.n || 1, c);
+        this.prendre(L[r].slice(c - n, c));
         L[r] = L[r].slice(0, c - n) + L[r].slice(c);
         this.setPos(r, c - n);
         break;
       }
-      case 'p': {
-        if (!this.reg) {
-          ok = false;
-          break;
-        }
-
-        const at = Math.min(c + 1, L[r].length);
-        L[r] = L[r].slice(0, at) + this.reg + L[r].slice(at);
-        this.setPos(r, at + this.reg.length - 1);
+      case 'p':
+      case 'P':
+        ok = this.coller(p.type === 'P', p.n || 1);
         break;
-      }
       case '~': {
         const line = L[r];
         if (!line.length) {
@@ -214,19 +214,7 @@ export class Vim {
     const L = this.L,
       r = this.r,
       c = this.c;
-    if (p.lineop) {
-      if (p.op === 'd') {
-        this.reg = L[r];
-        L[r] = '';
-        this.setPos(r, 0);
-        return true;
-      }
-
-      L[r] = '';
-      this.setPos(r, 0);
-      this.mode = 'insert';
-      return true;
-    }
+    if (p.lineop) return this.opLignes(p.op, r, Math.min(L.length - 1, r + (p.n || 1) - 1));
 
     if (p.obj) {
       const o = objetTexte(L, r, c, p.obj.kind, p.obj.ch);
@@ -243,6 +231,8 @@ export class Vim {
 
     const t = mouvement(L, r, c, this.want, m, p.n, true);
     if (!t) return false;
+    /* j, k, gg et G emportent des lignes entières. */
+    if (t.line) return this.opLignes(p.op, Math.min(r, t.r), Math.max(r, t.r));
     let s, e;
     if (t.r > r || t.stuck) {
       s = c;
@@ -258,10 +248,101 @@ export class Vim {
     return this.opRange(p.op, r, s, e);
   }
 
+  /* Met un morceau de ligne (ou des lignes entières) dans le registre. */
+  prendre(texte: string, lignes = false) {
+    this.reg = texte;
+    this.regLignes = lignes;
+  }
+
+  /* y : copie ce que viserait d, sans rien changer ; le curseur va au début de ce qu’on a copié. */
+  copier(p) {
+    const L = this.L,
+      r = this.r,
+      c = this.c;
+    if (p.type === 'Y' || p.lineop) {
+      this.prendre(L.slice(r, Math.min(L.length, r + (p.n || 1))).join('\n'), true);
+      return true;
+    }
+
+    if (p.obj) {
+      const o = objetTexte(L, r, c, p.obj.kind, p.obj.ch);
+      if (!o) return false;
+      this.prendre(L[r].slice(o.s, o.e + 1));
+      this.setPos(r, o.s);
+      return true;
+    }
+
+    const t = mouvement(L, r, c, this.want, p.m, p.n, true);
+    if (!t) return false;
+    if (t.line) {
+      const haut = Math.min(r, t.r);
+      this.prendre(L.slice(haut, Math.max(r, t.r) + 1).join('\n'), true);
+      if (t.r < r) this.setPos(t.r, t.c, t.want);
+      return true;
+    }
+
+    let s, e;
+    if (t.r > r || t.stuck) {
+      s = c;
+      e = L[r].length;
+    } else if (t.r < r) {
+      s = 0;
+      e = c;
+    } else {
+      s = Math.min(c, t.c);
+      e = Math.max(c, t.c) + (t.incl ? 1 : 0);
+    }
+
+    this.prendre(L[r].slice(s, Math.max(s, e)));
+    this.setPos(r, s);
+    return true;
+  }
+
+  /* dd, cc, dj… : les lignes de haut à bas entrent dans le registre ; d les retire, c en laisse
+     une vide où écrire. Comme Vim, un texte ne descend jamais sous une ligne vide. */
+  opLignes(op, haut, bas) {
+    const L = this.L;
+    this.prendre(L.slice(haut, bas + 1).join('\n'), true);
+    if (op === 'c') {
+      L.splice(haut, bas - haut + 1, '');
+      this.setPos(haut, 0);
+      this.mode = 'insert';
+      return true;
+    }
+
+    L.splice(haut, bas - haut + 1);
+    if (!L.length) L.push('');
+    const nr = Math.min(haut, L.length - 1);
+    this.setPos(nr, premierNonBlanc(L[nr]));
+    return true;
+  }
+
+  /* p colle après le curseur, P avant ; des lignes entières se collent en dessous ou au-dessus. */
+  coller(avant: boolean, n: number) {
+    const L = this.L,
+      r = this.r,
+      c = this.c;
+    if (!this.reg && !this.regLignes) return false;
+    if (this.regLignes) {
+      const lignes = this.reg.split('\n');
+      const bloc = Array.from({ length: n }, () => lignes).flat();
+      const at = avant ? r : r + 1;
+      L.splice(at, 0, ...bloc);
+      this.setPos(at, premierNonBlanc(L[at]));
+      return true;
+    }
+
+    const texte = this.reg.repeat(n);
+    const at = avant ? c : Math.min(c + 1, L[r].length);
+    L[r] = L[r].slice(0, at) + texte + L[r].slice(at);
+    this.setPos(r, at + texte.length - 1);
+    return true;
+  }
+
   /* Retire les colonnes s à e de la ligne r (dans le registre) ; c passe ensuite en Insertion. */
   opRange(op, r, s, e) {
     const L = this.L;
-    this.reg = L[r].slice(s, Math.max(s, e));
+    this.prendre(L[r].slice(s, Math.max(s, e)));
     L[r] = L[r].slice(0, s) + L[r].slice(Math.max(s, e));
     if (op === 'c') {
       this.setPos(r, s);
