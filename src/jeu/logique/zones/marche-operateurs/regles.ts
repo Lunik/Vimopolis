@@ -27,7 +27,8 @@ export const REGLES_MARCHE_OPERATEURS: RegleZone = {
   defaite: defaiteMarcheOperateurs,
   lieu: lieuMarcheOperateurs,
   sasFerme: () => JEU.vivants.repetiteur,
-  logo: [13.9, 0.05],
+  /* L’enseigne de la Famiglia, sur le toit de la Halle aux enchères, au-dessus de son sas. */
+  logo: [23.2, 0.55],
   relais: null,
   get conseil() {
     return texte('jeu.zones.marcheOperateurs.regles.conseil');
