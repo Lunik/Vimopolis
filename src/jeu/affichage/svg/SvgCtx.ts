@@ -76,7 +76,10 @@ export class SvgCtx {
   /* flou : les lueurs du canvas se mesuraient en pixels de l’écran ; on les ramène en pixels CSS. */
   constructor(
     private prefixe: string,
-    private flou = FLOU
+    private flou = FLOU,
+    /* zone : le cadre [x, y, largeur, hauteur], dans le repère de la page, où les lueurs sont calculées. Plus il est serré,
+       moins le navigateur floute de pixels : un personnage n’a besoin que de son portrait et d’une marge. */
+    private zone?: [number, number, number, number]
   ) {}
 
   /* --- état --- */
@@ -348,15 +351,61 @@ export class SvgCtx {
     if (s.globalAlpha <= 0) return;
     noeud.a.transform = this.matrice(m);
     if (s.globalAlpha < 1) noeud.a.opacity = n(s.globalAlpha);
-    if (s.shadowBlur > 0 && s.shadowColor !== 'transparent')
-      noeud.a.filter = `url(#${this.lueur(s.shadowColor, (s.shadowBlur * this.flou) / Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) || 0)})`;
+    const lueur = s.shadowBlur > 0 && s.shadowColor !== 'transparent';
+    const pose = s.clip ? { t: 'g', a: { clipPath: `url(#${s.clip})` }, e: [noeud] } : noeud;
+    if (lueur && this.zone) {
+      /* Les formes qui se suivent avec la même lueur partagent un seul filtre, posé sur un groupe : le flou se calcule
+         une fois pour le groupe, pas une fois par forme. Le filtre vit alors dans le repère de la page, sans matrice. */
+      const id = this.lueurGroupe(s.shadowColor, s.shadowBlur * this.flou);
+      if (this.groupe && this.groupe.id === id) this.groupe.noeud.e!.push(pose);
+      else {
+        const noeudGroupe: Noeud = { t: 'g', a: { filter: `url(#${id})` }, e: [pose] };
+        this.groupe = { id, noeud: noeudGroupe };
+        this.sortie.push(noeudGroupe);
+      }
+
+      return;
+    }
+
+    this.groupe = null;
+    if (lueur)
+      noeud.a.filter = `url(#${this.lueur(s.shadowColor, (s.shadowBlur * this.flou) / Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) || 0, m)})`;
     /* La découpe vit dans le repère de la page : un groupe sans transformation la porte,
        sinon la transformation de la forme s’appliquerait aussi à la découpe. */
-    this.sortie.push(s.clip ? { t: 'g', a: { clipPath: `url(#${s.clip})` }, e: [noeud] } : noeud);
+    this.sortie.push(pose);
+  }
+  private groupe: { id: string; noeud: Noeud } | null = null;
+  /* Le filtre d’un groupe de formes : zone fixe de la page, flou en pixels de la page. */
+  private lueurGroupe(couleur: string, flou: number) {
+    return this.lueur(couleur, flou, ID);
+  }
+  /* La zone du filtre, dans le repère de la forme : celle de la page, ramenée par la matrice inverse. */
+  private region(m: Matrice): [number, number, number, number] {
+    const z = this.zone,
+      det = m[0] * m[3] - m[1] * m[2];
+    if (!z || !det) return [-200, -200, 500, 500];
+    const xs: number[] = [],
+      ys: number[] = [];
+    for (const [px, py] of [
+      [z[0], z[1]],
+      [z[0] + z[2], z[1]],
+      [z[0], z[1] + z[3]],
+      [z[0] + z[2], z[1] + z[3]]
+    ]) {
+      const dx = px - m[4],
+        dy = py - m[5];
+      xs.push((m[3] * dx - m[2] * dy) / det);
+      ys.push((m[0] * dy - m[1] * dx) / det);
+    }
+
+    const x = Math.min(...xs),
+      y = Math.min(...ys);
+    return [n(x), n(y), n(Math.max(...xs) - x), n(Math.max(...ys) - y)];
   }
   /* La lueur du canvas (shadowBlur, écart type = moitié du flou) devient un filtre : flou de la forme, teinté, sous la forme. */
-  private lueur(couleur: string, flou: number) {
-    const cle = couleur + '|' + n(flou);
+  private lueur(couleur: string, flou: number, m: Matrice) {
+    const r = this.region(m),
+      cle = couleur + '|' + n(flou) + '|' + r.join(',');
     let id = this.filtres.get(cle);
     if (id) return id;
     id = `${this.prefixe}f${this.filtres.size}`;
@@ -366,10 +415,10 @@ export class SvgCtx {
       a: {
         id,
         filterUnits: 'userSpaceOnUse',
-        x: -200,
-        y: -200,
-        width: 500,
-        height: 500,
+        x: r[0],
+        y: r[1],
+        width: r[2],
+        height: r[3],
         colorInterpolationFilters: 'sRGB'
       },
       e: [

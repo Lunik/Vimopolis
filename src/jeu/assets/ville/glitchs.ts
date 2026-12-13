@@ -46,11 +46,15 @@ export function dessinerGlitch(g, x, y, s, now, phase, id) {
     g.fillStyle = col;
     g.globalAlpha = a;
     if (a === 1) lueur(g, COULEURS_VILLE.magenta, s * 0.22);
+    /* Un seul tracé par passe : en SVG, chaque rectangle isolé recevrait son propre flou de lueur. */
+    g.beginPath();
     P.forEach((row, i) => {
       const sh = !RM && hash(tick, i + 9) % 6 === 0 ? px * 0.6 : 0;
       for (let j = 0; j < w; j++)
-        if (row[j] === '1') g.fillRect(ox + j * px + off + sh, oy + i * px, px - 0.6, px - 0.6);
+        if (row[j] === '1') g.rect(ox + j * px + off + sh, oy + i * px, px - 0.6, px - 0.6);
     });
+
+    g.fill();
 
     eteindre(g);
   });
@@ -59,6 +63,8 @@ export function dessinerGlitch(g, x, y, s, now, phase, id) {
   const [ey, xs] = YEUX_GLITCHS[id];
   g.fillStyle = TOKENS.neon.glace;
   lueur(g, TOKENS.neon.glace, s * 0.1);
-  xs.forEach(j => g.fillRect(ox + j * px + px * 0.2 + dx, oy + ey * px + px * 0.2, px * 0.6, px * 0.6));
+  g.beginPath();
+  xs.forEach(j => g.rect(ox + j * px + px * 0.2 + dx, oy + ey * px + px * 0.2, px * 0.6, px * 0.6));
+  g.fill();
   eteindre(g);
 }

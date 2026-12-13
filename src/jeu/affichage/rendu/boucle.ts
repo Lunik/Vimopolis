@@ -6,7 +6,16 @@ type Rappel = { f: (now: number) => void; ordre: number };
 const rappels = new Set<Rappel>();
 let enCours = 0;
 function image(now: number) {
-  [...rappels].sort((a, b) => a.ordre - b.ordre).forEach(r => r.f(now));
+  /* Un dessin qui échoue ne doit pas arrêter la boucle : on l'isole, on le signale, et l'image suivante a lieu. */
+  for (const r of [...rappels].sort((a, b) => a.ordre - b.ordre)) {
+    if (!rappels.has(r)) continue;
+    try {
+      r.f(now);
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
   enCours = rappels.size ? requestAnimationFrame(image) : 0;
 }
 export function useImage(f: (now: number) => void, ordre = 1, actif = true) {

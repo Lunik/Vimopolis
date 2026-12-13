@@ -22,7 +22,7 @@ export interface PropsPerso extends Omit<OptionsScene, 't'> {
 export function Perso({ id, t, holo, tuile, className, style, titre, ...opts }: PropsPerso) {
   const prefixe = useId().replace(/:/g, '') + '-';
   const h = !!holo && id !== 'neko' && !opts.mini && !opts.sil;
-  const ctx = new SvgCtx(prefixe);
+  const ctx = new SvgCtx(prefixe, undefined, [-40, -40, 180, 180]);
   /* Projeté, le personnage n’a pas d’ombre au sol : le socle du projecteur la remplace. */
   scene(ctx, id, { ...opts, t, ombre: h ? false : opts.ombre });
   const corps = rendreNoeuds(ctx.sortie);
