@@ -191,14 +191,19 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
         g.fill();
       }
       eteindre(g);
-      g.font = policeMono(T * 0.22);
-      g.textAlign = 'center';
+      /* Sur le comptoir, une touche à vendre : une vraie touche claire, assez grande pour se lire. */
+      const touches = 'dcyp.wbe',
+        cy = haut ? y + T * 0.74 : y + T * 0.22;
       g.fillStyle = COULEURS_VILLE.window;
-      g.globalAlpha = 0.85;
-      const touches = 'dcyp.wbe';
-      g.fillText(touches[hash(c, r) % 8], x + T * 0.3, haut ? y + T * 0.72 : y + T * 0.2);
-      g.fillText(touches[hash(r, c + 3) % 8], x + T * 0.7, haut ? y + T * 0.72 : y + T * 0.2);
-      g.globalAlpha = 1;
+      rectArrondi(g, x + T * 0.29, cy - T * 0.17, T * 0.42, T * 0.34, 2);
+      g.fill();
+      g.fillStyle = COULEURS_VILLE.roof2;
+      g.fillRect(x + T * 0.29, cy + T * 0.13, T * 0.42, T * 0.04);
+      g.font = policeMono(T * 0.3);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = COULEURS_VILLE.bldg;
+      g.fillText(touches[hash(c, r) % 8], x + T / 2, cy - T * 0.01);
       break;
     }
     /* Un réverbère : un mât courbé, une lanterne, et la flaque de lumière qu’elle pose au sol. */
