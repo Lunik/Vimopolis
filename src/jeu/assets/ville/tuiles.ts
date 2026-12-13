@@ -324,6 +324,21 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
         rh = T - fh;
       g.fillStyle = COULEURS_VILLE.roof;
       g.fillRect(x, y, T, rh);
+      /* Les grands toits se découpent en immeubles : chacun son ton, et un joint entre deux voisins. */
+      const ici = immeuble(r, c);
+      if (ici % 3 !== 2) {
+        g.fillStyle = ici % 3 ? COULEURS_VILLE['roof-hl'] : COULEURS_VILLE.roof2;
+        g.globalAlpha = 0.16;
+        g.fillRect(x, y, T, rh);
+        g.globalAlpha = 1;
+      }
+
+      if (!surLEnceinte(r, c)) {
+        g.fillStyle = COULEURS_VILLE.roof2;
+        if (est && !surLEnceinte(r, c + 1) && immeuble(r, c + 1) !== ici) g.fillRect(x + T - 1.5, y, 1.5, rh);
+        if (sud && !surLEnceinte(r + 1, c) && immeuble(r + 1, c) !== ici) g.fillRect(x, y + T - 1.5, T, 1.5);
+      }
+
       g.strokeStyle = COULEURS_VILLE['roof-hl'];
       g.lineWidth = Math.max(1.5, T / 14);
       g.beginPath();
@@ -349,12 +364,7 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       }
 
       g.stroke();
-      if (rh > T * 0.6 && h % 4 === 0) {
-        g.fillStyle = COULEURS_VILLE.roof2;
-        g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, T * 0.24);
-        g.fillStyle = COULEURS_VILLE['roof-hl'];
-        g.fillRect(x + T * 0.3, y + T * 0.3, T * 0.3, 1.5);
-      }
+      if (rh > T * 0.6 && !surLEnceinte(r, c)) equipementDeToit(g, x, y, T, h % 11);
 
       if (fh) {
         g.fillStyle = COULEURS_VILLE.facade;
@@ -558,4 +568,48 @@ function antenne(g: CanvasRenderingContext2D, x: number, y: number, T: number) {
   g.arc(x, y - T * 0.32, Math.max(1.4, T * 0.05), 0, 7);
   g.fill();
   eteindre(g);
+}
+
+/* L’immeuble auquel appartient une case de toit : des blocs de trois rangées sur quatre colonnes, décalés d’une
+   rangée de blocs à l’autre, pour que les grands toits ne soient pas un seul aplat. */
+const immeuble = (r: number, c: number) => {
+  const bloc = Math.floor(r / 3);
+  return hash(bloc, Math.floor((c + (bloc % 2) * 2) / 4));
+};
+
+/* Ce qui encombre un toit, selon k : un climatiseur, une verrière, deux cheminées d’aération, ou rien. */
+function equipementDeToit(g: CanvasRenderingContext2D, x: number, y: number, T: number, k: number) {
+  const ombre = COULEURS_VILLE.roof2,
+    reflet = COULEURS_VILLE['roof-hl'];
+  if (k === 0) {
+    g.fillStyle = ombre;
+    g.fillRect(x + T * 0.26, y + T * 0.3, T * 0.42, T * 0.34);
+    g.fillStyle = reflet;
+    g.fillRect(x + T * 0.26, y + T * 0.3, T * 0.42, 1.5);
+    g.strokeStyle = reflet;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.arc(x + T * 0.47, y + T * 0.48, T * 0.11, 0, 7);
+    g.moveTo(x + T * 0.36, y + T * 0.48);
+    g.lineTo(x + T * 0.58, y + T * 0.48);
+    g.stroke();
+  } else if (k === 1) {
+    g.fillStyle = ombre;
+    g.fillRect(x + T * 0.2, y + T * 0.28, T * 0.56, T * 0.4);
+    g.fillStyle = COULEURS_VILLE.window;
+    g.globalAlpha = 0.22;
+    for (let i = 0; i < 3; i++) g.fillRect(x + T * (0.24 + i * 0.17), y + T * 0.32, T * 0.13, T * 0.32);
+    g.globalAlpha = 1;
+  } else if (k === 2) {
+    for (const dx of [0.32, 0.62]) {
+      g.fillStyle = ombre;
+      g.beginPath();
+      g.arc(x + T * dx, y + T * 0.5, T * 0.09, 0, 7);
+      g.fill();
+      g.fillStyle = reflet;
+      g.beginPath();
+      g.arc(x + T * dx, y + T * 0.48, T * 0.045, 0, 7);
+      g.fill();
+    }
+  }
 }
