@@ -10,6 +10,8 @@ export interface Bus {
   sons: GainNode;
   /* Entrées des effets partagés : on y envoie une part du signal. */
   echo: GainNode;
+  /* Le retard de l'écho : le séquenceur le cale sur le tempo (une croche pointée). */
+  retardEcho: DelayNode;
   reverbe: GainNode;
   bruit: AudioBuffer;
 }
@@ -50,7 +52,15 @@ function creer(): Bus | null {
       : window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
-  const ctx = new Ctor({ latencyHint: 'interactive' });
+  bus = monter(new Ctor({ latencyHint: 'interactive' }));
+  appliquerPrefs();
+  surPrefs(appliquerPrefs);
+  return bus;
+}
+
+/* Monte le graphe audio sur un contexte : les deux bus, le limiteur, l'écho et la réverbération.
+   Le jeu l'appelle avec un contexte temps réel ; un rendu hors ligne (OfflineAudioContext) peut l'appeler aussi. */
+export function monter(ctx: AudioContext): Bus {
   const limiteur = ctx.createDynamicsCompressor();
   limiteur.threshold.value = -10;
   limiteur.knee.value = 8;
@@ -70,11 +80,15 @@ function creer(): Bus | null {
     retour = ctx.createGain(),
     filtre = ctx.createBiquadFilter();
   retard.delayTime.value = 0.375;
-  retour.gain.value = 0.38;
+  /* Peu de retour (une ou deux répétitions), et chaque répétition est assombrie et amincie : elle reste à l'arrière-plan. */
+  retour.gain.value = 0.2;
   filtre.type = 'lowpass';
-  filtre.frequency.value = 2400;
+  filtre.frequency.value = 2500;
+  const mince = ctx.createBiquadFilter();
+  mince.type = 'highpass';
+  mince.frequency.value = 300;
   echo.connect(retard);
-  retard.connect(filtre).connect(retour).connect(retard);
+  retard.connect(mince).connect(filtre).connect(retour).connect(retard);
   filtre.connect(sortie);
   const reverbe = ctx.createGain(),
     conv = ctx.createConvolver(),
@@ -83,10 +97,7 @@ function creer(): Bus | null {
   mouille.gain.value = 0.5;
   reverbe.connect(conv).connect(mouille).connect(sortie);
 
-  bus = { ctx, sortie, musique, sons, echo, reverbe, bruit: bruitBlanc(ctx) };
-  appliquerPrefs();
-  surPrefs(appliquerPrefs);
-  return bus;
+  return { ctx, sortie, musique, sons, echo, retardEcho: retard, reverbe, bruit: bruitBlanc(ctx) };
 }
 
 /* Les niveaux suivent les réglages ; le muet coupe tout en douceur. */

@@ -6,7 +6,7 @@ Toute la musique et tous les bruitages sont **synthétisés dans le navigateur**
 
 Une synthwave sombre et nette, entre chiptune et néon : basses en saturation douce, pads larges, arpèges à écho, cuivres synthétiques. **Chaque endroit a sa propre musique** (tonalité, tempo, accords et mélodie), pour savoir où l'on est à l'oreille : le menu, chaque zone, et chaque personnage quand il parle.
 
-Sous chaque thème, une petite voix **8 bits** arpège l'accord de chaque mesure à toute allure (une note toutes les 50 ms) sur une onde carrée étroite (25 %), comme les « accords » des consoles d'autrefois. Elle se tait en combat pour laisser la place aux percussions.
+Sous chaque thème, une petite voix **8 bits** arpège l'accord de chaque mesure à toute allure (une note par triple-croche, calée sur la grille du tempo) sur une onde carrée étroite (25 %), comme les « accords » des consoles d'autrefois. Elle se tait en combat pour laisser la place aux percussions.
 
 Le mixage joue la synthwave : pads et arpèges « pompent » sous la grosse caisse (sidechain), la basse est légèrement saturée, le pad est étalé en stéréo et le lead est une dent de scie triple à filtre à enveloppe, doublé à l'octave grave.
 
@@ -28,7 +28,7 @@ Dans une zone, les états montent en intensité en ajoutant des pistes (strates 
 | Titre | splash et accueil | pad, accord 8 bits, basse douce, arpège, mélodie complète, batterie douce |
 | Menu | choix des zones | pad, accord 8 bits, basse douce, mélodie clairsemée |
 | Ville | mode Normal | + batterie douce |
-| Insertion | mode Insertion (lime) | basse 8es, arpège, batterie quatre temps |
+| Insertion | mode Insertion (lime) | basse 8es, arpège, mélodie clairsemée et sa doublure, batterie quatre temps |
 | Simulateur | Simulateur de bond | basse, arpège, batterie douce |
 | Combat | glitch (magenta) | basse en doubles-croches, accents de cuivre, arpège rapide, batterie serrée |
 | Boss | Boucle infinie, Don Puntatore | combat + thème de Don Puntatore (tritone) |
@@ -57,6 +57,7 @@ Passer d'un thème à l'autre ne coupe jamais net : c'est une bascule sur la gri
 - **Fondu enchaîné** : pendant un temps, l'ancien thème continue de jouer en s'effaçant pendant que le nouveau démarre à sa première mesure en s'imposant. Les courbes sont à puissance constante (cos et sin), sans creux au milieu.
 - **Tempo qui glisse** : les deux thèmes ne sont pas au même tempo ; le tempo commun glisse de l'un à l'autre sur deux temps, sans à-coup.
 - **Une voie par thème** : chaque thème joue sur sa voie, qu'on fond d'un bloc ; les notes qui résonnent encore (la queue d'un pad) ne reviennent pas après le fondu.
+- **Écho calé sur le tempo** : le retard de l'écho est une croche pointée, recalculée à chaque changement de tempo ; chaque répétition tombe sur la grille des doubles-croches au lieu de répéter la mélodie en décalé.
 - **Dans le même thème**, un changement de couche (ville vers combat) ajoute ou retire des pistes sur un temps, sans fondu.
 
 ## Bruitages

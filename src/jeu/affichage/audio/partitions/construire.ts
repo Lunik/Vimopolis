@@ -69,6 +69,8 @@ export interface ReglagesZone {
   arp: 'montant' | 'sauts';
   /* Demi-tons au-dessus de la mineur : règle les deux pièces fixes (le thème de Don Puntatore et le pad de la défaite). */
   tonalite: number;
+  /* Envoi d'écho de la mélodie clairsemée : plus bas quand elle est syncopée, pour que l'écho ne comble pas ses silences. */
+  echo?: number;
 }
 
 /* Un thème de zone ou de menu : huit mesures, avec une piste par rôle et un état du jeu pour chaque dosage. */
@@ -103,12 +105,14 @@ export function construireZone(r: ReglagesZone): Theme {
       mesures(g, a => `${a.pad.join('+')}:16`),
       0.13
     ),
-    arp: p('arp', mesures(g, ARPS[r.arp]), 0.4, { echo: 0.35, reverbe: 0.15 }),
-    arpRapide: p('arp', mesures(g, ARPS.sauts), 0.3, { echo: 0.2 }),
-    lead: p('lead', lead, 0.5, { echo: 0.4, reverbe: 0.3 }),
+    arp: p('arp', mesures(g, ARPS[r.arp]), 0.4, { echo: 0.08, reverbe: 0.15 }),
+    arpRapide: p('arp', mesures(g, ARPS.sauts), 0.3, { echo: 0.1 }),
+    lead: p('lead', lead, 0.5, { echo: 0.16, reverbe: 0.3 }),
     /* Le lead doublé à l'octave grave : du corps, et la mélodie sonne plus large. */
     doublure: p('pluck', transposer(lead, -12), 0.4, { reverbe: 0.25 }),
-    leadVille: p('lead', leadVille, 0.38, { echo: 0.45, reverbe: 0.4 }),
+    leadVille: p('lead', leadVille, 0.38, { echo: r.echo ?? 0.14, reverbe: 0.4 }),
+    /* La doublure du lead clairsemé : elle se tait quand lui se tait, sinon elle jouerait une seconde mélodie décalée. */
+    doublureVille: p('pluck', transposer(leadVille, -12), 0.4, { reverbe: 0.25 }),
     stabs: p(
       'cuivre',
       mesures(g, a => `.:2 ${a.stab}:2 .:2 ${a.stab}:2 .:2 ${a.stab}:2 .:2 ${a.stab}:2`),
@@ -136,7 +140,7 @@ export function construireZone(r: ReglagesZone): Theme {
       titre: ['pad', 'puce', 'basseDouce', 'arp', 'lead', 'doublure', 'batterieDouce'],
       menu: ['pad', 'puce', 'basseDouce', 'leadVille'],
       ville: ['pad', 'puce', 'basseDouce', 'leadVille', 'batterieDouce'],
-      insertion: ['pad', 'puce', 'basse', 'arp', 'leadVille', 'doublure', 'batteriePleine'],
+      insertion: ['pad', 'puce', 'basse', 'arp', 'leadVille', 'doublureVille', 'batteriePleine'],
       enigme: ['pad', 'puce', 'basse', 'arp', 'batterieDouce'],
       combat: ['pad', 'basseCombat', 'stabs', 'arpRapide', 'batterieCombat'],
       boss: ['pad', 'basseCombat', 'stabs', 'arpRapide', 'puntatore', 'batterieBoss'],
@@ -172,13 +176,19 @@ export function construirePerso(r: ReglagesPerso): Theme {
       timbre: r.timbre,
       motif: r.lead,
       vol: r.vol ?? 0.5,
-      echo: r.echo ?? 0.3,
+      echo: r.echo ?? 0.15,
       reverbe: r.reverbe ?? 0.4
     }
   };
   if (r.basse) pistes.basse = { timbre: 'basse', motif: mesures(r.grille, BASSES[r.basse]), vol: 0.45 };
   if (r.arp)
-    pistes.arp = { timbre: r.arp, motif: mesures(r.grille, ARPS.montant), vol: 0.3, echo: 0.3, reverbe: 0.3 };
+    pistes.arp = {
+      timbre: r.arp,
+      motif: mesures(r.grille, ARPS.montant),
+      vol: 0.3,
+      echo: 0.15,
+      reverbe: 0.3
+    };
   if (r.puce)
     pistes.puce = { timbre: 'puce', motif: mesures(r.grille, a => `${a.pad.join('+')}:16`), vol: 0.13 };
   if (r.batterie) pistes.batterie = { timbre: 'batterie', motif: repete(r.batterie, 4), vol: 0.45 };

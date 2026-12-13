@@ -25,3 +25,11 @@ export function courbeFondu(entrant: boolean, n = 32): Float32Array<ArrayBuffer>
 
   return c;
 }
+
+/* Le retard de l'écho, en secondes : une croche pointée (trois doubles-croches). Chaque répétition tombe sur la grille
+   des doubles-croches, au lieu de répéter la mélodie en décalé. */
+export const delaiEcho = (bpm: number) => 3 * dureePas(bpm);
+
+/* La durée d'un bip de l'accord 8 bits, d'après celle d'une double-croche : une triple-croche, la moitié. L'arpège de puce défile sur la
+   grille, comme la batterie et les autres voix, au lieu d'un rythme fixe en secondes qui dériverait. */
+export const bipPuce = (pas: number) => pas / 2;

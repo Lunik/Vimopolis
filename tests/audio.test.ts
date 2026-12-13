@@ -15,7 +15,9 @@ import { PERSONNAGES, signatureDe, themeParId } from '../src/jeu/affichage/audio
 import { JINGLES } from '../src/jeu/affichage/audio/partitions/phrases';
 import { THEMES, themeDe } from '../src/jeu/affichage/audio/partitions/themes';
 import {
+  bipPuce,
   courbeFondu,
+  delaiEcho,
   dureePas,
   FONDU_PAS,
   GLISSE_PAS,
@@ -171,6 +173,35 @@ describe('le thème principal', () => {
   });
 });
 
+describe('les doublures', () => {
+  /* Une doublure rejoue la mélodie une octave plus bas : elle doit se taire quand son lead se tait,
+     sinon on entend deux mélodies décalées. */
+  it.each(Object.values(THEMES))(
+    'dans $id, chaque doublure suit exactement son lead, dans tous les états',
+    theme => {
+      const notes = (nom: string) =>
+        analyser(theme.pistes[nom].motif).evenements.map(e => [e.pas, midi(e.sons[0])]);
+      const paire: Record<string, string> = { doublure: 'lead', doublureVille: 'leadVille' };
+      for (const [couche, pistes] of Object.entries(theme.etats))
+        for (const [doublure, lead] of Object.entries(paire)) {
+          if (!pistes.includes(doublure)) continue;
+          expect(pistes, `${couche} : ${doublure} sans ${lead}`).toContain(lead);
+          expect(notes(doublure), `${couche}`).toEqual(notes(lead).map(([pas, m]) => [pas, m - 12]));
+        }
+    }
+  );
+
+  it('le lead clairsemé et sa doublure se taisent aux mêmes mesures', () => {
+    for (const theme of Object.values(THEMES)) {
+      const mesures = (nom: string) => [
+        ...new Set(analyser(theme.pistes[nom].motif).evenements.map(e => Math.floor(e.pas / 16)))
+      ];
+      expect(mesures('doublureVille')).toEqual(mesures('leadVille'));
+      expect(mesures('leadVille').length).toBeLessThan(8);
+    }
+  });
+});
+
 describe('l’accord 8 bits', () => {
   it('joue en fond sous le thème, et se tait en combat', () => {
     for (const t of Object.values(THEMES)) {
@@ -281,6 +312,23 @@ describe('les transitions entre thèmes', () => {
     expect(FONDU_PAS).toBe(4);
     expect(GLISSE_PAS).toBe(2 * FONDU_PAS);
     expect(dureePas(120)).toBeCloseTo(0.125, 10);
+  });
+
+  it('l’écho est calé sur le tempo : une croche pointée, donc sur la grille des doubles-croches', () => {
+    expect(delaiEcho(120)).toBeCloseTo(0.375, 10);
+    for (const bpm of [84, 92, 100, 116, 124, 140]) {
+      const pas = dureePas(bpm);
+      expect(delaiEcho(bpm) / pas).toBeCloseTo(3, 10);
+      expect(delaiEcho(bpm)).toBeLessThan(1);
+    }
+  });
+
+  it('l’accord 8 bits défile sur la grille : un nombre entier de bips par double-croche, quel que soit le tempo', () => {
+    for (const bpm of [84, 92, 100, 116, 124, 140]) {
+      expect(dureePas(bpm) / bipPuce(dureePas(bpm))).toBeCloseTo(2, 10);
+      /* Un accord de quatre notes boucle donc sur deux doubles-croches, et retombe sur chaque temps. */
+      expect((4 * bipPuce(dureePas(bpm))) / dureePas(bpm)).toBeCloseTo(2, 10);
+    }
   });
 
   it('le fondu garde une puissance constante : la somme des carrés vaut 1 à chaque instant', () => {

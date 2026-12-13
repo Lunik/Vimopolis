@@ -13,6 +13,8 @@ interface Options {
   /* Parts envoyées à l’écho et à la réverbération. */
   echo?: number;
   reverbe?: number;
+  /* Mesures « ouvertes » (seconde moitié de la boucle) : le filtre du lead s'ouvre un peu plus. */
+  ouvert?: boolean;
 }
 
 /* Enveloppe linéaire puis exponentielle : attaque a, tenue jusqu’à t+d, relâchement r. */
@@ -141,9 +143,10 @@ export function note(
     case 'lead': {
       fin = t + d + 0.4;
       /* Le filtre s'ouvre à l'attaque puis se referme : le lead « claque » puis chante. */
-      filtre.frequency.setValueAtTime(f * 2.5, t);
-      filtre.frequency.linearRampToValueAtTime(Math.min(11000, f * 9), t + 0.05);
-      filtre.frequency.exponentialRampToValueAtTime(Math.min(7000, f * 4), t + Math.max(0.15, d));
+      const ouv = o.ouvert ? 1.3 : 1;
+      filtre.frequency.setValueAtTime(f * 2.5 * ouv, t);
+      filtre.frequency.linearRampToValueAtTime(Math.min(11000, f * 9 * ouv), t + 0.05);
+      filtre.frequency.exponentialRampToValueAtTime(Math.min(8000, f * 4 * ouv), t + Math.max(0.15, d));
       filtre.Q.value = 2.5;
       const voix = [
         osc(bus, 'sawtooth', f, t, fin, -11),
@@ -221,7 +224,23 @@ export function note(
     }
   }
 
-  envoyer(bus, sortie, dest, o);
+  /* Coupe-bas : sous 100 Hz, seules la basse et la grosse caisse ont leur place. Le lead gagne un peu d'air (plateau aigu). */
+  let src: AudioNode = sortie;
+  if (timbre !== 'basse' && timbre !== 'puce' && timbre !== 'sinus') {
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 100;
+    src = sortie.connect(hp);
+    if (timbre === 'lead') {
+      const air = ctx.createBiquadFilter();
+      air.type = 'highshelf';
+      air.frequency.value = 5500;
+      air.gain.value = 4;
+      src = hp.connect(air);
+    }
+  }
+
+  envoyer(bus, src, dest, o);
 }
 
 /* Une percussion à l’instant t. */

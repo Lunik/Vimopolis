@@ -7,7 +7,15 @@ import { busActif, type Bus } from './contexte';
 import { PREFS } from './prefs';
 import { frappe, note, type Frappe } from './synthes';
 import { analyser, midi, type Evenement } from './partitions/notation';
-import { courbeFondu, dureePas, FONDU_PAS, GLISSE_PAS, pasDeTempo } from './partitions/transition';
+import {
+  bipPuce,
+  courbeFondu,
+  delaiEcho,
+  dureePas,
+  FONDU_PAS,
+  GLISSE_PAS,
+  pasDeTempo
+} from './partitions/transition';
 import type { Couche, Phrase, Piste, Theme } from './partitions/types';
 
 interface PisteAnalysee {
@@ -38,13 +46,13 @@ const PERIODE = 25;
 /* La voie d'un thème : ses notes passent toutes par elle, ce qui permet de le faire fondre d'un bloc quand un autre
    le remplace (sans que ses notes qui résonnent encore ne reviennent), et de faire « pomper » pads et arpèges
    sous la grosse caisse. */
-interface Voie {
+export interface Voie {
   musique: GainNode;
   pompe: GainNode;
 }
 
 /* Un thème en train de jouer : où il en est (pas), dans quel état (couche) et sur quelle voie. */
-interface Jouant {
+export interface Jouant {
   theme: Theme;
   couche: Couche;
   pas: number;
@@ -60,10 +68,12 @@ let coucheCible: Couche = 'silence';
 let bpm = 0;
 let bpmVers = 0;
 let glisse = 0;
+/* Le tempo auquel l'écho est calé : on ne touche au retard que lorsque le tempo change. */
+let bpmEcho = 0;
 let prochain = 0;
 let minuteur: ReturnType<typeof setInterval> | null = null;
 
-function nouvelleVoie(bus: Bus): Voie {
+export function nouvelleVoie(bus: Bus): Voie {
   const musique = bus.ctx.createGain(),
     pompe = bus.ctx.createGain();
   pompe.connect(musique);
@@ -80,32 +90,43 @@ export function viser(t: Theme, c: Couche) {
   coucheCible = c;
 }
 
-function programmer(bus: Bus, j: Jouant, t0: number, d1: number) {
+/* Programme à l'instant t0 les notes du pas en cours du thème j (d1 : durée d'une double-croche).
+   Le temps réel et un rendu hors ligne passent par cette fonction : on entend dans l'un ce qu'on exporte dans l'autre. */
+export function programmer(bus: Bus, j: Jouant, t0: number, d1: number) {
   const en = analyses(j.theme);
   for (const nom of j.theme.etats[j.couche]) {
     const a = en[nom];
     if (!a) continue;
     const e = a.parPas.get(j.pas % a.longueur);
     if (!e) continue;
-    const { piste } = a,
+    const pas = j.pas % a.longueur,
+      ouvert = pas >= a.longueur / 2,
+      { piste } = a,
       d = e.duree * d1,
       /* Pads et arpèges passent par le bus qui pompe ; la basse, le lead et la batterie restent pleins. */
       dest = piste.timbre === 'pad' || piste.timbre === 'arp' ? j.voie.pompe : j.voie.musique;
     for (const son of e.sons) {
       if (piste.timbre === 'batterie') {
-        frappe(bus, j.voie.musique, son as Frappe, t0, { vol: piste.vol });
+        frappe(bus, j.voie.musique, son as Frappe, t0, { vol: piste.vol * (son === 'k' ? 1 : accent(pas)) });
         if (son === 'k') pomper(j.voie, t0);
       } else if (piste.timbre === 'puce') {
         /* L'accord de puce : les notes de l'accord défilent à toute allure, comme sur une console 8 bits. */
-        if (son === e.sons[0]) arpegerPuce(bus, j.voie, e.sons.map(midi), t0, d, piste.vol);
+        if (son === e.sons[0]) arpegerPuce(bus, j.voie, e.sons.map(midi), t0, d, piste.vol, bipPuce(d1));
       } else
         note(bus, dest, piste.timbre, midi(son), t0, piste.timbre === 'pad' ? d : d * 0.9, {
-          vol: piste.vol,
+          vol: piste.vol * (piste.timbre === 'pad' ? 1 : accent(pas) * (ouvert ? 1.06 : 1)),
+          ouvert,
           echo: piste.echo,
           reverbe: piste.reverbe
         });
     }
   }
+}
+
+/* Les accents : temps 1 et 3 plus fermes (+12 %), contretemps plus légers (-12 %), le reste neutre. */
+export function accent(pas: number): number {
+  const q = pas % 16;
+  return q % 8 === 0 ? 1.12 : q % 4 === 0 ? 1 : 0.88;
 }
 
 /* L'effet « sidechain » de la synthwave : à chaque grosse caisse, pads et arpèges plongent puis remontent. */
@@ -116,11 +137,10 @@ function pomper(v: Voie, t: number) {
   g.linearRampToValueAtTime(1, t + 0.2);
 }
 
-/* Durée d'un bip de l'arpège de puce : 50 ms, soit trois images à 60 Hz. */
-const BIP_PUCE = 0.05;
-function arpegerPuce(bus: Bus, v: Voie, notes: number[], t0: number, d: number, vol: number) {
-  for (let k = 0; k * BIP_PUCE < d; k++)
-    note(bus, v.musique, 'puce', notes[k % notes.length], t0 + k * BIP_PUCE, BIP_PUCE, { vol });
+/* L'accord de puce : les notes de l'accord défilent en triples-croches, calées sur la grille (bip : leur durée). */
+function arpegerPuce(bus: Bus, v: Voie, notes: number[], t0: number, d: number, vol: number, bip: number) {
+  for (let k = 0; k * bip < d - 1e-9; k++)
+    note(bus, v.musique, 'puce', notes[k % notes.length], t0 + k * bip, bip, { vol });
 }
 
 /* La bascule : sur un temps, l'ancien thème continue de jouer en s'effaçant, le nouveau commence à sa première mesure
@@ -157,6 +177,12 @@ function tic() {
       } else if (coucheCible !== courant.couche) courant.couche = coucheCible;
     }
 
+    /* L'écho suit le tempo, doucement pour ne pas faire glisser la hauteur des répétitions. */
+    if (bpm !== bpmEcho) {
+      bpmEcho = bpm;
+      bus.retardEcho.delayTime.setTargetAtTime(delaiEcho(bpm), bus.ctx.currentTime, 0.08);
+    }
+
     const d = dureePas(bpm);
     /* Rien n'est programmé si le son est coupé : l'horloge, elle, avance. */
     if (!PREFS.muet && PREFS.musique > 0) {
@@ -191,6 +217,7 @@ export function arreter() {
   courant?.voie.musique.disconnect();
   sortant?.voie.musique.disconnect();
   courant = sortant = null;
+  bpmEcho = 0;
   themeCible = null;
   coucheCible = 'silence';
 }

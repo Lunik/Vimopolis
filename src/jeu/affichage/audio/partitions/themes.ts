@@ -49,6 +49,7 @@ export const INSERTION = construireZone({
   basse: 'contretemps',
   arp: 'sauts',
   tonalite: 5,
+  echo: 0.1,
   grille: [
     a('d3', 'a3 c#4 e4 f#4', 'f#4 a4 c#5 e5', 'd5+a5'),
     a('b2', 'b3 d4 f#4 a4', undefined, 'b4+f#5'),
