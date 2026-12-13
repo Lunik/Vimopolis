@@ -1,6 +1,5 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/chakra-petch/500.css';
@@ -14,9 +13,10 @@ import './styles/nav.css';
 import './styles/commun.css';
 import { detecterLangue } from './i18n/detection';
 import { App } from './App';
+import { lancerMisesAJour } from './commun/mise-a-jour';
 
-/* L’application se met à jour d’elle-même : une nouvelle version publiée remplace l’ancienne au prochain chargement. */
-registerSW({ immediate: true });
+/* L’application se met à jour d’elle-même, sans attendre que le joueur recharge la page (voir commun/mise-a-jour.ts). */
+lancerMisesAJour();
 
 detecterLangue();
 
