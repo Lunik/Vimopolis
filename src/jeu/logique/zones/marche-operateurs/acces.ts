@@ -1,4 +1,5 @@
-/* Ce que fait {K} au Marché : l’ascenseur d’arrivée, le terminal de Root à la Criée, le monte-charge de la Halle. */
+/* Ce que fait {K} au Marché : l’ascenseur d’arrivée, le terminal de Root à la Criée, le panneau du belvédère
+   (pour le plaisir de lire : une affichette de plus à chaque lecture), le monte-charge de la Halle. */
 
 import { JEU, annoncer, dire, repliqueSuivante } from '../../etat';
 import { terminerZone } from '../../ville/interactions';
@@ -6,6 +7,7 @@ import { texte, lignes } from '../../i18n';
 
 const P = 'jeu.zones.marcheOperateurs.acces.P.';
 const E = 'jeu.zones.marcheOperateurs.acces.E.';
+const B = 'jeu.zones.marcheOperateurs.acces.B.';
 
 export const ACCES_MARCHE_OPERATEURS = {
   D: () => dire('ascenseur', lignes('jeu.zones.marcheOperateurs.acces.D.1')),
@@ -26,6 +28,11 @@ export const ACCES_MARCHE_OPERATEURS = {
       })
     );
   },
+  B: () =>
+    dire(
+      'panneau',
+      repliqueSuivante('panneau3', [lignes(B + '1'), lignes(B + '2'), lignes(B + '3'), lignes(B + '4')])
+    ),
   E: () => {
     if (JEU.vivants.repetiteur) return dire('monte-charge', lignes(E + '1'));
     return dire('monte-charge', lignes(E + '2'), () => dire('puntatore-holo', lignes(E + '3'), terminerZone));

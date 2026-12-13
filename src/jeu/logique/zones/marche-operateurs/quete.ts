@@ -35,6 +35,7 @@ export function indiceMarcheOperateurs() {
   const r = JEU.r,
     c = JEU.c,
     t = JEU.M[r][c];
+  if (t === 'B') return texte(I + 'panneau');
   if (t === '=') return JEU.cap.has('d') ? texte(I + 'caisse') : texte(I + 'caisseSansD');
   if (t === 'C') return JEU.cap.has('c') ? texte(I + 'clic') : texte(I + 'clicSansC');
   if (t === 'L' && r === TRONCON.r && c === TRONCON.c && !coupureComblee('criee') && JEU.cap.has('y'))

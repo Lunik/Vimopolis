@@ -14,7 +14,8 @@
     "butin": "Butin",
     "sas": "Sas de la tour",
     "ascenseur": "Ascenseur de la Famiglia",
-    "monte-charge": "Monte-charge de la Halle"
+    "monte-charge": "Monte-charge de la Halle",
+    "panneau": "Panneau du belvédère"
   },
   "combat": {
     "combat": {
@@ -758,6 +759,26 @@
             "Ma tou vois même pas ce que tou coupes. Au Quartier Visuel, on verra si tou sais choisir.",
             "Arrivederci… — Fin du chapitre 3."
           ]
+        },
+        "B": {
+          "1": [
+            "MARCHÉ DES OPÉRATEURS — fondé l’an 1 de Vimopolis. Ici, une routine s’échange contre une routine. Pas de souris. Jamais de souris.",
+            "Par-dessus, une affiche neuve, collée de travers : « RACHETÉ. Tout doit disparaître. — La Direction. »"
+          ],
+          "2": [
+            "Règlement de la Criée, affiché par les anciens.",
+            "Article 1 : un opérateur sans mouvement n’est qu’une promesse.",
+            "Article 2 : le registre appartient au dernier qui parle.",
+            "Article 3 : ce qui se répète se rejoue, et ne se retape pas."
+          ],
+          "3": [
+            "Une carte postale jaunie : le marché vu d’ici, avant. Une seule passerelle enjambait la faille, du belvédère à la Halle.",
+            "Au dos : « La faille s’est ouverte le soir où quelqu’un a tapé :q! sans sauvegarder. Depuis, rien de ce qu’on y écrit ne tient. Il faut poser ce qui est déjà écrit. »"
+          ],
+          "4": [
+            "Petite annonce : « Échange {y} contre {p}, état neuf, jamais copié. S’adresser au terminal de la Criée. *slurp* »",
+            "Dessous, un graffiti au marqueur rouge : « LE CLAVIER GAGNE. » Signé d’un K, avec une étoile."
+          ]
         }
       },
       "quete": {
@@ -794,7 +815,8 @@
           "failleEst": "La passerelle coupée. La faille ne s’écrit pas : il faut une dalle écrite, copiée avec {y}.",
           "failleEstRegistre": "La passerelle coupée : {p} pose le registre à l’est. Seule une dalle écrite tiendra.",
           "failleOuest": "La passerelle coupée. La faille ne s’écrit pas : il faut une dalle écrite, copiée avec {y}.",
-          "failleOuestRegistre": "La passerelle coupée : {P} pose le registre à l’ouest. Seule une dalle écrite tiendra."
+          "failleOuestRegistre": "La passerelle coupée : {P} pose le registre à l’ouest. Seule une dalle écrite tiendra.",
+          "panneau": "Un vieux panneau d’affichage. {K} pour le lire."
         },
         "lieuMarcheOperateurs": {
           "caisses": "L’allée des caisses",

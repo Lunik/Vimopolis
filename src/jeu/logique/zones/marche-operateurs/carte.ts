@@ -5,14 +5,14 @@
    dalle déjà écrite, copiée puis posée, y tient. Rive ouest : l’ascenseur et l’étal de Katia (sud-ouest),
    l’allée des caisses, la Criée et le terminal de Root. La passerelle coupée mène à la rive est : la Serre de Ping
    (sud-est), les deux étals, la passerelle haute, coupée à son tour, qui ramène à l’ouest vers le belvédère
-   (nord-ouest). De là, l’allée des CLIC enjambe la faille jusqu’à la Halle aux enchères (nord-est). */
+   (nord-ouest), où un vieux panneau raconte le marché d’avant. De là, l’allée des CLIC enjambe la faille jusqu’à la Halle aux enchères (nord-est). */
 
 import { JEU } from '../../etat';
 import { texte } from '../../i18n';
 
 export const CARTE_MARCHE_OPERATEURS = [
   'TTTTTTTTTTTTTTTTTTTTTTTTTT',
-  'T.F...RRRRVVVVVVVVVRRRRRRT',
+  'T.F.B.RRRRVVVVVVVVVRRRRRRT',
   'T.....#,,,CCCC,CCCC,....ET',
   'T..F...,TTVVVVVVVVVT.....T',
   'T.....R,,,,VVVVVVTTT.....T',

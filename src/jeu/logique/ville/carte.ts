@@ -3,7 +3,7 @@
    « W » tour, « o » bloc corrompu, « D » porte, « P » borne holo, « S » simulateur, « E » sas,
    « F » fleur de néon, « L » dalle écrite, « » (espace) ligne vide à écrire.
    Au Marché des Opérateurs : « = » caisse, « C » dalle CLIC posée sur le vide, « M » auvent d’étal,
-   « V » la faille, un vide trop profond pour qu’on y écrive : seule une dalle déjà écrite, posée, y tient. */
+   « B » panneau d’affichage (on le lit avec {K}), « V » la faille, un vide trop profond pour qu’on y écrive : seule une dalle déjà écrite, posée, y tient. */
 
 import { JEU, zoneCourante } from '../etat';
 
@@ -16,7 +16,7 @@ export const SOLIDES = 'TR#~WM V';
 export const estFaille = (r: number, c: number) => JEU.M[r]?.[c] === 'V';
 
 /* Cases où l’on se pose pour agir : comme dans Vim, {x} et {K} visent ce qui est sous le curseur. */
-export const ACTIVES = 'DoPSE';
+export const ACTIVES = 'DoPSEB';
 
 /* Cases qui retiennent Cursy, comme un mot retient le curseur : on n’en ressort que par où l’on est entré.
    Le bloc corrompu de Petit-Octet, les caisses et les dalles CLIC du Marché. */

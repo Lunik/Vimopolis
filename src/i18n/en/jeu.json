@@ -14,7 +14,8 @@
     "butin": "Loot",
     "sas": "Tower airlock",
     "ascenseur": "Famiglia elevator",
-    "monte-charge": "Market freight lift"
+    "monte-charge": "Market freight lift",
+    "panneau": "Lookout noticeboard"
   },
   "combat": {
     "combat": {
@@ -746,6 +747,26 @@
             "Ma you don’t even see what you cut. In the Visual Quarter, we’ll see if you know how to choose.",
             "Arrivederci… — End of chapter 3."
           ]
+        },
+        "B": {
+          "1": [
+            "OPERATORS’ MARKET — founded in year 1 of Vimopolis. Here, a routine is traded for a routine. No mice. Never any mice.",
+            "Over it, a fresh poster, stuck on crooked: “BOUGHT OUT. Everything must go. — The Management.”"
+          ],
+          "2": [
+            "Auction Floor rules, posted by the old-timers.",
+            "Article 1: an operator without a motion is only a promise.",
+            "Article 2: the register belongs to whoever spoke last.",
+            "Article 3: what repeats is replayed, not retyped."
+          ],
+          "3": [
+            "A yellowed postcard: the market seen from here, before. A single footbridge spanned the rift, from the lookout to the Hall.",
+            "On the back: “The rift opened the night someone typed :q! without saving. Since then, nothing written over it holds. You have to lay what is already written.”"
+          ],
+          "4": [
+            "Classified ad: “Will trade {y} for {p}, mint condition, never copied. Ask the terminal at the Auction Floor. *slurp*”",
+            "Below, a graffiti in red marker: “THE KEYBOARD WINS.” Signed with a K and a star."
+          ]
         }
       },
       "quete": {
@@ -782,7 +803,8 @@
           "failleEst": "The cut footbridge. The rift can’t be written: you need a written tile, copied with {y}.",
           "failleEstRegistre": "The cut footbridge: {p} lays the register to the east. Only a written tile will hold.",
           "failleOuest": "The cut footbridge. The rift can’t be written: you need a written tile, copied with {y}.",
-          "failleOuestRegistre": "The cut footbridge: {P} lays the register to the west. Only a written tile will hold."
+          "failleOuestRegistre": "The cut footbridge: {P} lays the register to the west. Only a written tile will hold.",
+          "panneau": "An old noticeboard. {K} to read it."
         },
         "lieuMarcheOperateurs": {
           "caisses": "The crate aisle",

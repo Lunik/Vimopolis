@@ -23,7 +23,7 @@ export function dessinerBulles(g: CanvasRenderingContext2D, now: number) {
 
   const bulleCursy = (touche: string, couleur: string) =>
     dessinerBulle(g, x + T * 0.5, y - T * 0.62, touche, couleur, T);
-  if (pnjEn(JEU.r, JEU.c) || 'PSED'.includes(sousCursy)) bulleCursy('K', ambre);
+  if (pnjEn(JEU.r, JEU.c) || 'PSEDB'.includes(sousCursy)) bulleCursy('K', ambre);
   if (sousCursy === 'o' && JEU.cap.has('x')) bulleCursy('x', ambre);
   if (sousCursy === '=' && JEU.cap.has('d')) bulleCursy('d', ambre);
   if (sousCursy === 'C' && JEU.cap.has('c')) bulleCursy('c', ambre);

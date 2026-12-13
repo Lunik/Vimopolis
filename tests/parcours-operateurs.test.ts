@@ -125,3 +125,20 @@ test('Le Marché des Opérateurs se termine, étape par étape', async () => {
   expect(JEU.fin).toBe(true);
   await instantane('parcours-operateurs', texte());
 });
+
+test('Le panneau du belvédère se lit, une affichette de plus à chaque lecture', () => {
+  X.lancerZone('operateurs');
+  passerDialogue(30);
+  JEU.r = 1;
+  JEU.c = 4;
+  const lus: string[] = [];
+  for (let i = 0; i < 5; i++) {
+    X.jouerTouche('K');
+    expect(JEU.mode).toBe('dialogue');
+    expect(JEU.dlg.qui).toBe('panneau');
+    lus.push(JEU.dlg.lignes[0]);
+    passerDialogue(30);
+  }
+  expect(new Set(lus).size).toBe(4);
+  expect(lus[4]).toBe(lus[0]);
+});
