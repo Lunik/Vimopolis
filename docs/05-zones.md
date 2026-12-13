@@ -117,6 +117,10 @@ On démarre avec toutes les routines des deux premières zones (comptes, <kbd>x<
 
 On remonte le marché du sud au nord ; chaque allée se ferme sur une routine qu’il reste à installer.
 
+![Maquette du Marché des Opérateurs](maquettes/zone3.png)
+
+La maquette est dessinée par le rendu du jeu, avec les caisses, les dalles CLIC, les auvents et les quatre glitchs en plus. On la revoit avec `npm run dev`, à l’adresse `/Vimopolis/maquette-zone3.html` (source : [`src/maquette-zone3.ts`](../src/maquette-zone3.ts)). La carte est un brouillon, à valider par le solveur.
+
 ### Déroulé
 
 1. **Sortir de l’ascenseur de la Famiglia** et retrouver la camarade Katia, qui tient un étal de pièces détachées. Elle installe <kbd>d</kbd> : « <kbd>x</kbd>, c’est le marteau. <kbd>d</kbd>, c’est la scie. Tu dis quoi, et jusqu’où. »
