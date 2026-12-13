@@ -300,14 +300,16 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.fillStyle = COULEURS_VILLE.void;
       g.fillRect(x, y, T, T);
       const bord = (rr: number, cc: number) => M[rr]?.[cc] !== 'V';
+      /* Une fêlure plutôt qu’une scie : moins de dents, plus basses, irrégulières, et un trait moins vif. */
       g.strokeStyle = COULEURS_VILLE.red;
-      g.lineWidth = 1.5;
-      lueur(g, COULEURS_VILLE.red, 6);
+      g.lineWidth = 1.2;
+      g.globalAlpha = 0.8;
+      lueur(g, COULEURS_VILLE.red, 4);
       const zigzag = (x0: number, y0: number, x1: number, y1: number) => {
         g.beginPath();
-        for (let i = 0; i <= 6; i++) {
-          const k = i / 6,
-            d = i % 2 ? T * 0.05 : -T * 0.05,
+        for (let i = 0; i <= 4; i++) {
+          const k = i / 4,
+            d = ((hash(r * 5 + i, c * 3 + x0 + y0) % 5) - 2) * T * 0.012,
             hz = y0 === y1;
           g.lineTo(x0 + (x1 - x0) * k + (hz ? 0 : d), y0 + (y1 - y0) * k + (hz ? d : 0));
         }
@@ -318,6 +320,7 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       if (bord(r, c - 1)) zigzag(x + T * 0.06, y, x + T * 0.06, y + T);
       if (bord(r, c + 1)) zigzag(x + T * 0.94, y, x + T * 0.94, y + T);
       eteindre(g);
+      g.globalAlpha = 1;
       /* Quelques éclats, toujours aux mêmes endroits pour une case donnée. */
       g.fillStyle = COULEURS_VILLE.violet;
       for (let i = 0; i < 3; i++) {
