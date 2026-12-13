@@ -236,9 +236,13 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
     case ' ': {
       /* Une ligne vide, comme après la fin d’un fichier dans Vim : un « ~ » en tête de ligne. */
       g.clearRect(x, y, T, T);
-      g.strokeStyle = COULEURS_VILLE.grid;
-      g.globalAlpha = 0.7;
-      g.setLineDash([2, 4]);
+      /* Un voile violet très léger : la ligne attend qu’on l’écrive, elle n’est pas un trou du décor. */
+      g.fillStyle = COULEURS_VILLE.violet;
+      g.globalAlpha = 0.07;
+      g.fillRect(x, y, T, T);
+      g.strokeStyle = COULEURS_VILLE.violet;
+      g.globalAlpha = 0.55;
+      g.setLineDash([3, 4]);
       g.lineWidth = 1;
       if (M[r - 1]?.[c] !== ' ') {
         g.beginPath();
@@ -257,12 +261,12 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.setLineDash([]);
       g.globalAlpha = 1;
       if (M[r][c - 1] !== ' ') {
-        g.font = policeMono(T * 0.6);
+        g.font = policeMono(T * 0.85);
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.fillStyle = COULEURS_VILLE.violet;
-        lueur(g, COULEURS_VILLE.violet, 6);
-        g.fillText('~', x + T * 0.3, y + T * 0.5);
+        lueur(g, COULEURS_VILLE.violet, 10);
+        g.fillText('~', x + T * 0.4, y + T * 0.5);
         eteindre(g);
       }
       break;
