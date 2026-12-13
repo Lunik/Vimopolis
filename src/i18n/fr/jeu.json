@@ -182,7 +182,14 @@
       "rienARejouer": "{.} rejoue le dernier changement… mais vous n’avez encore rien changé.",
       "rejoue": "{{enTouches}} rejoue {{touches}}.",
       "dejaAuBout": "{{enTouches}} : Cursy est déjà au bout.",
-      "file": "{{enTouches}} : Cursy file jusqu’au bout de la rue."
+      "file": "{{enTouches}} : Cursy file jusqu’au bout de la rue.",
+      "tombent_one": "Une case est tombée dans la faille : seule une dalle écrite y tient.",
+      "tombent_other": "{{count}} cases sont tombées dans la faille : seule une dalle écrite y tient."
+    },
+    "faille": {
+      "marcher": "La faille. Trop profonde pour y écrire : une lettre tapée y tomberait. Seule une dalle déjà écrite, posée avec {p} ou {P}, y tient.",
+      "insertion": "{{enTouches}} : on n’écrit pas au-dessus de la faille, les lettres y tombent. Copiez une dalle écrite avec {y}, puis posez-la avec {p} ou {P}.",
+      "lettre": "La lettre tombe dans la faille : on n’y écrit pas. Seule une dalle déjà écrite, posée avec {p} ou {P}, y tient."
     }
   },
   "zones": {
@@ -653,7 +660,7 @@
         "demarrerMarcheOperateurs": {
           "1": [
             "Marché des Opérateurs, 05 h 17. Le marché couvert de Vimopolis, où l’on échangeait des routines à la criée.",
-            "La Famiglia l’a racheté. Les allées croulent sous des caisses de souris invendues, et une passerelle a été coupée aux ciseaux."
+            "La Famiglia l’a racheté. Les allées croulent sous des caisses de souris invendues, et la passerelle qui enjambait la faille a été coupée aux ciseaux."
           ],
           "2": [
             "Benvenuto au Marché, piccolo. Ici, tout est à vendre : mes souris, mes clics, mes doubles-clics.",
@@ -692,9 +699,9 @@
         "parlerAPing": {
           "1": [
             "Nǐ hǎo, Cursy ! Bienvenue à la Serre. Ici, Néko-chan faisait pousser des routines sous néon.",
-            "La Famiglia a posé trois étals de caisses entre les pousses. Je les ai comptés : trois fois les mêmes.",
-            "Refaire trois fois le même geste, c’est du grind. Moi, je farme : {.} rejoue ton dernier changement. Une frappe.",
-            "Vide le premier étal avec {d}{0}, file avec {0}, puis {.}. Et encore. Les pousses arrêtent la coupe : elles ne risquent rien.",
+            "La Famiglia a posé deux étals de caisses sur la rive, au nord. Je les ai comptés : deux fois les mêmes.",
+            "Refaire le même geste, c’est du grind. Moi, je farme : {.} rejoue ton dernier changement. Une frappe.",
+            "Vide le premier étal avec {d}{0}, monte jusqu’au second, puis {.}. Le mouvement, lui, ne se rejoue pas : c’est à toi de marcher.",
             "Je te l’installe. Un geste rejoué, c’est du loot gratuit. Xièxie !"
           ],
           "2": "Nouvelle routine : {.}, rejouer le dernier changement",
@@ -720,14 +727,14 @@
           "1": ["Le terminal s’allume. Une odeur de nouilles sort du ventilateur, comme d’habitude."],
           "2": [
             "*slurp* Cursy ! Le Marché, c’est le quartier de la grammaire : un opérateur, puis un mouvement.",
-            "Au nord, la passerelle de la Criée a été coupée. Mais un tronçon a survécu juste à côté, gravé « PONT ».",
-            "{y} copie, comme {d}, mais sans rien casser : {y}{w} sur le tronçon, et il part au registre.",
-            "Puis {p} le pose sur la ligne vide, juste à l’est de toi. Pas besoin de tout réécrire.",
+            "À l’est de la Criée, la passerelle qui enjambait la faille a été coupée. Un tronçon a survécu juste avant la coupure, gravé « PONT ».",
+            "La faille est trop profonde pour y écrire : une lettre tapée tombe. Seule une dalle déjà écrite y tient.",
+            "{y} copie, comme {d}, mais sans rien casser : {y}{w} sur le tronçon, et il part au registre. Puis {p} le pose juste à l’est de toi.",
             "Attention : {d} remplit le même registre. Un {d} entre les deux, et ton tronçon est écrasé."
           ],
           "3": "Nouvelles routines : {y} + mouvement, et {p}",
           "4": [
-            "Et {P}, avec la majuscule, pose à l’ouest ! Plus haut, la passerelle est coupée une seconde fois… Root-senpai oublie toujours de le dire ♡"
+            "Et {P}, avec la majuscule, pose à l’ouest ! Sur l’autre rive, la passerelle haute est coupée elle aussi… Root-senpai oublie toujours de le dire ♡"
           ],
           "5": "Nouvelle routine : {P}, poser à l’ouest",
           "6": [
@@ -761,12 +768,12 @@
           "katia": "Retrouver la camarade Katia, à son étal ({K})",
           "caisses": "Désintégrer l’allée des caisses ({d}{$})",
           "swap": "Déboguer le glitch Swap, au bout de l’allée ({$})",
-          "ping": "Rejoindre Ping, à la Serre, au nord",
-          "etals": "Vider les trois étals de la Serre ({d}{0}, {0}, {.})",
-          "root": "Lire le terminal de Root, à la Criée ({K})",
-          "criee": "Combler la passerelle coupée : {y}{w} sur le tronçon, puis {p} au bord",
-          "usurpateur": "Déboguer le glitch Usurpateur, au nord",
-          "haute": "Combler la seconde coupure, à l’ouest ({P})",
+          "ping": "Rejoindre Ping, à la Serre, au sud de la rive est",
+          "etals": "Vider les deux étals de la rive est ({d}{0}, puis {.})",
+          "root": "Lire le terminal de Root, à la Criée, au nord ({K})",
+          "criee": "Combler la passerelle coupée : {y}{w} sur le tronçon gravé, puis {p} au bord de la faille",
+          "usurpateur": "Déboguer le glitch Usurpateur, derrière le second étal",
+          "haute": "Combler la passerelle haute, à l’ouest ({P}) : seul « PONT » tiendra au-dessus de la faille",
           "clic": "Recâbler l’allée des CLIC : {c}{w}, un mot, {Échap}, puis {.}",
           "botnet": "Déboguer le glitch Botnet",
           "repetiteur": "Déboguer le Répétiteur, à la Halle",
@@ -783,15 +790,24 @@
           "videOuestRegistre": "Une ligne vide à l’ouest : {P} y pose le registre, {i} l’écrit.",
           "videOuest": "Une ligne vide à l’ouest : {i} pour l’écrire.",
           "caissesEst": "Des caisses à l’est : {d}{$} les désintègre jusqu’au bout de la rue.",
-          "caissesOuest": "Des caisses à l’ouest : {d}{0} les désintègre jusqu’au début de la rue."
+          "caissesOuest": "Des caisses à l’ouest : {d}{0} les désintègre jusqu’au début de la rue.",
+          "failleEst": "La passerelle coupée. La faille ne s’écrit pas : il faut une dalle écrite, copiée avec {y}.",
+          "failleEstRegistre": "La passerelle coupée : {p} pose le registre à l’est. Seule une dalle écrite tiendra.",
+          "failleOuest": "La passerelle coupée. La faille ne s’écrit pas : il faut une dalle écrite, copiée avec {y}.",
+          "failleOuestRegistre": "La passerelle coupée : {P} pose le registre à l’ouest. Seule une dalle écrite tiendra."
         },
         "lieuMarcheOperateurs": {
-          "caisses": "Marché des Opérateurs · l’allée des caisses",
+          "caisses": "L’allée des caisses",
           "serre": "La Serre hydroponique",
           "criee": "La Criée",
-          "passerelle": "La passerelle haute",
+          "passerelle": "La passerelle coupée",
           "clic": "L’allée des CLIC",
-          "halle": "La Halle aux enchères"
+          "halle": "La Halle aux enchères",
+          "ascenseur": "Marché des Opérateurs · l’ascenseur",
+          "etals": "L’allée aux trois étals",
+          "rive": "La rive est",
+          "haute": "La passerelle haute",
+          "belvedere": "Le belvédère"
         }
       },
       "rencontres": {
@@ -818,7 +834,7 @@
           ]
         },
         "victoire": {
-          "o1": "Glitch Swap débogué ! Ping vous attend à la Serre, au nord.",
+          "o1": "Glitch Swap débogué ! Le terminal de Root s’allume à la Criée, au nord.",
           "o2": [
             "Le glitch Usurpateur se désagrège. Il laisse tomber un module encore chaud : le module de recâblage.",
             "{c} suivi d’un mouvement arrache ce qu’il traverse, puis passe en Insertion pour écrire à sa place."

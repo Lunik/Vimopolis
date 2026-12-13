@@ -2,7 +2,8 @@
    Codes des cases : « . » sol, « , » rue, « T » mur, « R » toit, « # » façade, « ~ » flux de données,
    « W » tour, « o » bloc corrompu, « D » porte, « P » borne holo, « S » simulateur, « E » sas,
    « F » fleur de néon, « L » dalle écrite, « » (espace) ligne vide à écrire.
-   Au Marché des Opérateurs : « = » caisse, « C » dalle CLIC posée sur le vide, « M » auvent d’étal. */
+   Au Marché des Opérateurs : « = » caisse, « C » dalle CLIC posée sur le vide, « M » auvent d’étal,
+   « V » la faille, un vide trop profond pour qu’on y écrive : seule une dalle déjà écrite, posée, y tient. */
 
 import { JEU, zoneCourante } from '../etat';
 
@@ -10,7 +11,9 @@ export const LARGEUR_CARTE = 26;
 export const HAUTEUR_CARTE = 15;
 
 /* Une case « vide » (espace) est une ligne pas encore écrite : on ne la traverse pas, on l’écrit. */
-export const SOLIDES = 'TR#~WM ';
+export const SOLIDES = 'TR#~WM V';
+
+export const estFaille = (r: number, c: number) => JEU.M[r]?.[c] === 'V';
 
 /* Cases où l’on se pose pour agir : comme dans Vim, {x} et {K} visent ce qui est sous le curseur. */
 export const ACTIVES = 'DoPSE';

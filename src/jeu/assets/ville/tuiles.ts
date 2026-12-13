@@ -257,6 +257,42 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       }
       break;
     }
+    case 'V': {
+      /* La faille du Marché : un vide trop profond pour qu’on y écrive. Pas de « ~ » en tête : ce n’est pas une
+         ligne à écrire. Ses bords se fendent en rouge, et des éclats de pixels y tombent. */
+      g.clearRect(x, y, T, T);
+      g.fillStyle = COULEURS_VILLE.void;
+      g.fillRect(x, y, T, T);
+      const bord = (rr: number, cc: number) => M[rr]?.[cc] !== 'V';
+      g.strokeStyle = COULEURS_VILLE.red;
+      g.lineWidth = 1.5;
+      lueur(g, COULEURS_VILLE.red, 6);
+      const zigzag = (x0: number, y0: number, x1: number, y1: number) => {
+        g.beginPath();
+        for (let i = 0; i <= 6; i++) {
+          const k = i / 6,
+            d = i % 2 ? T * 0.05 : -T * 0.05,
+            hz = y0 === y1;
+          g.lineTo(x0 + (x1 - x0) * k + (hz ? 0 : d), y0 + (y1 - y0) * k + (hz ? d : 0));
+        }
+        g.stroke();
+      };
+      if (bord(r - 1, c)) zigzag(x, y + T * 0.06, x + T, y + T * 0.06);
+      if (bord(r + 1, c)) zigzag(x, y + T * 0.94, x + T, y + T * 0.94);
+      if (bord(r, c - 1)) zigzag(x + T * 0.06, y, x + T * 0.06, y + T);
+      if (bord(r, c + 1)) zigzag(x + T * 0.94, y, x + T * 0.94, y + T);
+      eteindre(g);
+      /* Quelques éclats, toujours aux mêmes endroits pour une case donnée. */
+      g.fillStyle = COULEURS_VILLE.violet;
+      for (let i = 0; i < 3; i++) {
+        const h = Math.sin(r * 12.9898 + c * 78.233 + i * 37.719) * 43758.5453,
+          f = h - Math.floor(h);
+        g.globalAlpha = 0.25 + 0.3 * ((f * 7) % 1);
+        g.fillRect(x + T * (0.2 + 0.6 * f), y + T * (0.2 + 0.6 * ((f * 13) % 1)), T * 0.06, T * 0.06);
+      }
+      g.globalAlpha = 1;
+      break;
+    }
     case 'L': {
       /* Une dalle écrite en mode Insertion : la lettre tapée reste gravée dessus. */
       rue(COULEURS_VILLE.lime);

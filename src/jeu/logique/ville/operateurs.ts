@@ -9,7 +9,7 @@
 
 import type { CaseCopiee } from '../types';
 import { FX, JEU, annoncer, enTouches } from '../etat';
-import { LARGEUR_CARTE, SOLIDES, glitchEn, retient } from './carte';
+import { LARGEUR_CARTE, SOLIDES, estFaille, glitchEn, retient } from './carte';
 import { changementFini, rejouer } from './changements';
 import { estVide, filerAuBout, poserDalle } from './insertion';
 import { indice, rencontre } from './interactions';
@@ -171,7 +171,8 @@ export function coller(k: string, n: number, txt: string) {
     c = JEU.c,
     cases = Array.from({ length: n }, () => JEU.reg).flat();
   let libres = 0;
-  while (libres < cases.length && estVide(r, c + sens * (libres + 1))) libres++;
+  const libre = (cc: number) => estVide(r, cc) || estFaille(r, cc);
+  while (libres < cases.length && libre(c + sens * (libres + 1))) libres++;
   if (!libres)
     return annoncer(
       texte('jeu.ville.operateurs.pasDeVide.' + (sens > 0 ? 'est' : 'ouest'), { enTouches: enTouches(txt) }),
@@ -180,23 +181,31 @@ export function coller(k: string, n: number, txt: string) {
 
   const posees = sens > 0 ? cases.slice(0, libres) : cases.slice(cases.length - libres),
     c0 = sens > 0 ? c + 1 : c - libres;
+  let tombees = 0;
   posees.forEach((x, i) => {
-    if (x.t === 'C') {
+    FX.eclat(r, c0 + i);
+    if (estFaille(r, c0 + i) && x.t !== 'L') tombees++;
+    else if (x.t === 'C') {
       JEU.M[r][c0 + i] = 'C';
       JEU.lettres[r + ',' + (c0 + i)] = x.ch;
     } else poserDalle(r, c0 + i, x.t === '=' ? '▪' : x.ch);
-    FX.eclat(r, c0 + i);
   });
   JEU.dir = [0, sens];
-  if (!posees.some(x => x.t === 'C')) JEU.c = sens > 0 ? c + libres : c - 1;
+  /* Cursy avance sur ce qui a été posé, jusqu’à la première case qui ne le porte pas. */
+  const porte = (cc: number) => JEU.M[r][cc] === 'L';
+  let arrivee = c;
+  while (arrivee !== (sens > 0 ? c + libres : c - libres) && porte(arrivee + sens)) arrivee += sens;
+  if (sens < 0 && arrivee !== c) arrivee = c - 1;
+  JEU.c = arrivee;
   FX.label(txt, JEU.r, JEU.c);
   changementFini();
 
   const pose = texteRegistre(posees);
   let t = texte('jeu.ville.operateurs.pose', { enTouches: enTouches(txt), registre: pose });
-  if (libres < cases.length)
+  if (tombees) t += ' ' + texte('jeu.ville.operateurs.tombent', { count: tombees });
+  else if (libres < cases.length)
     t += ' ' + texte('jeu.ville.operateurs.tropLong', { count: cases.length - libres });
-  else if (estVide(r, c0 + (sens > 0 ? libres : -1))) t += ' ' + texte('jeu.ville.operateurs.tropCourt');
+  else if (libre(c0 + (sens > 0 ? libres : -1))) t += ' ' + texte('jeu.ville.operateurs.tropCourt');
   /* Le piège du registre : un {d} a écrasé ce qu’on venait de copier. */
   if (JEU.copie && texteRegistre(JEU.copie) !== texteRegistre(JEU.reg)) {
     t = texte('jeu.ville.operateurs.ecrase', {
@@ -207,7 +216,7 @@ export function coller(k: string, n: number, txt: string) {
     JEU.copie = null;
   }
 
-  annoncer(t, posees.some(x => x.t === 'C') ? 'ko' : 'ok');
+  annoncer(t, tombees || posees.some(x => x.t === 'C') ? 'ko' : 'ok');
 }
 
 /* {.} rejoue le dernier changement depuis la case de Cursy ; un compte remplace le sien. */

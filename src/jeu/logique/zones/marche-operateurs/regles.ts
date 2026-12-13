@@ -27,7 +27,7 @@ export const REGLES_MARCHE_OPERATEURS: RegleZone = {
   defaite: defaiteMarcheOperateurs,
   lieu: lieuMarcheOperateurs,
   sasFerme: () => JEU.vivants.repetiteur,
-  logo: [17.9, 2.85],
+  logo: [13.9, 0.05],
   relais: null,
   get conseil() {
     return texte('jeu.zones.marcheOperateurs.regles.conseil');

@@ -32,10 +32,13 @@ export function dessinerBulles(g: CanvasRenderingContext2D, now: number) {
     const vide = (r: number, c: number) => JEU.M[r]?.[c] === ' ';
     /* Au Marché, un registre plein se pose plutôt que de s’écrire. */
     const registre = zoneCourante().operateurs && JEU.reg.length > 0;
+    /* Au-dessus de la faille, seule une dalle écrite tient : la bulle ne propose {p} que si le registre en porte. */
+    const ecrite = JEU.reg.some(x => x.t === 'L'),
+      poser = (r: number, c: number) => vide(r, c) || (ecrite && JEU.M[r]?.[c] === 'V');
     const touche =
-      vide(JEU.r, JEU.c + 1) && registre && JEU.cap.has('y')
+      poser(JEU.r, JEU.c + 1) && registre && JEU.cap.has('y')
         ? 'p'
-        : vide(JEU.r, JEU.c - 1) && registre && JEU.cap.has('P')
+        : poser(JEU.r, JEU.c - 1) && registre && JEU.cap.has('P')
           ? 'P'
           : vide(JEU.r, JEU.c + 1) && JEU.cap.has('ia')
             ? 'a'

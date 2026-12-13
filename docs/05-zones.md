@@ -91,11 +91,13 @@ Dans la ville, une **file de caisses** contiguës est un **mot**. On monte sur l
 | <kbd>d</kbd> + mouvement | désintégrer ce que le mouvement traverse : <kbd>d</kbd><kbd>w</kbd> une file de caisses, <kbd>3</kbd><kbd>d</kbd><kbd>w</kbd> trois files de suite, <kbd>d</kbd><kbd>$</kbd> toutes les caisses jusqu’au bout de la rue (ou jusqu’au premier glitch), <kbd>d</kbd><kbd>0</kbd> jusqu’au début |
 | <kbd>d</kbd><kbd>d</kbd> | vider toute la rue où se tient Cursy, d’un mur à l’autre |
 | <kbd>y</kbd> + mouvement (<kbd>y</kbd><kbd>w</kbd>, <kbd>y</kbd><kbd>$</kbd>…), <kbd>y</kbd><kbd>y</kbd> | copier ce que le mouvement traverse (dalles écrites, caisses) dans le **registre**, sans y toucher |
-| <kbd>p</kbd> / <kbd>Maj</kbd><kbd>p</kbd> | poser le contenu du registre sur la ligne vide, à l’est / à l’ouest de Cursy ; posé à plat, tout se traverse |
+| <kbd>p</kbd> / <kbd>Maj</kbd><kbd>p</kbd> | poser le contenu du registre sur la ligne vide ou la faille, à l’est / à l’ouest de Cursy ; sur une ligne vide, tout se traverse une fois posé ; au-dessus de la faille, seule une dalle écrite tient |
 | <kbd>c</kbd> + mouvement (<kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>$</kbd>…) | arracher ce que le mouvement traverse et passer aussitôt en Insertion pour écrire à sa place |
 | <kbd>.</kbd> | rejouer le dernier changement depuis la case de Cursy : un <kbd>d</kbd><kbd>w</kbd>, un <kbd>p</kbd>, un <kbd>c</kbd><kbd>w</kbd> avec son texte |
 
-Le HUD affiche le registre (`"` suivi de son contenu) et la touche en attente d’un mouvement (« d… », comme un compte). Comme dans Vim, <kbd>d</kbd> remplit lui aussi le registre : désintégrer une file de caisses puis <kbd>p</kbd>, c’est **déplacer** les caisses pour combler une coupure. Mais un <kbd>d</kbd> de trop écrase ce qu’on venait de copier : un piège voulu, qui prépare les Coffres des Registres.
+Le HUD affiche le registre (`"` suivi de son contenu) et la touche en attente d’un mouvement (« d… », comme un compte). Comme dans Vim, <kbd>d</kbd> remplit lui aussi le registre, et un <kbd>d</kbd> de trop écrase ce qu’on venait de copier : un piège voulu, qui prépare les Coffres des Registres.
+
+**La faille** (case `V`) coupe le marché en deux rives. Ce n’est pas une ligne vide : on ne l’écrit pas, les lettres tapées y tombent (<kbd>a</kbd>, <kbd>i</kbd>, <kbd>o</kbd> sont refusés au bord, avec un message). Seule une dalle déjà écrite, copiée avec <kbd>y</kbd> puis posée avec <kbd>p</kbd> ou <kbd>Maj</kbd><kbd>p</kbd>, y tient ; des caisses posées y tombent. Sans elle, le joueur franchirait les coupures en tapant quatre lettres, et ni <kbd>y</kbd> ni le piège du registre ne serviraient.
 
 Les dalles « CLIC » de la Famiglia sont posées sur le vide et on ne marche pas dessus. <kbd>d</kbd><kbd>w</kbd> les arrache mais laisse une ligne vide à écrire (<kbd>a</kbd>, lettres, <kbd>Échap</kbd>) ; <kbd>c</kbd><kbd>w</kbd> fait les deux d’un coup. Et une fois un <kbd>c</kbd><kbd>w</kbd> tapé avec son texte, <kbd>.</kbd> le rejoue en une frappe sur la dalle suivante : c’est la leçon du quartier.
 
@@ -104,38 +106,39 @@ On démarre avec toutes les routines des deux premières zones (comptes, <kbd>x<
 ### Le plan
 
 ```
- Halle aux enchères ─── monte-charge (sortie)
-   │  Le Répétiteur
-   │
- Allée des CLIC (c, .) ─── Botnet
-   │
- La Criée : terminal de Root (y, p, P) ─── passerelle coupée (y p) ─── Usurpateur
-   │
- Serre hydroponique : Ping (.) ─── allée aux trois étals (d w, puis . .)
-   │
- Ascenseur (arrivée) ─── étal de Katia (d, 0, $) ─── allée des caisses (d $) ─── Swap
+ RIVE OUEST                         │ faille │                RIVE EST
+                                    │        │
+ Belvédère ── allée des CLIC (c, .) ═══════════ Botnet ── Halle : le Répétiteur, monte-charge (sortie)
+    │                               │        │
+    └──── passerelle haute coupée (P) ══════ Usurpateur ── étal B (.)
+                                    │        │                │
+ La Criée : terminal de Root (y, p, P)       │              étal A (d 0)
+    │       tronçon « PONT » ══ passerelle coupée (y w, p) ── rive est
+    │                               │        │                │
+ Ascenseur ── Katia (d, 0, $) ── caisses (d $) ── Swap       Serre : Ping (.)
 ```
 
-On remonte le marché du sud au nord ; chaque allée se ferme sur une routine qu’il reste à installer.
+Une faille traverse le marché du nord au sud. Le joueur la franchit trois fois : vers l’est en posant « PONT », vers l’ouest en le reposant sur la passerelle haute, et vers l’est encore par l’allée des CLIC. Chaque rive est faite de blocs d’immeubles et de petites places, et chaque obstacle est une courte file de 3 ou 4 cases, pas une rue entière.
 
-![Maquette du Marché des Opérateurs](maquettes/zone3.png)
+![Carte du Marché des Opérateurs](maquettes/zone3-carte.png)
 
-La maquette est dessinée par le rendu du jeu, avec les caisses, les dalles CLIC, les auvents et les quatre glitchs en plus. On la revoit avec `npm run dev`, à l’adresse `/Vimopolis/maquette-zone3.html` (source : [`src/maquette-zone3.ts`](../src/maquette-zone3.ts)). La carte est un brouillon, à valider par le solveur.
+La carte est dessinée par le rendu du jeu. `tests/parcours-operateurs.test.ts` la joue de bout en bout, en français et en anglais, piège du registre compris.
 
 ### Déroulé
 
-1. **Sortir de l’ascenseur de la Famiglia** et retrouver la camarade Katia, qui tient un étal de pièces détachées. Elle installe <kbd>d</kbd>, avec <kbd>0</kbd> et <kbd>$</kbd> pour dire « jusqu’au début » et « jusqu’au bout » : « <kbd>x</kbd>, c’est le marteau. <kbd>d</kbd>, c’est la scie. Tu dis quoi, et jusqu’où. »
-2. **Désintégrer l’allée des caisses** : trois files de caisses jusqu’au Swap. Monter sur la première caisse, puis <kbd>d</kbd><kbd>$</kbd> les efface toutes d’un coup ; <kbd>d</kbd><kbd>w</kbd> n’en efface qu’une, et <kbd>x</kbd> qu’une caisse.
-3. **Déboguer le glitch Swap** : *le tarvail paie* → *le travail paie*, objectif 4 frappes (<kbd>f</kbd><kbd>a</kbd> <kbd>x</kbd> <kbd>p</kbd>). Il apprend que ce qu’on retire part au registre.
-4. **Rejoindre Ping à la Serre hydroponique**, le simulateur du quartier : tailler des rangées identiques sans toucher aux jeunes pousses. Ping y farme et installe <kbd>.</kbd> : « Un geste rejoué, c’est du loot gratuit. »
-5. **Vider l’allée aux trois étals** : trois files de caisses alignées, une par rangée. <kbd>d</kbd><kbd>w</kbd>, puis <kbd>j</kbd> <kbd>.</kbd> et <kbd>j</kbd> <kbd>.</kbd>.
-6. **Lire le terminal de Root** à la Criée. Il installe <kbd>y</kbd> et <kbd>p</kbd> ; Néko-chan ajoute <kbd>Maj</kbd><kbd>p</kbd>.
-7. **Réparer la passerelle coupée** : sur la rive, un tronçon intact, gravé « PONT ». <kbd>y</kbd><kbd>w</kbd> dessus, puis <kbd>p</kbd> au bord de la coupure. Le réécrire lettre à lettre marche aussi, mais coûte plus cher.
-8. **Déboguer le glitch Usurpateur** : *le mulot gagne* → *le clavier gagne*, objectif 11 frappes (<kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> clavier <kbd>Échap</kbd>). Il lâche le **module de recâblage**, <kbd>c</kbd>, comme le parasite lâchait l’implant relatif.
-9. **Recâbler l’allée des CLIC** : <kbd>c</kbd><kbd>w</kbd>, un mot, <kbd>Échap</kbd> sur la première dalle, puis <kbd>.</kbd> sur les suivantes.
-10. **Déboguer le Botnet**, qui garde l’entrée de la Halle : *clic ouvrir / clic lire / clic copier / clic fermer* → *ouvrir / lire / copier / fermer*, objectif 8 frappes (<kbd>d</kbd><kbd>w</kbd> puis trois fois <kbd>j</kbd> <kbd>.</kbd>).
-11. **Déboguer le Répétiteur**, le commissaire-priseur de la Halle, qui répète chaque annonce : un combat sur plusieurs lignes (voir plus bas), objectif 27 frappes.
-12. **Prendre le monte-charge**. Fin du chapitre 3 ; Don Puntatore donne rendez-vous au Quartier Visuel : « Tou sais couper, piccolo. Ma tou vois même pas ce que tou coupes. »
+1. **Sortir de l’ascenseur de la Famiglia** et retrouver la camarade Katia, qui tient un étal juste à côté. Elle installe <kbd>d</kbd>, avec <kbd>0</kbd> et <kbd>$</kbd> : « <kbd>x</kbd>, c’est le marteau. <kbd>d</kbd>, c’est la scie. Tu dis quoi, et jusqu’où. »
+2. **Désintégrer l’allée des caisses** : deux files de caisses jusqu’au Swap. <kbd>d</kbd><kbd>$</kbd> les efface toutes d’un coup, le glitch arrête la coupe.
+3. **Déboguer le glitch Swap** : *le tarvail paie* → *le travail paie*, objectif 4 frappes (<kbd>f</kbd><kbd>a</kbd> <kbd>x</kbd> <kbd>p</kbd>).
+4. **Lire le terminal de Root** à la Criée, au nord. Il installe <kbd>y</kbd> et <kbd>p</kbd> ; Néko-chan ajoute <kbd>Maj</kbd><kbd>p</kbd>.
+5. **Réparer la passerelle coupée** : au bord de la faille, un tronçon intact, gravé « PONT ». <kbd>y</kbd><kbd>w</kbd> dessus, puis <kbd>p</kbd> au bord. Les caisses du registre, elles, tomberaient dans la faille.
+6. **Rejoindre Ping à la Serre**, au sud de la rive est. Il installe <kbd>.</kbd> : « Un geste rejoué, c’est du loot gratuit. »
+7. **Vider les deux étals** de la rive est : <kbd>d</kbd><kbd>0</kbd> sur le premier, monter, <kbd>.</kbd> sur le second.
+8. **Déboguer le glitch Usurpateur** : *le mulot gagne* → *le clavier gagne*, objectif 11 frappes (<kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> clavier <kbd>Échap</kbd>). Il lâche le **module de recâblage**, <kbd>c</kbd>.
+9. **Combler la passerelle haute**, à l’ouest, avec <kbd>Maj</kbd><kbd>p</kbd>. C’est le piège : le dernier <kbd>d</kbd> a mis les caisses de l’étal au registre, et elles tombent dans la faille. Il faut retourner recopier « PONT », puis revenir.
+10. **Recâbler l’allée des CLIC**, depuis le belvédère : <kbd>c</kbd><kbd>w</kbd> sur la première dalle, quatre lettres, <kbd>Échap</kbd>, puis <kbd>.</kbd> sur la suivante.
+11. **Déboguer le Botnet**, qui garde l’entrée de la Halle : *clic ouvrir / clic lire / clic copier / clic fermer* → *ouvrir / lire / copier / fermer*, objectif 8 frappes (<kbd>d</kbd><kbd>w</kbd> puis trois fois <kbd>j</kbd> <kbd>.</kbd>).
+12. **Déboguer le Répétiteur**, le commissaire-priseur de la Halle : un combat sur plusieurs lignes (voir plus bas), objectif 27 frappes.
+13. **Prendre le monte-charge**. Fin du chapitre 3 ; Don Puntatore donne rendez-vous au Quartier Visuel : « Tou sais couper, piccolo. Ma tou vois même pas ce que tou coupes. »
 
 ### Le Répétiteur, le boss
 
@@ -185,7 +188,7 @@ L’étoile d’or se calculera comme pour les deux premières zones, une fois l
 ### Ce que ça demande au moteur
 
 - **Combats** : fait. L’émulateur retire les lignes avec <kbd>d</kbd><kbd>d</kbd> (et <kbd>d</kbd><kbd>j</kbd>, <kbd>d</kbd><kbd>G</kbd>…), copie avec <kbd>y</kbd> et <kbd>y</kbd><kbd>y</kbd>, colle avec <kbd>p</kbd> et <kbd>Maj</kbd><kbd>p</kbd>, et son registre distingue les lignes entières des morceaux de ligne.
-- **Ville** : un opérateur en attente de son mouvement, le registre et le dernier changement dans l’état du jeu (et dans le code de progression), trois cases nouvelles (caisse, dalle CLIC, tronçon de passerelle copiable), et <kbd>0</kbd> et <kbd>$</kbd> en ville, qui reprennent la course de <kbd>Maj</kbd><kbd>i</kbd> et <kbd>Maj</kbd><kbd>a</kbd>.
+- **Ville** : un opérateur en attente de son mouvement, le registre et le dernier changement dans l’état du jeu (et dans le code de progression), quatre cases nouvelles (caisse, dalle CLIC, auvent d’étal, faille), et <kbd>0</kbd> et <kbd>$</kbd> en ville, qui reprennent la course de <kbd>Maj</kbd><kbd>i</kbd> et <kbd>Maj</kbd><kbd>a</kbd>.
 - **Solveurs** : le registre et le dernier changement agrandissent l’espace des états ; c’est la question ouverte de la feuille de route sur les quartiers trop grands.
 - **Dessins et son** : les sprites de Swap, de l’Usurpateur, du Botnet et du Répétiteur, les caisses et les dalles CLIC, le thème du marché.
 

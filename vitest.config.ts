@@ -10,6 +10,7 @@ const EN_AUSSI = [
   'insertion',
   'combats-insertion',
   'combats-operateurs',
+  'parcours-operateurs',
   'solveur-minimum',
   'solveur-insertion'
 ];

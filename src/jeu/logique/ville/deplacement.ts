@@ -23,6 +23,7 @@ export function marcher(d, n, txt) {
       if (pas === 0) {
         const t = JEU.M[nr][nc];
         if (t === ' ') annoncer(messageLigneVide(d), 'ko');
+        else if (t === 'V') annoncer(texte('jeu.ville.faille.marcher'), 'ko');
         else if (t === '~')
           annoncer(
             JEU.cap.has('w')

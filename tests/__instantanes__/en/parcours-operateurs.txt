@@ -1,0 +1,25 @@
+départ         | monde (12,2) reg ∅ cap comptes,x,w,rel,ia,AI,o | Find Comrade Katia, at her stall ({K}) | 
+katia          | monde (12,3) reg ∅ cap comptes,x,w,rel,ia,AI,o,d | Disintegrate the crate aisle ({d}{$}) | New routines: {d} + motion, {0} and {$}
+caisses        | monde (12,5) reg ∅ cap comptes,x,w,rel,ia,AI,o,d | Disintegrate the crate aisle ({d}{$}) | {2l} · Crates to the east: {d}{$} disintegrates them to the end of the street.
+d$             | monde (12,5) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d | Debug the Swap glitch, at the end of the aisle ({$}) | {d$}: 5 squares removed, sent to the register.
+o1 fin         | monde (12,12) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d | Read Root’s terminal, at the Auction Floor, up north ({K}) | Swap glitch debugged! Root’s terminal lights up at the Auction Floor, up north.
+root           | monde (8,6) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge of the rift | New routine: {P}, lay to the west
+sur PONT       | monde (9,10) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge of the rift | {4l} · The engraved piece: {y}{w} copies it into the register.
+a refusé       | monde (9,13) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge of the rift | {a}: you can’t write over the rift, letters fall in. Copy a written tile with {y}, then lay it with {p} or {P}.
+caisses tombent | monde (9,13) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge of the rift | {p}: “▪▪▪▪” laid on the empty line. 4 squares fell into the rift: only a written tile holds there.
+yw             | monde (9,10) reg SPAN cap comptes,x,w,rel,ia,AI,o,d,y,P | Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge of the rift | {yw}: “SPAN” copied into the register. {p} puts it down on an empty line.
+p              | monde (9,17) reg SPAN cap comptes,x,w,rel,ia,AI,o,d,y,P | Join Ping, at the Greenhouse, south on the east bank | {p}: “SPAN” laid on the empty line.
+ping           | monde (12,21) reg SPAN cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Clear the two stalls on the east bank ({d}{0}, then {.}) | New routine: {.}, replay the last change
+étal A         | monde (8,24) reg SPAN cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Clear the two stalls on the east bank ({d}{0}, then {.}) | {4k} · Crates to the west: {d}{0} disintegrates them back to the start of the street.
+d0             | monde (8,24) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Clear the two stalls on the east bank ({d}{0}, then {.}) | {d0}: 3 squares removed, sent to the register.
+.              | monde (6,20) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Debug the Usurper glitch, behind the second stall | {.} replays {d0}.
+o2 fin         | monde (6,16) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Fill the high footbridge, to the west ({P}): only “SPAN” will hold over the rift | New routine: {c} + motion, change
+piège          | monde (6,14) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Fill the high footbridge, to the west ({P}): only “SPAN” will hold over the rift | {P} lays “▪▪▪”: the last {d} overwrote “SPAN” in the register. What you copied hasn’t moved: copy it again with {y}.
+recopie        | monde (9,14) reg SPAN cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Fill the high footbridge, to the west ({P}): only “SPAN” will hold over the rift | {yw}: “SPAN” copied into the register. {p} puts it down on an empty line.
+P              | monde (6,13) reg SPAN cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Rewire the CLIC aisle: {c}{w}, a word, {Échap}, then {.} | {P}: “SPAN” laid on the empty line.
+CLIC 1         | monde (2,10) reg SPAN cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Rewire the CLIC aisle: {c}{w}, a word, {Échap}, then {.} | {l} · A CLIC tile, laid over the void. {c}{w} tears it out and enters Insert; then {.} replays the lot.
+cw             | monde (2,13) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Rewire the CLIC aisle: {c}{w}, a word, {Échap}, then {.} | Normal mode. 4 tiles written.
+CLIC 2 .       | monde (2,18) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Debug the Botnet glitch | {.} replays {cwabcd⎋}.
+o3 fin         | monde (2,19) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Debug the Repeater, at the Hall | Botnet glitch debugged! The Auction Hall is open.
+repetiteur fin | monde (3,22) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Take the Hall’s freight lift | The Repeater is debugged! The Hall’s freight lift is unlocked.
+fin            | monde (2,24) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Chapter 3 complete. Next district: the Visual Quarter. | Zone cleared in 164 keystrokes.

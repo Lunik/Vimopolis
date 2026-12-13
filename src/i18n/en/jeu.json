@@ -182,7 +182,14 @@
       "rienARejouer": "{.} replays the last change… but you haven’t changed anything yet.",
       "rejoue": "{{enTouches}} replays {{touches}}.",
       "dejaAuBout": "{{enTouches}}: Cursy is already at the end.",
-      "file": "{{enTouches}}: Cursy dashes to the end of the street."
+      "file": "{{enTouches}}: Cursy dashes to the end of the street.",
+      "tombent_one": "One square fell into the rift: only a written tile holds there.",
+      "tombent_other": "{{count}} squares fell into the rift: only a written tile holds there."
+    },
+    "faille": {
+      "marcher": "The rift. Too deep to write over: a typed letter would fall in. Only an already written tile, laid with {p} or {P}, holds there.",
+      "insertion": "{{enTouches}}: you can’t write over the rift, letters fall in. Copy a written tile with {y}, then lay it with {p} or {P}.",
+      "lettre": "The letter falls into the rift: you can’t write there. Only an already written tile, laid with {p} or {P}, holds."
     }
   },
   "zones": {
@@ -649,7 +656,7 @@
         "demarrerMarcheOperateurs": {
           "1": [
             "Operators’ Market, 05:17. Vimopolis’s covered market, where routines used to be sold by auction.",
-            "The Famiglia bought it. The aisles are buried under crates of unsold mice, and a footbridge has been cut with scissors."
+            "The Famiglia bought it. The aisles are buried under crates of unsold mice, and the footbridge across the rift has been cut with scissors."
           ],
           "2": [
             "Benvenuto to the Market, piccolo. Here, everything is for sale: my mice, my clicks, my double-clicks.",
@@ -684,9 +691,9 @@
         "parlerAPing": {
           "1": [
             "Nǐ hǎo, Cursy! Welcome to the Greenhouse. Néko-chan used to grow routines here under neon.",
-            "The Famiglia put three stalls of crates between the sprouts. I counted them: three times the same thing.",
-            "Doing the same move three times is grinding. I farm instead: {.} replays your last change. One keystroke.",
-            "Clear the first stall with {d}{0}, dash with {0}, then {.}. And again. The sprouts stop the cut: they’re safe.",
+            "The Famiglia put two stalls of crates on this bank, up north. I counted them: twice the same thing.",
+            "Doing the same move again is grinding. I farm instead: {.} replays your last change. One keystroke.",
+            "Clear the first stall with {d}{0}, walk up to the second, then {.}. The walk isn’t replayed: that part is on you.",
             "I’m installing it for you. A replayed move is free loot. Xièxie!"
           ],
           "2": "New routine: {.}, replay the last change",
@@ -710,14 +717,14 @@
           "1": ["The terminal lights up. A smell of noodles comes out of the fan, as usual."],
           "2": [
             "*slurp* Cursy! The Market is the grammar district: an operator, then a motion.",
-            "Up north, the Auction Floor footbridge has been cut. But one piece survived right next to it, engraved “SPAN”.",
-            "{y} copies, like {d}, but without breaking anything: {y}{w} on that piece, and it goes to the register.",
-            "Then {p} lays it on the empty line, just east of you. No need to rewrite it all.",
+            "East of the Auction Floor, the footbridge across the rift has been cut. One piece survived just before the gap, engraved “SPAN”.",
+            "The rift is too deep to write over: a typed letter falls in. Only an already written tile holds there.",
+            "{y} copies, like {d}, but without breaking anything: {y}{w} on that piece, and it goes to the register. Then {p} lays it just east of you.",
             "Careful: {d} fills the same register. One {d} in between, and your piece is overwritten."
           ],
           "3": "New routines: {y} + motion, and {p}",
           "4": [
-            "And {P}, with the capital, lays it to the west! Further up, the footbridge is cut a second time… Root-senpai always forgets to say it ♡"
+            "And {P}, with the capital, lays it to the west! On the other bank, the high footbridge is cut too… Root-senpai always forgets to say it ♡"
           ],
           "5": "New routine: {P}, lay to the west",
           "6": [
@@ -749,12 +756,12 @@
           "katia": "Find Comrade Katia, at her stall ({K})",
           "caisses": "Disintegrate the crate aisle ({d}{$})",
           "swap": "Debug the Swap glitch, at the end of the aisle ({$})",
-          "ping": "Join Ping, at the Greenhouse, up north",
-          "etals": "Clear the Greenhouse’s three stalls ({d}{0}, {0}, {.})",
-          "root": "Read Root’s terminal, at the Auction Floor ({K})",
-          "criee": "Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge",
-          "usurpateur": "Debug the Usurper glitch, up north",
-          "haute": "Fill the second gap, to the west ({P})",
+          "ping": "Join Ping, at the Greenhouse, south on the east bank",
+          "etals": "Clear the two stalls on the east bank ({d}{0}, then {.})",
+          "root": "Read Root’s terminal, at the Auction Floor, up north ({K})",
+          "criee": "Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge of the rift",
+          "usurpateur": "Debug the Usurper glitch, behind the second stall",
+          "haute": "Fill the high footbridge, to the west ({P}): only “SPAN” will hold over the rift",
           "clic": "Rewire the CLIC aisle: {c}{w}, a word, {Échap}, then {.}",
           "botnet": "Debug the Botnet glitch",
           "repetiteur": "Debug the Repeater, at the Hall",
@@ -771,15 +778,24 @@
           "videOuestRegistre": "An empty line to the west: {P} lays the register there, {i} writes it.",
           "videOuest": "An empty line to the west: {i} to write it.",
           "caissesEst": "Crates to the east: {d}{$} disintegrates them to the end of the street.",
-          "caissesOuest": "Crates to the west: {d}{0} disintegrates them back to the start of the street."
+          "caissesOuest": "Crates to the west: {d}{0} disintegrates them back to the start of the street.",
+          "failleEst": "The cut footbridge. The rift can’t be written: you need a written tile, copied with {y}.",
+          "failleEstRegistre": "The cut footbridge: {p} lays the register to the east. Only a written tile will hold.",
+          "failleOuest": "The cut footbridge. The rift can’t be written: you need a written tile, copied with {y}.",
+          "failleOuestRegistre": "The cut footbridge: {P} lays the register to the west. Only a written tile will hold."
         },
         "lieuMarcheOperateurs": {
-          "caisses": "Operators’ Market · the crate aisle",
+          "caisses": "The crate aisle",
           "serre": "The hydroponic Greenhouse",
           "criee": "The Auction Floor",
-          "passerelle": "The high footbridge",
+          "passerelle": "The cut footbridge",
           "clic": "The CLIC aisle",
-          "halle": "The Auction Hall"
+          "halle": "The Auction Hall",
+          "ascenseur": "Operators’ Market · the elevator",
+          "etals": "The three-stall aisle",
+          "rive": "The east bank",
+          "haute": "The high footbridge",
+          "belvedere": "The lookout"
         }
       },
       "rencontres": {
@@ -806,7 +822,7 @@
           ]
         },
         "victoire": {
-          "o1": "Swap glitch debugged! Ping is waiting for you at the Greenhouse, up north.",
+          "o1": "Swap glitch debugged! Root’s terminal lights up at the Auction Floor, up north.",
           "o2": [
             "The Usurper glitch falls apart. It drops a module that’s still warm: the rewiring module.",
             "{c} followed by a motion tears out what it crosses, then enters Insert so you write in its place."

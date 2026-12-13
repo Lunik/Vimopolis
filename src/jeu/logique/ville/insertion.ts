@@ -4,7 +4,7 @@
    {o} et {O} ouvrent une ligne en dessous ou au-dessus. {Échap} revient en mode Normal. */
 
 import { FX, JEU, annoncer, enTouches } from '../etat';
-import { estBloquee, glitchEn, retient } from './carte';
+import { estBloquee, estFaille, glitchEn, retient } from './carte';
 import { indice, rencontre } from './interactions';
 import { changementFini, noterTouche } from './changements';
 import { texte } from '../i18n';
@@ -60,6 +60,10 @@ export function entrerEnInsertion(k, txt) {
     );
   if (retient(JEU.r, JEU.c)) return annoncer(indice(), 'ko');
   const sens = 'aAoO'.includes(k) ? 1 : -1;
+  /* Au-dessus de la faille, une lettre tapée tombe : on n’y écrit pas, on y pose. */
+  const dessous = k === 'o' ? [JEU.r + 1, JEU.c] : k === 'O' ? [JEU.r - 1, JEU.c] : [JEU.r, JEU.c + sens];
+  if ('aioO'.includes(k) && estFaille(dessous[0], dessous[1]))
+    return annoncer(texte('jeu.ville.faille.insertion', { enTouches: enTouches(k) }), 'ko');
   JEU.dir = [0, sens];
   const pile = [];
   if (k === 'A' || k === 'I') {
@@ -138,6 +142,7 @@ export function toucheInsertion(k: string) {
     return annoncer(texte('jeu.ville.insertion.toucheInsertion.7', { txt: ins.txt }), 'ins');
   }
 
+  if (estFaille(r, nc)) return annoncer(texte('jeu.ville.faille.lettre'), 'ko');
   if ('hjkl'.includes(k) && !ins.pile.length)
     return annoncer(texte('jeu.ville.insertion.toucheInsertion.8', { enTouches: enTouches(k) }), 'ko');
   if (!estBloquee(r, nc)) return annoncer(texte('jeu.ville.insertion.toucheInsertion.9'), 'ko');
