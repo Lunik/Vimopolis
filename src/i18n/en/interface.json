@@ -101,7 +101,9 @@
         "4": "XP <b>{{xp}}</b>",
         "5": "Keystrokes <b>{{frappes}}</b>",
         "6": "Sim ",
-        "7": "Register: {{reg}}"
+        "7": "Register: {{reg}}",
+        "8": "Reg.",
+        "9": "empty"
       }
     },
     "ligneMode": {
