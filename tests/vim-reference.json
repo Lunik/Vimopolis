@@ -1,0 +1,443 @@
+[
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "dd",
+    "texte": "deux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jdd",
+    "texte": "un\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "deux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jjdd",
+    "texte": "un\ndeux",
+    "r": 1,
+    "c": 0,
+    "registre": "trois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "3dd",
+    "texte": "",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "j5dd",
+    "texte": "un",
+    "r": 0,
+    "c": 0,
+    "registre": "deux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "  a\n  b\nc",
+    "touches": "dd",
+    "texte": "  b\nc",
+    "r": 0,
+    "c": 2,
+    "registre": "  a",
+    "type": "V"
+  },
+  {
+    "src": "  a\n  b\nc",
+    "touches": "jdd",
+    "texte": "  a\nc",
+    "r": 1,
+    "c": 0,
+    "registre": "  b",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "ddp",
+    "texte": "deux\nun\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "ddP",
+    "texte": "un\ndeux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "yyp",
+    "texte": "un\nun\ndeux\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "yyP",
+    "texte": "un\nun\ndeux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jyykP",
+    "texte": "deux\nun\ndeux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "deux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "2yyGp",
+    "texte": "un\ndeux\ntrois\nun\ndeux",
+    "r": 3,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "yy3p",
+    "texte": "un\nun\nun\nun\ndeux\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "dj",
+    "texte": "trois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jdk",
+    "texte": "trois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "dG",
+    "texte": "",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jdgg",
+    "texte": "trois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jyj",
+    "texte": "un\ndeux\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "deux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jjyk",
+    "texte": "un\ndeux\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "deux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jjykp",
+    "texte": "un\ndeux\ndeux\ntrois\ntrois",
+    "r": 2,
+    "c": 0,
+    "registre": "deux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "ywP",
+    "texte": "le le chat dort",
+    "r": 0,
+    "c": 2,
+    "registre": "le ",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wywP",
+    "texte": "le chat chat dort",
+    "r": 0,
+    "c": 7,
+    "registre": "chat ",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wyiwP",
+    "texte": "le chatchat dort",
+    "r": 0,
+    "c": 6,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wyeP",
+    "texte": "le chatchat dort",
+    "r": 0,
+    "c": 6,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "y$P",
+    "texte": "le chat dortle chat dort",
+    "r": 0,
+    "c": 11,
+    "registre": "le chat dort",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wwyb",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 3,
+    "registre": "chat ",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wwybP",
+    "texte": "le chat chat dort",
+    "r": 0,
+    "c": 7,
+    "registre": "chat ",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "xP",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 0,
+    "registre": "l",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "x2P",
+    "texte": "lle chat dort",
+    "r": 0,
+    "c": 1,
+    "registre": "l",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "dwP",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 2,
+    "registre": "le ",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wdeP",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 6,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "yw$p",
+    "texte": "le chat dortle ",
+    "r": 0,
+    "c": 14,
+    "registre": "le ",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "2ccX⎋",
+    "texte": "X\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "yyp.",
+    "texte": "un\nun\nun\ndeux\ntrois",
+    "r": 2,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "ywP.",
+    "texte": "lele  le chat dort",
+    "r": 0,
+    "c": 4,
+    "registre": "le ",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Yp",
+    "texte": "un\nun\ndeux\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jyyddp",
+    "texte": "un\ntrois\ndeux",
+    "r": 2,
+    "c": 0,
+    "registre": "deux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "yyu",
+    "texte": "un\ndeux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jddu",
+    "texte": "un\ndeux\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "deux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "yyjcwZ⎋p",
+    "texte": "un\nZdeux\ntrois",
+    "r": 1,
+    "c": 4,
+    "registre": "deux",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wyiw$p",
+    "texte": "le chat dortchat",
+    "r": 0,
+    "c": 15,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jyyGP",
+    "texte": "un\ndeux\ndeux\ntrois",
+    "r": 2,
+    "c": 0,
+    "registre": "deux",
+    "type": "V"
+  },
+  {
+    "src": "  a\n  b\nc",
+    "touches": "yyjp",
+    "texte": "  a\n  b\n  a\nc",
+    "r": 2,
+    "c": 2,
+    "registre": "  a",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "2Yjp",
+    "texte": "un\ndeux\nun\ndeux\ntrois",
+    "r": 2,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "d$p",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 11,
+    "registre": "le chat dort",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "y0",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wwy0P",
+    "texte": "le chat le chat dort",
+    "r": 0,
+    "c": 7,
+    "registre": "le chat ",
+    "type": "v"
+  },
+  {
+    "src": "etal(\"souris\")\netal(\"souris\")\netal(\"souris\")\netal(\"souris\")\nfermer()",
+    "touches": "ddci\"clavier⎋j.j.j0cwouvrir⎋",
+    "texte": "etal(\"clavier\")\netal(\"clavier\")\netal(\"clavier\")\nouvrir()",
+    "r": 3,
+    "c": 5,
+    "registre": "fermer",
+    "type": "v"
+  }
+]

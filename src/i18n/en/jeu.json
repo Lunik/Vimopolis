@@ -634,6 +634,30 @@
       "src": "while true\nloop",
       "tgt": "while true do\n  loop\nbreak",
       "lecon": "{A} appends at the end of the line, {I} at the start, {o} opens a line below. {Échap} between each insertion."
+    },
+    "o1": {
+      "nom": "Swap glitch",
+      "src": "the wrok pays",
+      "tgt": "the work pays",
+      "lecon": "{x} removes a character and keeps it in the register; {p} puts it back just after the cursor. {xp} swaps two letters."
+    },
+    "o2": {
+      "nom": "Usurper glitch",
+      "src": "the mouse wins",
+      "tgt": "the console wins",
+      "lecon": "{cw} erases the end of the word and enters Insert mode: you rewrite the word in one go, instead of disintegrating it letter by letter."
+    },
+    "o3": {
+      "nom": "Botnet glitch",
+      "src": "click open\nclick read\nclick copy\nclick close",
+      "tgt": "open\nread\ncopy\nclose",
+      "lecon": "{.} repeats the last change. One {dw}, then {j} {.} on each line: the same fix, one keystroke each time."
+    },
+    "repetiteur": {
+      "nom": "Glitch · the Repeater",
+      "src": "stall(\"mouse\")\nstall(\"mouse\")\nstall(\"mouse\")\nstall(\"mouse\")\nclose()",
+      "tgt": "stall(\"keypad\")\nstall(\"keypad\")\nstall(\"keypad\")\nrestart()",
+      "lecon": "{ci\"} changes what is between quotes, {.} repeats it on the next line, {dd} removes a whole line, {G} jumps to the last one."
     }
   },
   "progression": {

@@ -19,7 +19,8 @@ export const COMMANDES_SIMPLES = new Set([
   'A',
   'o',
   'O',
-  '~'
+  '~',
+  'Y'
 ]);
 
 export function analyserCommande(t) {
@@ -54,13 +55,13 @@ export function analyserCommande(t) {
 
   i++;
   if (COMMANDES_SIMPLES.has(k)) return { type: k, n };
-  if (k === 'p') return { type: 'p', n };
+  if (k === 'p' || k === 'P') return { type: k, n };
   if (k === 'r') {
     if (i >= t.length) return 'more';
     return t[i].length === 1 ? { type: 'r', arg: t[i], n } : 'bad';
   }
 
-  if (k === 'd' || k === 'c') {
+  if (k === 'd' || k === 'c' || k === 'y') {
     let n2 = '';
     while (i < t.length && estChiffre(t[i]) && !(t[i] === '0' && n2 === '')) n2 += t[i++];
     if (i >= t.length) return 'more';

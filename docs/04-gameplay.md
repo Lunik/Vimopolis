@@ -28,7 +28,7 @@ Un combat est une petite émulation de Vim, sur une ligne ou sur plusieurs pour 
 - **Objectif de frappes** : chaque combat a un nombre minimal de frappes, affiché « 4 frappes sur 6 ». Tant qu’on reste proche de l’objectif, le glitch attend. Au-delà, le **délai** expire et il ronge l’**intégrité** de Cursy.
 - **Débogage parfait** : vaincre en atteignant l’objectif, ou en dessous, rapporte de l’expérience en bonus. On comprend vite que <kbd>d</kbd><kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.
 - **Se déconnecter** : <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd> quitte le combat à tout moment. Un crash renvoie à la planque, sans autre pénalité.
-- **Commandes émulées** : <kbd>h</kbd> <kbd>l</kbd> <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>^</kbd> <kbd>$</kbd> <kbd>f</kbd> <kbd>t</kbd> <kbd>x</kbd> <kbd>r</kbd> <kbd>d</kbd><kbd>w</kbd> <kbd>c</kbd><kbd>w</kbd> <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd> <kbd>u</kbd> <kbd>.</kbd> et les comptes. Un glitch n’est débogué qu’une fois revenu en mode Normal.
+- **Commandes émulées** : <kbd>h</kbd> <kbd>l</kbd> <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>^</kbd> <kbd>$</kbd> <kbd>f</kbd> <kbd>t</kbd> <kbd>x</kbd> <kbd>r</kbd> <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> avec un mouvement ou un objet de texte (<kbd>d</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd>, <kbd>y</kbd><kbd>j</kbd>…), <kbd>d</kbd><kbd>d</kbd> <kbd>c</kbd><kbd>c</kbd> <kbd>y</kbd><kbd>y</kbd> <kbd>Maj</kbd><kbd>y</kbd>, <kbd>p</kbd> <kbd>Maj</kbd><kbd>p</kbd>, <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd> <kbd>u</kbd> <kbd>.</kbd> et les comptes. Leur comportement (texte, curseur, registre) est vérifié contre un vrai Vim dans `tests/vim.test.ts`. Un glitch n’est débogué qu’une fois revenu en mode Normal.
 
 ### Les glitchs
 
@@ -39,10 +39,11 @@ Un combat est une petite émulation de Vim, sur une ligne ou sur plusieurs pour 
 | Lacune | des lettres mangées | la ue est vde → la rue est vide | <kbd>i</kbd>, <kbd>a</kbd>, <kbd>Échap</kbd> | zone 2, objectif 9 frappes |
 | Tronqueur | un mot coupé aux deux bouts | ue sans fi → rue sans fin | <kbd>Maj</kbd><kbd>i</kbd>, <kbd>Maj</kbd><kbd>a</kbd> | zone 2, objectif 6 frappes |
 | La Boucle infinie (boss) | une boucle sans condition ni sortie | tant que vrai → … sortir | <kbd>Maj</kbd><kbd>a</kbd>, <kbd>Maj</kbd><kbd>i</kbd>, <kbd>o</kbd> | zone 2, objectif 17 frappes |
-| Swap | deux caractères échangés | tarvail → travail | <kbd>x</kbd><kbd>p</kbd> | |
-| Usurpateur | un mot remplacé | le chien miaule → le chat miaule | <kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd> | |
+| Swap | deux caractères échangés | tarvail → travail | <kbd>x</kbd><kbd>p</kbd> | zone 3, prévu, objectif 4 frappes |
+| Usurpateur | un mot remplacé | le mulot gagne → le clavier gagne | <kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>i</kbd><kbd>w</kbd> | zone 3, prévu, objectif 11 frappes |
 | Inverti | la casse retournée | pARIS → Paris | <kbd>~</kbd> | |
-| Botnet | la même faute sur dix lignes | var ×10 → let ×10 | <kbd>.</kbd>, <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> | |
+| Botnet | la même faute sur plusieurs lignes | clic ouvrir, clic lire… → ouvrir, lire… | <kbd>.</kbd>, plus tard <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> | zone 3, prévu, objectif 8 frappes |
+| Le Répétiteur (boss) | des annonces répétées | etal("souris") ×4 → etal("clavier") ×3 | <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd>, <kbd>d</kbd><kbd>d</kbd> ou <kbd>c</kbd><kbd>j</kbd> | zone 3, prévu, objectif 27 frappes |
 
 ## Les simulateurs
 

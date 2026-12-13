@@ -9,6 +9,7 @@ const EN_AUSSI = [
   'dialogues',
   'insertion',
   'combats-insertion',
+  'combats-operateurs',
   'solveur-minimum',
   'solveur-insertion'
 ];
@@ -20,7 +21,7 @@ const projet = (langue: 'fr' | 'en', include: string[]) => ({
     environment: 'node' as const,
     env: { LANGUE: langue },
     /* Les solveurs explorent des dizaines de milliers d’états. */
-    testTimeout: 120_000
+    testTimeout: 300_000
   }
 });
 
