@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { JEU, ZONES } from '../../logique';
 import { Nav } from '../../../commun/Nav';
 import { usePage } from '../../../commun/page';
+import { MISE_A_JOUR } from '../../../commun/mise-a-jour';
 import { arreterAudio } from '../audio';
 import { UI } from '../etat/interface';
 import { useJeu, notifier } from '../etat/abonnement';
@@ -32,8 +33,13 @@ export default function Jeu() {
     UI.sauve.msg = '';
     setPret(true);
     notifier();
+    /* Une nouvelle version attend la fin de la zone en cours, et que son bilan soit refermé. */
+    MISE_A_JOUR.occupe = () => (JEU.frappes > 0 && !JEU.fin) || (UI.menu.ouvert && !!UI.menu.bilan);
     /* En quittant le jeu, la musique s’arrête. */
-    return arreterAudio;
+    return () => {
+      MISE_A_JOUR.occupe = () => false;
+      arreterAudio();
+    };
   }, []);
 
   useJeu();
