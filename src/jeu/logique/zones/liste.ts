@@ -1,6 +1,9 @@
 /* Les zones de Vimopolis, dans l’ordre du jeu.
-   Finir une zone donne l’étoile d’argent ; la finir avec le minimum de frappes donne l’étoile d’or.
-   Ces minimums sont vérifiés par les solveurs des tests, qui jouent toutes les routes possibles.
+   Finir une zone donne l’étoile d’argent ; la finir en seuil frappes ou moins donne l’étoile d’or.
+   Le seuil n’est pas le minimum possible : c’est une bonne route de référence, plus 10 % de marge
+   (tests/etoiles.test.ts rejoue chaque route et vérifie la règle).
+   Le plancher est une borne basse prouvée : aucune partie ne peut finir la zone en moins de frappes.
+   Il sert à refuser les codes de progression impossibles ; il n’a pas besoin d’être atteignable.
    Le nom et les notions de chaque zone sont lus dans la langue du moment (jeu.zones.liste). */
 
 import { texte } from '../i18n';
@@ -9,7 +12,8 @@ export interface ZoneListee {
   id: string;
   readonly nom: string;
   readonly notions: string;
-  min?: number;
+  seuil?: number;
+  plancher?: number;
   jouable?: boolean;
 }
 
@@ -22,7 +26,9 @@ export const ZONES: ZoneListee[] = [
     get notions() {
       return texte('jeu.zones.liste.bas-tampon.notions');
     },
-    min: 48,
+    seuil: 53,
+    /* Le minimum, prouvé par le solveur de la première version des étoiles. */
+    plancher: 48,
     jouable: true
   },
   {
@@ -33,7 +39,9 @@ export const ZONES: ZoneListee[] = [
     get notions() {
       return texte('jeu.zones.liste.insertion.notions');
     },
-    min: 78,
+    seuil: 86,
+    /* Le minimum, prouvé par le solveur de la première version des étoiles. */
+    plancher: 78,
     jouable: true
   },
   {
@@ -44,7 +52,9 @@ export const ZONES: ZoneListee[] = [
     get notions() {
       return texte('jeu.zones.liste.operateurs.notions');
     },
-    min: 999,
+    seuil: 148,
+    /* Les objectifs prouvés des quatre combats (4 + 11 + 8 + 27), sans compter un seul pas. */
+    plancher: 50,
     jouable: true
   },
   {

@@ -6,7 +6,7 @@ Chaque quartier enseigne une famille de commandes et la transforme en routine. L
 |---|---|---|---|---|---|
 | 1 | **Petit-Octet** | <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>f</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>r</kbd> | se déplacer, désintégrer, bondir par-dessus le flux | le glitch écho | jouable |
 | 2 | **District Insertion** | <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd>, <kbd>Échap</kbd> | écrire des passerelles dans les lignes vides, ouvrir des lignes | la Boucle infinie, qui n’échappe jamais | jouable |
-| 3 | Marché des Opérateurs | <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, objets de texte, <kbd>.</kbd> | découper, recâbler, rejouer un geste | le Répétiteur | en conception |
+| 3 | **Marché des Opérateurs** | <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, objets de texte, <kbd>.</kbd> | découper, copier, recâbler, rejouer un geste | le Répétiteur | jouable |
 | 4 | Quartier Visuel | <kbd>v</kbd> <kbd>Maj</kbd><kbd>v</kbd> <kbd>Ctrl</kbd><kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd> | déplacer des pans entiers d’immeubles | le Bloc-Golem | à venir |
 | 5 | Coffres des Registres | <kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd> | mémoires nommées, drone qui rejoue vos gestes | l’Archiviste | à venir |
 | 6 | Spire de Commande | <kbd>/</kbd>, `:s`, `:g`, `:normal` | se téléporter par recherche, réécrire tout un quartier | Don Puntatore | à venir |
@@ -24,9 +24,9 @@ Chaque quartier enseigne une famille de commandes et la transforme en routine. L
 7. **Déboguer le glitch écho** : *le pont pont est soljde* → *le pont est solide*.
 8. **Infiltrer la tour Puntatore** par son sas. Fin du chapitre 1.
 
-### L’étoile d’or : 48 frappes
+### L’étoile d’or : 53 frappes
 
-Le minimum est calculé par un solveur (recherche du plus court chemin sur les états du moteur) et vérifié en rejouant la route. Une route optimale :
+L’or se gagne sous un seuil, pas au minimum : la route de référence plus 10 % de marge. Elle fait 48 frappes, le minimum prouvé par la première version des étoiles, qui gardait un solveur ; 48 reste le plancher des codes de progression. `tests/etoiles.test.ts` la rejoue :
 
 ```
 h h j K | 6l K | 4h 4k x | 3k | fqxfox | 3k 4l K | e 9e 7l | l 5j 2w | 2k w | wdwfjri | 2k K
@@ -63,9 +63,9 @@ On démarre avec toutes les routines de Petit-Octet (comptes, <kbd>x</kbd>, <kbd
 9. **Déboguer la Boucle infinie**, un combat sur plusieurs lignes : *tant que vrai / tourner* → *tant que vrai : / ␣␣tourner / sortir*, objectif 17 frappes.
 10. **Prendre l’ascenseur de la Famiglia**. Fin du chapitre 2 ; Don Puntatore donne rendez-vous au Marché des Opérateurs.
 
-### L’étoile d’or : 78 frappes
+### L’étoile d’or : 86 frappes
 
-Calculé comme pour Petit-Octet, par un solveur qui rejoue le moteur. Les trois combats se jouent avec leur solution minimale, elle-même prouvée par une recherche IDA\* (`tests/combats-insertion.js`). Une route optimale (« +3 » : trois lettres quelconques, « ⎋ » : <kbd>Échap</kbd>) :
+Comme pour Petit-Octet : la route de référence, 78 frappes (le minimum prouvé par l’ancien solveur, et le plancher des codes), plus 10 %. Les trois combats se jouent avec leur solution minimale, prouvée par une recherche IDA\* (`tests/combats-insertion.test.ts`). La route (« +3 » : trois lettres quelconques, « ⎋ » : <kbd>Échap</kbd>) :
 
 ```
 2l K | w a+3⎋ | w (lacune) | w 3k K | A+3⎋ | l 3k x 2k | b (tronqueur) | I+4⎋ | b j K | w j o+3⎋ | w (Boucle) | 4l K
@@ -73,7 +73,7 @@ Calculé comme pour Petit-Octet, par un solveur qui rejoue le moteur. Les trois 
 
 Les combats se déclenchent sur les <kbd>w</kbd> et <kbd>b</kbd> marqués, et se jouent en 9, 6 et 17 frappes. Comme à Petit-Octet, <kbd>w</kbd> et <kbd>b</kbd> filent jusqu’au bout de la rue quand il n’y a pas de flux à franchir. Parler à Ping coûte une frappe et en rend deux : <kbd>Maj</kbd><kbd>a</kbd> remplace <kbd>w</kbd> <kbd>a</kbd>, <kbd>Maj</kbd><kbd>i</kbd> remplace <kbd>b</kbd> <kbd>i</kbd>. Pour la dernière ligne, il faut se placer au bord sud-est de la place : chaque case plus à l’ouest coûte une lettre de plus.
 
-## Le Marché des Opérateurs, la zone 3 (en conception)
+## Le Marché des Opérateurs, la zone 3
 
 Le marché couvert de Vimopolis, où l’on échangeait autrefois des routines à la criée. La Famiglia l’a racheté : les allées croulent sous des caisses de souris invendues, ses gars ont coupé les passerelles aux ciseaux, et des dalles « CLIC » barrent les passages. Don Puntatore l’avait annoncé : « il faudra couper, copier, recoller ».
 
@@ -183,7 +183,7 @@ Les quatre combats sont écrits (`src/jeu/logique/zones/marche-operateurs/combat
   4. ce qu’on tape d’une traite est un morceau d’une ligne de la cible.
 - Sur plusieurs lignes, ces règles ne suffisent pas : l’espace des retouches partielles est trop grand. Le Botnet et le Répétiteur sont donc prouvés **ligne par ligne**, où chaque changement termine une ligne de la cible ou retire une ligne en trop. Le test vérifie aussi, sur la première et la dernière ligne de chaque combat, que les retouches partielles ne font pas mieux qu’un seul changement.
 
-L’étoile d’or se calculera comme pour les deux premières zones, une fois la carte fixée.
+L’étoile d’or s’obtient en 148 frappes ou moins : la route de référence en fait 134 (`tests/etoiles.test.ts`), plus 10 % de marge. Le plancher des codes de progression est 50, la somme des objectifs prouvés des quatre combats.
 
 ### Ce que ça demande au moteur
 

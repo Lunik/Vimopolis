@@ -18,7 +18,7 @@ export function Bilan({
   const m = UI.menu,
     b = m.bilan!,
     z = ZONES.find(x => x.id === b.zone)!,
-    ecart = b.frappes - b.min,
+    ecart = b.frappes - b.seuil,
     r = REGLES[b.zone];
   const fin =
     (r.suite ? ' ' + r.suite : '') +
@@ -29,7 +29,7 @@ export function Bilan({
       <p>
         <Trans
           i18nKey="interface.zones.bilan.Bilan.4"
-          values={{ frappes: b.frappes, min: b.min }}
+          values={{ frappes: b.frappes, seuil: b.seuil }}
           components={{ span: <span className="chiffre" /> }}
         />
       </p>
@@ -53,7 +53,7 @@ export function Bilan({
                 nom: z.nom,
                 frappes: b.frappes,
                 etoile: t(b.or ? 'interface.zones.bilan.etoileOr' : 'interface.zones.bilan.etoileArgent'),
-                min: b.min
+                seuil: b.seuil
               }),
               t('interface.zones.bilan.Bilan.9')
             )

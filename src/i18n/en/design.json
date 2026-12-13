@@ -76,7 +76,7 @@
     "71": "dialogue",
     "72": "The mode line mirrors Vim’s status bar, coloured by mode. In combat, it shows the target: “6 keystrokes of 6”.",
     "73": "<span>★</span> silver: zone complete",
-    "74": "<span>★</span> gold: complete with the fewest keystrokes",
+    "74": "<span>★</span> gold: complete within the keystroke threshold",
     "75": "<span>★</span> not yet",
     "76": "The virtual keyboard: learned keys light up in cyan, a key just earned pulses in lime, the expected key is ringed in amber, the others stay dark.",
     "77": "The characters’ line",

@@ -1,4 +1,0 @@
-{
-  "simulateur": "e 9e 7l",
-  "route": "h h j K 6l K 4h 4k x 3k 3k 4l K l 5j 2w 2k w 2k K"
-}

@@ -122,8 +122,10 @@ export interface Zone {
   id: string;
   nom: string;
   notions: Texte;
-  /** Minimum de frappes possible : le seuil de l’étoile d’or. */
-  min?: number;
+  /** L’étoile d’or s’obtient en finissant la zone en seuil frappes ou moins (ce n’est pas forcément le minimum). */
+  seuil?: number;
+  /** Borne basse prouvée du nombre de frappes : un record plus bas est impossible (contrôle des codes). */
+  plancher?: number;
   jouable?: boolean;
 }
 
@@ -131,7 +133,7 @@ export interface Zone {
 export interface Resultat {
   zone: string;
   frappes: number;
-  min: number;
+  seuil: number;
   or: boolean;
   enregistre?: boolean;
 }

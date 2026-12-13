@@ -76,7 +76,7 @@
     "71": "dialogue",
     "72": "La ligne de mode reprend la barre d’état de Vim, colorée selon le mode. En combat, elle affiche l’objectif : « 6 frappes sur 6 ».",
     "73": "<span>★</span> argent : zone terminée",
-    "74": "<span>★</span> or : terminée avec le minimum de frappes",
+    "74": "<span>★</span> or : terminée sous le seuil de frappes",
     "75": "<span>★</span> pas encore",
     "76": "Le clavier virtuel : les touches apprises s’allument en cyan, une touche tout juste gagnée pulse en lime, la touche attendue est cerclée d’ambre, les autres restent éteintes.",
     "77": "Le trait des personnages",

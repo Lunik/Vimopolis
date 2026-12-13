@@ -48,10 +48,10 @@ export function rencontre(id: string) {
   return zoneCourante().rencontre(id);
 }
 
-/* Fin de zone : l’étoile d’argent, et l’or si le minimum de frappes est atteint. */
+/* Fin de zone : l’étoile d’argent, et l’or si la zone est finie sous son seuil de frappes. */
 export function terminerZone() {
   JEU.fin = true;
   const z = ZONES.find(x => x.id === JEU.zone);
-  JEU.resultat = { zone: z.id, frappes: JEU.frappes, min: z.min, or: JEU.frappes <= z.min };
+  JEU.resultat = { zone: z.id, frappes: JEU.frappes, seuil: z.seuil, or: JEU.frappes <= z.seuil };
   annoncer(texte('jeu.ville.interactions.terminerZone.1', { frappes: JEU.frappes }), 'ok');
 }

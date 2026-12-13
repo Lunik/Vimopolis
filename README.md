@@ -17,7 +17,7 @@
 | [`design/`](design/) | Les jetons de design au format DTCG (couleurs, thèmes, polices) et le script qui en dérive tout le style du site. |
 | [`public/`](public/) | Les icônes de l’application, générées depuis `public/icone.svg`. |
 | [`docs/`](docs/) | Le dossier de conception en Markdown : pitch, univers, personnages, gameplay, zones, direction artistique, écriture, technique, feuille de route. |
-| [`tests/`](tests/) | Les tests (Vitest) : complétion des niveaux, minimums de frappes, code de progression, textes. Lancés par la CI avant chaque publication. |
+| [`tests/`](tests/) | Les tests (Vitest) : complétion des niveaux, seuils de l’étoile d’or, code de progression, textes. Lancés par la CI avant chaque publication. |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Vérifie, teste et construit à chaque push et pull request ; publie sur GitHub Pages depuis `main`. |
 
 ## Lancer en local
@@ -38,7 +38,7 @@ npm run tokens     # régénère les styles après un changement dans design/tok
 npm test
 ```
 
-Les tests (Vitest) rejouent le moteur dans Node, en français puis en anglais ; `npm run test:watch` les relance à chaque modification. Ils vérifient le parcours complet des deux zones, les combats (fuite et défaite), la rotation des dialogues, que les objectifs des combats du District Insertion et du Marché des Opérateurs sont minimaux, que le petit Vim des combats fait comme le vrai (texte, curseur, registre), que le minimum de frappes de chaque zone (48 et 78, les seuils de l’étoile d’or) est juste en le recalculant par un solveur, que les codes de progression de l’ancien site restent valides, que tout se joue aussi en anglais, et que les textes français et anglais se correspondent.
+Les tests (Vitest) rejouent le moteur dans Node, en français puis en anglais ; `npm run test:watch` les relance à chaque modification. Ils vérifient le parcours complet des trois zones, les combats (fuite et défaite), la rotation des dialogues, que les objectifs des combats du District Insertion et du Marché des Opérateurs sont minimaux, que le petit Vim des combats fait comme le vrai (texte, curseur, registre), que la route de référence de chaque zone décroche l’étoile d’or sous son seuil (53, 86 et 148 frappes), que les codes de progression de l’ancien site restent valides, que tout se joue aussi en anglais, et que les textes français et anglais se correspondent.
 
 ## Publier
 

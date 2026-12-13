@@ -11,8 +11,7 @@ const EN_AUSSI = [
   'combats-insertion',
   'combats-operateurs',
   'parcours-operateurs',
-  'solveur-minimum',
-  'solveur-insertion'
+  'etoiles'
 ];
 
 const projet = (langue: 'fr' | 'en', include: string[]) => ({

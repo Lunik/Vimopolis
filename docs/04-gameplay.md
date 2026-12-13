@@ -67,7 +67,7 @@ Des mini-jeux cachés dans la ville. Chacun isole une notion de Vim dans une rè
 ## Les frappes et les étoiles
 
 - Le HUD affiche le compteur de **frappes** de la zone. Comptent les touches en ville, en combat et en simulation ; lire un dialogue et l’écran de fin sont gratuits.
-- **Étoile d’argent** : zone terminée. **Étoile d’or** : terminée avec le minimum de frappes possible.
+- **Étoile d’argent** : zone terminée. **Étoile d’or** : terminée sous le seuil de frappes de la zone (53 pour Petit-Octet, 86 pour le District Insertion, 148 pour le Marché des Opérateurs). Le seuil n’est pas le minimum possible : c’est une bonne route de référence plus 10 % de marge, et le record reste à battre.
 - Le menu **☰ Zones** (<kbd>j</kbd> <kbd>k</kbd> <kbd>Entrée</kbd> <kbd>Échap</kbd>) permet de rejouer une zone terminée et garde le record de chaque zone dans le navigateur.
 - L’écran de fin résume la partie et propose « Copier mon score ».
 

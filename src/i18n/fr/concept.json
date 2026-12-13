@@ -56,7 +56,7 @@
     "50": "Vaincre en atteignant l’objectif de frappes, ou en dessous, donne un débogage parfait et de l’expérience en bonus. On comprend vite que <kbd>d</kbd><kbd>w</kbd> vaut mieux que cinq <kbd>x</kbd>.",
     "51": "On peut toujours se déconnecter avec <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd>. Un crash renvoie à la planque, sans autre pénalité.",
     "52": "Une progression de RPG",
-    "53": "Chaque zone terminée rapporte une étoile d’argent. La finir avec le minimum de frappes possible rapporte l’étoile d’or. Le menu des zones permet de rejouer une zone déjà finie et garde votre record de frappes, pour vous mesurer aux autres joueurs.",
+    "53": "Chaque zone terminée rapporte une étoile d’argent. La finir sous le seuil de frappes de la zone rapporte l’étoile d’or. Le menu des zones permet de rejouer une zone déjà finie et garde votre record de frappes, pour vous mesurer aux autres joueurs.",
     "54": "L’expérience fait monter de niveau et augmente l’intégrité, donc la marge d’erreur. Un débutant avance en tâtonnant, un expert fait le compte juste.",
     "55": "Les implants s’installent comme des options de <code>.vimrc</code>. L’implant relatif (<code>set relativenumber</code>) affiche les distances dans la marge : vous le trouvez dans la démo.",
     "56": "Le registre des glitchs répertorie chaque espèce avec la commande qui la bat le mieux : un aide-mémoire qu’on a envie de compléter.",

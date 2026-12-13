@@ -7,7 +7,7 @@ export type VueAccueil = 'splash' | 'menu' | 'code' | null;
 export interface Bilan {
   zone: string;
   frappes: number;
-  min: number;
+  seuil: number;
   or: boolean;
   record: boolean;
   ancien: number | null;
