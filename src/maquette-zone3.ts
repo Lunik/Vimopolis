@@ -22,7 +22,7 @@ const CARTE = [
   'T,,,S,,,,,,,,,====,,,,,,,T',
   'T.F..,,,,,,,,,====,,,,,,,T',
   'T.F.F,,,,,,,,,====,,,,,,,T',
-  'TD,,,,,,========,,,,,,,,,T',
+  'TD,,,,,,===,==,===,,,,,,,T',
   'TTMMMMTTTTMMMMMMTTTTTTTTTT',
   'TTTTTTTTTTTTTTTTTTTTTTTTTT'
 ];
@@ -244,7 +244,7 @@ function dessinerCarte(cv: HTMLCanvasElement, T: number, r0: number) {
     [9.05, 6.1, 'Serre'],
     [9.05, 14.0, 'allée aux trois étals'],
     [12.95, 1.0, 'Ascenseur'],
-    [12.95, 8.0, 'allée des caisses']
+    [12.95, 8.0, 'allée des caisses : d$']
   ];
   g.font = `600 ${Math.round(T * 0.26)}px ${TOKENS.police.dessin}`;
   g.textAlign = 'left';
@@ -326,7 +326,11 @@ ouvrir()</pre></div>
     f.appendChild(cap);
     el.appendChild(f);
   };
-  ajoute(tuiles, 'caisse', '<b>Caisse de souris</b><br>une file = un mot : <code>dw</code>');
+  ajoute(
+    tuiles,
+    'caisse',
+    '<b>Caisse de souris</b><br>une file = un mot : <code>dw</code><br>jusqu’au bout : <code>d$</code>'
+  );
   ajoute(tuiles, 'clic', '<b>Dalle CLIC</b><br>posée sur le vide : <code>cw</code>, puis <code>.</code>');
   ajoute(tuiles, 'pont', '<b>Tronçon « PONT »</b><br>à copier : <code>yw</code>, puis <code>p</code>');
   ajoute(tuiles, 'auvent', '<b>Auvent d’étal</b><br>décor du marché');

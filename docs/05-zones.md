@@ -87,11 +87,12 @@ Dans la ville, une **file de caisses** contiguës est un **mot**. On monte sur l
 
 | Touche | Dans la ville |
 |---|---|
-| <kbd>d</kbd> + mouvement | désintégrer ce que le mouvement traverse : <kbd>d</kbd><kbd>w</kbd> une file de caisses, <kbd>3</kbd><kbd>d</kbd><kbd>w</kbd> trois files de suite |
+| <kbd>0</kbd> / <kbd>$</kbd> | filer au début / au bout de la rue, comme <kbd>Maj</kbd><kbd>i</kbd> et <kbd>Maj</kbd><kbd>a</kbd> mais sans passer en Insertion ; une caisse ou un glitch arrête la course |
+| <kbd>d</kbd> + mouvement | désintégrer ce que le mouvement traverse : <kbd>d</kbd><kbd>w</kbd> une file de caisses, <kbd>3</kbd><kbd>d</kbd><kbd>w</kbd> trois files de suite, <kbd>d</kbd><kbd>$</kbd> toutes les caisses jusqu’au bout de la rue (ou jusqu’au premier glitch), <kbd>d</kbd><kbd>0</kbd> jusqu’au début |
 | <kbd>d</kbd><kbd>d</kbd> | vider toute la rue où se tient Cursy, d’un mur à l’autre |
-| <kbd>y</kbd> + mouvement, <kbd>y</kbd><kbd>y</kbd> | copier ce que le mouvement traverse (dalles écrites, caisses) dans le **registre**, sans y toucher |
+| <kbd>y</kbd> + mouvement (<kbd>y</kbd><kbd>w</kbd>, <kbd>y</kbd><kbd>$</kbd>…), <kbd>y</kbd><kbd>y</kbd> | copier ce que le mouvement traverse (dalles écrites, caisses) dans le **registre**, sans y toucher |
 | <kbd>p</kbd> / <kbd>Maj</kbd><kbd>p</kbd> | poser le contenu du registre sur la ligne vide, à l’est / à l’ouest de Cursy ; posé à plat, tout se traverse |
-| <kbd>c</kbd> + mouvement | arracher ce que le mouvement traverse et passer aussitôt en Insertion pour écrire à sa place |
+| <kbd>c</kbd> + mouvement (<kbd>c</kbd><kbd>w</kbd>, <kbd>c</kbd><kbd>$</kbd>…) | arracher ce que le mouvement traverse et passer aussitôt en Insertion pour écrire à sa place |
 | <kbd>.</kbd> | rejouer le dernier changement depuis la case de Cursy : un <kbd>d</kbd><kbd>w</kbd>, un <kbd>p</kbd>, un <kbd>c</kbd><kbd>w</kbd> avec son texte |
 
 Le HUD affiche le registre (`"` suivi de son contenu) et la touche en attente d’un mouvement (« d… », comme un compte). Comme dans Vim, <kbd>d</kbd> remplit lui aussi le registre : désintégrer une file de caisses puis <kbd>p</kbd>, c’est **déplacer** les caisses pour combler une coupure. Mais un <kbd>d</kbd> de trop écrase ce qu’on venait de copier : un piège voulu, qui prépare les Coffres des Registres.
@@ -112,7 +113,7 @@ On démarre avec toutes les routines des deux premières zones (comptes, <kbd>x<
    │
  Serre hydroponique : Ping (.) ─── allée aux trois étals (d w, puis . .)
    │
- Ascenseur (arrivée) ─── étal de Katia (d) ─── allée des caisses (d w) ─── Swap
+ Ascenseur (arrivée) ─── étal de Katia (d, 0, $) ─── allée des caisses (d $) ─── Swap
 ```
 
 On remonte le marché du sud au nord ; chaque allée se ferme sur une routine qu’il reste à installer.
@@ -123,8 +124,8 @@ La maquette est dessinée par le rendu du jeu, avec les caisses, les dalles CLIC
 
 ### Déroulé
 
-1. **Sortir de l’ascenseur de la Famiglia** et retrouver la camarade Katia, qui tient un étal de pièces détachées. Elle installe <kbd>d</kbd> : « <kbd>x</kbd>, c’est le marteau. <kbd>d</kbd>, c’est la scie. Tu dis quoi, et jusqu’où. »
-2. **Désintégrer l’allée des caisses** : monter sur la première caisse, <kbd>d</kbd><kbd>w</kbd>. La file est assez longue pour que <kbd>x</kbd> répété coûte cher.
+1. **Sortir de l’ascenseur de la Famiglia** et retrouver la camarade Katia, qui tient un étal de pièces détachées. Elle installe <kbd>d</kbd>, avec <kbd>0</kbd> et <kbd>$</kbd> pour dire « jusqu’au début » et « jusqu’au bout » : « <kbd>x</kbd>, c’est le marteau. <kbd>d</kbd>, c’est la scie. Tu dis quoi, et jusqu’où. »
+2. **Désintégrer l’allée des caisses** : trois files de caisses jusqu’au Swap. Monter sur la première caisse, puis <kbd>d</kbd><kbd>$</kbd> les efface toutes d’un coup ; <kbd>d</kbd><kbd>w</kbd> n’en efface qu’une, et <kbd>x</kbd> qu’une caisse.
 3. **Déboguer le glitch Swap** : *le tarvail paie* → *le travail paie*, objectif 4 frappes (<kbd>f</kbd><kbd>a</kbd> <kbd>x</kbd> <kbd>p</kbd>). Il apprend que ce qu’on retire part au registre.
 4. **Rejoindre Ping à la Serre hydroponique**, le simulateur du quartier : tailler des rangées identiques sans toucher aux jeunes pousses. Ping y farme et installe <kbd>.</kbd> : « Un geste rejoué, c’est du loot gratuit. »
 5. **Vider l’allée aux trois étals** : trois files de caisses alignées, une par rangée. <kbd>d</kbd><kbd>w</kbd>, puis <kbd>j</kbd> <kbd>.</kbd> et <kbd>j</kbd> <kbd>.</kbd>.
@@ -170,13 +171,16 @@ L’étoile d’or se calculera comme pour les deux premières zones, une fois l
 ### Ce que ça demande au moteur
 
 - **Combats** : un vrai <kbd>d</kbd><kbd>d</kbd> qui retire la ligne (aujourd’hui, il la vide), <kbd>y</kbd> avec mouvements, objets de texte et <kbd>y</kbd><kbd>y</kbd>, <kbd>Maj</kbd><kbd>p</kbd>, et un registre qui distingue les lignes entières des morceaux de ligne.
-- **Ville** : un opérateur en attente de son mouvement, le registre et le dernier changement dans l’état du jeu (et dans le code de progression), trois cases nouvelles (caisse, dalle CLIC, tronçon de passerelle copiable).
+- **Ville** : un opérateur en attente de son mouvement, le registre et le dernier changement dans l’état du jeu (et dans le code de progression), trois cases nouvelles (caisse, dalle CLIC, tronçon de passerelle copiable), et <kbd>0</kbd> et <kbd>$</kbd> en ville, qui reprennent la course de <kbd>Maj</kbd><kbd>i</kbd> et <kbd>Maj</kbd><kbd>a</kbd>.
 - **Solveurs** : le registre et le dernier changement agrandissent l’espace des états ; c’est la question ouverte de la feuille de route sur les quartiers trop grands.
 - **Dessins et son** : les sprites de Swap, de l’Usurpateur, du Botnet et du Répétiteur, les caisses et les dalles CLIC, le thème du marché.
 
+### Décisions
+
+- On garde la troupe actuelle : Katia, Ping, Root et Néko-chan, sans personnage propre au Marché.
+- La ville gagne <kbd>0</kbd> et <kbd>$</kbd>, pour <kbd>d</kbd><kbd>$</kbd>, <kbd>y</kbd><kbd>$</kbd> et <kbd>c</kbd><kbd>$</kbd>.
+
 ### Questions ouvertes
 
-- Faut-il un personnage propre au Marché (un marchand de la résistance), ou garder la troupe actuelle ?
-- Faut-il donner <kbd>0</kbd> et <kbd>$</kbd> à la ville, pour <kbd>d</kbd><kbd>$</kbd> « jusqu’au bout de l’étal » ?
 - Les objets de texte en ville : des étals entre parenthèses qu’on vide avec <kbd>d</kbd><kbd>i</kbd><kbd>(</kbd> depuis le bord, ou seulement en combat ?
 - Le registre écrasé par <kbd>d</kbd> : piège voulu, ou registre de copie protégé jusqu’à la zone 5 ?
