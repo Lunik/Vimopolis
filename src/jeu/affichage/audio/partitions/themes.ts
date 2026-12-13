@@ -72,6 +72,38 @@ export const INSERTION = construireZone({
   ]
 });
 
+/* Le Marché des Opérateurs : sol mineur, 132. Un marché couvert à la criée : Gm9, E♭maj7, Cm9, D7sus4, puis Gm9,
+   B♭maj7, Am7♭5 et D7, qui ramène au sol. La mélodie fait le commissaire-priseur : elle répète trois fois la même
+   note avant de retomber, comme une annonce qu'on rejoue, et finit sur un ré aigu tenu, adjugé. */
+export const OPERATEURS = construireZone({
+  id: 'operateurs',
+  bpm: 132,
+  basse: 'contretemps',
+  arp: 'montant',
+  tonalite: 10,
+  echo: 0.12,
+  grille: [
+    a('g2', 'g3 a#3 d4 a4', undefined, 'g4+d5'),
+    a('d#2', 'd#3 g3 a#3 d4', 'g3 a#3 d4 g4', 'd#4+a#4'),
+    a('c3', 'g3 a#3 d4 d#4', undefined, 'c5+g5'),
+    a('d3', 'a3 c4 d4 g4', undefined, 'd4+a4'),
+    a('g2', 'g3 a#3 d4 a4', undefined, 'g4+d5'),
+    a('a#2', 'a#3 d4 f4 a4', undefined, 'a#4+f5'),
+    a('a2', 'g3 a3 c4 d#4', undefined, 'a4+d#5'),
+    a('d3', 'f#3 c4 d4 a4', undefined, 'd4+a4')
+  ],
+  lead: [
+    'd5:2 d5:2 d5:2 c5:2 a#4:4 g4:4',
+    'g5:2 g5:2 g5:2 f5:2 d#5:4 d5:4',
+    'd#5:2 d5:2 c5:2 a#4:2 c5:4 g4:4',
+    'a4:2 c5:2 d5:6 g5:2 f5:2 d5:2',
+    'd5:2 d5:2 d5:2 c5:2 a#4:2 d5:2 g5:4',
+    'f5:2 f5:2 f5:2 d5:2 a#5:6 a5:2',
+    'a5:2 g5:2 d#5:2 c5:2 d#5:4 a4:4',
+    'f#5:2 a5:2 d6:8 .:4'
+  ]
+});
+
 /* Le menu et l'accueil : mi mineur, 92, plus lent et plus suspendu. C'est le thème du titre, d'un ciel de néon avant
    d'entrer dans la ville : Em9, Cmaj7, Am9, Bsus4, puis Em9, Cmaj7, Dadd9, Bsus4. La mélodie est rare, tenue, et
    monte vers un si aigu sans jamais conclure. */
@@ -104,5 +136,10 @@ export const MENU = construireZone({
 });
 
 /* Les thèmes qui s'enchaînent avec l'écran : huit mesures chacun. */
-export const THEMES: Record<string, Theme> = { 'bas-tampon': BAS_TAMPON, insertion: INSERTION, menu: MENU };
+export const THEMES: Record<string, Theme> = {
+  'bas-tampon': BAS_TAMPON,
+  insertion: INSERTION,
+  operateurs: OPERATEURS,
+  menu: MENU
+};
 export const themeDe = (zone: string): Theme => THEMES[zone] || BAS_TAMPON;

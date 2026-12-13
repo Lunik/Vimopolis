@@ -30,4 +30,4 @@ Les outils d’apprentissage de Vim sont souvent des listes d’exercices. Un RP
 
 ## La compétition
 
-Chaque zone a un **minimum de frappes**, calculé par un solveur. La finir rapporte une étoile d’argent ; la finir avec ce minimum rapporte l’**étoile d’or**. Le compteur de frappes et le bouton « Copier mon score » permettent de se mesurer entre joueurs. Le minimum de Petit-Octet est de **48 frappes**.
+Chaque zone a un **seuil de frappes**. La finir rapporte une étoile d’argent ; la finir sous ce seuil rapporte l’**étoile d’or**. Le seuil laisse un peu de marge au-dessus d’une bonne route : l’or demande d’être efficace, pas parfait, et le record reste à battre. Le compteur de frappes et le bouton « Copier mon score » permettent de se mesurer entre joueurs. L’or de Petit-Octet se gagne en **53 frappes** ou moins ; la meilleure route connue en fait 48.

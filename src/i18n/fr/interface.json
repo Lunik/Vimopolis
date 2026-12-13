@@ -100,7 +100,8 @@
         "3": "INT",
         "4": "XP <b>{{xp}}</b>",
         "5": "Frappes <b>{{frappes}}</b>",
-        "6": "Sim "
+        "6": "Sim ",
+        "7": "Registre : {{reg}}"
       }
     },
     "ligneMode": {
@@ -136,7 +137,12 @@
       "rel": "implant relatif",
       "ia": "écrire",
       "AI": "début et fin de rue",
-      "o": "ouvrir une ligne"
+      "o": "ouvrir une ligne",
+      "d": "opérateur, jusqu’où",
+      "point": "rejouer",
+      "y": "copier, poser",
+      "P": "poser à l’ouest",
+      "c": "changer"
     },
     "panneauMission": {
       "PanneauMission": {
@@ -170,10 +176,10 @@
         "1": " Nouveau record (ancien : {{ancien}}).",
         "2": "Étoile d’or !",
         "3": "Zone terminée : étoile d’argent",
-        "4": "<span>{{frappes}}</span> frappes · minimum possible {{min}}",
-        "5": "Vous avez trouvé une route parfaite. Pas une frappe de trop.",
+        "4": "<span>{{frappes}}</span> frappes · or : {{seuil}} max",
+        "5": "Sous le seuil de l’or. Et le record, vous pouvez encore le battre.",
         "7": "Zone suivante : {{nom}} (Entrée)",
-        "8": "Curseur · {{nom}} : {{frappes}} frappes {{etoile}} (minimum {{min}}). Ferez-vous mieux ?",
+        "8": "Curseur · {{nom}} : {{frappes}} frappes {{etoile}} (or : {{seuil}} max). Ferez-vous mieux ?",
         "9": "Score copié !",
         "6_one": "Encore {{count}} frappe à économiser pour l’or. {{conseil}}",
         "6_other": "Encore {{count}} frappes à économiser pour l’or. {{conseil}}"
@@ -190,10 +196,10 @@
     },
     "listeZones": {
       "ListeZones": {
-        "4": "Pas encore terminée · minimum {{min}} frappes",
+        "4": "Pas encore terminée · or : {{seuil}} frappes max",
         "5": "À venir"
       },
-      "record": "Record : <b>{{record}}</b> frappes <span>· minimum {{min}}</span>",
+      "record": "Record : <b>{{record}}</b> frappes <span>· or : {{seuil}} max</span>",
       "rejouer": "Rejouer",
       "jouer": "Jouer"
     },
@@ -201,7 +207,7 @@
       "MenuZones": {
         "1": "Copier mon score",
         "2": "Zones de Vimopolis",
-        "3": "<span>★</span> argent : zone terminée. <span2>★</span2> or : terminée avec le minimum de frappes possible. Seules les frappes en ville, en combat et en simulation comptent ; lire un dialogue est gratuit."
+        "3": "<span>★</span> argent : zone terminée. <span2>★</span2> or : terminée sous le seuil de frappes de la zone. Seules les frappes en ville, en combat et en simulation comptent ; lire un dialogue est gratuit."
       }
     },
     "panneauSauvegarde": {

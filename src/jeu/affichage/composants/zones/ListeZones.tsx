@@ -39,11 +39,11 @@ export function ListeZones() {
                   {sauvee ? (
                     <Trans
                       i18nKey="interface.zones.listeZones.record"
-                      values={{ record: sauvee.record, min: z.min }}
+                      values={{ record: sauvee.record, seuil: z.seuil }}
                       components={{ b: <b />, span: <span /> }}
                     />
                   ) : (
-                    <span>{t('interface.zones.listeZones.ListeZones.4', { min: z.min })}</span>
+                    <span>{t('interface.zones.listeZones.ListeZones.4', { seuil: z.seuil })}</span>
                   )}
                 </div>
               )}

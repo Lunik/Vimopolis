@@ -20,7 +20,8 @@ export function LigneMode() {
   );
 }
 
-/* Ce que le joueur est en train de taper : une commande « : », un préfixe (3, d…) ou le texte inséré. */
+/* Ce que le joueur est en train de taper : une commande « : », un préfixe (3, d…), un opérateur qui attend
+   son mouvement, ou le texte inséré. */
 function commandeEnCours() {
   const deuxPoints =
     JEU.mode === 'combat' && JEU.combat!.cmd !== null
@@ -31,5 +32,6 @@ function commandeEnCours() {
   if (deuxPoints) return deuxPoints;
   if (JEU.mode === 'combat') return JEU.combat!.vim.t.join('');
   if (JEU.mode === 'enigme') return JEU.enig!.pend;
-  return JEU.ins ? JEU.ins.txt : JEU.pend;
+  if (JEU.ins) return JEU.ins.txt;
+  return (JEU.op ? JEU.op.n + JEU.op.k : '') + JEU.pend;
 }

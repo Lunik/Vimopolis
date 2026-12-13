@@ -7,6 +7,8 @@ export const RANGEES: [string, string, string?][][] = [
     ['!', '!'],
     ['~', '~'],
     ['.', '.'],
+    ['$', '$'],
+    ['"', '"'],
     ['⌫', '<BS>', 'spe large']
   ],
   [...'1234567890'].map(c => [c, c]),

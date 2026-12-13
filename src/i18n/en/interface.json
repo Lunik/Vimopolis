@@ -100,7 +100,8 @@
         "3": "INT",
         "4": "XP <b>{{xp}}</b>",
         "5": "Keystrokes <b>{{frappes}}</b>",
-        "6": "Sim "
+        "6": "Sim ",
+        "7": "Register: {{reg}}"
       }
     },
     "ligneMode": {
@@ -136,7 +137,12 @@
       "rel": "relative implant",
       "ia": "write",
       "AI": "start and end of street",
-      "o": "open a line"
+      "o": "open a line",
+      "d": "operator, how far",
+      "point": "replay",
+      "y": "copy, lay",
+      "P": "lay to the west",
+      "c": "change"
     },
     "panneauMission": {
       "PanneauMission": {
@@ -170,10 +176,10 @@
         "1": " New record (previous: {{ancien}}).",
         "2": "Gold star!",
         "3": "Zone complete: silver star",
-        "4": "<span>{{frappes}}</span> keystrokes · best possible {{min}}",
-        "5": "You found a perfect route. Not a single keystroke wasted.",
+        "4": "<span>{{frappes}}</span> keystrokes · gold: {{seuil}} max",
+        "5": "Under the gold threshold. And your record can still be beaten.",
         "7": "Next zone: {{nom}} (Enter)",
-        "8": "Curseur · {{nom}}: {{frappes}} keystrokes {{etoile}} (best {{min}}). Can you beat it?",
+        "8": "Curseur · {{nom}}: {{frappes}} keystrokes {{etoile}} (gold: {{seuil}} max). Can you beat it?",
         "9": "Score copied!",
         "6_one": "{{count}} more keystroke to save for gold. {{conseil}}",
         "6_other": "{{count}} more keystrokes to save for gold. {{conseil}}"
@@ -190,10 +196,10 @@
     },
     "listeZones": {
       "ListeZones": {
-        "4": "Not finished yet · best {{min}} keystrokes",
+        "4": "Not finished yet · gold: {{seuil}} keystrokes max",
         "5": "Coming soon"
       },
-      "record": "Record: <b>{{record}}</b> keystrokes <span>· best {{min}}</span>",
+      "record": "Record: <b>{{record}}</b> keystrokes <span>· gold: {{seuil}} max</span>",
       "rejouer": "Replay",
       "jouer": "Play"
     },
@@ -201,7 +207,7 @@
       "MenuZones": {
         "1": "Copy my score",
         "2": "Zones of Vimopolis",
-        "3": "<span>★</span> silver: zone complete. <span2>★</span2> gold: complete with the fewest keystrokes possible. Only keystrokes in the city, in combat and in simulation count; reading a dialogue is free."
+        "3": "<span>★</span> silver: zone complete. <span2>★</span2> gold: complete within the zone’s keystroke threshold. Only keystrokes in the city, in combat and in simulation count; reading a dialogue is free."
       }
     },
     "panneauSauvegarde": {

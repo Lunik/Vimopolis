@@ -56,7 +56,7 @@
     "50": "Winning at or under the keystroke target gives a perfect debug and bonus experience. You quickly learn that <kbd>d</kbd><kbd>w</kbd> beats five <kbd>x</kbd>.",
     "51": "You can always disconnect with <kbd>:</kbd><kbd>q</kbd><kbd>!</kbd>. A crash sends you back to the hideout, with no other penalty.",
     "52": "RPG progression",
-    "53": "Each completed zone earns a silver star. Finishing it with the fewest keystrokes possible earns the gold star. The zones menu lets you replay a finished zone and keeps your keystroke record, to measure yourself against other players.",
+    "53": "Each completed zone earns a silver star. Finishing it within the zone’s keystroke threshold earns the gold star. The zones menu lets you replay a finished zone and keeps your keystroke record, to measure yourself against other players.",
     "54": "Experience levels you up and raises your integrity, and so your margin for error. A beginner advances by trial and error, an expert gets the count just right.",
     "55": "Implants install like <code>.vimrc</code> options. The relative implant (<code>set relativenumber</code>) shows distances in the margin: you’ll find it in the demo.",
     "56": "The glitch register lists each species with the command that beats it best: a cheat sheet you’ll want to complete.",

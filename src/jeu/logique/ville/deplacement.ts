@@ -2,7 +2,7 @@
    ou bondir par-dessus le flux de données ({w} {b}). */
 
 import { FX, JEU, annoncer, enTouches } from '../etat';
-import { LARGEUR_CARTE, SOLIDES, estBloquee, glitchEn, retenuParLeBloc } from './carte';
+import { LARGEUR_CARTE, SOLIDES, estBloquee, glitchEn, retenuParLeBloc, retient } from './carte';
 import { messageLigneVide } from './insertion';
 import { indice, rencontre } from './interactions';
 import { texte } from '../i18n';
@@ -23,6 +23,7 @@ export function marcher(d, n, txt) {
       if (pas === 0) {
         const t = JEU.M[nr][nc];
         if (t === ' ') annoncer(messageLigneVide(d), 'ko');
+        else if (t === 'V') annoncer(texte('jeu.ville.faille.marcher'), 'ko');
         else if (t === '~')
           annoncer(
             JEU.cap.has('w')
@@ -44,7 +45,7 @@ export function marcher(d, n, txt) {
       return rencontre(glitchEn(nr, nc).id);
     }
 
-    if (JEU.M[nr][nc] === 'o') {
+    if (retient(nr, nc)) {
       JEU.entree = depuis;
       break;
     }
@@ -61,9 +62,9 @@ export function bondir(sens, n, txt) {
   JEU.dir = [0, sens];
   const r = JEU.r,
     M = JEU.M;
-  if (M[r][JEU.c] === 'o') return annoncer(indice(), 'ko');
+  if (retient(r, JEU.c)) return annoncer(indice(), 'ko');
   const solide = cc => cc < 0 || cc >= LARGEUR_CARTE || (SOLIDES.includes(M[r][cc]) && M[r][cc] !== '~');
-  const arret = cc => M[r][cc] === 'o' || !!glitchEn(r, cc);
+  const arret = cc => retient(r, cc) || !!glitchEn(r, cc);
   const eau = cc => cc >= 0 && cc < LARGEUR_CARTE && M[r][cc] === '~';
   let franchi = false,
     couru = false;
@@ -76,7 +77,7 @@ export function bondir(sens, n, txt) {
 
     if (arret(p) || !eau(p + sens)) {
       if (p !== JEU.c) {
-        if (M[r][p] === 'o') JEU.entree = [r, p - sens];
+        if (retient(r, p)) JEU.entree = [r, p - sens];
         JEU.c = p;
         couru = true;
       }

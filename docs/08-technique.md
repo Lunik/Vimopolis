@@ -77,15 +77,16 @@ Une émulation de Vim sur une ou plusieurs lignes : mouvements, opérateurs <kbd
 | `parcours.test.ts` | une partie complète de Petit-Octet, jusqu’à la fin du chapitre |
 | `combats.test.ts` | la fuite par `:q!`, la défaite et le retour à la planque |
 | `dialogues.test.ts` | que chaque allié fait tourner ses répliques |
-| `solveur-minimum.test.ts` | le minimum de frappes de Petit-Octet (48) par Dijkstra, puis la route rejouée pour l’étoile d’or |
 | `insertion.test.ts` | une partie complète du District Insertion, avec <kbd>Effacer</kbd>, les routines manquantes et les trois combats |
 | `combats-insertion.test.ts` | que l’objectif de chaque combat du District Insertion est le minimum possible (IDA\*) |
-| `solveur-insertion.test.ts` | le minimum de frappes du District Insertion (78), puis la route rejouée |
+| `parcours-operateurs.test.ts` | une partie complète du Marché des Opérateurs, piège du registre compris, et le panneau du belvédère |
+| `combats-operateurs.test.ts` | que l’objectif de chaque combat du Marché est minimal (recherche de changement en changement) |
+| `etoiles.test.ts` | la route de référence de chaque zone, rejouée : elle finit la zone avec l’étoile d’or, et le seuil vaut la route plus 10 % |
 | `code.test.ts` | l’écriture et la lecture du code de progression : aller-retour, sel, altération, saisie, faux codes |
 | `compat.test.ts` | que les codes produits par l’ancien site (`codes-v1.json`) se relisent à l’identique |
 | `textes.test.ts` | que les textes français et anglais ont les mêmes clés, touches, valeurs et balises |
 
-Vitest a deux projets. `fr` lance tout ; `en` rejoue en anglais les parcours, les combats, les dialogues et les deux solveurs (`LANGUE=en`, solutions dans `tests/aide/langue.ts`) : aucune règle ne dépend de la langue. Les parcours, combats, dialogues et routes des solveurs sont aussi comparés à leur trace enregistrée, une par langue, dans `tests/__instantanes__/<langue>/`. Après un changement voulu (une réplique, une carte), `npx vitest run -u` réécrit ces traces : relire leur diff avant de valider. En CI, une trace absente fait échouer le test au lieu d’être écrite.
+Vitest a deux projets. `fr` lance tout ; `en` rejoue en anglais les parcours, les combats, les dialogues et les routes de référence (`LANGUE=en`, solutions dans `tests/aide/langue.ts`) : aucune règle ne dépend de la langue. Les parcours, combats et dialogues sont aussi comparés à leur trace enregistrée, une par langue, dans `tests/__instantanes__/<langue>/`. Après un changement voulu (une réplique, une carte), `npx vitest run -u` réécrit ces traces : relire leur diff avant de valider. En CI, une trace absente fait échouer le test au lieu d’être écrite.
 
 ```sh
 npm ci

@@ -10,9 +10,13 @@ const jouables = ZONES.filter(z => z.jouable),
 /* Les cas limites, puis 300 profils au hasard. */
 const cas: any[] = [
   { records: {}, stats: {}, succes: 0 },
-  { records: { [z1.id]: z1.min }, stats: { terminees: 1, frappes: z1.min, defaites: 0 }, succes: 0 },
   {
-    records: Object.fromEntries(jouables.map(z => [z.id, z.min])),
+    records: { [z1.id]: z1.plancher },
+    stats: { terminees: 1, frappes: z1.plancher, defaites: 0 },
+    succes: 0
+  },
+  {
+    records: Object.fromEntries(jouables.map(z => [z.id, z.plancher])),
     stats: { terminees: 9, frappes: 2000, defaites: 4 },
     succes: 0
   },
@@ -26,7 +30,7 @@ const cas: any[] = [
 for (let i = 0; i < 300; i++) {
   const records: Record<string, number> = {};
   jouables.forEach(z => {
-    if (Math.random() < 0.7) records[z.id] = z.min + Math.floor(Math.random() * 300);
+    if (Math.random() < 0.7) records[z.id] = z.plancher + Math.floor(Math.random() * 300);
   });
   cas.push({
     records,
@@ -84,11 +88,11 @@ describe('cohérence : des faux bien signés sont refusés', () => {
   const brut = (recs: Record<string, number>) => ZONES.slice(0, NB_ZONES_CODE).map(z => recs[z.id] || 0);
   const st = (t: number, f: number, d = 0) => ({ terminees: t, frappes: f, defaites: d });
   test.each([
-    ['record sous le minimum', codeBrut(brut({ [z1.id]: z1.min - 1 }), st(1, 500), 0, 7)],
-    ['zone à venir terminée', codeBrut(brut({ [z1.id]: z1.min, operateurs: 300 }), st(2, 900), 0, 7)],
+    ['record sous le plancher', codeBrut(brut({ [z1.id]: z1.plancher - 1 }), st(1, 500), 0, 7)],
+    ['zone à venir terminée', codeBrut(brut({ [z1.id]: z1.plancher, visuel: 300 }), st(2, 900), 0, 7)],
     ['frappes < somme des records', codeBrut(brut({ [z1.id]: 100, [z2.id]: 100 }), st(2, 150), 0, 7)],
     ['terminées < zones terminées', codeBrut(brut({ [z1.id]: 100, [z2.id]: 100 }), st(1, 900), 0, 7)],
-    ['frappes < terminées × minimum', codeBrut(brut({ [z1.id]: 100 }), st(50, 300), 0, 7)],
+    ['frappes < terminées × plancher', codeBrut(brut({ [z1.id]: 100 }), st(50, 300), 0, 7)],
     ['stats sans aucune zone', codeBrut(brut({}), st(0, 0, 3), 0, 7)],
     ['succès inconnu', codeBrut(brut({ [z1.id]: 100 }), st(1, 100), 1, 7)],
     ['succès inconnu, bit 31', codeBrut(brut({ [z1.id]: 100 }), st(1, 100), 0x80000000, 7)]
@@ -101,7 +105,8 @@ describe('cohérence : des faux bien signés sont refusés', () => {
 });
 
 test('les étoiles se déduisent du record', () => {
-  expect(etoiles(z1.id, z1.min)).toEqual({ argent: true, or: true });
-  expect(etoiles(z1.id, z1.min + 1)).toEqual({ argent: true, or: false });
+  expect(etoiles(z1.id, z1.plancher)).toEqual({ argent: true, or: true });
+  expect(etoiles(z1.id, z1.seuil)).toEqual({ argent: true, or: true });
+  expect(etoiles(z1.id, z1.seuil + 1)).toEqual({ argent: true, or: false });
   expect(etoiles(z1.id, 0)).toEqual({ argent: false, or: false });
 });

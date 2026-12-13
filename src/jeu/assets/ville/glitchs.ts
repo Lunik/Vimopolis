@@ -13,7 +13,21 @@ const MOTIFS_GLITCHS: Record<string, string[]> = {
   c2: ['1000001', '0111110', '1101011', '1111111', '1011101', '0100010'],
   i1: ['11011', '11111', '10101', '11011', '10001'],
   i2: ['011110', '111111', '110011', '111111', '011110', '001100'],
-  boucle: ['001111100', '011000110', '110000011', '100000001', '110000011', '011000110', '001111100']
+  boucle: ['001111100', '011000110', '110000011', '100000001', '110000011', '011000110', '001111100'],
+  o1: ['110011', '111111', '011110', '111111', '110011'],
+  o2: ['0111110', '1111111', '1010101', '1111111', '0110110', '0100010'],
+  o3: ['1010101', '0111110', '1101011', '0111110', '1010101'],
+  repetiteur: [
+    '000111000',
+    '001111100',
+    '011111110',
+    '110101011',
+    '111111111',
+    '011111110',
+    '010111010',
+    '110000011',
+    '100000001'
+  ]
 };
 
 /* Les yeux : la ligne, puis les colonnes. */
@@ -22,11 +36,25 @@ const YEUX_GLITCHS: Record<string, [number, number[]]> = {
   c2: [2, [2, 4]],
   i1: [2, [1, 3]],
   i2: [2, [1, 4]],
-  boucle: [3, [3, 5]]
+  boucle: [3, [3, 5]],
+  o1: [1, [1, 4]],
+  o2: [2, [2, 4]],
+  o3: [2, [2, 4]],
+  repetiteur: [3, [3, 5]]
 };
 
 /* La taille de chaque glitch sur la carte, en cases. */
-export const TAILLE_GLITCHS: Record<string, number> = { c1: 0.9, c2: 1.2, i1: 0.9, i2: 1, boucle: 1.5 };
+export const TAILLE_GLITCHS: Record<string, number> = {
+  c1: 0.9,
+  c2: 1.2,
+  i1: 0.9,
+  i2: 1,
+  boucle: 1.5,
+  o1: 1,
+  o2: 1.1,
+  o3: 1.1,
+  repetiteur: 1.6
+};
 
 /* Dessine le glitch id centré en (x, y), de taille s ; phase désynchronise son tremblement. */
 export function dessinerGlitch(g, x, y, s, now, phase, id) {

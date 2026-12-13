@@ -1,0 +1,25 @@
+départ         | monde (12,2) reg ∅ cap comptes,x,w,rel,ia,AI,o | Retrouver la camarade Katia, à son étal ({K}) | 
+katia          | monde (12,3) reg ∅ cap comptes,x,w,rel,ia,AI,o,d | Désintégrer l’allée des caisses ({d}{$}) | Nouvelles routines : {d} + mouvement, {0} et {$}
+caisses        | monde (12,5) reg ∅ cap comptes,x,w,rel,ia,AI,o,d | Désintégrer l’allée des caisses ({d}{$}) | {2l} · Des caisses à l’est : {d}{$} les désintègre jusqu’au bout de la rue.
+d$             | monde (12,5) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d | Déboguer le glitch Swap, au bout de l’allée ({$}) | {d$} : 5 cases retirées, parties au registre.
+o1 fin         | monde (12,12) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d | Lire le terminal de Root, à la Criée, au nord ({K}) | Glitch Swap débogué ! Le terminal de Root s’allume à la Criée, au nord.
+root           | monde (8,6) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Combler la passerelle coupée : {y}{w} sur le tronçon gravé, puis {p} au bord de la faille | Nouvelle routine : {P}, poser à l’ouest
+sur PONT       | monde (9,10) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Combler la passerelle coupée : {y}{w} sur le tronçon gravé, puis {p} au bord de la faille | {4l} · Le tronçon gravé : {y}{w} le copie dans le registre.
+a refusé       | monde (9,13) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Combler la passerelle coupée : {y}{w} sur le tronçon gravé, puis {p} au bord de la faille | {a} : on n’écrit pas au-dessus de la faille, les lettres y tombent. Copiez une dalle écrite avec {y}, puis posez-la avec {p} ou {P}.
+caisses tombent | monde (9,13) reg ▪▪▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P | Combler la passerelle coupée : {y}{w} sur le tronçon gravé, puis {p} au bord de la faille | {p} : « ▪▪▪▪ » posé sur la ligne vide. 4 cases sont tombées dans la faille : seule une dalle écrite y tient.
+yw             | monde (9,10) reg PONT cap comptes,x,w,rel,ia,AI,o,d,y,P | Combler la passerelle coupée : {y}{w} sur le tronçon gravé, puis {p} au bord de la faille | {yw} : « PONT » copié dans le registre. {p} le pose sur une ligne vide.
+p              | monde (9,17) reg PONT cap comptes,x,w,rel,ia,AI,o,d,y,P | Rejoindre Ping, à la Serre, au sud de la rive est | {p} : « PONT » posé sur la ligne vide.
+ping           | monde (12,21) reg PONT cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Vider les deux étals de la rive est ({d}{0}, puis {.}) | Nouvelle routine : {.}, rejouer le dernier changement
+étal A         | monde (8,24) reg PONT cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Vider les deux étals de la rive est ({d}{0}, puis {.}) | {4k} · Des caisses à l’ouest : {d}{0} les désintègre jusqu’au début de la rue.
+d0             | monde (8,24) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Vider les deux étals de la rive est ({d}{0}, puis {.}) | {d0} : 3 cases retirées, parties au registre.
+.              | monde (6,20) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,. | Déboguer le glitch Usurpateur, derrière le second étal | {.} rejoue {d0}.
+o2 fin         | monde (6,16) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Combler la passerelle haute, à l’ouest ({P}) : seul « PONT » tiendra au-dessus de la faille | Nouvelle routine : {c} + mouvement, changer
+piège          | monde (6,14) reg ▪▪▪ cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Combler la passerelle haute, à l’ouest ({P}) : seul « PONT » tiendra au-dessus de la faille | {P} pose « ▪▪▪ » : le dernier {d} a écrasé « PONT » dans le registre. Ce que vous aviez copié n’a pas bougé : recopiez-le avec {y}.
+recopie        | monde (9,14) reg PONT cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Combler la passerelle haute, à l’ouest ({P}) : seul « PONT » tiendra au-dessus de la faille | {yw} : « PONT » copié dans le registre. {p} le pose sur une ligne vide.
+P              | monde (6,13) reg PONT cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Recâbler l’allée des CLIC : {c}{w}, un mot, {Échap}, puis {.} | {P} : « PONT » posé sur la ligne vide.
+CLIC 1         | monde (2,10) reg PONT cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Recâbler l’allée des CLIC : {c}{w}, un mot, {Échap}, puis {.} | {l} · Une dalle CLIC, posée sur le vide. {c}{w} l’arrache et passe en Insertion ; ensuite, {.} rejoue le tout.
+cw             | monde (2,13) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Recâbler l’allée des CLIC : {c}{w}, un mot, {Échap}, puis {.} | Mode Normal. 4 dalles écrites.
+CLIC 2 .       | monde (2,18) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Déboguer le glitch Botnet | {.} rejoue {cwabcd⎋}.
+o3 fin         | monde (2,19) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Déboguer le Répétiteur, à la Halle | Glitch Botnet débogué ! La Halle aux enchères est ouverte.
+repetiteur fin | monde (3,22) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Prendre le monte-charge de la Halle | Le Répétiteur est débogué ! Le monte-charge de la Halle est déverrouillé.
+fin            | monde (2,24) reg CLIC cap comptes,x,w,rel,ia,AI,o,d,y,P,.,c | Chapitre 3 terminé. Prochain quartier : le Quartier Visuel. | Zone terminée en 164 frappes.
