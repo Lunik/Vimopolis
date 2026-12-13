@@ -115,5 +115,72 @@
     "110": "Puns come from computing, never at the expense of the instruction: the key to try is always in the line.",
     "111": "Curseur · <lien>Vimopolis</lien> · <a>source code</a>"
   },
-  "sommaire": "Contents"
+  "sommaire": "Contents",
+  "son": {
+    "nav": "Sound identity",
+    "titre": "Sound identity",
+    "intro": "Sound follows the palette rule: one place, one music. Everything is synthesised in the browser (no audio files), and sound never carries information on its own.",
+    "r1t": "A dark synthwave",
+    "r1d": "Between chiptune and neon: lightly saturated basses, wide pads that pump under the kick, echoing arpeggios, a clear bright lead.",
+    "r2t": "The 8-bit signature",
+    "r2d": "Under every theme, a tiny voice arpeggiates the bar’s chord on a narrow square wave, like consoles of old. It is the thread that ties every place together.",
+    "r3t": "One place, one music",
+    "r3d": "The menu, each zone and each character has its own key, tempo and melody: you can tell where you are by ear.",
+    "r4t": "The mode is audible",
+    "r4d": "Layers are added with the state: town, insertion (arpeggio and drums, brighter), combat (fast bass, hard kick), victory, defeat (a low pad alone).",
+    "r5t": "Sober and readable",
+    "r5d": "The echo stays in the background, the low end is kept for bass and kick, and theme changes are beat-synced crossfades.",
+    "r6t": "Adjustable",
+    "r6d": "Sound is muted and adjusted in the navigation (music and effects separately), and the setting is remembered.",
+    "ecouter": {
+      "titre": "Listen",
+      "intro": "Only one theme plays at a time; switching crossfades, as in the game. The button turns the sound on if it was muted.",
+      "themes": "Themes",
+      "menu": "Menu and title",
+      "bas-tampon": "Petit-Octet (zone 1)",
+      "insertion": "Insertion District (zone 2)",
+      "couches": {
+        "titre": "Title",
+        "menu": "Zone select",
+        "ville": "Town",
+        "insertion": "Insertion",
+        "combat": "Combat"
+      },
+      "bruitages": "Sound effects",
+      "jingles": "Fanfares",
+      "sons": {
+        "pas": "Step",
+        "bond": "Leap",
+        "mur": "Wall",
+        "erreur": "Refusal",
+        "dalle": "Tile placed",
+        "insEntree": "Enter Insertion",
+        "insSortie": "Leave Insertion",
+        "commande": "Command typed",
+        "eclat": "Block disintegrated",
+        "plouf": "Fall into the stream",
+        "coup": "Hit",
+        "morsure": "Bite",
+        "fuite": "Flee",
+        "menu": "Menu navigation",
+        "choix": "Choice",
+        "retour": "Back",
+        "replique": "Dialogue line",
+        "cle": "New routine",
+        "niveau": "Level",
+        "etoile": "Silver star",
+        "etoileOr": "Gold star",
+        "alerte": "Combat alert",
+        "frappe": "Keystroke",
+        "touche": "Key"
+      },
+      "jing": {
+        "zoneDebut": "Zone start",
+        "victoire": "Victory",
+        "defaite": "Defeat",
+        "zoneFinie": "Zone complete",
+        "titre": "Title"
+      }
+    }
+  }
 }

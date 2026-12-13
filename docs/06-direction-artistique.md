@@ -61,6 +61,18 @@ Chaque personnage est dessiné une fois, en vectoriel, dans une boîte de 100 un
 - **Ligne de mode**, comme dans Vim : NORMAL en cyan, COMBAT en magenta, INSERTION en lime, CANAL en ambre.
 - **Clavier virtuel** : touche inconnue éteinte, touche apprise allumée, touche tout juste gagnée qui pulse en lime.
 
+## Identité sonore
+
+Le son suit les mêmes règles que l’image : **une couleur, un seul sens** devient **un lieu, une musique**. Détail complet dans [la bande-son](10-bande-son.md).
+
+- **Palette sonore** : une synthwave sombre et nette, entre chiptune et néon. Basses légèrement saturées, pads larges et « pompés » sous la grosse caisse, arpèges à écho, cuivres synthétiques. Tout est synthétisé dans le navigateur, sans fichier son.
+- **Signature** : sous chaque thème, une petite voix 8 bits arpège l’accord de la mesure sur une onde carrée étroite, comme les consoles d’autrefois. C’est le fil qui relie tous les lieux.
+- **Un lieu, une musique** : le menu, chaque zone et chaque personnage ont leur tonalité, leur tempo et leur mélodie. À l’oreille, on sait où l’on est (menu en mi mineur, Petit-Octet en la mineur, District Insertion en ré majeur).
+- **Le mode s’entend** : les couches s’ajoutent selon l’état. Ville : pad, basse douce, mélodie clairsemée. Insertion (lime) : arpège et batterie pleine, plus lumineux. Combat (magenta) : basse rapide et caisse dure. Victoire : pad, arpège et mélodie doublée. Défaite : un pad grave seul.
+- **Les glitchs ont leur voix** : un arpège de carré qui bégaie et monte d’un demi-ton ; le Système, des sinus froids et numériques. Le héros n’a pas de thème : c’est le lead clair de la zone que l’on entend en jouant.
+- **Sobre et lisible** : l’écho reste en retrait (jamais une seconde mélodie), le grave est réservé à la basse et à la grosse caisse, et les transitions se font en fondu enchaîné, calé sur le tempo.
+- **Les bruitages** (pas, mur, bond, mode, coup, dégât, éclat, éclaboussure, menu) restent brefs et lisibles, un par action.
+
 ## Mouvement et accessibilité
 
 | Élément | Mouvement | Avec `prefers-reduced-motion` |

@@ -18,5 +18,9 @@
     "couper": "Turn sound off",
     "musique": "Music volume",
     "sons": "Sound effects volume"
+  },
+  "ecouter": {
+    "lancer": "Play: {{nom}}",
+    "arreter": "Stop: {{nom}}"
   }
 }

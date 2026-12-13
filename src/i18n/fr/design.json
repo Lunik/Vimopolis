@@ -115,5 +115,72 @@
     "110": "Les jeux de mots viennent de l’informatique, jamais au détriment de la consigne : la touche à essayer est toujours dans la réplique.",
     "111": "Curseur · <lien>Vimopolis</lien> · <a>code source</a>"
   },
-  "sommaire": "Sommaire"
+  "sommaire": "Sommaire",
+  "son": {
+    "nav": "Identité sonore",
+    "titre": "Identité sonore",
+    "intro": "Le son suit la règle de la palette : un lieu, une musique. Tout est synthétisé dans le navigateur (aucun fichier son), et le son ne porte jamais seul une information.",
+    "r1t": "Une synthwave sombre",
+    "r1d": "Entre chiptune et néon : basses légèrement saturées, pads larges qui pompent sous la grosse caisse, arpèges à écho, lead clair et brillant.",
+    "r2t": "La signature 8 bits",
+    "r2d": "Sous chaque thème, une petite voix arpège l’accord de la mesure sur une onde carrée étroite, comme sur les consoles d’autrefois. C’est le fil qui relie tous les lieux.",
+    "r3t": "Un lieu, une musique",
+    "r3d": "Le menu, chaque zone et chaque personnage ont leur tonalité, leur tempo et leur mélodie : on sait où l’on est à l’oreille.",
+    "r4t": "Le mode s’entend",
+    "r4d": "Les couches s’ajoutent selon l’état : ville, insertion (arpège et batterie, plus lumineux), combat (basse rapide, caisse dure), victoire, défaite (un pad grave seul).",
+    "r5t": "Sobre et lisible",
+    "r5d": "L’écho reste en retrait, le grave est réservé à la basse et à la grosse caisse, et les changements de thème se font en fondu enchaîné calé sur le tempo.",
+    "r6t": "Réglable",
+    "r6d": "Le son se coupe et se règle dans la navigation (musique et bruitages séparés), et le réglage est mémorisé.",
+    "ecouter": {
+      "titre": "Écouter",
+      "intro": "Un seul thème joue à la fois ; en changer fait un fondu enchaîné, comme dans le jeu. Le bouton lance le son s’il était coupé.",
+      "themes": "Thèmes",
+      "menu": "Menu et accueil",
+      "bas-tampon": "Petit-Octet (zone 1)",
+      "insertion": "District Insertion (zone 2)",
+      "couches": {
+        "titre": "Accueil",
+        "menu": "Choix des zones",
+        "ville": "Ville",
+        "insertion": "Insertion",
+        "combat": "Combat"
+      },
+      "bruitages": "Bruitages",
+      "jingles": "Fanfares",
+      "sons": {
+        "pas": "Pas",
+        "bond": "Bond",
+        "mur": "Mur",
+        "erreur": "Refus",
+        "dalle": "Dalle posée",
+        "insEntree": "Entrée en Insertion",
+        "insSortie": "Sortie d’Insertion",
+        "commande": "Commande tapée",
+        "eclat": "Bloc désintégré",
+        "plouf": "Chute dans le flux",
+        "coup": "Coup",
+        "morsure": "Morsure",
+        "fuite": "Fuite",
+        "menu": "Navigation du menu",
+        "choix": "Choix",
+        "retour": "Retour",
+        "replique": "Réplique",
+        "cle": "Nouvelle routine",
+        "niveau": "Niveau",
+        "etoile": "Étoile d’argent",
+        "etoileOr": "Étoile d’or",
+        "alerte": "Alerte de combat",
+        "frappe": "Frappe",
+        "touche": "Touche"
+      },
+      "jing": {
+        "zoneDebut": "Début de zone",
+        "victoire": "Victoire",
+        "defaite": "Défaite",
+        "zoneFinie": "Zone terminée",
+        "titre": "Titre"
+      }
+    }
+  }
 }

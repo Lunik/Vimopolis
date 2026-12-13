@@ -64,6 +64,10 @@ Passer d'un thème à l'autre ne coupe jamais net : c'est une bascule sur la gri
 
 Un bruitage est une petite liste de bips (forme d’onde, hauteur, glissando, durée, bruit) : voir `sons.ts`. Pas, bond, mur, refus, dalle posée, entrée et sortie du mode Insertion, commande tapée, bloc désintégré, chute dans le flux, coup, morsure, fuite, navigation dans les menus, nouvelle routine, niveau, étoile d’argent et d’or, alerte de combat.
 
+## Écouter sur le site
+
+Les pages [Design](https://lunik.github.io/Vimopolis/design/) et [Personnages](https://lunik.github.io/Vimopolis/personnages/) ont des boutons pour écouter les thèmes (menu, zones et leurs couches, personnages), les bruitages et les fanfares. Un seul thème joue à la fois, en changer fait le même fondu enchaîné que dans le jeu, et la musique s'arrête en quittant la page. Le code est dans `audio/apercu.ts` et `src/commun/Ecouter.tsx`.
+
 ## Réglages et accessibilité
 
 - Un interrupteur et deux curseurs (musique, bruitages) dans la navigation, retenus dans `curseur.audio.v1`.

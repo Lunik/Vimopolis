@@ -195,5 +195,26 @@
   "groupeExpression": "Expression",
   "dessins": {
     "echo": "bridge bridge"
+  },
+  "son": {
+    "titre": "Sound identity",
+    "intro": "Every speaking character has a theme: four looping bars behind their dialogue, with their own key, tempo and timbre. Cursy does not speak: the zone’s bright lead goes with them.",
+    "root": "C major, 84. A warm pluck over a wide pad; a melody that comes down to rest. His holograms play the same theme.",
+    "neko": "D major, 110. An FM bell over a shimmering pad: holographic, crystalline.",
+    "katia": "C major, 128. Bouncing square arpeggios over a rolling bass, soft drums: playful.",
+    "ping": "G major, 100. A pluck jingle with no drums: a farm tune.",
+    "puntatore": "A minor, 96. A low brass and a growling tritone over a heavy kick. Even as a hologram.",
+    "glitch": "E minor, 140. A stuttering square arpeggio that climbs a semitone, over the combat drums.",
+    "systeme": "A minor, 120. Cold digital sines: beeps over an 8-bit chord.",
+    "noms": {
+      "root": "Root",
+      "neko": "Néko-chan",
+      "katia": "Katia",
+      "ping": "Ping",
+      "puntatore": "Don Puntatore",
+      "glitch": "The glitches",
+      "systeme": "The System"
+    },
+    "ecouter": "Play the theme"
   }
 }

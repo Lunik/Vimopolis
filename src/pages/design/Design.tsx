@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { usePage } from '../../commun/page';
 import { Nav } from '../../commun/Nav';
+import { EcouterSon, EcouterTheme, useArretApercu } from '../../commun/Ecouter';
 import { TOKENS, alpha } from '../../design/tokens';
 import { Trans, useTranslation } from 'react-i18next';
 import './design.css';
@@ -8,6 +9,7 @@ import './design.css';
 export default function Design() {
   const { t } = useTranslation();
   usePage('design.page');
+  useArretApercu();
   return (
     <div className="p-commun p-design">
       <Nav variante="site" />
@@ -23,6 +25,7 @@ export default function Design() {
             <a href="#interface">{t('design.Design.7')}</a>
             <a href="#personnages">{t('design.Design.8')}</a>
             <a href="#mouvement">{t('design.Design.9')}</a>
+            <a href="#son">{t('design.son.nav')}</a>
             <a href="#ecriture">{t('design.Design.10')}</a>
           </nav>
         </header>
@@ -417,6 +420,110 @@ export default function Design() {
                 </tr>
               </tbody>
             </table>
+          </div>
+        </section>
+
+        <section className="section" id="son" aria-labelledby="h-son">
+          <h2 id="h-son">{t('design.son.titre')}</h2>
+          <p className="intro">{t('design.son.intro')}</p>
+          <div className="regles">
+            <div className="regle">
+              <h3>{t('design.son.r1t')}</h3>
+              <p>{t('design.son.r1d')}</p>
+            </div>
+            <div className="regle">
+              <h3>{t('design.son.r2t')}</h3>
+              <p>{t('design.son.r2d')}</p>
+            </div>
+            <div className="regle">
+              <h3>{t('design.son.r3t')}</h3>
+              <p>{t('design.son.r3d')}</p>
+            </div>
+            <div className="regle">
+              <h3>{t('design.son.r4t')}</h3>
+              <p>{t('design.son.r4d')}</p>
+            </div>
+            <div className="regle">
+              <h3>{t('design.son.r5t')}</h3>
+              <p>{t('design.son.r5d')}</p>
+            </div>
+            <div className="regle">
+              <h3>{t('design.son.r6t')}</h3>
+              <p>{t('design.son.r6d')}</p>
+            </div>
+          </div>
+          <h3>{t('design.son.ecouter.titre')}</h3>
+          <p>{t('design.son.ecouter.intro')}</p>
+          <div>
+            <h4>{t('design.son.ecouter.themes')}</h4>
+            <div className="rang-ecoute">
+              <strong>{t('design.son.ecouter.menu')}</strong>
+              <EcouterTheme theme="menu" couche="titre" label={t('design.son.ecouter.couches.titre')} />
+              <EcouterTheme theme="menu" couche="menu" label={t('design.son.ecouter.couches.menu')} />
+            </div>
+            <div className="rang-ecoute">
+              <strong>{t('design.son.ecouter.bas-tampon')}</strong>
+              <EcouterTheme theme="bas-tampon" couche="ville" label={t('design.son.ecouter.couches.ville')} />
+              <EcouterTheme
+                theme="bas-tampon"
+                couche="insertion"
+                label={t('design.son.ecouter.couches.insertion')}
+              />
+              <EcouterTheme
+                theme="bas-tampon"
+                couche="combat"
+                label={t('design.son.ecouter.couches.combat')}
+              />
+            </div>
+            <div className="rang-ecoute">
+              <strong>{t('design.son.ecouter.insertion')}</strong>
+              <EcouterTheme theme="insertion" couche="ville" label={t('design.son.ecouter.couches.ville')} />
+              <EcouterTheme
+                theme="insertion"
+                couche="insertion"
+                label={t('design.son.ecouter.couches.insertion')}
+              />
+              <EcouterTheme
+                theme="insertion"
+                couche="combat"
+                label={t('design.son.ecouter.couches.combat')}
+              />
+            </div>
+            <h4>{t('design.son.ecouter.bruitages')}</h4>
+            <div className="liste-ecoute">
+              <EcouterSon son="pas" label={t('design.son.ecouter.sons.pas')} />
+              <EcouterSon son="bond" label={t('design.son.ecouter.sons.bond')} />
+              <EcouterSon son="mur" label={t('design.son.ecouter.sons.mur')} />
+              <EcouterSon son="erreur" label={t('design.son.ecouter.sons.erreur')} />
+              <EcouterSon son="dalle" label={t('design.son.ecouter.sons.dalle')} />
+              <EcouterSon son="insEntree" label={t('design.son.ecouter.sons.insEntree')} />
+              <EcouterSon son="insSortie" label={t('design.son.ecouter.sons.insSortie')} />
+              <EcouterSon son="commande" label={t('design.son.ecouter.sons.commande')} />
+              <EcouterSon son="eclat" label={t('design.son.ecouter.sons.eclat')} />
+              <EcouterSon son="plouf" label={t('design.son.ecouter.sons.plouf')} />
+              <EcouterSon son="coup" label={t('design.son.ecouter.sons.coup')} />
+              <EcouterSon son="morsure" label={t('design.son.ecouter.sons.morsure')} />
+              <EcouterSon son="fuite" label={t('design.son.ecouter.sons.fuite')} />
+              <EcouterSon son="menu" label={t('design.son.ecouter.sons.menu')} />
+              <EcouterSon son="choix" label={t('design.son.ecouter.sons.choix')} />
+              <EcouterSon son="retour" label={t('design.son.ecouter.sons.retour')} />
+              <EcouterSon son="replique" label={t('design.son.ecouter.sons.replique')} />
+              <EcouterSon son="cle" label={t('design.son.ecouter.sons.cle')} />
+              <EcouterSon son="niveau" label={t('design.son.ecouter.sons.niveau')} />
+              <EcouterSon son="etoile" label={t('design.son.ecouter.sons.etoile')} />
+              <EcouterSon son="etoileOr" label={t('design.son.ecouter.sons.etoileOr')} />
+              <EcouterSon son="alerte" label={t('design.son.ecouter.sons.alerte')} />
+              <EcouterSon son="frappe" label={t('design.son.ecouter.sons.frappe')} />
+              <EcouterSon son="touche" label={t('design.son.ecouter.sons.touche')} />
+            </div>
+            <h4>{t('design.son.ecouter.jingles')}</h4>
+            <div className="liste-ecoute">
+              <EcouterSon jingle="zoneDebut" label={t('design.son.ecouter.jing.zoneDebut')} />
+              <EcouterSon jingle="victoire" label={t('design.son.ecouter.jing.victoire')} />
+              <EcouterSon jingle="defaite" label={t('design.son.ecouter.jing.defaite')} />
+              <EcouterSon jingle="zoneFinie" label={t('design.son.ecouter.jing.zoneFinie')} />
+              <EcouterSon jingle="titre" label={t('design.son.ecouter.jing.titre')} />
+            </div>
           </div>
         </section>
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Nav } from '../../commun/Nav';
 import { usePage } from '../../commun/page';
+import { EcouterTheme, useArretApercu } from '../../commun/Ecouter';
 import { RM } from '../../commun/mouvement';
 import { PERSOS } from '../../jeu/assets/personnages';
 import { Perso, type PropsPerso } from '../../jeu/affichage/personnages/Perso';
@@ -238,6 +239,7 @@ function Apercu() {
 
 export default function Personnages() {
   usePage('personnages.page');
+  useArretApercu();
   const { t: tr } = useTranslation(),
     fiche = useFiches();
   return (
@@ -402,6 +404,50 @@ export default function Personnages() {
             <p className="legende">{tr('personnages.Personnages.22')}</p>
             <Rang taille={140} mini={false} label={tr('personnages.Personnages.23')} />
             <p className="legende">{tr('personnages.Personnages.24')}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="band" style={{ paddingTop: 8 }}>
+        <div className="wrap">
+          <h2>{tr('personnages.son.titre')}</h2>
+          <p className="legende">{tr('personnages.son.intro')}</p>
+          <div className="regles">
+            <div className="regle">
+              <h3>{tr('personnages.son.noms.root')}</h3>
+              <p>{tr('personnages.son.root')}</p>
+              <EcouterTheme theme="perso:root" couche="ville" label={tr('personnages.son.ecouter')} />
+            </div>
+            <div className="regle">
+              <h3>{tr('personnages.son.noms.neko')}</h3>
+              <p>{tr('personnages.son.neko')}</p>
+              <EcouterTheme theme="perso:neko" couche="ville" label={tr('personnages.son.ecouter')} />
+            </div>
+            <div className="regle">
+              <h3>{tr('personnages.son.noms.katia')}</h3>
+              <p>{tr('personnages.son.katia')}</p>
+              <EcouterTheme theme="perso:katia" couche="ville" label={tr('personnages.son.ecouter')} />
+            </div>
+            <div className="regle">
+              <h3>{tr('personnages.son.noms.ping')}</h3>
+              <p>{tr('personnages.son.ping')}</p>
+              <EcouterTheme theme="perso:ping" couche="ville" label={tr('personnages.son.ecouter')} />
+            </div>
+            <div className="regle">
+              <h3>{tr('personnages.son.noms.puntatore')}</h3>
+              <p>{tr('personnages.son.puntatore')}</p>
+              <EcouterTheme theme="perso:puntatore" couche="ville" label={tr('personnages.son.ecouter')} />
+            </div>
+            <div className="regle">
+              <h3>{tr('personnages.son.noms.glitch')}</h3>
+              <p>{tr('personnages.son.glitch')}</p>
+              <EcouterTheme theme="perso:glitch" couche="ville" label={tr('personnages.son.ecouter')} />
+            </div>
+            <div className="regle">
+              <h3>{tr('personnages.son.noms.systeme')}</h3>
+              <p>{tr('personnages.son.systeme')}</p>
+              <EcouterTheme theme="perso:systeme" couche="ville" label={tr('personnages.son.ecouter')} />
+            </div>
           </div>
         </div>
       </section>

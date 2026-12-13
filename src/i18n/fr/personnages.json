@@ -201,5 +201,26 @@
   "groupeExpression": "Expression",
   "dessins": {
     "echo": "pont pont"
+  },
+  "son": {
+    "titre": "Identité sonore",
+    "intro": "Chaque personnage qui parle a son thème : quatre mesures qui bouclent en fond de son dialogue, avec sa tonalité, son tempo et son timbre. Cursy ne parle pas : c’est le lead clair de la zone qui l’accompagne.",
+    "root": "Do majeur, 84. Un pluck chaud sur un pad large ; une mélodie qui descend se poser. Ses hologrammes jouent le même thème.",
+    "neko": "Ré majeur, 110. Une cloche FM sur un pad qui scintille : holographique, cristalline.",
+    "katia": "Do majeur, 128. Des arpèges de carré qui sautillent sur une basse qui roule, caisse douce : espiègle.",
+    "ping": "Sol majeur, 100. Une ritournelle de pluck, sans batterie : un air de ferme.",
+    "puntatore": "La mineur, 96. Un cuivre grave et un tritone qui gronde, sur une caisse lourde. Même en hologramme.",
+    "glitch": "Mi mineur, 140. Un arpège de carré qui bégaie et monte d’un demi-ton, sur la caisse de combat.",
+    "systeme": "La mineur, 120. Des sinus froids et numériques : des bips sur un accord 8 bits.",
+    "noms": {
+      "root": "Root",
+      "neko": "Néko-chan",
+      "katia": "Katia",
+      "ping": "Ping",
+      "puntatore": "Don Puntatore",
+      "glitch": "Les glitchs",
+      "systeme": "Le Système"
+    },
+    "ecouter": "Écouter le thème"
   }
 }

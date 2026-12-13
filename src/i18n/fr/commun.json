@@ -18,5 +18,9 @@
     "couper": "Couper le son",
     "musique": "Volume de la musique",
     "sons": "Volume des bruitages"
+  },
+  "ecouter": {
+    "lancer": "Écouter : {{nom}}",
+    "arreter": "Arrêter : {{nom}}"
   }
 }
