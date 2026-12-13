@@ -25,7 +25,9 @@ export function CalqueSvg({
   const [n, setN] = useState<{ defs: Noeud[]; sortie: Noeud[] }>({ defs: [], sortie: [] });
   useImage(
     now => {
-      const g = new SvgCtx(prefixe);
+      /* La zone des lueurs couvre tout le calque, avec une marge : sans elle, le filtre s’arrêtait à 300 pixels
+         du coin, et ce qui brillait plus loin (glitchs, alliés, Cursy) perdait sa couche lumineuse. */
+      const g = new SvgCtx(prefixe, undefined, [-64, -64, largeur + 128, hauteur + 128]);
       dessiner(g, now);
       /* Synchrone : le calque suit la caméra dans la même image que le canvas. */
       flushSync(() => setN({ defs: g.defs, sortie: g.sortie }));
