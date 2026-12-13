@@ -370,18 +370,36 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
         g.fillStyle = COULEURS_VILLE.facade;
         g.fillRect(x, y + rh, T, fh);
         if (!ouest) g.fillRect(x, y + rh, 1, fh);
+        /* Chaque immeuble a sa lumière : la plupart blanche, certains ambrés ou bleutés. */
+        const lumiere = [
+          COULEURS_VILLE.window,
+          COULEURS_VILLE.amber,
+          COULEURS_VILLE.window,
+          COULEURS_VILLE.ice
+        ][hash(c, r >> 1) % 4];
         const fw = T * 0.16,
           fhh = Math.max(2, fh * 0.24);
         for (let ligne = 0; ligne < 2; ligne++)
           for (let col = 0; col < 3; col++) {
             const allume = hash(r * 7 + ligne, c * 5 + col) % 10 < 6;
-            g.fillStyle = allume ? COULEURS_VILLE.window : COULEURS_VILLE.roof2;
+            g.fillStyle = allume ? lumiere : COULEURS_VILLE.roof2;
             g.globalAlpha = allume ? 0.8 : 1;
             g.fillRect(x + T * (0.11 + col * 0.31), y + rh + fh * (0.2 + ligne * 0.42), fw, fhh);
           }
         g.globalAlpha = 1;
         g.fillStyle = COULEURS_VILLE.void;
         g.fillRect(x, y + T - 1.5, T, 1.5);
+        /* Une enseigne verticale au coin de quelques façades. */
+        if (!ouest && M[r][c] === 'T' && hash(r, c) % 3 === 0) {
+          const neon = [COULEURS_VILLE.magenta, COULEURS_VILLE.cyan, COULEURS_VILLE.lime][hash(c, r) % 3];
+          g.fillStyle = COULEURS_VILLE.void;
+          g.fillRect(x + T * 0.02, y + rh - T * 0.1, T * 0.18, fh * 0.96);
+          g.fillStyle = neon;
+          lueur(g, neon, 8);
+          for (let i = 0; i < 3; i++)
+            g.fillRect(x + T * 0.05, y + rh - T * 0.06 + i * fh * 0.3, T * 0.12, fh * 0.22);
+          eteindre(g);
+        }
       }
 
       /* Une antenne sur le bord nord d’un toit, jamais sur l’enceinte de la carte : un mât, et son feu rouge au bout. */
