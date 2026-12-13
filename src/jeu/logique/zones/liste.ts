@@ -43,7 +43,9 @@ export const ZONES: ZoneListee[] = [
     },
     get notions() {
       return texte('jeu.zones.liste.operateurs.notions');
-    }
+    },
+    min: 999,
+    jouable: true
   },
   {
     id: 'visuel',

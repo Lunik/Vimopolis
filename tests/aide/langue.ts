@@ -12,14 +12,56 @@ const SOLUTIONS = {
     c2: ['w', 'd', 'w', 'f', 'j', 'r', 'i'],
     i1: ['w', 'i', 'r', '<Esc>', 'w', 'w', 'a', 'i', '<Esc>'],
     i2: ['I', 'r', '<Esc>', 'A', 'n', '<Esc>'],
-    boucle: ['A', ' ', ':', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'sortir', '<Esc>']
+    boucle: ['A', ' ', ':', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'sortir', '<Esc>'],
+    o1: ['f', 'a', 'x', 'p'],
+    o2: ['w', 'c', 'w', ...'clavier', '<Esc>'],
+    o3: ['d', 'w', 'j', '.', 'j', '.', 'j', '.'],
+    repetiteur: [
+      'd',
+      'd',
+      'c',
+      'i',
+      '"',
+      ...'clavier',
+      '<Esc>',
+      'j',
+      '.',
+      'j',
+      '.',
+      'G',
+      'c',
+      'w',
+      ...'ouvrir',
+      '<Esc>'
+    ]
   },
   en: {
     c1: ['f', 'q', 'x', 'f', 'e', 'x'],
     c2: ['w', 'd', 'w', 'f', 'j', 'r', 'o'],
     i1: ['w', 'i', 'r', '<Esc>', 'f', 't', 'i', 'p', '<Esc>'],
     i2: ['I', 'r', '<Esc>', 'A', 'd', '<Esc>'],
-    boucle: ['A', ' ', 'd', 'o', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'break', '<Esc>']
+    boucle: ['A', ' ', 'd', 'o', '<Esc>', 'j', 'I', ' ', ' ', '<Esc>', 'o', ...'break', '<Esc>'],
+    o1: ['f', 'r', 'x', 'p'],
+    o2: ['w', 'c', 'w', ...'console', '<Esc>'],
+    o3: ['d', 'w', 'j', '.', 'j', '.', 'j', '.'],
+    repetiteur: [
+      'd',
+      'd',
+      'c',
+      'i',
+      '"',
+      ...'keypad',
+      '<Esc>',
+      'j',
+      '.',
+      'j',
+      '.',
+      'G',
+      'c',
+      'w',
+      ...'restart',
+      '<Esc>'
+    ]
   }
 };
 export const SOLUTION: Record<string, string[]> = SOLUTIONS[LANGUE];

@@ -2,7 +2,7 @@
    Ce qui change d’une zone à l’autre est délégué à ses règles (zoneCourante()). */
 
 import { JEU, REGLES, annoncer, zoneCourante } from '../etat';
-import { pnjEn } from './carte';
+import { pnjEn, retient } from './carte';
 import { ZONES } from '../zones/liste';
 import { texte } from '../i18n';
 
@@ -34,7 +34,7 @@ export function interagir() {
   const t = JEU.M[JEU.r]?.[JEU.c],
     acces = zoneCourante().acces[t];
   if (acces) return acces();
-  if (t === 'o') return annoncer(indice(), 'ko');
+  if (retient(JEU.r, JEU.c)) return annoncer(indice(), 'ko');
   annoncer(texte('jeu.ville.interactions.interagir.1'));
 }
 

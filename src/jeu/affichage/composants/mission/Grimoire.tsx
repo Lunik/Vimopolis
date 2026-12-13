@@ -10,8 +10,16 @@ const ROUTINES: [string[], string][] = [
   [['rel'], 'rel'],
   [['i', 'a'], 'ia'],
   [['I', 'A'], 'AI'],
-  [['o', 'O'], 'o']
+  [['o', 'O'], 'o'],
+  [['d', '0', '$'], 'd'],
+  [['.'], 'point'],
+  [['y', 'p'], 'y'],
+  [['P'], 'P'],
+  [['c'], 'c']
 ];
+
+/* La capacité derrière chaque nom : « point » est la routine {.}. */
+const capaciteDe = (nom: string) => (nom === 'point' ? '.' : nom);
 
 /* Une routine pas encore installée garde ses touches grisées et son nom caché. */
 export function Grimoire() {
@@ -19,7 +27,7 @@ export function Grimoire() {
   return (
     <div className="grim">
       {ROUTINES.map(([touches, capacite]) => {
-        const installee = capacite === 'toujours' || JEU.cap.has(capacite);
+        const installee = capacite === 'toujours' || JEU.cap.has(capaciteDe(capacite));
         return (
           <span key={capacite} style={{ display: 'contents' }}>
             {touches.map(touche => (

@@ -100,7 +100,8 @@
         "3": "INT",
         "4": "XP <b>{{xp}}</b>",
         "5": "Keystrokes <b>{{frappes}}</b>",
-        "6": "Sim "
+        "6": "Sim ",
+        "7": "Register: {{reg}}"
       }
     },
     "ligneMode": {
@@ -136,7 +137,12 @@
       "rel": "relative implant",
       "ia": "write",
       "AI": "start and end of street",
-      "o": "open a line"
+      "o": "open a line",
+      "d": "operator, how far",
+      "point": "replay",
+      "y": "copy, lay",
+      "P": "lay to the west",
+      "c": "change"
     },
     "panneauMission": {
       "PanneauMission": {

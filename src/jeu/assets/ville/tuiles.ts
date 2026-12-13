@@ -8,7 +8,7 @@ import { COULEURS_VILLE, policeMono } from './palette';
 import { JEU, zoneCourante } from '../../logique';
 
 /* Les cases qui se dessinent comme une rue. */
-const estUneRue = ch => ch === ',' || ch === 'o' || ch === 'E' || ch === 'L';
+const estUneRue = ch => ch === ',' || ch === 'o' || ch === 'E' || ch === 'L' || ch === '=';
 
 export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number, c: number, T: number) {
   const x = c * T,
@@ -111,6 +111,96 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
         eteindre(g);
       }
       break;
+    /* Une caisse de souris invendues (Marché des Opérateurs) : bois sombre, ruban magenta de la Famiglia,
+       une souris au pochoir. */
+    case '=': {
+      rue();
+      g.fillStyle = COULEURS_VILLE.bldg2;
+      rectArrondi(g, x + T * 0.1, y + T * 0.12, T * 0.8, T * 0.76, 3);
+      g.fill();
+      g.strokeStyle = COULEURS_VILLE.amber;
+      g.lineWidth = 1.5;
+      lueur(g, COULEURS_VILLE.amber, 6);
+      g.stroke();
+      eteindre(g);
+      g.strokeStyle = COULEURS_VILLE.edge;
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(x + T * 0.1, y + T * 0.5);
+      g.lineTo(x + T * 0.9, y + T * 0.5);
+      g.stroke();
+      g.fillStyle = COULEURS_VILLE.magenta;
+      g.globalAlpha = 0.8;
+      g.fillRect(x + T * 0.44, y + T * 0.12, T * 0.12, T * 0.76);
+      g.globalAlpha = 0.9;
+      g.fillStyle = COULEURS_VILLE.red;
+      g.beginPath();
+      g.ellipse(x + T * 0.27, y + T * 0.33, T * 0.09, T * 0.06, 0, 0, 7);
+      g.arc(x + T * 0.21, y + T * 0.27, T * 0.03, 0, 7);
+      g.fill();
+      g.strokeStyle = COULEURS_VILLE.red;
+      g.beginPath();
+      g.moveTo(x + T * 0.36, y + T * 0.33);
+      g.quadraticCurveTo(x + T * 0.42, y + T * 0.42, x + T * 0.38, y + T * 0.44);
+      g.stroke();
+      g.globalAlpha = 1;
+      break;
+    }
+    /* Une dalle CLIC de la Famiglia : posée sur le vide, rouge, et piégée. */
+    case 'C': {
+      dessinerTuile(g, ' ', r, c, T);
+      g.fillStyle = COULEURS_VILLE.void;
+      g.globalAlpha = 0.85;
+      g.fillRect(x + T * 0.06, y + T * 0.14, T * 0.88, T * 0.72);
+      g.globalAlpha = 1;
+      g.strokeStyle = COULEURS_VILLE.red;
+      g.lineWidth = 1.5;
+      lueur(g, COULEURS_VILLE.red, 10);
+      g.strokeRect(x + T * 0.06, y + T * 0.14, T * 0.88, T * 0.72);
+      g.font = policeMono(T * 0.5);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = COULEURS_VILLE.red;
+      g.fillText(JEU.lettres[r + ',' + c] || 'C', x + T / 2, y + T * 0.52);
+      eteindre(g);
+      break;
+    }
+    /* Un auvent d’étal du marché, rayé, sur la façade ; sur le comptoir, des touches en vrac. */
+    case 'M': {
+      dessinerTuile(g, 'T', r, c, T);
+      const couleurs = [
+        COULEURS_VILLE.magenta,
+        COULEURS_VILLE.amber,
+        COULEURS_VILLE.cyan,
+        COULEURS_VILLE.lime
+      ];
+      const col = couleurs[(hash(r, c >> 1) >> 2) % couleurs.length];
+      const haut = estUneRue(M[r - 1]?.[c]) || M[r - 1]?.[c] === '.';
+      const y0 = haut ? y : y + T * 0.45;
+      for (let i = 0; i < 4; i++) {
+        g.fillStyle = i % 2 ? COULEURS_VILLE.bldg : col;
+        g.globalAlpha = i % 2 ? 1 : 0.85;
+        g.fillRect(x + (i * T) / 4, y0, T / 4, T * 0.3);
+      }
+      g.globalAlpha = 1;
+      g.fillStyle = col;
+      lueur(g, col, 8);
+      for (let i = 0; i < 4; i++) {
+        g.beginPath();
+        g.arc(x + (i + 0.5) * (T / 4), y0 + T * 0.3, T / 8, 0, Math.PI);
+        g.fill();
+      }
+      eteindre(g);
+      g.font = policeMono(T * 0.22);
+      g.textAlign = 'center';
+      g.fillStyle = COULEURS_VILLE.window;
+      g.globalAlpha = 0.85;
+      const touches = 'dcyp.wbe';
+      g.fillText(touches[hash(c, r) % 8], x + T * 0.3, haut ? y + T * 0.72 : y + T * 0.2);
+      g.fillText(touches[hash(r, c + 3) % 8], x + T * 0.7, haut ? y + T * 0.72 : y + T * 0.2);
+      g.globalAlpha = 1;
+      break;
+    }
     /* Une fleur de néon. */
     case 'F': {
       sol();

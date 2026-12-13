@@ -104,6 +104,19 @@ export interface Insertion {
   txt: string;
 }
 
+/** Ce que retient le registre de la ville : une caisse (« = »), une dalle CLIC (« C ») ou une dalle écrite (« L »),
+    avec sa lettre. */
+export interface CaseCopiee {
+  t: string;
+  ch: string;
+}
+
+/** Un opérateur tapé ({d}, {c}, {y}) qui attend son mouvement, avec le compte tapé avant lui. */
+export interface OperateurEnAttente {
+  k: string;
+  n: string;
+}
+
 /** Une zone de Vimopolis, telle que la liste le menu. */
 export interface Zone {
   id: string;
@@ -154,7 +167,8 @@ export interface Jeu {
   entree: number[] | null;
   /** Les comptes ({4j}) sont-ils installés ? */
   chiffres: boolean;
-  /** Routines installées : « x », « w », « ia », « AI », « o », « rel », « comptes ». */
+  /** Routines installées : « x », « w », « ia », « AI », « o », « rel », « comptes »,
+      puis au Marché « d » (avec {0} et {$}), « . », « y » (avec {p}), « P » et « c ». */
   cap: Set<string>;
   /** Glitchs encore en vie, par identifiant. */
   vivants: Record<string, boolean>;
@@ -164,6 +178,16 @@ export interface Jeu {
   bavard: Record<string, number>;
 
   ins: Insertion | null;
+  /** L’opérateur en attente de son mouvement ({d}, {c}, {y}), ou null. */
+  op: OperateurEnAttente | null;
+  /** Le registre de la ville : ce que {d}, {c}, {x} et {y} ont pris, et que {p} pose. */
+  reg: CaseCopiee[];
+  /** Ce que {y} a copié en dernier : si un {d} l’a écrasé dans le registre, le {p} suivant le dit. */
+  copie: CaseCopiee[] | null;
+  /** Les touches du dernier changement, que {.} rejoue. */
+  dernier: string[] | null;
+  /** Les touches de la commande en cours de frappe. */
+  saisie: string[];
   dlg: Dialogue | null;
   combat: Combat | null;
   enig: Enigme | null;
@@ -199,6 +223,8 @@ export interface RegleZone {
   indice: (() => Texte) | null;
   /** Le mode Insertion est-il possible dans la ville ? */
   insertion: boolean;
+  /** Les opérateurs ({d}, {c}, {y}, {p}, {.}, {0}, {$}) existent-ils dans la ville ? */
+  operateurs?: boolean;
   /** Ce que fait {K} sur chaque case active (borne, accès, porte…). */
   acces: Record<string, () => void>;
   parler(p: Pnj, deja: boolean): void;

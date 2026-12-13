@@ -27,6 +27,15 @@ export function touchesApprises() {
   }
 
   if (JEU.cap.has('o') || enCombat('boucle')) aj('o');
+  /* Le Marché des Opérateurs. */
+  if (JEU.cap.has('d')) aj('d0$');
+  if (JEU.cap.has('.')) aj('.');
+  if (JEU.cap.has('y')) aj('yp');
+  if (JEU.cap.has('c')) aj('c');
+  if (enCombat('o1')) aj('fxp');
+  if (enCombat('o2')) aj('wc');
+  if (enCombat('o3')) aj('dwj.');
+  if (enCombat('repetiteur')) aj('dci"jG.cw');
   return s;
 }
 

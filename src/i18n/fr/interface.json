@@ -100,7 +100,8 @@
         "3": "INT",
         "4": "XP <b>{{xp}}</b>",
         "5": "Frappes <b>{{frappes}}</b>",
-        "6": "Sim "
+        "6": "Sim ",
+        "7": "Registre : {{reg}}"
       }
     },
     "ligneMode": {
@@ -136,7 +137,12 @@
       "rel": "implant relatif",
       "ia": "écrire",
       "AI": "début et fin de rue",
-      "o": "ouvrir une ligne"
+      "o": "ouvrir une ligne",
+      "d": "opérateur, jusqu’où",
+      "point": "rejouer",
+      "y": "copier, poser",
+      "P": "poser à l’ouest",
+      "c": "changer"
     },
     "panneauMission": {
       "PanneauMission": {

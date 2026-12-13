@@ -13,7 +13,8 @@
     "simulateur": "Simulateur de bond",
     "butin": "Butin",
     "sas": "Sas de la tour",
-    "ascenseur": "Ascenseur de la Famiglia"
+    "ascenseur": "Ascenseur de la Famiglia",
+    "monte-charge": "Monte-charge de la Halle"
   },
   "combat": {
     "combat": {
@@ -146,6 +147,42 @@
         "6": "La ligne de commande s’ouvrira dans la Spire. Ici, {:q!} sert à vous déconnecter d’un combat.",
         "7": "{{enTouches}} ne fait rien ici."
       }
+    },
+    "operateurs": {
+      "pasAppris": "{{enTouches}} : routine pas encore installée. {{qui}}",
+      "quiEnseigne": {
+        "d": "La camarade Katia la tient à son étal, près de l’ascenseur.",
+        ".": "Ping la farme à l’entrée de la Serre.",
+        "y": "Le terminal de Root, à la Criée, l’installe.",
+        "P": "Néko-chan l’ajoute, après Root.",
+        "c": "Le glitch Usurpateur garde le module de recâblage sur lui."
+      },
+      "attente": "{{enTouches}}… attend un mouvement : {w}, {b}, {$}, {0}, ou la même touche pour toute la rue. {Échap} annule.",
+      "mouvementInconnu": "{{enTouches}} : {{op}} attend un mouvement ({w}, {b}, {$}, {0}, {h}, {l}), ou {{op}} une seconde fois.",
+      "rien": {
+        "d": "{{enTouches}} : rien à désintégrer. Le mouvement ne traverse ni caisse ni dalle CLIC.",
+        "c": "{{enTouches}} : rien à arracher. Le mouvement ne traverse ni caisse ni dalle CLIC.",
+        "y": "{{enTouches}} : rien à copier. Le mouvement ne traverse ni caisse ni dalle."
+      },
+      "copie": "{{enTouches}} : « {{registre}} » copié dans le registre. {p} le pose sur une ligne vide.",
+      "retire_one": "{{enTouches}} : une case retirée, partie au registre.",
+      "retire_other": "{{enTouches}} : {{count}} cases retirées, parties au registre.",
+      "videDessous": "Dessous, une ligne vide à écrire.",
+      "insertion": "Insertion : écrivez à sa place, puis {Échap}.",
+      "registreVide": "Le registre est vide : {y} copie, {d} désintègre, et ce qu’ils prennent y part.",
+      "pasDeVide": {
+        "est": "{{enTouches}} pose le registre sur une ligne vide, juste à l’est de Cursy.",
+        "ouest": "{{enTouches}} pose le registre sur une ligne vide, juste à l’ouest de Cursy."
+      },
+      "pose": "{{enTouches}} : « {{registre}} » posé sur la ligne vide.",
+      "tropLong_one": "Une case n’a pas trouvé de place.",
+      "tropLong_other": "{{count}} cases n’ont pas trouvé de place.",
+      "tropCourt": "Le vide n’est pas comblé : il manque encore des cases.",
+      "ecrase": "{{enTouches}} pose « {{registre}} » : le dernier {d} a écrasé « {{copie}} » dans le registre. Ce que vous aviez copié n’a pas bougé : recopiez-le avec {y}.",
+      "rienARejouer": "{.} rejoue le dernier changement… mais vous n’avez encore rien changé.",
+      "rejoue": "{{enTouches}} rejoue {{touches}}.",
+      "dejaAuBout": "{{enTouches}} : Cursy est déjà au bout.",
+      "file": "{{enTouches}} : Cursy file jusqu’au bout de la rue."
     }
   },
   "zones": {
@@ -332,7 +369,8 @@
         }
       },
       "regles": {
-        "conseil": "Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide."
+        "conseil": "Pensez à {A} et {I}, filez avec {w} et {b}, et ouvrez la ligne au plus près du vide.",
+        "suite": "La zone suivante, le Marché des Opérateurs, est ouverte."
       }
     },
     "petitOctet": {
@@ -605,6 +643,204 @@
       "spire": {
         "nom": "Spire de Commande",
         "notions": "{/}, {:}{s}, {:}{g}"
+      }
+    },
+    "marcheOperateurs": {
+      "carte": {
+        "troncon": "PONT"
+      },
+      "introduction": {
+        "demarrerMarcheOperateurs": {
+          "1": [
+            "Marché des Opérateurs, 05 h 17. Le marché couvert de Vimopolis, où l’on échangeait des routines à la criée.",
+            "La Famiglia l’a racheté. Les allées croulent sous des caisses de souris invendues, et une passerelle a été coupée aux ciseaux."
+          ],
+          "2": [
+            "Benvenuto au Marché, piccolo. Ici, tout est à vendre : mes souris, mes clics, mes doubles-clics.",
+            "Mes gars ont tout empilé dans les allées. Tou veux passer ? Tou vas devoir couper. Ma tou sais même pas couper.",
+            "Mon commissaire-priseur, le Répétiteur, t’attend à la Halle. Il répète tout. Tout. Tout."
+          ],
+          "3": [
+            "Vos routines des deux premiers quartiers sont toujours installées : les comptes, {x}, {w} et {b}, et le mode Insertion au complet.",
+            "La camarade Katia tient un étal juste à côté de l’ascenseur. Placez-vous sur elle, puis {K}."
+          ]
+        }
+      },
+      "katia": {
+        "parlerAKatia": {
+          "1": [
+            "Davaï, Cursy ! Regarde-moi ces allées : des caisses de souris jusqu’au plafond. Avec {x}, tu en as pour la nuit.",
+            "{x}, c’est le marteau. {d}, c’est la scie. Tu dis quoi, et jusqu’où : {d} suivi d’un mouvement.",
+            "{d}{w} désintègre une file de caisses, comme un mot. {d}{$} tout jusqu’au bout de la rue, {d}{0} tout jusqu’au début. {d}{d}, toute la rue.",
+            "Et {$} et {0} tout seuls te font filer au bout ou au début de la rue. Je t’installe les trois.",
+            "Ce que tu désintègres ne disparaît pas : ça part au registre. Retiens ça, camarade."
+          ],
+          "2": "Nouvelles routines : {d} + mouvement, {0} et {$}",
+          "3": [
+            "Un opérateur, puis un mouvement. {d}{w}, {d}{$}, {d}{0}. C’est une phrase : un verbe, puis jusqu’où."
+          ],
+          "4": ["Ici, on vendait des routines à la criée. Maintenant, on vend des souris. Quelle époque."],
+          "5": [
+            "{d} et {x} remplissent le registre, comme {y}. Un seul registre, camarade : le dernier qui parle a raison."
+          ],
+          "6": [
+            "Ma grand-mère coupait le bois avec une scie à deux mains. Toi, tu as {d}{$}. Moins de sueur, plus de bois."
+          ]
+        }
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy ! Bienvenue à la Serre. Ici, Néko-chan faisait pousser des routines sous néon.",
+            "La Famiglia a posé trois étals de caisses entre les pousses. Je les ai comptés : trois fois les mêmes.",
+            "Refaire trois fois le même geste, c’est du grind. Moi, je farme : {.} rejoue ton dernier changement. Une frappe.",
+            "Vide le premier étal avec {d}{0}, file avec {0}, puis {.}. Et encore. Les pousses arrêtent la coupe : elles ne risquent rien.",
+            "Je te l’installe. Un geste rejoué, c’est du loot gratuit. Xièxie !"
+          ],
+          "2": "Nouvelle routine : {.}, rejouer le dernier changement",
+          "3": [
+            "{.} rejoue tout le changement : l’opérateur, son mouvement, et même le texte tapé après un {c}."
+          ],
+          "4": ["Un déplacement n’est pas un changement : {.} ne le rejoue pas. Tu bouges, puis {.}."],
+          "5": [
+            "Mes pousses ? Ce sont des fleurs de néon. Elles ne servent à rien. C’est pour ça que je les aime."
+          ],
+          "6": [
+            "Root dit que les vrais farmeurs tapent {.} les yeux fermés. Moi, je les garde ouverts : il y a des glitchs."
+          ]
+        }
+      },
+      "acces": {
+        "D": {
+          "1": [
+            "L’ascenseur de la Famiglia est déjà redescendu. Une affichette : « Marché des Opérateurs. Tout doit disparaître. »"
+          ]
+        },
+        "P": {
+          "1": ["Le terminal s’allume. Une odeur de nouilles sort du ventilateur, comme d’habitude."],
+          "2": [
+            "*slurp* Cursy ! Le Marché, c’est le quartier de la grammaire : un opérateur, puis un mouvement.",
+            "Au nord, la passerelle de la Criée a été coupée. Mais un tronçon a survécu juste à côté, gravé « PONT ».",
+            "{y} copie, comme {d}, mais sans rien casser : {y}{w} sur le tronçon, et il part au registre.",
+            "Puis {p} le pose sur la ligne vide, juste à l’est de toi. Pas besoin de tout réécrire.",
+            "Attention : {d} remplit le même registre. Un {d} entre les deux, et ton tronçon est écrasé."
+          ],
+          "3": "Nouvelles routines : {y} + mouvement, et {p}",
+          "4": [
+            "Et {P}, avec la majuscule, pose à l’ouest ! Plus haut, la passerelle est coupée une seconde fois… Root-senpai oublie toujours de le dire ♡"
+          ],
+          "5": "Nouvelle routine : {P}, poser à l’ouest",
+          "6": [
+            "*slurp* Le registre garde ce que tu as copié tant que rien ne l’écrase. Copie une fois, pose deux fois."
+          ],
+          "7": [
+            "Dans Vim, il y a des dizaines de registres. Ici, un seul. Néko-chan dit que les Coffres en cachent d’autres."
+          ],
+          "8": [
+            "{y}{y} copie toute la rue, {y}{$} jusqu’au bout. Le mouvement, c’est toujours lui qui dit jusqu’où."
+          ]
+        },
+        "E": {
+          "1": [
+            "Le monte-charge ne bouge pas. Un haut-parleur répète : « adjugé… adjugé… adjugé… »",
+            "Le Répétiteur bloque le mécanisme."
+          ],
+          "2": ["Le monte-charge s’ébranle dans un grincement de poulies."],
+          "3": [
+            "Tou sais couper, piccolo. Couper, copier, recoller. Et même répéter.",
+            "Ma tou vois même pas ce que tou coupes. Au Quartier Visuel, on verra si tou sais choisir.",
+            "Arrivederci… — Fin du chapitre 3."
+          ]
+        }
+      },
+      "quete": {
+        "queteMarcheOperateurs": {
+          "fin": "Chapitre 3 terminé. Prochain quartier : le Quartier Visuel.",
+          "insertion": "Mode Insertion : écrivez, puis {Échap}",
+          "operateur": "Un opérateur attend son mouvement : {w}, {b}, {$}, {0}…",
+          "katia": "Retrouver la camarade Katia, à son étal ({K})",
+          "caisses": "Désintégrer l’allée des caisses ({d}{$})",
+          "swap": "Déboguer le glitch Swap, au bout de l’allée ({$})",
+          "ping": "Rejoindre Ping, à la Serre, au nord",
+          "etals": "Vider les trois étals de la Serre ({d}{0}, {0}, {.})",
+          "root": "Lire le terminal de Root, à la Criée ({K})",
+          "criee": "Combler la passerelle coupée : {y}{w} sur le tronçon, puis {p} au bord",
+          "usurpateur": "Déboguer le glitch Usurpateur, au nord",
+          "haute": "Combler la seconde coupure, à l’ouest ({P})",
+          "clic": "Recâbler l’allée des CLIC : {c}{w}, un mot, {Échap}, puis {.}",
+          "botnet": "Déboguer le glitch Botnet",
+          "repetiteur": "Déboguer le Répétiteur, à la Halle",
+          "monteCharge": "Prendre le monte-charge de la Halle"
+        },
+        "indiceMarcheOperateurs": {
+          "caisse": "Une caisse vous retient. {d}{w} désintègre la file, {d}{$} tout jusqu’au bout, {x} une seule caisse.",
+          "caisseSansD": "Une caisse vous retient. {x} en retire une ; Katia, à son étal, a mieux.",
+          "clic": "Une dalle CLIC, posée sur le vide. {c}{w} l’arrache et passe en Insertion ; ensuite, {.} rejoue le tout.",
+          "clicSansC": "Une dalle CLIC, posée sur le vide. {x} la fait tomber, mais il faudra écrire à sa place.",
+          "troncon": "Le tronçon gravé : {y}{w} le copie dans le registre.",
+          "videEstRegistre": "Une ligne vide à l’est : {p} y pose le registre, {a} l’écrit.",
+          "videEst": "Une ligne vide à l’est : {a} pour l’écrire.",
+          "videOuestRegistre": "Une ligne vide à l’ouest : {P} y pose le registre, {i} l’écrit.",
+          "videOuest": "Une ligne vide à l’ouest : {i} pour l’écrire.",
+          "caissesEst": "Des caisses à l’est : {d}{$} les désintègre jusqu’au bout de la rue.",
+          "caissesOuest": "Des caisses à l’ouest : {d}{0} les désintègre jusqu’au début de la rue."
+        },
+        "lieuMarcheOperateurs": {
+          "caisses": "Marché des Opérateurs · l’allée des caisses",
+          "serre": "La Serre hydroponique",
+          "criee": "La Criée",
+          "passerelle": "La passerelle haute",
+          "clic": "L’allée des CLIC",
+          "halle": "La Halle aux enchères"
+        }
+      },
+      "rencontres": {
+        "rencontre": {
+          "o1": [
+            "Alerte : glitch Swap détecté !",
+            "Il intervertit les lettres deux par deux. {x} retire une lettre et la garde au registre ; {p} la repose juste après le curseur."
+          ],
+          "o2": [
+            "Alerte : glitch Usurpateur détecté !",
+            "Il remplace des mots entiers par les siens. {c}{w} arrache un mot et passe en Insertion : écrivez le bon, puis {Échap}."
+          ],
+          "o3": [
+            "Alerte : glitch Botnet détecté !",
+            "Il colle le même mot devant chaque ligne. Retirez-le une fois avec {d}{w}, puis {j} et {.} pour les suivantes."
+          ],
+          "puntatore": [
+            "Ah, te voilà à la Halle. Je te présente mon commissaire-priseur, le Répétiteur.",
+            "Il vend mes souris par lots. Il répète chaque annonce, et il s’arrête jamais. Comme une bonne publicité."
+          ],
+          "repetiteur": [
+            "etal(\"souris\")… etal(\"souris\")… etal(\"souris\")… adjugé, fermé !",
+            "Changez ce qui est entre guillemets avec {c}{i}{\"}, rejouez avec {.}, et la ligne en trop, {d}{d}."
+          ]
+        },
+        "victoire": {
+          "o1": "Glitch Swap débogué ! Ping vous attend à la Serre, au nord.",
+          "o2": [
+            "Le glitch Usurpateur se désagrège. Il laisse tomber un module encore chaud : le module de recâblage.",
+            "{c} suivi d’un mouvement arrache ce qu’il traverse, puis passe en Insertion pour écrire à sa place."
+          ],
+          "o2Annonce": "Nouvelle routine : {c} + mouvement, changer",
+          "o3": "Glitch Botnet débogué ! La Halle aux enchères est ouverte.",
+          "repetiteur": [
+            "Mamma mia… Mon commissaire-priseur. Il répétait si bien.",
+            "Va, prends le monte-charge. Ma au prochain quartier, tou devras voir ce que tou fais."
+          ],
+          "repetiteurAnnonce": "Le Répétiteur est débogué ! Le monte-charge de la Halle est déverrouillé."
+        },
+        "defaite": {
+          "1": ["Ah, ah ! Tou vois ? Couper, c’est fatigant. Cliquer, c’est reposant."],
+          "2": [
+            "On t’a rapatrié à mon étal, camarade. Ton intégrité est recompilée, et ce que tu as dégagé reste dégagé.",
+            "Un opérateur, un mouvement. Et si tu refais le même geste, {.}."
+          ]
+        }
+      },
+      "regles": {
+        "conseil": "Un opérateur, un mouvement : {d}{$} et {d}{0} d’un coup, {.} pour rejouer, et {y} une fois pour poser deux fois."
       }
     }
   },

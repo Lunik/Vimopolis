@@ -36,5 +36,7 @@ export const REGLES_DISTRICT_INSERTION: RegleZone = {
   get conseil() {
     return texte('jeu.zones.districtInsertion.regles.conseil');
   },
-  suite: ''
+  get suite() {
+    return texte('jeu.zones.districtInsertion.regles.suite');
+  }
 };

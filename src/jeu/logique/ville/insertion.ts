@@ -4,8 +4,9 @@
    {o} et {O} ouvrent une ligne en dessous ou au-dessus. {Échap} revient en mode Normal. */
 
 import { FX, JEU, annoncer, enTouches } from '../etat';
-import { estBloquee, glitchEn } from './carte';
+import { estBloquee, glitchEn, retient } from './carte';
 import { indice, rencontre } from './interactions';
+import { changementFini, noterTouche } from './changements';
 import { texte } from '../i18n';
 
 export const estVide = (r: number, c: number) => JEU.M[r]?.[c] === ' ';
@@ -28,13 +29,14 @@ export const ROUTINE_DE_LA_TOUCHE = { i: 'ia', a: 'ia', I: 'AI', A: 'AI', o: 'o'
 /* Qui installe chaque routine d’insertion (jeu.ville.insertion.quiEnseigne). */
 const quiEnseigne = (routine: string) => texte('jeu.ville.insertion.quiEnseigne.' + routine);
 
-/* {A} et {I} filent le long de la rue, comme le curseur file au bout de la ligne ; un glitch les arrête. */
+/* {A} et {I} (et {$} et {0} au Marché) filent le long de la rue, comme le curseur file au bout de la ligne ;
+   un glitch les arrête, un bloc ou une caisse aussi, juste avant. */
 export function filerAuBout(sens) {
   const r = JEU.r;
   let c = JEU.c;
   for (;;) {
     const nc = c + sens;
-    if (estBloquee(r, nc) || JEU.M[r][nc] === 'o') break;
+    if (estBloquee(r, nc) || retient(r, nc)) break;
     c = nc;
     if (glitchEn(r, c)) break;
   }
@@ -56,7 +58,7 @@ export function entrerEnInsertion(k, txt) {
       }),
       'ko'
     );
-  if (JEU.M[JEU.r][JEU.c] === 'o') return annoncer(indice(), 'ko');
+  if (retient(JEU.r, JEU.c)) return annoncer(indice(), 'ko');
   const sens = 'aAoO'.includes(k) ? 1 : -1;
   JEU.dir = [0, sens];
   const pile = [];
@@ -93,8 +95,10 @@ export function entrerEnInsertion(k, txt) {
 
 export function toucheInsertion(k: string) {
   const ins = JEU.ins;
+  noterTouche(k);
   if (k === '<Esc>') {
     JEU.ins = null;
+    changementFini();
     const n = ins.pile.length;
     const t = indice();
     return annoncer(

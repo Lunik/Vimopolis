@@ -13,7 +13,8 @@
     "simulateur": "Jump simulator",
     "butin": "Loot",
     "sas": "Tower airlock",
-    "ascenseur": "Famiglia elevator"
+    "ascenseur": "Famiglia elevator",
+    "monte-charge": "Market freight lift"
   },
   "combat": {
     "combat": {
@@ -146,6 +147,42 @@
         "6": "The command line will open in the Spire. Here, {:q!} disconnects you from a combat.",
         "7": "{{enTouches}} does nothing here."
       }
+    },
+    "operateurs": {
+      "pasAppris": "{{enTouches}}: routine not installed yet. {{qui}}",
+      "quiEnseigne": {
+        "d": "Comrade Katia keeps it at her stall, by the elevator.",
+        ".": "Ping farms it at the entrance of the Greenhouse.",
+        "y": "Root’s terminal, at the Auction Floor, installs it.",
+        "P": "Néko-chan adds it, after Root.",
+        "c": "The Usurper glitch keeps the rewiring module on itself."
+      },
+      "attente": "{{enTouches}}… waits for a motion: {w}, {b}, {$}, {0}, or the same key for the whole street. {Échap} cancels.",
+      "mouvementInconnu": "{{enTouches}}: {{op}} waits for a motion ({w}, {b}, {$}, {0}, {h}, {l}), or {{op}} a second time.",
+      "rien": {
+        "d": "{{enTouches}}: nothing to disintegrate. The motion crosses no crate and no CLIC tile.",
+        "c": "{{enTouches}}: nothing to tear out. The motion crosses no crate and no CLIC tile.",
+        "y": "{{enTouches}}: nothing to copy. The motion crosses no crate and no tile."
+      },
+      "copie": "{{enTouches}}: “{{registre}}” copied into the register. {p} puts it down on an empty line.",
+      "retire_one": "{{enTouches}}: one square removed, sent to the register.",
+      "retire_other": "{{enTouches}}: {{count}} squares removed, sent to the register.",
+      "videDessous": "Underneath, an empty line to write.",
+      "insertion": "Insert: write in its place, then {Échap}.",
+      "registreVide": "The register is empty: {y} copies, {d} disintegrates, and whatever they take goes there.",
+      "pasDeVide": {
+        "est": "{{enTouches}} puts the register down on an empty line, just east of Cursy.",
+        "ouest": "{{enTouches}} puts the register down on an empty line, just west of Cursy."
+      },
+      "pose": "{{enTouches}}: “{{registre}}” laid on the empty line.",
+      "tropLong_one": "One square found no room.",
+      "tropLong_other": "{{count}} squares found no room.",
+      "tropCourt": "The gap isn’t filled: squares are still missing.",
+      "ecrase": "{{enTouches}} lays “{{registre}}”: the last {d} overwrote “{{copie}}” in the register. What you copied hasn’t moved: copy it again with {y}.",
+      "rienARejouer": "{.} replays the last change… but you haven’t changed anything yet.",
+      "rejoue": "{{enTouches}} replays {{touches}}.",
+      "dejaAuBout": "{{enTouches}}: Cursy is already at the end.",
+      "file": "{{enTouches}}: Cursy dashes to the end of the street."
     }
   },
   "zones": {
@@ -328,7 +365,8 @@
         }
       },
       "regles": {
-        "conseil": "Think of {A} and {I}, dash with {w} and {b}, and open the line as close to the void as you can."
+        "conseil": "Think of {A} and {I}, dash with {w} and {b}, and open the line as close to the void as you can.",
+        "suite": "The next zone, the Operators’ Market, is open."
       }
     },
     "petitOctet": {
@@ -601,6 +639,196 @@
       "spire": {
         "nom": "Command Spire",
         "notions": "{/}, {:}{s}, {:}{g}"
+      }
+    },
+    "marcheOperateurs": {
+      "carte": {
+        "troncon": "SPAN"
+      },
+      "introduction": {
+        "demarrerMarcheOperateurs": {
+          "1": [
+            "Operators’ Market, 05:17. Vimopolis’s covered market, where routines used to be sold by auction.",
+            "The Famiglia bought it. The aisles are buried under crates of unsold mice, and a footbridge has been cut with scissors."
+          ],
+          "2": [
+            "Benvenuto to the Market, piccolo. Here, everything is for sale: my mice, my clicks, my double-clicks.",
+            "My boys stacked it all in the aisles. You wanna get through? You gotta cut. Ma you don’t even know how to cut.",
+            "My auctioneer, the Repeater, is waiting for you at the Hall. He repeats everything. Everything. Everything."
+          ],
+          "3": [
+            "Your routines from the first two districts are still installed: counts, {x}, {w} and {b}, and the whole Insert mode.",
+            "Comrade Katia runs a stall right next to the elevator. Stand on her, then {K}."
+          ]
+        }
+      },
+      "katia": {
+        "parlerAKatia": {
+          "1": [
+            "Davaï, Cursy! Look at these aisles: crates of mice up to the ceiling. With {x}, you’ll be here all night.",
+            "{x} is the hammer. {d} is the saw. You say what, and how far: {d} followed by a motion.",
+            "{d}{w} disintegrates a row of crates, like a word. {d}{$} everything to the end of the street, {d}{0} everything back to its start. {d}{d}, the whole street.",
+            "And {$} and {0} on their own make you dash to the end or the start of the street. I’m installing all three.",
+            "What you disintegrate doesn’t vanish: it goes to the register. Remember that, comrade."
+          ],
+          "2": "New routines: {d} + motion, {0} and {$}",
+          "3": ["An operator, then a motion. {d}{w}, {d}{$}, {d}{0}. It’s a sentence: a verb, then how far."],
+          "4": ["They used to auction routines here. Now they sell mice. What times we live in."],
+          "5": [
+            "{d} and {x} fill the register, just like {y}. One register, comrade: whoever speaks last is right."
+          ],
+          "6": ["My grandmother cut wood with a two-man saw. You have {d}{$}. Less sweat, more wood."]
+        }
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy! Welcome to the Greenhouse. Néko-chan used to grow routines here under neon.",
+            "The Famiglia put three stalls of crates between the sprouts. I counted them: three times the same thing.",
+            "Doing the same move three times is grinding. I farm instead: {.} replays your last change. One keystroke.",
+            "Clear the first stall with {d}{0}, dash with {0}, then {.}. And again. The sprouts stop the cut: they’re safe.",
+            "I’m installing it for you. A replayed move is free loot. Xièxie!"
+          ],
+          "2": "New routine: {.}, replay the last change",
+          "3": [
+            "{.} replays the whole change: the operator, its motion, and even the text typed after a {c}."
+          ],
+          "4": ["Moving isn’t a change: {.} doesn’t replay it. You move, then {.}."],
+          "5": ["My sprouts? They’re neon flowers. They’re useless. That’s why I love them."],
+          "6": [
+            "Root says real farmers type {.} with their eyes closed. I keep mine open: there are glitches around."
+          ]
+        }
+      },
+      "acces": {
+        "D": {
+          "1": [
+            "The Famiglia elevator has already gone back down. A little sign: “Operators’ Market. Everything must go.”"
+          ]
+        },
+        "P": {
+          "1": ["The terminal lights up. A smell of noodles comes out of the fan, as usual."],
+          "2": [
+            "*slurp* Cursy! The Market is the grammar district: an operator, then a motion.",
+            "Up north, the Auction Floor footbridge has been cut. But one piece survived right next to it, engraved “SPAN”.",
+            "{y} copies, like {d}, but without breaking anything: {y}{w} on that piece, and it goes to the register.",
+            "Then {p} lays it on the empty line, just east of you. No need to rewrite it all.",
+            "Careful: {d} fills the same register. One {d} in between, and your piece is overwritten."
+          ],
+          "3": "New routines: {y} + motion, and {p}",
+          "4": [
+            "And {P}, with the capital, lays it to the west! Further up, the footbridge is cut a second time… Root-senpai always forgets to say it ♡"
+          ],
+          "5": "New routine: {P}, lay to the west",
+          "6": [
+            "*slurp* The register keeps what you copied as long as nothing overwrites it. Copy once, lay twice."
+          ],
+          "7": [
+            "In Vim, there are dozens of registers. Here, just one. Néko-chan says the Vaults hide others."
+          ],
+          "8": ["{y}{y} copies the whole street, {y}{$} up to its end. The motion always says how far."]
+        },
+        "E": {
+          "1": [
+            "The freight lift doesn’t move. A loudspeaker repeats: “sold… sold… sold…”",
+            "The Repeater is jamming the mechanism."
+          ],
+          "2": ["The freight lift lurches into motion with a creak of pulleys."],
+          "3": [
+            "You know how to cut, piccolo. Cut, copy, paste. Even repeat.",
+            "Ma you don’t even see what you cut. In the Visual Quarter, we’ll see if you know how to choose.",
+            "Arrivederci… — End of chapter 3."
+          ]
+        }
+      },
+      "quete": {
+        "queteMarcheOperateurs": {
+          "fin": "Chapter 3 complete. Next district: the Visual Quarter.",
+          "insertion": "Insert mode: write, then {Échap}",
+          "operateur": "An operator waits for its motion: {w}, {b}, {$}, {0}…",
+          "katia": "Find Comrade Katia, at her stall ({K})",
+          "caisses": "Disintegrate the crate aisle ({d}{$})",
+          "swap": "Debug the Swap glitch, at the end of the aisle ({$})",
+          "ping": "Join Ping, at the Greenhouse, up north",
+          "etals": "Clear the Greenhouse’s three stalls ({d}{0}, {0}, {.})",
+          "root": "Read Root’s terminal, at the Auction Floor ({K})",
+          "criee": "Fill the cut footbridge: {y}{w} on the engraved piece, then {p} at the edge",
+          "usurpateur": "Debug the Usurper glitch, up north",
+          "haute": "Fill the second gap, to the west ({P})",
+          "clic": "Rewire the CLIC aisle: {c}{w}, a word, {Échap}, then {.}",
+          "botnet": "Debug the Botnet glitch",
+          "repetiteur": "Debug the Repeater, at the Hall",
+          "monteCharge": "Take the Hall’s freight lift"
+        },
+        "indiceMarcheOperateurs": {
+          "caisse": "A crate holds you. {d}{w} disintegrates the row, {d}{$} everything to the end, {x} a single crate.",
+          "caisseSansD": "A crate holds you. {x} removes one; Katia, at her stall, has better.",
+          "clic": "A CLIC tile, laid over the void. {c}{w} tears it out and enters Insert; then {.} replays the lot.",
+          "clicSansC": "A CLIC tile, laid over the void. {x} drops it, but you’ll have to write in its place.",
+          "troncon": "The engraved piece: {y}{w} copies it into the register.",
+          "videEstRegistre": "An empty line to the east: {p} lays the register there, {a} writes it.",
+          "videEst": "An empty line to the east: {a} to write it.",
+          "videOuestRegistre": "An empty line to the west: {P} lays the register there, {i} writes it.",
+          "videOuest": "An empty line to the west: {i} to write it.",
+          "caissesEst": "Crates to the east: {d}{$} disintegrates them to the end of the street.",
+          "caissesOuest": "Crates to the west: {d}{0} disintegrates them back to the start of the street."
+        },
+        "lieuMarcheOperateurs": {
+          "caisses": "Operators’ Market · the crate aisle",
+          "serre": "The hydroponic Greenhouse",
+          "criee": "The Auction Floor",
+          "passerelle": "The high footbridge",
+          "clic": "The CLIC aisle",
+          "halle": "The Auction Hall"
+        }
+      },
+      "rencontres": {
+        "rencontre": {
+          "o1": [
+            "Alert: Swap glitch detected!",
+            "It swaps letters two by two. {x} removes a letter and keeps it in the register; {p} puts it back just after the cursor."
+          ],
+          "o2": [
+            "Alert: Usurper glitch detected!",
+            "It replaces whole words with its own. {c}{w} tears out a word and enters Insert: type the right one, then {Échap}."
+          ],
+          "o3": [
+            "Alert: Botnet glitch detected!",
+            "It sticks the same word in front of every line. Remove it once with {d}{w}, then {j} and {.} for the next ones."
+          ],
+          "puntatore": [
+            "Ah, here you are at the Hall. Meet my auctioneer, the Repeater.",
+            "He sells my mice by the lot. He repeats every announcement, and he never stops. Like a good commercial."
+          ],
+          "repetiteur": [
+            "stall(\"mouse\")… stall(\"mouse\")… stall(\"mouse\")… sold, closed!",
+            "Change what’s between the quotes with {c}{i}{\"}, replay with {.}, and for the extra line, {d}{d}."
+          ]
+        },
+        "victoire": {
+          "o1": "Swap glitch debugged! Ping is waiting for you at the Greenhouse, up north.",
+          "o2": [
+            "The Usurper glitch falls apart. It drops a module that’s still warm: the rewiring module.",
+            "{c} followed by a motion tears out what it crosses, then enters Insert so you write in its place."
+          ],
+          "o2Annonce": "New routine: {c} + motion, change",
+          "o3": "Botnet glitch debugged! The Auction Hall is open.",
+          "repetiteur": [
+            "Mamma mia… My auctioneer. He repeated so well.",
+            "Go, take the freight lift. Ma in the next district, you’ll have to see what you’re doing."
+          ],
+          "repetiteurAnnonce": "The Repeater is debugged! The Hall’s freight lift is unlocked."
+        },
+        "defaite": {
+          "1": ["Ha, ha! You see? Cutting is tiring. Clicking is relaxing."],
+          "2": [
+            "We brought you back to my stall, comrade. Your integrity is recompiled, and what you cleared stays cleared.",
+            "An operator, a motion. And if you repeat the same move, {.}."
+          ]
+        }
+      },
+      "regles": {
+        "conseil": "An operator, a motion: {d}{$} and {d}{0} in one go, {.} to replay, and {y} once to lay twice."
       }
     }
   },

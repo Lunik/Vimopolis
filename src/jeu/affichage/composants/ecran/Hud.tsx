@@ -1,7 +1,8 @@
-import { JEU } from '../../../logique';
+import { JEU, texteRegistre, zoneCourante } from '../../../logique';
 import { Trans, useTranslation } from 'react-i18next';
 
-/* Le HUD : niveau, intégrité (une case par point), expérience, frappes, étoiles du simulateur. */
+/* Le HUD : niveau, intégrité (une case par point), expérience, frappes, étoiles du simulateur,
+   et au Marché des Opérateurs le registre, comme Vim l’écrit : « " » puis son contenu. */
 export function Hud() {
   const { t } = useTranslation();
   return (
@@ -27,6 +28,14 @@ export function Hud() {
           components={{ b: <b /> }}
         />
       </span>
+      {zoneCourante()?.operateurs ? (
+        <span
+          className="registre"
+          aria-label={t('interface.ecran.hud.Hud.7', { reg: texteRegistre(JEU.reg) })}
+        >
+          <kbd>"</kbd> <b>{texteRegistre(JEU.reg) || '∅'}</b>
+        </span>
+      ) : null}
       {JEU.etoiles ? (
         <span>
           {t('interface.ecran.hud.Hud.6')}
