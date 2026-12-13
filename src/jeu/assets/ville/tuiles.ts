@@ -201,21 +201,31 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.globalAlpha = 1;
       break;
     }
-    /* Une fleur de néon. */
+    /* Un réverbère : un mât courbé, une lanterne, et la flaque de lumière qu’elle pose au sol. */
     case 'F': {
       sol();
-      const cx = x + T * (0.35 + (h % 3) * 0.12),
-        cy = y + T * 0.55;
-      g.fillStyle = COULEURS_VILLE.edge;
-      g.fillRect(cx - 1, cy - T * 0.22, 2, T * 0.32);
-      g.fillStyle = COULEURS_VILLE.window;
-      g.globalAlpha = 0.8;
-      lueur(g, COULEURS_VILLE.window, 6);
+      const cx = x + T * (0.3 + (h % 3) * 0.1),
+        sy = y + T * 0.82;
+      const flaque = g.createRadialGradient(cx + T * 0.16, sy, 0, cx + T * 0.16, sy, T * 0.46);
+      flaque.addColorStop(0, COULEURS_VILLE.amber);
+      flaque.addColorStop(1, 'transparent');
+      g.fillStyle = flaque;
+      g.globalAlpha = 0.4;
       g.beginPath();
-      g.arc(cx, cy - T * 0.24, T * 0.06, 0, 7);
+      g.ellipse(cx + T * 0.16, sy, T * 0.46, T * 0.2, 0, 0, 7);
       g.fill();
-      eteindre(g);
       g.globalAlpha = 1;
+      g.strokeStyle = COULEURS_VILLE.edge;
+      g.lineWidth = Math.max(1.5, T / 16);
+      g.beginPath();
+      g.moveTo(cx, sy);
+      g.lineTo(cx, y + T * 0.3);
+      g.quadraticCurveTo(cx, y + T * 0.18, cx + T * 0.16, y + T * 0.2);
+      g.stroke();
+      g.fillStyle = COULEURS_VILLE.amber;
+      lueur(g, COULEURS_VILLE.amber, 10);
+      g.fillRect(cx + T * 0.1, y + T * 0.2, T * 0.14, T * 0.07);
+      eteindre(g);
       break;
     }
     /* Une rue ; le bloc corrompu (« o ») pose son sol de rue, il s’anime par-dessus. */
