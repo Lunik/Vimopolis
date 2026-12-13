@@ -13,3 +13,4 @@ Le concept complet du jeu, chapitre par chapitre. Les pages du site ([concept](h
 | 7 | [Écriture et ton](07-ecriture.md) | Le terminal parle, les alliés tutoient, chaque réplique enseigne. |
 | 8 | [Technique](08-technique.md) | Une application React, une logique de jeu testable dans Node, un solveur pour l’étoile d’or. |
 | 9 | [Feuille de route](09-feuille-de-route.md) | Tester la démo, ajouter le Réacteur, embarquer un vrai Vim. |
+| 10 | [Bande-son](10-bande-son.md) | Une synthwave synthétisée dans le navigateur, qui change avec la zone et le mode. |

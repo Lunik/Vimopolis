@@ -23,6 +23,9 @@
     "src/jeu/logique",
     "src/i18n/ressources.ts",
     "src/i18n/fr/*.json",
-    "src/i18n/en/*.json"
+    "src/i18n/en/*.json",
+    "src/jeu/affichage/audio/partitions",
+    "src/jeu/affichage/audio/chef.ts",
+    "src/jeu/affichage/audio/sons.ts"
   ]
 }

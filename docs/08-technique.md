@@ -57,11 +57,12 @@ Le jeu (`src/jeu/`) se range en trois parties, et chaque fichier ne fait qu’un
    - `rendu/` dessine, à chaque image d’une seule boucle d’animation (`boucle.ts`), la ville sur deux canvas (le sol, puis ce qui passe devant), avec la caméra, la parallaxe et les effets ; le combat et le Simulateur de bond suivent le même principe ;
    - `svg/` traduit les dessins en éléments SVG : `SvgCtx` enregistre les instructions du canvas et les rend en chemins, dégradés et filtres. Entre les deux canvas, un calque SVG porte Cursy, les PNJ et les glitchs ; `personnages/Perso.tsx` rend un personnage animé (clignement, respiration, hologramme) dans les dialogues et sur la planche ;
    - `composants/` range les composants React par partie de l’écran (écran, scène, combat, simulateur, accueil, menu des zones, panneau de mission, clavier) ;
+   - `audio/` joue la bande-son (Web Audio) : `chef.ts` décide de la musique d’après un instantané du jeu, appelé depuis `rafraichir()` ; le moteur n’est pas touché (voir [la bande-son](10-bande-son.md)) ;
    - `styles/` découpe la feuille du jeu de la même façon ; `jeu.css` les importe dans l’ordre de la cascade.
 
 ### Sauvegarde
 
-Les records et les étoiles sont gardés, zone par zone, dans le `localStorage` du navigateur (`curseur.zones.v1`), les statistiques et les succès à part (`curseur.profil.v1`). Ces clés n’ont pas changé avec le passage à React : la progression déjà enregistrée reste. L’identifiant interne de Petit-Octet reste `bas-tampon`, son ancien nom, pour ne pas effacer les records déjà enregistrés.
+Les records et les étoiles sont gardés, zone par zone, dans le `localStorage` du navigateur (`curseur.zones.v1`), les statistiques et les succès à part (`curseur.profil.v1`) ; les réglages du son sont dans `curseur.audio.v1`. Ces clés n’ont pas changé avec le passage à React : la progression déjà enregistrée reste. L’identifiant interne de Petit-Octet reste `bas-tampon`, son ancien nom, pour ne pas effacer les records déjà enregistrés.
 
 ### Combats
 

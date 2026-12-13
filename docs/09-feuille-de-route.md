@@ -14,12 +14,16 @@
 - Trois combats, dont la Boucle infinie sur plusieurs lignes ; leurs objectifs sont prouvés minimaux.
 - Étoile d’or calculée par solveur ; le menu des zones propose la zone suivante après une victoire.
 
+## Fait : la bande-son
+
+- Musique synthwave synthétisée, un thème par zone, des états par mode (ville, Insertion, combat, boss, victoire, défaite), les signatures des personnages et les bruitages ; voir [la bande-son](10-bande-son.md).
+
 ## Ensuite
 
 1. **Faire tester le chapitre 1 à cinq débutants** et mesurer où ils bloquent : quelle quête, quel combat, combien de frappes au-dessus de l’objectif.
 2. **Embarquer un vrai Vim** (Neovim ou vim.wasm) pour les combats, afin d’être fidèle à 100 %.
 3. **Ajouter au District Insertion son simulateur, le Réacteur**, puis écrire le Marché des Opérateurs (<kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, <kbd>.</kbd>).
-4. **Composer une bande-son synthwave** qui change avec le mode : Normal, Insertion, combat.
+4. **Écrire les thèmes des quatre zones à venir** et affiner le mixage à l’oreille.
 5. Ajouter au registre les glitchs Swap, Usurpateur, Inverti et Botnet, au fil des quartiers.
 
 ## Questions ouvertes

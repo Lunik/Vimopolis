@@ -40,6 +40,44 @@
   display: inline-block;
 }
 
+/* Le son : un interrupteur et deux volumes, juste avant la langue. */
+.son {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: 8px;
+}
+.son button {
+  font: 700 11px var(--police-mono);
+  letter-spacing: 0.06em;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--terminal-attenue);
+  cursor: pointer;
+}
+.son button[aria-pressed='true'] {
+  color: var(--neon-lime);
+  border-color: rgb(var(--neon-lime-rgb) / 0.45);
+}
+.son input[type='range'] {
+  width: 52px;
+  accent-color: var(--neon-lime);
+}
+.son button:focus-visible,
+.son input:focus-visible {
+  outline: 2px solid var(--neon-magenta);
+  outline-offset: 1px;
+}
+.p-commun .son button {
+  color: var(--ui-attenue);
+}
+.p-commun .son button[aria-pressed='true'] {
+  color: var(--ui-accent-2);
+  border-color: var(--ui-filet);
+}
+
 /* Le choix de la langue, au bout de la barre (sombre ou du site). */
 .langues {
   display: inline-flex;

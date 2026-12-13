@@ -4,6 +4,7 @@
 import { eteindre, lueur } from '../../assets/ville/outils';
 import { COULEURS_VILLE, policeMono } from '../../assets/ville/palette';
 import { FX } from '../../logique';
+import { sonsMoteur } from '../audio';
 
 /* Les effets en cours ; chacun s’efface en 900 ms. enig : effet du Simulateur plutôt que de la ville. */
 /* ---- Effets ---- */
@@ -22,17 +23,29 @@ interface Effet {
 }
 
 /* Le moteur appelle ces crochets ; ils ne font qu’enregistrer l’effet, dessiné à l’image suivante. */
-FX.label = (txt, r, c, enig) =>
+FX.label = (txt, r, c, enig) => {
   effetsEnCours.push({ k: 'label', txt, r, c, enig: !!enig, t0: performance.now() });
-FX.eclat = (r, c) => effetsEnCours.push({ k: 'eclat', r, c, t0: performance.now() });
-FX.plouf = (r, c, enig) =>
+  sonsMoteur.label();
+};
+
+FX.eclat = (r, c) => {
+  effetsEnCours.push({ k: 'eclat', r, c, t0: performance.now() });
+  sonsMoteur.eclat();
+};
+
+FX.plouf = (r, c, enig) => {
   effetsEnCours.push({ k: 'plouf', r, c, enig: !!enig, t0: performance.now() + 120 });
+  sonsMoteur.plouf();
+};
+
 FX.coup = () => {
   choc.secousse = performance.now();
+  sonsMoteur.coup();
 };
 
 FX.morsure = () => {
   choc.eclair = performance.now();
+  sonsMoteur.morsure();
 };
 
 /* S : le côté d’une case ; enig : on dessine les effets du Simulateur, ou ceux de la ville. */

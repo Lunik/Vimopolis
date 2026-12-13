@@ -70,4 +70,6 @@ Chaque personnage est dessiné une fois, en vectoriel, dans une boîte de 100 un
 | Fumée, curseur `>_` | dérive, clignotement | figés |
 | Touche apprise | pulsation lime | contour lime fixe |
 
+Le son se coupe et se règle dans la navigation, et ne porte jamais seul une information (voir [la bande-son](10-bande-son.md)).
+
 Cibles tactiles d’au moins 44 px sur le clavier virtuel. Tout se joue au clavier ; rien ne demande la souris, et pour cause.

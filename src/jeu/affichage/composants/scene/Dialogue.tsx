@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { JEU } from '../../../logique';
 import { PERSOS } from '../../../assets/personnages';
 import { enHologramme, qui, humeur } from '../../../assets/personnages/qui-parle';
@@ -6,6 +6,7 @@ import { UI } from '../../etat/interface';
 import { useJeu } from '../../etat/abonnement';
 import { caracteresVisibles, repliqueCourante } from '../../etat/dialogue';
 import { useImage } from '../../rendu/boucle';
+import { blipsDialogue } from '../../audio';
 import { Perso } from '../../personnages/Perso';
 import { Texte } from '../Texte';
 import { Trans } from 'react-i18next';
@@ -17,6 +18,12 @@ export function Dialogue() {
   const visible = JEU.mode === 'dialogue' && !UI.menu.ouvert && !UI.accueil.vue && !!JEU.dlg;
   const [now, setNow] = useState(0);
   useImage(setNow, 2, visible);
+  /* Un « blip » par caractère qui s’écrit, à la hauteur de la voix de qui parle. */
+  const visibles = visible ? caracteresVisibles(now || performance.now()) : 0;
+  const parle = visible ? JEU.dlg!.qui : '';
+  useEffect(() => {
+    if (parle) blipsDialogue(visibles, parle);
+  }, [visibles, parle]);
   if (!visible) return <div className="dlg" id="dlg" hidden></div>;
 
   const { nom, qui: locuteur } = JEU.dlg!,

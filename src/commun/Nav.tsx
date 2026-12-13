@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Langues } from './Langues';
+import { Son } from './Son';
 
 const LIENS = [
   ['/jeu/', 'jouer'],
@@ -25,6 +26,7 @@ export function Nav({ variante }: { variante: 'site' | 'jeu' }) {
               {t('commun.nav.' + cle)}
             </NavLink>
           ))}
+          <Son />
           <Langues />
         </div>
       </nav>
@@ -39,6 +41,7 @@ export function Nav({ variante }: { variante: 'site' | 'jeu' }) {
           {t('commun.nav.' + cle)}
         </NavLink>
       ))}
+      <Son />
       <Langues />
     </nav>
   );

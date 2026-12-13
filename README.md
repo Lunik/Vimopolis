@@ -55,3 +55,4 @@ Le workflow [`pages.yml`](.github/workflows/pages.yml) publie `dist/` à chaque 
 7. [Écriture et ton](docs/07-ecriture.md)
 8. [Technique](docs/08-technique.md)
 9. [Feuille de route](docs/09-feuille-de-route.md)
+10. [Bande-son](docs/10-bande-son.md)

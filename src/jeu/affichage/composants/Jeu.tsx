@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { JEU, ZONES } from '../../logique';
 import { Nav } from '../../../commun/Nav';
 import { usePage } from '../../../commun/page';
+import { arreterAudio } from '../audio';
 import { UI } from '../etat/interface';
 import { useJeu, notifier } from '../etat/abonnement';
 import { demarrer } from '../etat/partie';
@@ -31,6 +32,8 @@ export default function Jeu() {
     UI.sauve.msg = '';
     setPret(true);
     notifier();
+    /* En quittant le jeu, la musique s’arrête. */
+    return arreterAudio;
   }, []);
 
   useJeu();

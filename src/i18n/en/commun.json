@@ -10,5 +10,13 @@
     "groupe": "Language",
     "fr": "Français",
     "en": "English"
+  },
+  "son": {
+    "groupe": "Sound",
+    "bouton": "Sound",
+    "activer": "Turn sound on",
+    "couper": "Turn sound off",
+    "musique": "Music volume",
+    "sons": "Sound effects volume"
   }
 }

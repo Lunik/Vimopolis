@@ -26,7 +26,10 @@
     "src"
   ],
   "exclude": [
-    "src/jeu/logique"
+    "src/jeu/logique",
+    "src/jeu/affichage/audio/partitions",
+    "src/jeu/affichage/audio/chef.ts",
+    "src/jeu/affichage/audio/sons.ts"
   ],
   "references": [
     {

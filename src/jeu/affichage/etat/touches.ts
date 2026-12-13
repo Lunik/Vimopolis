@@ -1,6 +1,7 @@
 /* Traduit une touche du clavier physique dans la notation du moteur (<Esc>, <CR>, <BS>…), et l’aiguille :
    vers l’accueil, le menu des zones, l’accélération du dialogue, ou le moteur. */
 
+import { mettreAJourAudio } from '../audio';
 import { notifier } from './abonnement';
 import { toucheAccueil } from './accueil';
 import { allumerTouchesApprises } from './clavier-virtuel';
@@ -65,4 +66,5 @@ export function rafraichir() {
   suivreDialogue();
   allumerTouchesApprises();
   notifier();
+  mettreAJourAudio();
 }
