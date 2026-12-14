@@ -7,7 +7,7 @@ Chaque quartier enseigne une famille de commandes et la transforme en routine. L
 | 1 | **Petit-Octet** | <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, comptes, <kbd>x</kbd>, <kbd>f</kbd>, <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd>, <kbd>d</kbd><kbd>w</kbd>, <kbd>r</kbd> | se déplacer, désintégrer, bondir par-dessus le flux | le glitch écho | jouable |
 | 2 | **District Insertion** | <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd>, <kbd>Échap</kbd> | écrire des passerelles dans les lignes vides, ouvrir des lignes | la Boucle infinie, qui n’échappe jamais | jouable |
 | 3 | **Marché des Opérateurs** | <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, objets de texte, <kbd>.</kbd> | découper, copier, recâbler, rejouer un geste | le Répétiteur | jouable |
-| 4 | Quartier Visuel | <kbd>v</kbd> <kbd>Maj</kbd><kbd>v</kbd> <kbd>Ctrl</kbd><kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd> | déplacer des pans entiers d’immeubles | le Bloc-Golem | à venir |
+| 4 | **Quartier Visuel** | <kbd>v</kbd> <kbd>Maj</kbd><kbd>v</kbd> <kbd>Ctrl</kbd><kbd>v</kbd>, <kbd>~</kbd>, <kbd>&gt;</kbd> <kbd>&lt;</kbd>, insertion en bloc | choisir avant d’agir, réaligner des rangées, déplacer des pans entiers d’immeubles | le Bloc-Golem | en conception |
 | 5 | Coffres des Registres | <kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd> | mémoires nommées, drone qui rejoue vos gestes | l’Archiviste | à venir |
 | 6 | Spire de Commande | <kbd>/</kbd>, `:s`, `:g`, `:normal` | se téléporter par recherche, réécrire tout un quartier | Don Puntatore | à venir |
 
@@ -199,3 +199,119 @@ L’étoile d’or s’obtient en 148 frappes ou moins : la route de référence
 - Les objets de texte (<kbd>i</kbd><kbd>w</kbd>, <kbd>i</kbd><kbd>"</kbd>…) restent dans les combats : la ville n’a pas d’étals à vider de l’intérieur.
 - Le piège du registre est voulu : un seul registre, que <kbd>d</kbd> et <kbd>c</kbd> écrasent comme <kbd>y</kbd>. Le jeu ne gronde pas : quand <kbd>p</kbd> pose autre chose que ce qu’on venait de copier, le journal montre ce qu’a écrasé le dernier <kbd>d</kbd>. Le tronçon « PONT » reste en place, il suffit de le recopier. Les Coffres des Registres (zone 5) apporteront la vraie parade, les registres nommés.
 
+
+## Le Quartier Visuel, la zone 4
+
+Le quartier des galeries et des écrans géants. La Famiglia y a ouvert son **Studio Glisser-Déposer** : tout a été déplacé à la souris, et tout est retombé de travers. Une rangée d’immeubles a glissé de deux cases, des pans de façade ont été arrachés puis lâchés n’importe où, les enseignes se sont rallumées à l’envers, et des **cadres de sélection en pointillés**, les « fourmis » de la souris, verrouillent des cours entières. Don Puntatore l’avait annoncé : « Tou vois même pas ce que tou coupes. Au Quartier Visuel, on verra si tou sais choisir. »
+
+Au Marché, on disait l’opérateur, puis le mouvement. Ici, on fait l’inverse : on choisit d’abord, on voit ce qu’on a choisi, et on agit ensuite.
+
+### La règle de la zone
+
+> **On choisit d’abord, on agit ensuite. Ce qui est allumé sera touché, et rien d’autre.**
+
+<kbd>v</kbd> pose une ancre sous Cursy. Ses mouvements allument ensuite la zone choisie, en **aplat cyan**, en inverse vidéo comme Cursy lui-même, et la ligne de mode affiche `-- VISUEL --`, `-- VISUEL LIGNE --` ou `-- VISUEL BLOC --`. La touche suivante agit sur toute la zone allumée.
+
+En Visuel, Cursy reste au sol : c’est la **tête de sélection** qui se déplace, et elle survole les toits, les enseignes et les lignes vides. Sans cela, on ne pourrait jamais sélectionner une rangée d’immeubles, puisque Cursy ne marche pas dessus. <kbd>Échap</kbd>, ou l’opérateur, la ramène.
+
+| Touche | Dans la ville |
+|---|---|
+| <kbd>v</kbd> + mouvements | allumer des cases dans l’ordre de lecture : sur plusieurs rangées, la fin de la première, les rangées du milieu en entier, le début de la dernière ; c’est la forme d’une sélection de Vim, et on l’apprend en la voyant |
+| <kbd>Maj</kbd><kbd>v</kbd> | allumer des rangées entières |
+| <kbd>Ctrl</kbd><kbd>v</kbd> | allumer un rectangle : un pan d’immeuble |
+| <kbd>o</kbd> | sauter à l’autre bout de la sélection, pour la corriger sans tout recommencer |
+| <kbd>d</kbd> <kbd>y</kbd> <kbd>c</kbd> | agir sur la sélection, avec le registre unique du Marché |
+| <kbd>p</kbd> sur une sélection | échanger : la sélection part au registre, le registre prend sa place |
+| <kbd>~</kbd> | retourner les enseignes allumées dans la sélection |
+| <kbd>&gt;</kbd> / <kbd>&lt;</kbd> | pousser les rangées sélectionnées de deux cases vers l’est / l’ouest, avec un compte et <kbd>.</kbd> |
+| <kbd>Ctrl</kbd><kbd>v</kbd> puis <kbd>Maj</kbd><kbd>i</kbd> / <kbd>Maj</kbd><kbd>a</kbd> | écrire les mêmes dalles sur toutes les lignes vides du bloc, d’un seul geste |
+| <kbd>Échap</kbd> | éteindre la sélection sans rien toucher |
+
+Les **cadres de la Famiglia** sont la mécanique centrale. Un cadre en **pointillés magenta**, avec ses poignées aux coins, verrouille une zone. On le brise en sélectionnant **exactement** la même forme, puis en appliquant l’opérateur. Une sélection trop large abîme ce qui l’entoure. Une sélection trop étroite laisse des fourmis. Pour le moteur, il suffit de comparer deux ensembles de cases. Chaque mode a son cadre : un serpentin pour <kbd>v</kbd>, des rangées pour <kbd>Maj</kbd><kbd>v</kbd>, un rectangle pour <kbd>Ctrl</kbd><kbd>v</kbd>.
+
+Les **enseignes inversées** sont des cases nouvelles. En MAJUSCULES, allumées, elles barrent le passage. En minuscules, éteintes, on marche dessus. Comme une caisse du Marché, la première retient Cursy, et <kbd>~</kbd> sur la sélection les retourne toutes.
+
+On démarre avec toutes les routines des trois premières zones, au niveau 7.
+
+### Le plan
+
+```
+ LES GALERIES (v, ~)              LES AVENUES (V, < >)             LE CHANTIER (Ctrl-v)
+ cour au cadre serpentin ─── avenue du nord ─── échelle en bloc ── belvédère (implant)
+    │                               │                │
+ rue des Galeries : Inverti ─ avenue : Ping ─────── cour : terminal de Root, Colonne
+    │ enseignes GALERIE             │ rangée décalée          │ pan d’immeuble
+ Monte-charge ── Katia          avenue du sud : Décaleur ══ faille ══ Grand Écran : le Bloc-Golem, sas (sortie)
+```
+
+![Carte du Quartier Visuel](maquettes/zone4-carte.png)
+
+C’est une maquette de travail. Les tuiles, les personnages et les sprites viennent du rendu du jeu ; les sélections, les cadres, les enseignes, le Grand Écran et les sprites des nouveaux glitchs y sont peints par-dessus. Elle suit le déroulé ci-dessous, à deux réserves près (voir les questions ouvertes).
+
+### Déroulé
+
+1. **Sortir du monte-charge** et retrouver la camarade Katia. Elle installe <kbd>v</kbd> et <kbd>~</kbd> : « Avant de scier, tovarich, on trace au marqueur. »
+2. **Éteindre les enseignes GALERIE** qui barrent la rue : monter sur la première, puis <kbd>v</kbd><kbd>6</kbd><kbd>l</kbd><kbd>~</kbd>.
+3. **Déboguer le glitch Inverti**, rue des Galeries : *le nÉON bRILLE* → *le néon brille*.
+4. **Retrouver Ping** sur l’avenue. Il installe <kbd>Maj</kbd><kbd>v</kbd>, <kbd>&gt;</kbd> et <kbd>&lt;</kbd> : « Une rangée entière d’un coup, c’est du loot de raid. »
+5. **Réaligner la rangée décalée** : elle a glissé de deux cases vers l’est, et la rue transversale tombe dans un mur. Depuis le cul-de-sac, <kbd>Maj</kbd><kbd>v</kbd><kbd>j</kbd><kbd>&lt;</kbd>.
+6. **Déboguer le Décaleur**, avenue du sud : un bloc de code dont l’indentation est tombée.
+7. **Lire le terminal de Root**, dans la cour du Chantier. Il installe <kbd>Ctrl</kbd><kbd>v</kbd> ; Néko-chan ajoute l’insertion en bloc.
+8. **Briser le cadre rectangle** et déboguer le glitch **Colonne**, qu’il retenait.
+9. **Déplacer le pan d’immeuble** : <kbd>Ctrl</kbd><kbd>v</kbd> sur le pan, <kbd>d</kbd>, puis <kbd>p</kbd> au bord de la faille. Comme au Marché, seul ce qui est déjà construit tient au-dessus de la faille.
+10. **Déboguer le Bloc-Golem**, sous le Grand Écran (voir plus bas).
+11. **Prendre le sas**. Fin du chapitre 4 ; Don Puntatore donne rendez-vous aux Coffres des Registres.
+
+Deux passages sont facultatifs :
+- **La cour des Galeries** est fermée par un cadre en serpentin, la première vraie leçon de <kbd>v</kbd> sur plusieurs rangées. Elle garde le panneau d’affichage du quartier.
+- **L’échelle du Chantier** est faite de quatre lignes vides empilées. <kbd>Ctrl</kbd><kbd>v</kbd><kbd>3</kbd><kbd>k</kbd><kbd>Maj</kbd><kbd>i</kbd>, une lettre, puis <kbd>Échap</kbd> l’écrivent d’un coup. En haut, le belvédère garde l’implant `cursorcolumn`, qui éclaire la colonne de Cursy et aide à viser les blocs.
+
+### Les glitchs
+
+Ces solutions sont vérifiées dans un vrai Vim, avec `shiftwidth=2`, mais aucune n’est encore prouvée minimale.
+
+| Glitch | Texte corrompu → texte sain | Une solution |
+|---|---|---|
+| Inverti | *le nÉON bRILLE* → *le néon brille* | <kbd>w</kbd><kbd>l</kbd><kbd>3</kbd><kbd>~</kbd><kbd>w</kbd><kbd>l</kbd><kbd>5</kbd><kbd>~</kbd>, 8 frappes |
+| Décaleur | *pour rue: / allumer() / éteindre()* → les deux dernières lignes indentées | <kbd>j</kbd><kbd>Maj</kbd><kbd>v</kbd><kbd>j</kbd><kbd>&gt;</kbd>, 4 frappes ; <kbd>j</kbd><kbd>&gt;</kbd><kbd>j</kbd> en fait 3 |
+| Colonne | *#rue / #pont / #toit* → *rue / pont / toit* | <kbd>Ctrl</kbd><kbd>v</kbd><kbd>2</kbd><kbd>j</kbd><kbd>d</kbd>, 4 frappes |
+
+**Le Bloc-Golem**, le boss. Son texte est son corps : chaque réparation remet un membre en place, et vaincu, il s’effondre en dalles alignées.
+
+```
+golem:                    golem:
+#reveiller()                reveiller()
+#PORTER(PAN)                porter(pan)
+#marcher()                  marcher()
+SOURIS SOURIS
+```
+
+Le combat a trois phases : la colonne de `#` en bloc, la casse retournée, puis la ligne en trop. Deux routes de 15 frappes, vérifiées dans Vim :
+
+```
+j Ctrl-v 2j c␣␣⎋ | j g~~ | G dd
+j Ctrl-v 2j d | >2j | j g~~ | G dd
+```
+
+### Le Visuel ne gagne pas toujours
+
+Les objectifs des combats suivent le minimum prouvé. Or le Visuel coûte souvent une frappe de plus que la forme opérateur + mouvement : <kbd>&gt;</kbd><kbd>j</kbd> bat <kbd>Maj</kbd><kbd>v</kbd><kbd>j</kbd><kbd>&gt;</kbd>, et <kbd>3</kbd><kbd>~</kbd> bat <kbd>v</kbd><kbd>2</kbd><kbd>l</kbd><kbd>~</kbd>. C’est vrai dans Vim, et le jeu ne doit pas le cacher. Il y a deux conséquences :
+
+- **En ville**, le Visuel reste indispensable : les cadres demandent une forme exacte, et la tête de sélection est la seule à survoler les toits.
+- **En combat**, seul <kbd>Ctrl</kbd><kbd>v</kbd> gagne nettement, sur les colonnes et l’insertion en bloc. Les combats de <kbd>v</kbd> et de <kbd>Maj</kbd><kbd>v</kbd> acceptent qu’une forme opérateur fasse mieux. Quand c’est le cas, le journal la montre, comme le veut l’écriture du jeu : il ne gronde pas, il montre la commande plus courte.
+
+### Ce que ça demande au moteur
+
+- **Ville** : un mode Visuel dans l’état du jeu (son type, l’ancre, la tête de sélection), qu’on éteint à la sauvegarde plutôt que de le mettre dans le code de progression. Il faut aussi trois cases nouvelles (enseigne, cadre, pan mobile), le déplacement d’une rangée par <kbd>&gt;</kbd> et <kbd>&lt;</kbd>, et l’insertion en bloc sur les lignes vides.
+- **Combats** : <kbd>v</kbd> <kbd>Maj</kbd><kbd>v</kbd> <kbd>Ctrl</kbd><kbd>v</kbd>, <kbd>o</kbd>, <kbd>~</kbd> et <kbd>g</kbd><kbd>~</kbd>, <kbd>&gt;</kbd> <kbd>&lt;</kbd> et leurs comptes, l’insertion et le changement en bloc, et un registre qui distingue aussi les blocs. Tout est à vérifier contre Vim dans `tests/vim.test.ts`.
+- **Solveurs** : le Visuel agrandit beaucoup l’espace des états. On peut traiter « sélection puis opérateur » comme un seul changement, et calculer à part le plus court chemin pour construire chaque sélection.
+- **Clavier** : dans un navigateur, <kbd>Ctrl</kbd><kbd>v</kbd> veut dire « coller ». Il faut l’intercepter partout, y compris dans la PWA et sur Safari, et accepter <kbd>Ctrl</kbd><kbd>q</kbd> comme dans Vim sous Windows. Le clavier virtuel gagne une touche <kbd>Ctrl</kbd>.
+- **Dessins et son** : les sprites d’Inverti, du Décaleur, de Colonne et du Golem, l’aplat de sélection, les fourmis animées, le Grand Écran, le thème du quartier et un état musical Visuel.
+
+### Questions ouvertes
+
+- **Deux raccourcis sur la maquette** : les deux cases « ~ » laissées par la rangée décalée touchent la place de départ, et on pourrait y écrire une passerelle pour éviter les enseignes. À fermer en dessinant la vraie carte.
+- **<kbd>Maj</kbd><kbd>v</kbd><kbd>d</kbd> doit-il effondrer une rangée**, la carte remontant d’une ligne comme dans Vim ? C’est spectaculaire, mais lourd pour le rendu. On peut le réserver à un moment scénarisé.
+- **La cour des Galeries est facultative**, alors qu’elle porte la leçon de <kbd>v</kbd> sur plusieurs rangées. Faut-il la rendre obligatoire, ou la compter pour l’étoile d’or ?
+- **Qui installe <kbd>g</kbd><kbd>v</kbd>** (rallumer la dernière sélection) ? Ping s’y prête : « du loot gratuit, encore ».
+- **L’étoile d’or** : comme ailleurs, une route de référence plus 10 %, à fixer quand la carte sera jouable.
