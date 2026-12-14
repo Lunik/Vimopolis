@@ -4,6 +4,7 @@
    et en bloc {I} et {A}, qui écrivent la même chose sur chaque ligne.
    Les réglages sont ceux de Vimopolis : shiftwidth=2, expandtab, et selection=inclusive comme Vim. */
 
+import type { GenreVisuel } from '../types';
 import type { Vim } from './Vim';
 import { analyserCommande } from './analyse';
 import { derniereColonne, estChiffre, premierNonBlanc } from './caracteres';
@@ -11,8 +12,6 @@ import { mouvement } from './mouvements';
 
 /** Le décalage d’un {>} : deux espaces, comme partout dans Vimopolis. */
 export const LARGEUR_DECALAGE = 2;
-
-export type GenreVisuel = 'v' | 'V' | 'b';
 
 /** Une sélection : l’ancre (ar, ac) et le genre ; le curseur, c’est celui de l’éditeur. */
 export interface Selection {

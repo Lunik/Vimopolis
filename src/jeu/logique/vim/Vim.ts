@@ -4,7 +4,8 @@
 import { analyserCommande } from './analyse';
 import { classeCaractere, derniereColonne, premierNonBlanc } from './caracteres';
 import { mouvement, objetTexte } from './mouvements';
-import type { GenreVisuel, RejeuVisuel, Selection } from './visuel';
+import type { GenreVisuel } from '../types';
+import type { RejeuVisuel, Selection } from './visuel';
 import {
   decalerLigne,
   entrerEnVisuel,

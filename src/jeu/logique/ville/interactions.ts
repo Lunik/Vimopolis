@@ -7,6 +7,9 @@ import { ZONES } from '../zones/liste';
 import { texte } from '../i18n';
 
 export function lancerZone(zone?: string) {
+  /* Le mode Visuel et le registre en bloc n’existent qu’au Quartier Visuel : on ne les emporte pas ailleurs. */
+  JEU.vis = null;
+  JEU.regBloc = null;
   (REGLES[zone] || REGLES['bas-tampon']).reset();
 }
 

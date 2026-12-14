@@ -11,6 +11,8 @@ const EN_AUSSI = [
   'combats-insertion',
   'combats-operateurs',
   'parcours-operateurs',
+  'combats-visuel',
+  'parcours-visuel',
   'etoiles'
 ];
 

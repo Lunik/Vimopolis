@@ -8,6 +8,7 @@ import { entrerEnInsertion, toucheInsertion } from './insertion';
 import { nouvelleCommande, noterTouche } from './changements';
 import { coller, commencerOperateur, filer, finirOperateur, repeter, retirerSousCursy } from './operateurs';
 import { interagir } from './interactions';
+import { entrerEnVisuel, toucheVisuelle } from './visuel';
 import { texte } from '../i18n';
 
 /* L’entrée du moteur : une touche tapée par le joueur, comme « j », « K », « <Esc> » ou « <CR> ». */
@@ -55,9 +56,12 @@ export function toucheVille(k: string) {
   /* Au Marché, les touches de chaque commande sont notées : {.} rejouera le dernier changement. */
   const operateurs = !!zoneCourante().operateurs;
   if (operateurs) {
-    if (!JEU.pend && !JEU.op) nouvelleCommande();
+    if (!JEU.pend && !JEU.op && !JEU.vis) nouvelleCommande();
     noterTouche(k);
   }
+
+  /* Au Quartier Visuel : la sélection allumée prend toutes les touches. */
+  if (JEU.vis) return toucheVisuelle(k);
 
   if (k === '<Fleche>') return annoncer(texte('jeu.ville.touches.toucheVille.1'), 'ko');
   if (k === '<Esc>') {
@@ -69,6 +73,12 @@ export function toucheVille(k: string) {
   if (k === '<CR>') {
     JEU.op = null;
     return interagir();
+  }
+
+  const visuel = !!zoneCourante().visuel;
+  if (visuel && !JEU.op && ['v', 'V', '<C-v>'].includes(k)) {
+    if (JEU.pend) JEU.pend = '';
+    return entrerEnVisuel(k);
   }
 
   if (k.length !== 1) return;
@@ -117,5 +127,8 @@ export function toucheVille(k: string) {
 
   if ('iaAIoO'.includes(k) && zoneCourante().insertion) return entrerEnInsertion(k, txt);
   if (k === ':') return annoncer(texte('jeu.ville.touches.toucheVille.6'));
+  /* Au Quartier Visuel, on choisit d’abord : {~}, {<} et {>} agissent sur une sélection. */
+  if (visuel && '~<>'.includes(k))
+    return annoncer(texte('jeu.ville.visuel.choisirDAbord', { enTouches: enTouches(k) }), 'ko');
   return annoncer(texte('jeu.ville.touches.toucheVille.7', { enTouches: enTouches(txt) }), 'ko');
 }

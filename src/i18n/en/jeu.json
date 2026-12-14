@@ -15,7 +15,9 @@
     "sas": "Tower airlock",
     "ascenseur": "Famiglia elevator",
     "monte-charge": "Market freight lift",
-    "panneau": "Lookout noticeboard"
+    "panneau": "Lookout noticeboard",
+    "panneau-galeries": "Galleries noticeboard",
+    "grand-ecran": "Big Screen"
   },
   "combat": {
     "combat": {
@@ -191,6 +193,79 @@
       "marcher": "The rift. Too deep to write over: a typed letter would fall in. Only an already written tile, laid with {p} or {P}, holds there.",
       "insertion": "{{enTouches}}: you can’t write over the rift, letters fall in. Copy a written tile with {y}, then lay it with {p} or {P}.",
       "lettre": "The letter falls into the rift: you can’t write there. Only an already written tile, laid with {p} or {P}, holds."
+    },
+    "visuel": {
+      "pasAppris": "{{enTouches}}: routine not installed yet. {{qui}}",
+      "quiEnseigne": {
+        "v": "Comrade Katia installs it, by the freight lift.",
+        "V": "Ping farms it on the avenue.",
+        "b": "Root’s terminal, in the Building Site yard, installs it.",
+        "bI": "Neko-chan adds it, after Root."
+      },
+      "entre": {
+        "v": "-- VISUAL -- The anchor is under Cursy. Motions light up cell by cell; {Échap} switches it off.",
+        "V": "-- VISUAL LINE -- Whole rows light up. {j} and {k} add more; {Échap} switches it off.",
+        "b": "-- VISUAL BLOCK -- A rectangle lights up, from the anchor to the head. {Échap} switches it off."
+      },
+      "eteint": "Selection off. Nothing moved.",
+      "inconnue": "{{enTouches}} does nothing to a selection here. {~} flips, {d} breaks or cuts, {y} copies, {<} and {>} shift; {Échap} switches it off.",
+      "taille": {
+        "b": "a {{hauteur}} × {{largeur}} block",
+        "V_one": "one row",
+        "V_other": "{{count}} rows",
+        "v_one": "one cell",
+        "v_other": "{{count}} cells"
+      },
+      "choisirDAbord": "{{enTouches}}: in the Visual Quarter, you choose first. {v} lights up a selection, then {{enTouches}} acts on it.",
+      "retourner": {
+        "aucune": "{~}: not a single sign in the selection. Selection off.",
+        "eteintes_one": "{~}: one sign goes dark. In lowercase, you can walk on it.",
+        "eteintes_other": "{~}: {{count}} signs go dark. In lowercase, you can walk on them.",
+        "rallumees_one": "{~} flips everything that is lit: one sign lit up again.",
+        "rallumees_other": "{~} flips everything that is lit: {{count}} signs lit up again."
+      },
+      "cadre": {
+        "brise": "The frame breaks: its exact shape, its exact kind. The marching ants scatter, and what it kept asleep wakes up.",
+        "copie": "{y} copies, but a frame does not copy: it breaks, with {d}.",
+        "genre": {
+          "v": "This frame is a serpentine: it is selected with {v}.",
+          "V": "This frame takes whole rows: it is selected with {V}.",
+          "b": "This frame is a rectangle: it is selected as a block, with {Ctrl}{v}."
+        },
+        "large": "Selection too wide: {{cases}} cells lit for a frame of {{forme}}. Nothing moved; {o} jumps to the other end to fix it.",
+        "etroite": "Selection too narrow: {{cases}} cells lit for a frame of {{forme}}. The ants still hold.",
+        "decalee": "The right size, but not in the right place: the selection spills out of the frame."
+      },
+      "rien": {
+        "d": "{d}: nothing to take in this selection. No exact frame, no building slab.",
+        "y": "{y}: nothing to copy in this selection."
+      },
+      "pan": {
+        "pasEnBloc": "A building slab is cut as a block, with {Ctrl}{v}. In {{genre}}, the selection follows the rows, not the slab.",
+        "troue": "The slab is not fully selected: it is cut in one piece.",
+        "d": "{d}: the {{hauteur}} × {{largeur}} slab is cut out, gone to the register as a block. {p} lays it flat.",
+        "y": "{y}: the {{hauteur}} × {{largeur}} slab is copied to the register, as a block. {p} lays it flat.",
+        "pasLaPlace": "{{enTouches}}: a {{hauteur}} × {{largeur}} slab is laid flat just east of Cursy, on his row and the next. It needs empty lines or the rift, all free.",
+        "pose": "{{enTouches}}: the slab is laid flat. It holds over the rift, like anything already built."
+      },
+      "decaler": {
+        "rien": "{{enTouches}}: no shifted row in the selection. Nothing to push.",
+        "ouest_one": "{{enTouches}}: the row slides west and lines up.",
+        "ouest_other": "{{enTouches}}: {{count}} rows slide west.",
+        "est_one": "{{enTouches}}: the row slides east.",
+        "est_other": "{{enTouches}}: {{count}} rows slide east."
+      },
+      "bloc": {
+        "pasEnBloc": "{{enTouches}} on a selection only writes as a block: {Ctrl}{v} first.",
+        "entre_one": "Block insert: each letter is written on the block’s empty line. {Échap} to finish.",
+        "entre_other": "Block insert, over {{count}} rows: each letter is written on every empty line of the block. {Échap} to finish.",
+        "rienAEcrire": "No empty line left at this column of the block: {Échap} to finish.",
+        "lettre_one": "“{{txt}}”: one tile written.",
+        "lettre_other": "“{{txt}}”: {{count}} tiles written in one go.",
+        "fini_one": "Normal mode. One tile written as a block; Cursy goes back to the top of the block.{{indice}}",
+        "fini_other": "Normal mode. {{count}} tiles written as a block; Cursy goes back to the top of the block.{{indice}}",
+        "touche": "In block insert: letters, then {Échap}."
+      }
     }
   },
   "zones": {
@@ -868,6 +943,219 @@
       "regles": {
         "conseil": "An operator, a motion: {d}{$} and {d}{0} in one go, {.} to replay, and {y} once to lay twice."
       }
+    },
+    "quartierVisuel": {
+      "carte": {
+        "enseignes": "GALLERY"
+      },
+      "introduction": {
+        "1": [
+          "Visual Quarter, 06:02. The district of galleries and giant screens. People came here to look before they chose.",
+          "The Famiglia opened its Drag-and-Drop Studio here. Everything was moved with the mouse, and everything landed crooked."
+        ],
+        "2": [
+          "Benvenuto to the Studio, piccolo. Here, we drag, we drop, we start again.",
+          "My boys moved the furniture a little: a row here, a slab of wall there. And the signs? Lit up upside down. Is modern art.",
+          "My Golem waits for you under the Big Screen. You want to cut? Ma you don’t even see what you cut."
+        ],
+        "3": [
+          "Your routines from the first three districts are installed: counts, {x}, {w}, Insert mode, operators, the register and {.}.",
+          "Comrade Katia is waiting by the freight lift. Stand on her, then {K}."
+        ]
+      },
+      "katia": {
+        "1": [
+          "Davai, Cursy! Look at the signs up there: GALLERY, in capitals, lit upside down. They block the way up.",
+          "At the Market, you said the verb, then how far. Here, it goes the other way. Before you saw, tovarich, you trace with a marker.",
+          "{v} drops an anchor under you. Your motions light up the selection, and you stay on the ground: the selection head moves, and it flies over everything.",
+          "Then the next key acts on everything that is lit. {~} flips the signs: capitals, lowercase. Dark, you can walk on them.",
+          "Climb onto the first one, then {v}, to the last one, and {~}. I install both for you."
+        ],
+        "2": "New routines: {v} (selection) and {~} (flip)",
+        "3": ["You choose, you see, you act. What is lit gets touched, and nothing else."],
+        "4": [
+          "{Échap} switches the selection off without touching anything. The marker wipes off; the saw does not."
+        ],
+        "5": [
+          "{o} jumps to the other end of the selection. To fix the start without starting over, comrade."
+        ],
+        "6": ["The galleries used to show screens. Now the Famiglia shows mice. Under glass."]
+      },
+      "ping": {
+        "1": [
+          "Nǐ hǎo, Cursy! Seen the middle row? It slid two cells east. The cross street runs into a wall.",
+          "One cell at a time is grind. A whole row at once is raid loot: {V}.",
+          "{V} lights up whole rows. And on a selection, {<} pushes west, {>} pushes east, by two cells.",
+          "Go down into the dead end of the cross street, under the avenue, then {V}, {j}, {<}. I install all of it for you. Xièxie!"
+        ],
+        "2": "New routines: {V} (rows), {<} and {>} (shift)",
+        "3": ["{<} only pushes what has room. A row that is already aligned does not move."],
+        "4": ["{.} repeats a shift too. Same selection size, from where you stand."],
+        "5": [
+          "In Vim, {>}{j} does what {V}{j}{>} does, one keystroke shorter. Visual does not always win: that’s the meta."
+        ],
+        "6": [
+          "The Big Screen, to the south-east, used to show matches. The Golem took its place. Permanent lag."
+        ]
+      },
+      "acces": {
+        "D": {
+          "1": [
+            "The Hall’s freight lift has gone back down. A poster, stuck on crooked: “Drag-and-Drop Studio. Open all night.”"
+          ]
+        },
+        "P": {
+          "1": ["The terminal lights up. A smell of noodles, and a fan humming."],
+          "2": [
+            "*slurp* Cursy! Visual is choosing before acting. Here at the Building Site, the Famiglia framed Column in dotted lines.",
+            "A frame breaks if you select exactly its shape, then {d}. Too wide, or too narrow, and the ants hold.",
+            "This one is a rectangle. {Ctrl}{v} lights up a rectangle: a block, from the anchor to the head.",
+            "And while Column holds the building slab on the avenue, nothing cuts it. After that, {Ctrl}{v} on the slab, {d}, and {p} lays it flat at the edge of the rift."
+          ],
+          "3": "New routine: {Ctrl}{v} (block selection)",
+          "4": [
+            "And in a block, {I} writes on every line of the block at once! One letter, and the whole ladder is written. Root-senpai always forgets to say it ♡",
+            "The ladder is right next to the terminal, it goes up to the lookout."
+          ],
+          "5": "New routine: {I} and {A} in a block (block insert)",
+          "6": [
+            "*slurp* {o} jumps to the other corner of the block. Handy when you started from the wrong side."
+          ],
+          "7": ["In a browser, {Ctrl}{v} means paste. Here, it means block. We caught it. Everywhere."],
+          "8": ["Neko-chan saw the Golem. She says it is made of text. Like everything here."]
+        },
+        "B": {
+          "galeries": {
+            "1": [
+              "GALLERIES OF THE VISUAL QUARTER — People came here to look before they chose. Free entry. No mice.",
+              "Over it, a new poster: “Drag-and-Drop Studio. Everything moves. — The Management.”"
+            ],
+            "2": [
+              "Exhibition programme, posted by the old-timers.",
+              "Room 1: the character, {v}. Room 2: the line, {V}. Room 3: the block, {Ctrl}{v}.",
+              "Guided tour: choose first, act after."
+            ],
+            "3": [
+              "Red marker graffiti under the programme: “WHAT IS LIT GETS TOUCHED.” Signed with a K and a star."
+            ]
+          },
+          "belvedere": {
+            "1": [
+              "From the lookout, the whole district reads like a text: rows, columns, blocks.",
+              "An engraved plate: “The Building Site. Here, we build whole columns at a time.”"
+            ],
+            "2": [
+              "A yellowed postcard: the Big Screen, before. It showed the mode line of the whole city. “-- VISUAL --”, in letters three floors high."
+            ],
+            "3": [
+              "A note from Neko-chan, taped to the railing: “Did you climb the ladder as a block? One letter, four rungs ♡”"
+            ]
+          }
+        },
+        "E": {
+          "1": [
+            "The airlock does not open. On the Big Screen, a mouse pointer spins in circles.",
+            "The Golem is jamming the mechanism."
+          ],
+          "2": ["The airlock opens. The Big Screen goes dark, then shows a single line: “-- NORMAL --”."],
+          "3": [
+            "You saw, this time. You chose, and you acted.",
+            "Ma what you cut, where do you put it? In one register? At the Vaults, I have twenty-six. And they are all mine.",
+            "Arrivederci… — End of chapter 4."
+          ]
+        }
+      },
+      "rencontres": {
+        "rencontre": {
+          "v1": [
+            "Alert: Inverti glitch detected!",
+            "It flips the case of words at random. {v} selects, a motion stretches it, {~} flips everything that is lit. {g}{~} does the same with a motion."
+          ],
+          "v2": [
+            "Alert: Shifter glitch detected!",
+            "It drops the indentation. {V} selects whole lines, {>} pushes them by two spaces. And {>}{j} does it without a selection."
+          ],
+          "v3": [
+            "Alert: Column glitch detected!",
+            "It plants a “#” at the start of every line. {Ctrl}{v} selects a column across the lines, {d} removes it at once."
+          ],
+          "puntatore": [
+            "Ah, there you are, under the Big Screen. Let me introduce my masterpiece: the Golem.",
+            "I built it with the mouse, block by block. Dragged, dropped. It walks… more or less."
+          ],
+          "golem": [
+            "golem: #wake() #CARRY(SLAB) #walk() MOUSE MOUSE",
+            "Its text is its body. A column of “#” as a block, a line with its case flipped, one line too many. Each fix puts a limb back in place."
+          ]
+        },
+        "victoire": {
+          "v1": "Inverti glitch debugged! Ping is farming on the avenue, just east.",
+          "v2": "Shifter glitch debugged! The south avenue leads to the rift; Root’s terminal lights up at the Building Site.",
+          "v3": "Column glitch debugged! The building slab on the avenue is held by nothing now: it can be cut.",
+          "golem": [
+            "Mamma mia… My Golem. It collapses into tiles. Nicely aligned, too.",
+            "Go, take the airlock. Ma at the Vaults, you will need more than one register."
+          ],
+          "golemAnnonce": "The Golem is debugged! The Big Screen airlock is unlocked."
+        },
+        "defaite": {
+          "1": ["Ha ha! You see? Choosing is tiring. Dragging is relaxing."],
+          "2": [
+            "We brought you back by the freight lift, comrade. Your integrity is recompiled, and what you fixed stays fixed.",
+            "Trace with the marker, look, and only then, saw."
+          ]
+        }
+      },
+      "quete": {
+        "fin": "Chapter 4 complete. Next district: the Register Vaults.",
+        "insertion": "Insert mode: type, then {Échap}",
+        "bloc": "Block insert: one letter for every empty line, then {Échap}",
+        "visuel": "Selection lit: move the head, then act ({~}, {d}, {y}, {<}, {>}) or {Échap}",
+        "operateur": "An operator is waiting for its motion: {w}, {b}, {$}, {0}…",
+        "katia": "Find comrade Katia, by the freight lift ({K})",
+        "enseignes": "Switch off the GALLERY signs: climb onto the first, {v} to the last, then {~}",
+        "inverti": "Debug the Inverti glitch, on the avenue",
+        "ping": "Find Ping, on the avenue ({K})",
+        "rangee": "Realign the shifted row: from the dead end of the cross street, {V}{j}{<}",
+        "decaleur": "Debug the Shifter, on the south avenue",
+        "root": "Read Root’s terminal, in the Building Site yard ({K})",
+        "cadre": "Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d}",
+        "colonne": "Debug the Column glitch, awake in the Building Site yard",
+        "pan": "Cut the building slab on the avenue: {Ctrl}{v} over it, then {d}",
+        "faille": "Lay the slab over the rift: {p} from the end of the south avenue",
+        "golem": "Debug the Golem, under the Big Screen",
+        "sas": "Take the Big Screen airlock"
+      },
+      "indice": {
+        "panneau": "A noticeboard. {K} to read it.",
+        "enseigne": "A lit sign holds you. {v}, to the last one, then {~} switches them all off.",
+        "enseigneSansV": "A lit sign holds you. Katia, by the freight lift, knows how to switch them off.",
+        "rangee": "The dead end: the row below has slid. {V}{j} lights it up with yours, {<} brings it back.",
+        "rangeeSansV": "The dead end: the row below has slid two cells. Ping, on the avenue, knows how to push it.",
+        "faille": "The edge of the rift: you cannot write here. The building slab on the avenue, cut as a block, would hold.",
+        "failleRegistre": "The edge of the rift: {p} lays the slab flat, just east.",
+        "echelle": "The foot of the ladder: four empty lines. {Ctrl}{v}{4}{k}, then {I}, a letter and {Échap} write them all at once.",
+        "echelleSansBloc": "The foot of the ladder: four empty lines stacked up. {O} writes one at a time.",
+        "cadre": "The Building Site frame: a rectangle. {Ctrl}{v} from one corner, the head on the opposite corner, then {d}.",
+        "cadreSansBloc": "A dotted frame: it must be selected exactly. Root’s terminal, right here, explains how.",
+        "videEst": "An empty line to the east: {a} to write it.",
+        "videOuest": "An empty line to the west: {i} to write it."
+      },
+      "lieu": {
+        "belvedere": "The Building Site lookout",
+        "cour": "The Galleries courtyard",
+        "chantier": "The Building Site",
+        "avenueNord": "The north avenue",
+        "avenue": "The avenue",
+        "monteCharge": "Visual Quarter · the freight lift",
+        "galeries": "The Galleries climb",
+        "avenueSud": "The south avenue",
+        "grandEcran": "Big Screen square"
+      },
+      "regles": {
+        "panRetenu": "The slab does not move: Column holds it, from the Building Site yard.",
+        "conseil": "Choose precisely: {v}{$} for a whole row of signs, a count to aim, and the ladder as a block rather than rung by rung."
+      }
     }
   },
   "combats": {
@@ -924,6 +1212,30 @@
       "src": "stall(\"mouse\")\nstall(\"mouse\")\nstall(\"mouse\")\nstall(\"mouse\")\nclose()",
       "tgt": "stall(\"keypad\")\nstall(\"keypad\")\nstall(\"keypad\")\nrestart()",
       "lecon": "{ci\"} changes what is between quotes, {.} repeats it on the next line, {dd} removes a whole line, {G} jumps to the last one."
+    },
+    "v1": {
+      "nom": "Inverti glitch",
+      "src": "the nEON gLOWS",
+      "tgt": "the Neon Glows",
+      "lecon": "{v} opens a selection, a motion stretches it, {~} flips the case of everything selected. {g}{~} followed by a motion does the same."
+    },
+    "v2": {
+      "nom": "Shifter glitch",
+      "src": "for street:\nlight()\ndim()",
+      "tgt": "for street:\n  light()\n  dim()",
+      "lecon": "{V} selects whole lines, {>} shifts them right, {<} shifts them left. Without a selection, {>}{j} shifts the line and the next one."
+    },
+    "v3": {
+      "nom": "Column glitch",
+      "src": "#street\n#bridge\n#roof",
+      "tgt": "street\nbridge\nroof",
+      "lecon": "{Ctrl}{v} selects a block: a column across the lines. {G} stretches it to the bottom, {d} removes the whole column."
+    },
+    "golem": {
+      "nom": "Glitch · the Golem",
+      "src": "golem:\n#wake()\n#CARRY(SLAB)\n#walk()\nMOUSE MOUSE",
+      "tgt": "golem:\n  wake()\n  carry(slab)\n  walk()",
+      "lecon": "All of Visual: a block replaced at once, case flipped, lines shifted. And Visual does not always win: {dd} is still the shortest way to drop one line."
     }
   },
   "progression": {

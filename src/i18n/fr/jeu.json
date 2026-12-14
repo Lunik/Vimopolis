@@ -15,7 +15,9 @@
     "sas": "Sas de la tour",
     "ascenseur": "Ascenseur de la Famiglia",
     "monte-charge": "Monte-charge de la Halle",
-    "panneau": "Panneau du belvédère"
+    "panneau": "Panneau du belvédère",
+    "panneau-galeries": "Panneau des Galeries",
+    "grand-ecran": "Grand Écran"
   },
   "combat": {
     "combat": {
@@ -191,6 +193,79 @@
       "marcher": "La faille. Trop profonde pour y écrire : une lettre tapée y tomberait. Seule une dalle déjà écrite, posée avec {p} ou {P}, y tient.",
       "insertion": "{{enTouches}} : on n’écrit pas au-dessus de la faille, les lettres y tombent. Copiez une dalle écrite avec {y}, puis posez-la avec {p} ou {P}.",
       "lettre": "La lettre tombe dans la faille : on n’y écrit pas. Seule une dalle déjà écrite, posée avec {p} ou {P}, y tient."
+    },
+    "visuel": {
+      "pasAppris": "{{enTouches}} : routine pas encore installée. {{qui}}",
+      "quiEnseigne": {
+        "v": "La camarade Katia l’installe, près du monte-charge.",
+        "V": "Ping la farme sur l’avenue.",
+        "b": "Le terminal de Root, dans la cour du Chantier, l’installe.",
+        "bI": "Néko-chan l’ajoute, après Root."
+      },
+      "entre": {
+        "v": "-- VISUEL -- L’ancre est sous Cursy. Les mouvements allument case par case ; {Échap} éteint.",
+        "V": "-- VISUEL LIGNE -- Des rangées entières s’allument. {j} et {k} en ajoutent ; {Échap} éteint.",
+        "b": "-- VISUEL BLOC -- Un rectangle s’allume, de l’ancre à la tête. {Échap} éteint."
+      },
+      "eteint": "Sélection éteinte. Rien n’a bougé.",
+      "inconnue": "{{enTouches}} ne fait rien sur une sélection ici. {~} retourne, {d} brise ou découpe, {y} copie, {<} et {>} décalent ; {Échap} éteint.",
+      "taille": {
+        "b": "un bloc de {{hauteur}} × {{largeur}}",
+        "V_one": "une rangée",
+        "V_other": "{{count}} rangées",
+        "v_one": "une case",
+        "v_other": "{{count}} cases"
+      },
+      "choisirDAbord": "{{enTouches}} : au Quartier Visuel, on choisit d’abord. {v} allume une sélection, puis {{enTouches}} agit dessus.",
+      "retourner": {
+        "aucune": "{~} : pas une enseigne dans la sélection. Sélection éteinte.",
+        "eteintes_one": "{~} : une enseigne s’éteint. En minuscules, on marche dessus.",
+        "eteintes_other": "{~} : {{count}} enseignes s’éteignent. En minuscules, on marche dessus.",
+        "rallumees_one": "{~} retourne tout ce qui est allumé : une enseigne s’est rallumée.",
+        "rallumees_other": "{~} retourne tout ce qui est allumé : {{count}} enseignes se sont rallumées."
+      },
+      "cadre": {
+        "brise": "Le cadre se brise : sa forme exacte, son genre exact. Les fourmis s’éparpillent, et ce qu’il endormait se réveille.",
+        "copie": "{y} copie, mais un cadre ne se copie pas : il se brise, avec {d}.",
+        "genre": {
+          "v": "Ce cadre est un serpentin : il se sélectionne avec {v}.",
+          "V": "Ce cadre prend des rangées entières : il se sélectionne avec {V}.",
+          "b": "Ce cadre est un rectangle : il se sélectionne en bloc, avec {Ctrl}{v}."
+        },
+        "large": "Sélection trop large : {{cases}} cases allumées pour un cadre de {{forme}}. Rien n’a bougé ; {o} saute à l’autre bout pour corriger.",
+        "etroite": "Sélection trop étroite : {{cases}} cases allumées pour un cadre de {{forme}}. Les fourmis tiennent toujours.",
+        "decalee": "La bonne taille, mais pas au bon endroit : la sélection déborde du cadre."
+      },
+      "rien": {
+        "d": "{d} : rien à prendre dans cette sélection. Ni cadre exact, ni pan d’immeuble.",
+        "y": "{y} : rien à copier dans cette sélection."
+      },
+      "pan": {
+        "pasEnBloc": "Un pan d’immeuble se découpe en bloc, avec {Ctrl}{v}. En {{genre}}, la sélection suit les rangées, pas le pan.",
+        "troue": "Le pan n’est pas sélectionné en entier : il se découpe d’un seul tenant.",
+        "d": "{d} : le pan de {{hauteur}} × {{largeur}} est découpé, parti au registre en bloc. {p} le pose à plat.",
+        "y": "{y} : le pan de {{hauteur}} × {{largeur}} est copié au registre, en bloc. {p} le pose à plat.",
+        "pasLaPlace": "{{enTouches}} : un pan de {{hauteur}} × {{largeur}} se pose à plat, juste à l’est de Cursy, sur sa rangée et la suivante. Il lui faut des lignes vides ou la faille, toutes libres.",
+        "pose": "{{enTouches}} : le pan est posé à plat. Il tient au-dessus de la faille, comme ce qui est déjà construit."
+      },
+      "decaler": {
+        "rien": "{{enTouches}} : aucune rangée décalée dans la sélection. Il n’y a rien à pousser.",
+        "ouest_one": "{{enTouches}} : la rangée glisse vers l’ouest et se réaligne.",
+        "ouest_other": "{{enTouches}} : {{count}} rangées glissent vers l’ouest.",
+        "est_one": "{{enTouches}} : la rangée glisse vers l’est.",
+        "est_other": "{{enTouches}} : {{count}} rangées glissent vers l’est."
+      },
+      "bloc": {
+        "pasEnBloc": "{{enTouches}} sur une sélection n’écrit qu’en bloc : {Ctrl}{v} d’abord.",
+        "entre_one": "Insertion en bloc : chaque lettre s’écrit sur la ligne vide du bloc. {Échap} pour finir.",
+        "entre_other": "Insertion en bloc, sur {{count}} rangées : chaque lettre s’écrit sur toutes les lignes vides du bloc. {Échap} pour finir.",
+        "rienAEcrire": "Plus une ligne vide à cette colonne du bloc : {Échap} pour finir.",
+        "lettre_one": "« {{txt}} » : une dalle écrite.",
+        "lettre_other": "« {{txt}} » : {{count}} dalles écrites d’un seul geste.",
+        "fini_one": "Mode Normal. Une dalle écrite en bloc ; Cursy revient en haut du bloc.{{indice}}",
+        "fini_other": "Mode Normal. {{count}} dalles écrites en bloc ; Cursy revient en haut du bloc.{{indice}}",
+        "touche": "En insertion en bloc : des lettres, puis {Échap}."
+      }
     }
   },
   "zones": {
@@ -880,6 +955,217 @@
       "regles": {
         "conseil": "Un opérateur, un mouvement : {d}{$} et {d}{0} d’un coup, {.} pour rejouer, et {y} une fois pour poser deux fois."
       }
+    },
+    "quartierVisuel": {
+      "carte": {
+        "enseignes": "GALERIE"
+      },
+      "introduction": {
+        "1": [
+          "Quartier Visuel, 06 h 02. Le quartier des galeries et des écrans géants. Ici, on venait voir avant de choisir.",
+          "La Famiglia y a ouvert son Studio Glisser-Déposer. Tout a été déplacé à la souris, et tout est retombé de travers."
+        ],
+        "2": [
+          "Benvenuto au Studio, piccolo. Ici, on glisse, on dépose, on recommence.",
+          "Mes gars ont un peu bougé les meubles : une rangée par-ci, un pan de mur par-là. Et les enseignes ? Rallumées à l’envers. C’est l’art moderne.",
+          "Mon Golem t’attend sous le Grand Écran. Tou veux couper ? Ma tou vois même pas ce que tou coupes."
+        ],
+        "3": [
+          "Vos routines des trois premiers quartiers sont installées : comptes, {x}, {w}, Insertion, opérateurs, registre et {.}.",
+          "La camarade Katia attend près du monte-charge. Placez-vous sur elle, puis {K}."
+        ]
+      },
+      "katia": {
+        "1": [
+          "Davaï, Cursy ! Regarde les enseignes, là-haut : GALERIE, en majuscules, allumées à l’envers. Elles barrent la montée.",
+          "Au Marché, tu disais le verbe, puis jusqu’où. Ici, on fait l’inverse. Avant de scier, tovarich, on trace au marqueur.",
+          "{v} pose une ancre sous toi. Tes mouvements allument la sélection, et toi, tu restes au sol : c’est la tête de sélection qui bouge, elle survole tout.",
+          "Puis la touche suivante agit sur tout ce qui est allumé. {~} retourne les enseignes : majuscules, minuscules. Éteintes, on marche dessus.",
+          "Monte sur la première, puis {v}, jusqu’à la dernière, et {~}. Je t’installe les deux."
+        ],
+        "2": "Nouvelles routines : {v} (sélection) et {~} (retourner)",
+        "3": ["On choisit, on voit, on agit. Ce qui est allumé sera touché, et rien d’autre."],
+        "4": ["{Échap} éteint la sélection sans rien toucher. Le marqueur s’efface ; la scie, non."],
+        "5": [
+          "{o} saute à l’autre bout de la sélection. Pour corriger le début sans tout recommencer, camarade."
+        ],
+        "6": [
+          "Les galeries exposaient des écrans, avant. Maintenant, la Famiglia expose des souris. Sous verre."
+        ]
+      },
+      "ping": {
+        "1": [
+          "Nǐ hǎo, Cursy ! Tu as vu la rangée du milieu ? Elle a glissé de deux cases vers l’est. La rue transversale tombe dans un mur.",
+          "Une case à la fois, c’est du grind. Une rangée entière d’un coup, c’est du loot de raid : {V}.",
+          "{V} allume des rangées entières. Et sur une sélection, {<} pousse vers l’ouest, {>} vers l’est, de deux cases.",
+          "Descends dans le cul-de-sac de la rue transversale, sous l’avenue, puis {V}, {j}, {<}. Je t’installe tout ça. Xièxie !"
+        ],
+        "2": "Nouvelles routines : {V} (rangées), {<} et {>} (décaler)",
+        "3": ["{<} ne pousse que ce qui a de la marge. Une rangée bien alignée, ça ne bouge pas."],
+        "4": ["{.} rejoue aussi un décalage. Même taille de sélection, depuis là où tu es."],
+        "5": [
+          "Dans Vim, {>}{j} fait comme {V}{j}{>}, en une frappe de moins. Le Visuel ne gagne pas toujours : c’est le meta."
+        ],
+        "6": ["Le Grand Écran, au sud-est, passait des matchs. Le Golem a pris la place. Lag permanent."]
+      },
+      "acces": {
+        "D": {
+          "1": [
+            "Le monte-charge de la Halle est redescendu. Une affiche, collée de travers : « Studio Glisser-Déposer. Ouvert la nuit. »"
+          ]
+        },
+        "P": {
+          "1": ["Le terminal s’allume. Une odeur de nouilles, et un bourdonnement de ventilateur."],
+          "2": [
+            "*slurp* Cursy ! Le Visuel, c’est choisir avant d’agir. Ici, au Chantier, la Famiglia a encadré Colonne en pointillés.",
+            "Un cadre se brise si tu sélectionnes exactement sa forme, puis {d}. Trop large, ou trop étroit, et les fourmis tiennent.",
+            "Ce cadre-là est un rectangle. {Ctrl}{v} allume un rectangle : un bloc, de l’ancre à la tête.",
+            "Et tant que Colonne tient le pan d’immeuble de l’avenue, rien ne le découpe. Après, {Ctrl}{v} sur le pan, {d}, et {p} le pose à plat, au bord de la faille."
+          ],
+          "3": "Nouvelle routine : {Ctrl}{v} (sélection en bloc)",
+          "4": [
+            "Et en bloc, {I} écrit sur toutes les lignes du bloc à la fois ! Une lettre, et toute l’échelle est écrite. Root-senpai oublie toujours de le dire ♡",
+            "L’échelle est juste à côté du terminal, elle monte au belvédère."
+          ],
+          "5": "Nouvelle routine : {I} et {A} en bloc (insertion en bloc)",
+          "6": ["*slurp* {o} saute à l’autre coin du bloc. Pratique quand on est parti du mauvais côté."],
+          "7": [
+            "Dans un navigateur, {Ctrl}{v} veut dire coller. Ici, il veut dire bloc. On l’a intercepté. Partout."
+          ],
+          "8": ["Néko-chan a vu le Golem. Elle dit qu’il est fait de texte. Comme tout, ici."]
+        },
+        "B": {
+          "galeries": {
+            "1": [
+              "GALERIES DU QUARTIER VISUEL — Ici, on venait voir avant de choisir. Entrée libre. Souris interdites.",
+              "Par-dessus, une affiche neuve : « Studio Glisser-Déposer. Tout se déplace. — La Direction. »"
+            ],
+            "2": [
+              "Programme de l’exposition, affiché par les anciens.",
+              "Salle 1 : le caractère, {v}. Salle 2 : la ligne, {V}. Salle 3 : le bloc, {Ctrl}{v}.",
+              "Visite guidée : on choisit d’abord, on agit ensuite."
+            ],
+            "3": [
+              "Un graffiti au marqueur rouge, sous le programme : « CE QUI EST ALLUMÉ SERA TOUCHÉ. » Signé d’un K, avec une étoile."
+            ]
+          },
+          "belvedere": {
+            "1": [
+              "Du belvédère, tout le quartier se lit comme un texte : des rangées, des colonnes, des blocs.",
+              "Une plaque, gravée : « Le Chantier. Ici, on construit par colonnes entières. »"
+            ],
+            "2": [
+              "Une carte postale jaunie : le Grand Écran, avant. Il affichait la ligne de mode de toute la ville. « -- VISUEL -- », en lettres de trois étages."
+            ],
+            "3": [
+              "Un mot de Néko-chan, scotché à la rambarde : « Tu as monté l’échelle en bloc ? Une lettre, quatre marches ♡ »"
+            ]
+          }
+        },
+        "E": {
+          "1": [
+            "Le sas ne s’ouvre pas. Sur le Grand Écran, une flèche de souris tourne en rond.",
+            "Le Golem bloque le mécanisme."
+          ],
+          "2": ["Le sas s’ouvre. Le Grand Écran s’éteint, puis affiche une seule ligne : « -- NORMAL -- »."],
+          "3": [
+            "Tou as vu, cette fois. Tou as choisi, et tou as agi.",
+            "Ma ce que tou coupes, tou le mets où ? Dans un seul registre ? Aux Coffres, j’en ai vingt-six. Et ils sont tous à moi.",
+            "Arrivederci… — Fin du chapitre 4."
+          ]
+        }
+      },
+      "rencontres": {
+        "rencontre": {
+          "v1": [
+            "Alerte : glitch Inverti détecté !",
+            "Il retourne la casse des mots, au hasard. {v} sélectionne, un mouvement étend, {~} retourne tout ce qui est allumé. {g}{~} fait pareil avec un mouvement."
+          ],
+          "v2": [
+            "Alerte : glitch Décaleur détecté !",
+            "Il fait tomber l’indentation. {V} sélectionne des lignes entières, {>} les pousse de deux espaces. Et {>}{j} le fait sans sélection."
+          ],
+          "v3": [
+            "Alerte : glitch Colonne détecté !",
+            "Il plante un « # » au début de chaque ligne. {Ctrl}{v} sélectionne une colonne à travers les lignes, {d} la retire d’un coup."
+          ],
+          "puntatore": [
+            "Ah, te voilà sous le Grand Écran. Je te présente mon chef-d’œuvre : le Golem.",
+            "Je l’ai monté à la souris, bloc par bloc. Glissé, déposé. Il marche… à peu près."
+          ],
+          "golem": [
+            "golem: #reveiller() #PORTER(PAN) #marcher() SOURIS SOURIS",
+            "Son texte est son corps. Une colonne de « # » en bloc, une ligne à la casse retournée, une ligne en trop. Chaque réparation remet un membre en place."
+          ]
+        },
+        "victoire": {
+          "v1": "Glitch Inverti débogué ! Ping farme sur l’avenue, juste à l’est.",
+          "v2": "Glitch Décaleur débogué ! L’avenue du sud mène à la faille ; le terminal de Root s’allume au Chantier.",
+          "v3": "Glitch Colonne débogué ! Le pan d’immeuble de l’avenue ne tient plus à rien : il se découpe.",
+          "golem": [
+            "Mamma mia… Mon Golem. Il s’effondre en dalles. Bien alignées, en plus.",
+            "Va, prends le sas. Ma aux Coffres, il faudra plus qu’un seul registre."
+          ],
+          "golemAnnonce": "Le Golem est débogué ! Le sas du Grand Écran est déverrouillé."
+        },
+        "defaite": {
+          "1": ["Ah, ah ! Tou vois ? Choisir, c’est fatigant. Glisser, c’est reposant."],
+          "2": [
+            "On t’a rapatrié près du monte-charge, camarade. Ton intégrité est recompilée, et ce que tu as réparé reste réparé.",
+            "On trace au marqueur, on regarde, et seulement ensuite, on scie."
+          ]
+        }
+      },
+      "quete": {
+        "fin": "Chapitre 4 terminé. Prochain quartier : les Coffres des Registres.",
+        "insertion": "Mode Insertion : écrivez, puis {Échap}",
+        "bloc": "Insertion en bloc : une lettre pour toutes les lignes vides, puis {Échap}",
+        "visuel": "Sélection allumée : bougez la tête, puis agissez ({~}, {d}, {y}, {<}, {>}) ou {Échap}",
+        "operateur": "Un opérateur attend son mouvement : {w}, {b}, {$}, {0}…",
+        "katia": "Retrouver la camarade Katia, près du monte-charge ({K})",
+        "enseignes": "Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~}",
+        "inverti": "Déboguer le glitch Inverti, sur l’avenue",
+        "ping": "Retrouver Ping, sur l’avenue ({K})",
+        "rangee": "Réaligner la rangée décalée : depuis le cul-de-sac de la rue transversale, {V}{j}{<}",
+        "decaleur": "Déboguer le Décaleur, sur l’avenue du sud",
+        "root": "Lire le terminal de Root, dans la cour du Chantier ({K})",
+        "cadre": "Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d}",
+        "colonne": "Déboguer le glitch Colonne, réveillé dans la cour du Chantier",
+        "pan": "Découper le pan d’immeuble de l’avenue : {Ctrl}{v} dessus, puis {d}",
+        "faille": "Poser le pan sur la faille : {p} depuis le bout de l’avenue du sud",
+        "golem": "Déboguer le Golem, sous le Grand Écran",
+        "sas": "Prendre le sas du Grand Écran"
+      },
+      "indice": {
+        "panneau": "Un panneau d’affichage. {K} pour le lire.",
+        "enseigne": "Une enseigne allumée vous retient. {v}, jusqu’à la dernière, puis {~} les éteint toutes.",
+        "enseigneSansV": "Une enseigne allumée vous retient. Katia, près du monte-charge, sait les éteindre.",
+        "rangee": "Le cul-de-sac : la rangée du dessous a glissé. {V}{j} l’allume avec la vôtre, {<} la ramène.",
+        "rangeeSansV": "Le cul-de-sac : la rangée du dessous a glissé de deux cases. Ping, sur l’avenue, sait la pousser.",
+        "faille": "Le bord de la faille : on n’y écrit pas. Le pan d’immeuble de l’avenue, découpé en bloc, y tiendrait.",
+        "failleRegistre": "Le bord de la faille : {p} pose le pan à plat, juste à l’est.",
+        "echelle": "Le pied de l’échelle : quatre lignes vides. {Ctrl}{v}{4}{k}, puis {I}, une lettre et {Échap} les écrivent d’un coup.",
+        "echelleSansBloc": "Le pied de l’échelle : quatre lignes vides empilées. {O} en écrit une à la fois.",
+        "cadre": "Le cadre du Chantier : un rectangle. {Ctrl}{v} depuis un coin, la tête au coin opposé, puis {d}.",
+        "cadreSansBloc": "Un cadre en pointillés : il faut le sélectionner exactement. Le terminal de Root, juste là, explique comment.",
+        "videEst": "Une ligne vide à l’est : {a} pour l’écrire.",
+        "videOuest": "Une ligne vide à l’ouest : {i} pour l’écrire."
+      },
+      "lieu": {
+        "belvedere": "Le belvédère du Chantier",
+        "cour": "La cour des Galeries",
+        "chantier": "Le Chantier",
+        "avenueNord": "L’avenue du nord",
+        "avenue": "L’avenue",
+        "monteCharge": "Quartier Visuel · le monte-charge",
+        "galeries": "La montée des Galeries",
+        "avenueSud": "L’avenue du sud",
+        "grandEcran": "La place du Grand Écran"
+      },
+      "regles": {
+        "panRetenu": "Le pan ne bouge pas : Colonne le tient, depuis la cour du Chantier.",
+        "conseil": "Choisir juste : {v}{$} pour toute une rangée d’enseignes, un compte pour viser, et l’échelle en bloc plutôt que marche par marche."
+      }
     }
   },
   "combats": {
@@ -936,6 +1222,30 @@
       "src": "etal(\"souris\")\netal(\"souris\")\netal(\"souris\")\netal(\"souris\")\nfermer()",
       "tgt": "etal(\"clavier\")\netal(\"clavier\")\netal(\"clavier\")\nouvrir()",
       "lecon": "{ci\"} change ce qui est entre guillemets, {.} le rejoue sur la ligne suivante, {dd} retire une ligne entière, {G} file à la dernière."
+    },
+    "v1": {
+      "nom": "Glitch Inverti",
+      "src": "le nÉON bRILLE",
+      "tgt": "le Néon Brille",
+      "lecon": "{v} ouvre une sélection, un mouvement l’étend, {~} inverse la casse de tout ce qui est sélectionné. {g}{~} suivi d’un mouvement fait de même."
+    },
+    "v2": {
+      "nom": "Glitch Décaleur",
+      "src": "pour rue:\nallumer()\néteindre()",
+      "tgt": "pour rue:\n  allumer()\n  éteindre()",
+      "lecon": "{V} sélectionne des lignes entières, {>} les décale vers la droite, {<} vers la gauche. Sans sélection, {>}{j} décale la ligne et la suivante."
+    },
+    "v3": {
+      "nom": "Glitch Colonne",
+      "src": "#rue\n#pont\n#toit",
+      "tgt": "rue\npont\ntoit",
+      "lecon": "{Ctrl}{v} sélectionne un bloc : une colonne à travers les lignes. {G} l’étend jusqu’en bas, {d} retire la colonne entière."
+    },
+    "golem": {
+      "nom": "Glitch · le Golem",
+      "src": "golem:\n#reveiller()\n#PORTER(PAN)\n#marcher()\nSOURIS SOURIS",
+      "tgt": "golem:\n  reveiller()\n  porter(pan)\n  marcher()",
+      "lecon": "Tout le Visuel : un bloc remplacé d’un coup, une casse inversée, des lignes décalées. Et le Visuel ne gagne pas toujours : {dd} reste le plus court pour une ligne."
     }
   },
   "progression": {

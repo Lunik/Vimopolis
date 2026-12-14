@@ -14,6 +14,7 @@ import { changementFini, rejouer } from './changements';
 import { estVide, filerAuBout, poserDalle } from './insertion';
 import { indice, rencontre } from './interactions';
 import { texte } from '../i18n';
+import { collerBloc } from './visuel';
 
 /* Ce que portent les cases : une caisse, une dalle CLIC, une dalle écrite. */
 const OBJETS = '=CL';
@@ -98,6 +99,7 @@ export function operer(op: string, colonnes: number[], sens: number, txt: string
     return annoncer(texte('jeu.ville.operateurs.rien.' + op, { enTouches: enTouches(txt) }), 'ko');
 
   JEU.reg = cases;
+  JEU.regBloc = null;
   if (op === 'y') {
     JEU.copie = cases;
     FX.label(txt, JEU.r, JEU.c);
@@ -166,6 +168,7 @@ export function coller(k: string, n: number, txt: string) {
   if (!JEU.cap.has(k === 'p' ? 'y' : 'P')) return pasEncore(k, k === 'p' ? 'y' : 'P');
   if (retient(JEU.r, JEU.c)) return annoncer(indice(), 'ko');
   if (!JEU.reg.length) return annoncer(texte('jeu.ville.operateurs.registreVide'), 'ko');
+  if (JEU.regBloc) return collerBloc(k, txt);
   const sens = k === 'p' ? 1 : -1,
     r = JEU.r,
     c = JEU.c,

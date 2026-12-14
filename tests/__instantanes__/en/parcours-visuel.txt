@@ -1,0 +1,27 @@
+départ         | monde (12,1)  reg ∅ | Find comrade Katia, by the freight lift ({K}) | 
+katia          | monde (12,3)  reg ∅ | Switch off the GALLERY signs: climb onto the first, {v} to the last, then {~} | New routines: {v} (selection) and {~} (flip)
+enseigne       | monde (8,3)  reg ∅ | Switch off the GALLERY signs: climb onto the first, {v} to the last, then {~} | {4k} · A lit sign holds you. {v}, to the last one, then {~} switches them all off.
+retenu         | monde (8,3)  reg ∅ | Switch off the GALLERY signs: climb onto the first, {v} to the last, then {~} | A lit sign holds you. {v}, to the last one, then {~} switches them all off.
+v$             | monde (8,3) vis v (8,3)→(8,24) reg ∅ | Selection lit: move the head, then act ({~}, {d}, {y}, {<}, {>}) or {Échap} | {$} · 22 cells
+~              | monde (8,3)  reg ∅ | Debug the Inverti glitch, on the avenue | {~}: 5 signs go dark. In lowercase, you can walk on them.
+v1 fin         | monde (7,7)  reg ∅ | Find Ping, on the avenue ({K}) | Inverti glitch debugged! Ping is farming on the avenue, just east.
+ping           | monde (7,9)  reg ∅ | Realign the shifted row: from the dead end of the cross street, {V}{j}{<} | New routines: {V} (rows), {<} and {>} (shift)
+cul-de-sac     | monde (8,12)  reg ∅ | Realign the shifted row: from the dead end of the cross street, {V}{j}{<} | {j} · The dead end: the row below has slid. {V}{j} lights it up with yours, {<} brings it back.
+mur            | monde (8,12)  reg ∅ | Realign the shifted row: from the dead end of the cross street, {V}{j}{<} | Blocked.
+Vj<            | monde (8,12)  reg ∅ | Debug the Shifter, on the south avenue | {<}: the row slides west and lines up.
+v2 fin         | monde (11,13)  reg ∅ | Read Root’s terminal, in the Building Site yard ({K}) | Shifter glitch debugged! The south avenue leads to the rift; Root’s terminal lights up at the Building Site.
+root           | monde (6,23)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | New routine: {I} and {A} in a block (block insert)
+échelle        | monde (6,18)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | {5h} · The foot of the ladder: four empty lines. {Ctrl}{v}{4}{k}, then {I}, a letter and {Échap} write them all at once.
+bloc           | monde (2,18)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | Normal mode. 4 tiles written as a block; Cursy goes back to the top of the block.
+redescendu     | monde (6,18)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | {5j}
+pan retenu     | monde (7,19)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | The slab does not move: Column holds it, from the Building Site yard.
+coin           | monde (5,21)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | {k} · The Building Site frame: a rectangle. {Ctrl}{v} from one corner, the head on the opposite corner, then {d}.
+trop large     | monde (5,21)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | Selection too wide: 12 cells lit for a frame of 9. Nothing moved; {o} jumps to the other end to fix it.
+cadre brisé    | monde (5,21)  reg ∅ | Debug the Column glitch, awake in the Building Site yard | The frame breaks: its exact shape, its exact kind. The marching ants scatter, and what it kept asleep wakes up.
+v3 fin         | monde (4,22)  reg ∅ | Cut the building slab on the avenue: {Ctrl}{v} over it, then {d} | Column glitch debugged! The building slab on the avenue is held by nothing now: it can be cut.
+devant le pan  | monde (8,19)  reg ∅ | Cut the building slab on the avenue: {Ctrl}{v} over it, then {d} | {j}
+pan            | monde (8,19)  reg bloc 2×4 | Lay the slab over the rift: {p} from the end of the south avenue | {d}: the 2 × 4 slab is cut out, gone to the register as a block. {p} lays it flat.
+bord           | monde (11,16)  reg bloc 2×4 | Lay the slab over the rift: {p} from the end of the south avenue | {4l} · The edge of the rift: {p} lays the slab flat, just east.
+posé           | monde (11,17)  reg bloc 2×4 | Debug the Golem, under the Big Screen | {p}: the slab is laid flat. It holds over the rift, like anything already built.
+golem fin      | monde (11,22)  reg bloc 2×4 | Take the Big Screen airlock | The Golem is debugged! The Big Screen airlock is unlocked.
+sas            | monde (11,24)  reg bloc 2×4 | Chapter 4 complete. Next district: the Register Vaults. | Zone cleared in 123 keystrokes.
