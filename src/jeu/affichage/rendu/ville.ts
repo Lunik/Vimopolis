@@ -10,6 +10,7 @@ import { dessinerDecor } from './decor';
 import { dessinerEffets } from './effets';
 import { dessinerNumerosRelatifs } from './numeros-relatifs';
 import { dessinerPlanLointain, dessinerPremierPlan } from './parallaxe';
+import { dessinerVisuel } from './visuel';
 import { ctxBas, ctxHaut, tailleCase } from './toiles';
 import { scene } from '../../assets/personnages/scene';
 import { dessinerCursy } from '../../assets/ville/cursy';
@@ -53,6 +54,7 @@ export function dessinerVille(now: number) {
   h.save();
   h.scale(ZOOM, ZOOM);
   h.translate(-camera.x, -camera.y);
+  dessinerVisuel(h, T, now);
   dessinerBulles(h, now);
   dessinerEffets(h, T, false, now);
   h.restore();

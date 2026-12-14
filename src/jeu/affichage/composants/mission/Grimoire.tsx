@@ -15,7 +15,11 @@ const ROUTINES: [string[], string][] = [
   [['.'], 'point'],
   [['y', 'p'], 'y'],
   [['P'], 'P'],
-  [['c'], 'c']
+  [['c'], 'c'],
+  [['v', '~'], 'v'],
+  [['V', '<', '>'], 'V'],
+  [['Ctrl', 'v'], 'b'],
+  [['Ctrl', 'v', 'I'], 'bI']
 ];
 
 /* La capacité derrière chaque nom : « point » est la routine {.}. */

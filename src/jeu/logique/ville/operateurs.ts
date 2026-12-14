@@ -32,8 +32,9 @@ const pasEncore = (k: string, routine: string) =>
     'ko'
   );
 
-/* Le registre tel que le HUD l’écrit : une caisse est un carré, une dalle sa lettre. */
-export const texteRegistre = (cases: CaseCopiee[]) => cases.map(x => (x.t === '=' ? '▪' : x.ch)).join('');
+/* Le registre tel que le HUD l’écrit : une caisse est un carré, une dalle sa lettre, un pan d’immeuble une trame. */
+export const texteRegistre = (cases: CaseCopiee[]) =>
+  cases.map(x => (x.t === '=' ? '▪' : x.t === 'Q' ? '▦' : x.ch)).join('');
 
 /* Une suite de touches telle qu’on l’écrit dans un message : {Échap} devient ⎋. */
 const enClair = (touches: string[]) => touches.map(k => (k === '<Esc>' ? '⎋' : k)).join('');

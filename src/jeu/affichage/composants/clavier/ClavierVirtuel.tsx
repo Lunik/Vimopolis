@@ -20,6 +20,7 @@ export function ClavierVirtuel() {
       apprises.has(touche) ? 'vim' : '',
       c.neuves.includes(touche) && Date.now() - c.neuf < 3000 ? 'nouvelle' : '',
       touche === '<Maj>' && c.majuscule ? 'actif' : '',
+      touche === '<Ctrl>' && c.ctrl ? 'actif' : '',
       touche === 'k' && c.majuscule ? 'cible' : ''
     ]
       .filter(Boolean)
@@ -57,7 +58,7 @@ export function ClavierVirtuel() {
                 aria-label={
                   NOMS_ACCESSIBLES[touche] ? t('interface.touches.' + NOMS_ACCESSIBLES[touche]) : libelle
                 }
-                aria-pressed={touche === '<Maj>' ? c.majuscule : undefined}
+                aria-pressed={touche === '<Maj>' ? c.majuscule : touche === '<Ctrl>' ? c.ctrl : undefined}
                 onClick={() => toucheVirtuelle(touche)}
               >
                 {/^[a-z]$/.test(touche) && c.majuscule

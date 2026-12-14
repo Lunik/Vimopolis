@@ -150,6 +150,10 @@
       "y": "copier, poser",
       "P": "poser à l’ouest",
       "c": "changer",
+      "v": "choisir, retourner",
+      "V": "rangées, décaler",
+      "b": "bloc",
+      "bI": "écrire en bloc",
       "aDecouvrir": "Encore {{n}} à découvrir"
     },
     "panneauMission": {
@@ -272,6 +276,7 @@
     "Tab": "Tab",
     "Effacer": "Effacer",
     "espace": "espace",
-    "majusculeAide": "Majuscule (⇧ puis k pour parler)"
+    "majusculeAide": "Majuscule (⇧ puis k pour parler)",
+    "ctrlAide": "Ctrl (puis v pour le Visuel bloc)"
   }
 }
