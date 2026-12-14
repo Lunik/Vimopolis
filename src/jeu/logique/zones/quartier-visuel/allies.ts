@@ -1,26 +1,28 @@
-/* Les alliés du Quartier Visuel : Katia, près du monte-charge, installe {v} et {~} ;
+/* Les alliés du Quartier Visuel : Root, près du monte-charge, installe {v} et {~} ;
    Ping, sur l’avenue, installe {V}, {<} et {>}. */
 
 import type { Pnj } from '../../types';
 import { JEU, annoncer, dire, repliqueSuivante } from '../../etat';
 import { texte, lignes } from '../../i18n';
 
-const KATIA = 'jeu.zones.quartierVisuel.katia.';
+const ROOT = 'jeu.zones.quartierVisuel.root.';
 const PING = 'jeu.zones.quartierVisuel.ping.';
 
-export function parlerAKatia(p: Pnj) {
-  if (!JEU.cap.has('~'))
-    return dire(p.qui, lignes(KATIA + '1'), () => {
+export function parlerARoot(p: Pnj) {
+  if (!JEU.cap.has('v'))
+    return dire(p.qui, lignes(ROOT + '1'), () => {
+      JEU.cap.add('v');
       JEU.cap.add('~');
-      annoncer(texte(KATIA + '2'), 'ok');
+      annoncer(texte(ROOT + '2'), 'ok');
+      dire('neko-holo', lignes(ROOT + 'neko'), () => annoncer(texte(ROOT + 'nekoAnnonce'), 'ok'));
     });
   return dire(
     p.qui,
-    repliqueSuivante('kea4', [
-      lignes(KATIA + '3'),
-      lignes(KATIA + '4'),
-      lignes(KATIA + '5'),
-      lignes(KATIA + '6')
+    repliqueSuivante('root4', [
+      lignes(ROOT + '3'),
+      lignes(ROOT + '4'),
+      lignes(ROOT + '5'),
+      lignes(ROOT + '6')
     ])
   );
 }

@@ -197,11 +197,10 @@
     "visuel": {
       "pasAppris": "{{enTouches}}: routine not installed yet. {{qui}}",
       "quiEnseigne": {
-        "v": "Root’s terminal, by the freight lift, installs it.",
+        "v": "Root installs it, by the freight lift.",
         "V": "Ping farms it on the avenue.",
         "b": "Root’s terminal, in the Building Site yard, installs it.",
-        "bI": "Neko-chan adds it, after Root.",
-        "tilde": "Comrade Katia installs it, by the freight lift."
+        "bI": "Neko-chan adds it, after Root."
       },
       "entre": {
         "v": "-- VISUAL -- The anchor is under Cursy. Motions light up cell by cell; {Échap} switches it off.",
@@ -961,25 +960,8 @@
         ],
         "3": [
           "Your routines from the first three districts are installed: counts, {x}, {w}, Insert mode, operators, the register and {.}.",
-          "A Root terminal lights up right next to the freight lift. Stand on it, then {K}."
+          "Root is waiting by the freight lift. Stand on him, then {K}."
         ]
-      },
-      "katia": {
-        "1": [
-          "Davai, Cursy! Look at the signs up there: GALLERY, in capitals, lit full blast. They block the way up.",
-          "At the Market, you said the verb, then how far. Here, it goes the other way. Before you saw, tovarich, you trace with a marker.",
-          "Once the selection is lit, the next key acts on everything that is lit. {~} flips the case: capitals, lowercase. Dark, the signs stop holding you.",
-          "Climb onto the first one, then {v} to the last one, and {~}. I install the marker for you."
-        ],
-        "2": "New routine: {~} (flip the case)",
-        "3": ["You choose, you see, you act. What is lit gets touched, and nothing else."],
-        "4": [
-          "{Échap} switches the selection off without touching anything. The marker wipes off; the saw does not."
-        ],
-        "5": [
-          "{o} jumps to the other end of the selection. To fix the start without starting over, comrade."
-        ],
-        "6": ["The galleries used to show screens. Now the Famiglia shows mice. Under glass."]
       },
       "ping": {
         "1": [
@@ -1063,27 +1045,6 @@
             "Ma what you cut, where do you put it? In one register? At the Vaults, I have twenty-six. And they are all mine.",
             "Arrivederci… — End of chapter 4."
           ]
-        },
-        "PD": {
-          "1": ["The terminal lights up. A smell of noodles comes out of the fan, as usual."],
-          "2": [
-            "*slurp* Cursy! The Visual Quarter is choosing before acting: you light up, you look, and only then you touch.",
-            "{v} drops an anchor under you. Your motions light up the selection step by step. You stay on the ground.",
-            "What is lit gets touched, and nothing else. {Échap} switches it off without touching anything. I install {v} for you."
-          ],
-          "3": "New routine: {v} (selection)",
-          "4": [
-            "*slurp* And the selection head is me! I fly over everything: roofs, signs, empty lines. Wherever I go, it lights up ♡",
-            "Comrade Katia, right next door, has what it takes to flip what you light up."
-          ],
-          "5": "Neko-chan is your selection head: she flies over everything",
-          "6": [
-            "*slurp* Want to jump to the other end of the selection? {o}. Neko-chan goes around for you."
-          ],
-          "7": ["*slurp* Neko-chan loves roofs. There is room to nap up there."],
-          "8": [
-            "The other terminals in the district are mine too. The one at the Building Site will teach you blocks."
-          ]
         }
       },
       "rencontres": {
@@ -1122,7 +1083,7 @@
         "defaite": {
           "1": ["Ha ha! You see? Choosing is tiring. Dragging is relaxing."],
           "2": [
-            "We brought you back by the freight lift, comrade. Your integrity is recompiled, and what you fixed stays fixed.",
+            "We brought you back by the freight lift. Your integrity is recompiled, and what you fixed stays fixed.",
             "Trace with the marker, look, and only then, saw."
           ]
         }
@@ -1133,7 +1094,6 @@
         "bloc": "Block insert: one letter for every empty line, then {Échap}",
         "visuel": "Selection lit: move the head, then act ({~}, {d}, {y}, {<}, {>}) or {Échap}",
         "operateur": "An operator is waiting for its motion: {w}, {b}, {$}, {0}…",
-        "katia": "Find comrade Katia, by the freight lift ({K})",
         "enseignes": "Switch off the GALLERY signs: climb onto the first, {v} to the last, then {~}",
         "inverti": "Debug the Inverti glitch, on the avenue",
         "ping": "Find Ping, on the avenue ({K})",
@@ -1146,12 +1106,12 @@
         "faille": "Lay the slab over the rift: {p} from the end of the south avenue",
         "golem": "Debug the Golem, under the Big Screen",
         "sas": "Take the Big Screen airlock",
-        "rootDepart": "Read Root’s terminal, by the freight lift ({K})"
+        "rootDepart": "Find Root, by the freight lift ({K})"
       },
       "indice": {
         "panneau": "A noticeboard. {K} to read it.",
         "enseigne": "A lit sign holds you. {v}, to the last one, then {~} switches them all off.",
-        "enseigneSansV": "A lit sign holds you. Root, at the terminal by the freight lift, teaches how to choose.",
+        "enseigneSansV": "A lit sign holds you. Root, by the freight lift, teaches how to choose and flip the case.",
         "rangee": "The dead end: the row below has slid. {V}{j} lights it up with yours, {<} brings it back.",
         "rangeeSansV": "The dead end: the row below has slid two cells. Ping, on the avenue, knows how to push it.",
         "faille": "The edge of the rift: you cannot write here. The building slab on the avenue, cut as a block, would hold.",
@@ -1161,8 +1121,7 @@
         "cadre": "The Building Site frame: a rectangle. {Ctrl}{v} from one corner, the head on the opposite corner, then {d}.",
         "cadreSansBloc": "A dotted frame: it must be selected exactly. Root’s terminal, right here, explains how.",
         "videEst": "An empty line to the east: {a} to write it.",
-        "videOuest": "An empty line to the west: {i} to write it.",
-        "enseigneSansTilde": "A lit sign holds you. Katia, by the freight lift, knows how to flip the case."
+        "videOuest": "An empty line to the west: {i} to write it."
       },
       "lieu": {
         "belvedere": "The Building Site lookout",
@@ -1178,6 +1137,24 @@
       "regles": {
         "panRetenu": "The slab does not move: Column holds it, from the Building Site yard.",
         "conseil": "Choose precisely: {v}{$} for a whole row of signs, a count to aim, and the ladder as a block rather than rung by rung."
+      },
+      "root": {
+        "1": [
+          "*slurp* Cursy! I came down with you: you can feel the Visual Quarter. Look at the signs up there: GALLERY, in capitals, lit full blast. They block the way up.",
+          "Here, you choose first, you act after. {v} drops an anchor under you, your motions light up the selection, and the next key acts on everything that is lit. You stay on the ground.",
+          "{~} flips the case of everything that is lit: capitals, lowercase. Dark, the signs stop holding you. Climb onto the first one, then {v} to the last one, and {~}. I install both for you."
+        ],
+        "2": "New routines: {v} (selection) and {~} (flip the case)",
+        "neko": [
+          "*slurp* And the selection head is me! I fly over everything: roofs, signs, empty lines. Wherever I go, it lights up ♡"
+        ],
+        "nekoAnnonce": "Neko-chan is your selection head: she flies over everything",
+        "3": ["*slurp* You choose, you see, you act. What is lit gets touched, and nothing else."],
+        "4": [
+          "{Échap} switches the selection off without touching anything. The marker wipes off; the saw does not."
+        ],
+        "5": ["{o} jumps to the other end of the selection. To fix the start without starting over."],
+        "6": ["Neko-chan loves roofs. There is room to nap up there."]
       }
     }
   },

@@ -150,12 +150,11 @@
       "y": "copier, poser",
       "P": "poser à l’ouest",
       "c": "changer",
-      "v": "choisir",
+      "v": "choisir, retourner",
       "V": "rangées, décaler",
       "b": "bloc",
       "bI": "écrire en bloc",
-      "aDecouvrir": "Encore {{n}} à découvrir",
-      "~": "retourner la casse"
+      "aDecouvrir": "Encore {{n}} à découvrir"
     },
     "panneauMission": {
       "PanneauMission": {

@@ -23,7 +23,6 @@ export function queteQuartierVisuel() {
   if (JEU.vis) return texte(Q + 'visuel');
   if (JEU.op) return texte(Q + 'operateur');
   if (!JEU.cap.has('v')) return texte(Q + 'rootDepart');
-  if (!JEU.cap.has('~')) return texte(Q + 'katia');
   if (enseignesAllumees()) return texte(Q + 'enseignes');
   if (JEU.vivants.v1) return texte(Q + 'inverti');
   if (!JEU.cap.has('V')) return texte(Q + 'ping');
@@ -43,10 +42,7 @@ export function indiceQuartierVisuel() {
     c = JEU.c,
     t = JEU.M[r][c];
   if (t === 'B') return texte(I + 'panneau');
-  if (t === 'G')
-    return texte(
-      I + (!JEU.cap.has('v') ? 'enseigneSansV' : !JEU.cap.has('~') ? 'enseigneSansTilde' : 'enseigne')
-    );
+  if (t === 'G') return texte(I + (JEU.cap.has('v') ? 'enseigne' : 'enseigneSansV'));
   if (r === RUE_TRANSVERSALE.r - 1 && c === RUE_TRANSVERSALE.c && !rangeeAlignee())
     return JEU.cap.has('V') ? texte(I + 'rangee') : texte(I + 'rangeeSansV');
   if (r === BORD_DE_LA_FAILLE.r && c === BORD_DE_LA_FAILLE.c && !failleCouverte())

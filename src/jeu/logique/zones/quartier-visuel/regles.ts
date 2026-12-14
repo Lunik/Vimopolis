@@ -3,7 +3,7 @@
 import type { RegleZone } from '../../types';
 import { JEU } from '../../etat';
 import { ACCES_QUARTIER_VISUEL } from './acces';
-import { parlerAKatia, parlerAPing } from './allies';
+import { parlerARoot, parlerAPing } from './allies';
 import {
   ALLIES_QUARTIER_VISUEL,
   CADRES_QUARTIER_VISUEL,
@@ -32,7 +32,7 @@ export const REGLES_QUARTIER_VISUEL: RegleZone = {
   /* Colonne tient le pan d’immeuble : tant qu’il est en vie, le pan ne se découpe pas. */
   panRetenu: () => (JEU.vivants.v3 ? texte('jeu.zones.quartierVisuel.regles.panRetenu') : null),
   acces: ACCES_QUARTIER_VISUEL,
-  parler: (p, deja) => ({ katia4: parlerAKatia, ping4: parlerAPing })[p.id]?.(p, deja),
+  parler: (p, deja) => ({ root4: parlerARoot, ping4: parlerAPing })[p.id]?.(p, deja),
   rencontre: rencontreQuartierVisuel,
   victoire: victoireQuartierVisuel,
   defaite: defaiteQuartierVisuel,

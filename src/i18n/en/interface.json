@@ -150,12 +150,11 @@
       "y": "copy, lay",
       "P": "lay to the west",
       "c": "change",
-      "v": "select",
+      "v": "select, flip",
       "V": "rows, shift",
       "b": "block",
       "bI": "write as a block",
-      "aDecouvrir": "{{n}} more to discover",
-      "~": "flip the case"
+      "aDecouvrir": "{{n}} more to discover"
     },
     "panneauMission": {
       "PanneauMission": {

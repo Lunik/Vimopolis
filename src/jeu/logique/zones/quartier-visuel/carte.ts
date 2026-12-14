@@ -1,6 +1,6 @@
 /* Le Quartier Visuel, la quatrième zone. La Famiglia y a ouvert son Studio Glisser-Déposer : tout a été déplacé
    à la souris, et tout est retombé de travers.
-   À l’ouest, les Galeries : le monte-charge d’arrivée et Katia (sud-ouest), les enseignes GALERIE rallumées
+   À l’ouest, les Galeries : le monte-charge d’arrivée et Root (sud-ouest), les enseignes GALERIE rallumées
    en majuscules, qui barrent la montée vers l’avenue, et la cour des Galeries au nord-ouest, avec son panneau.
    Au centre, les avenues : Ping sur l’avenue, la rangée décalée de deux cases, qui coupe la rue transversale,
    et l’avenue du sud. À l’est, le Chantier : le terminal de Root dans la cour, le cadre de la Famiglia qui endort
@@ -24,7 +24,7 @@ export const CARTE_QUARTIER_VISUEL = [
   'T....RRR  RRRR,RR...QQQQ.T',
   'T.F..RRR####,########RRRRT',
   'T....###R,,,,,,,,VVVV...ET',
-  'TDP.....RRRRRRRRRVVVV....T',
+  'TD......RRRRRRRRRVVVV....T',
   'T..F....#########.F..F...T',
   'TTTTTTTTTTTTTTTTTTTTTTTTTT'
 ];
@@ -32,7 +32,7 @@ export const CARTE_QUARTIER_VISUEL = [
 export const DEPART_QUARTIER_VISUEL = { r: 12, c: 1 };
 
 export const ALLIES_QUARTIER_VISUEL = [
-  { id: 'katia4', qui: 'katia', r: 12, c: 3, genre: 'kea' },
+  { id: 'root4', qui: 'root', r: 12, c: 3, genre: 'root' },
   { id: 'ping4', qui: 'ping', r: 7, c: 9, genre: 'ping' }
 ];
 

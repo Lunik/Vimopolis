@@ -17,7 +17,7 @@ const ROUTES: Record<string, string> = {
     '$ 2j $ 3j 0 2k h yy l 2j $ 3k 0 2k 0 P ' +
     '0 2k 0 2k $ l cwabcd⎋ 2l . l 3l j k $ K',
   visuel:
-    'l K l K 4k v$~ k 4l 2l K 3l j Vj< 3j l h 4k 6l k 5l K 2h k ␖2k2ld k l ' +
+    '2l K 4k v$~ k 4l 2l K 3l j Vj< 3j l h 4k 6l k 5l K 2h k ␖2k2ld k l ' +
     '3j 3h j ␖j4ld k 7h 4j 4l p 5l 2l K'
 };
 const SIMULATEUR = 'e 9e 7l';

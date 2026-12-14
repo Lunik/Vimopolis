@@ -245,7 +245,7 @@ On démarre avec toutes les routines des trois premières zones, au niveau 5, le
     │                               │                       │
  montée des Galeries ─ avenue : Inverti, Ping ─────── cour : terminal de Root, cadre, Colonne
     │ enseignes GALERIE             │ rangée décalée          │ pan d’immeuble
- Monte-charge, Katia            avenue du sud : Décaleur ══ faille ══ Grand Écran : le Golem, sas (sortie)
+ Monte-charge, Root              avenue du sud : Décaleur ══ faille ══ Grand Écran : le Golem, sas (sortie)
 ```
 
 ![Carte du Quartier Visuel](maquettes/zone4-carte.png)
@@ -258,19 +258,19 @@ C’est la maquette de travail qui a servi à construire la carte. Le jeu dessin
 
 ### Déroulé
 
-1. **Sortir du monte-charge** et lire le terminal de Root, juste à côté. Il installe <kbd>v</kbd>, et Néko-chan devient la tête de sélection. Puis **retrouver la camarade Katia**, qui installe <kbd>~</kbd> : « Avant de scier, tovarich, on trace au marqueur. »
+1. **Sortir du monte-charge** et retrouver Root, qui a fait le déplacement en personne. Il installe <kbd>v</kbd> et <kbd>~</kbd> : « Ici, on choisit d’abord, on agit ensuite. » Néko-chan prend ensuite le rôle de tête de sélection.
 2. **Éteindre les enseignes GALERIE** qui barrent la montée : monter sur l’une d’elles, puis <kbd>v</kbd><kbd>$</kbd><kbd>~</kbd>. Une seule enseigne éteinte suffit pour passer.
 3. **Déboguer le glitch Inverti**, sur l’avenue.
 4. **Retrouver Ping** sur l’avenue. Il installe <kbd>Maj</kbd><kbd>v</kbd>, <kbd>&gt;</kbd> et <kbd>&lt;</kbd> : « Une rangée entière d’un coup, c’est du loot de raid. »
 5. **Réaligner la rangée décalée** : elle a glissé de deux cases vers l’est, et la rue transversale tombe dans un mur. Depuis le cul-de-sac, <kbd>Maj</kbd><kbd>v</kbd><kbd>j</kbd><kbd>&lt;</kbd>.
 6. **Déboguer le Décaleur**, sur l’avenue du sud.
-7. **Lire le second terminal de Root**, dans la cour du Chantier. Il installe <kbd>Ctrl</kbd><kbd>v</kbd> ; Néko-chan ajoute l’insertion en bloc. Le terminal est accessible dès l’avenue : on peut le lire plus tôt.
+7. **Lire le terminal de Root**, dans la cour du Chantier. Il installe <kbd>Ctrl</kbd><kbd>v</kbd> ; Néko-chan ajoute l’insertion en bloc. Le terminal est accessible dès l’avenue : on peut le lire plus tôt.
 8. **Briser le cadre du Chantier** : depuis un coin, <kbd>Ctrl</kbd><kbd>v</kbd><kbd>2</kbd><kbd>k</kbd><kbd>2</kbd><kbd>l</kbd><kbd>d</kbd>. Colonne se réveille : le déboguer.
 9. **Découper le pan d’immeuble** de l’avenue : <kbd>Ctrl</kbd><kbd>v</kbd> sur le pan, <kbd>d</kbd> (ou <kbd>y</kbd>, qui le copie sans l’enlever). Tant que Colonne vit, il tient le pan. Puis <kbd>p</kbd> depuis le bout de l’avenue du sud pose le pan à plat sur la faille.
 10. **Déboguer le Golem**, sous le Grand Écran.
 11. **Prendre le sas**. Fin du chapitre 4 ; Don Puntatore donne rendez-vous aux Coffres des Registres.
 
-La route de référence fait 92 frappes : l’étoile d’or est à 102.
+La route de référence fait 91 frappes : l’étoile d’or est à 101.
 
 Deux passages sont facultatifs :
 - **La cour des Galeries** garde le panneau d’affichage du quartier.
