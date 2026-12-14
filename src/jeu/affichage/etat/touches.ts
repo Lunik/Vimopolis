@@ -13,11 +13,16 @@ import { JEU, jouerTouche } from '../../logique';
 import { positionAffichee } from '../rendu/camera';
 
 /* Une touche physique, dans la notation du moteur ; null si le jeu ne s’en sert pas.
-   Les flèches sont « confisquées » : le moteur les refuse avec un message. Ctrl+[ et Ctrl+C valent Échap. */
+   Les flèches sont « confisquées » : le moteur les refuse avec un message. Ctrl+[ et Ctrl+C valent Échap.
+   Ctrl+V ouvre le Visuel bloc, comme dans Vim (le navigateur ne colle rien : l’écran retient la touche) ;
+   Ctrl+Q fait de même, comme dans Vim sous Windows. */
 export function toucheDuClavier(e: KeyboardEvent): string | null {
   if (e.metaKey || e.altKey) return null;
   if (e.key.startsWith('Arrow')) return '<Fleche>';
-  if (e.ctrlKey) return e.key === '[' || e.key === 'c' ? '<Esc>' : null;
+  if (e.ctrlKey) {
+    const k = e.key.toLowerCase();
+    return k === '[' || k === 'c' ? '<Esc>' : k === 'v' || k === 'q' ? '<C-v>' : null;
+  }
   switch (e.key) {
     case 'Escape':
       return '<Esc>';

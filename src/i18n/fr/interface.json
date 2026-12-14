@@ -115,6 +115,11 @@
         "dialogue": "CANAL",
         "combat": "NORMAL · COMBAT",
         "enigme": "NORMAL · SIMULATION"
+      },
+      "visuel": {
+        "v": "-- VISUEL --",
+        "V": "-- VISUEL LIGNE --",
+        "b": "-- VISUEL BLOC --"
       }
     }
   },

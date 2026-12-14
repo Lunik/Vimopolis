@@ -93,6 +93,15 @@
   box-shadow: inset 2px 0 0 var(--neon-lime);
 }
 
+.p-jeu .sel {
+  background: rgb(var(--neon-cyan-rgb) / 0.32);
+  box-shadow: inset 0 0 0 1px rgb(var(--neon-cyan-rgb) / 0.35);
+}
+
+.p-jeu .sel.cur {
+  background: var(--neon-cyan);
+}
+
 .p-jeu .sup {
   color: var(--neon-magenta);
   text-decoration: line-through;
