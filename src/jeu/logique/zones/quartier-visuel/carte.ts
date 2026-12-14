@@ -3,7 +3,7 @@
    À l’ouest, les Galeries : le monte-charge d’arrivée et Root (sud-ouest), les enseignes GALERIE rallumées
    en majuscules, qui barrent la montée vers l’avenue, et la cour des Galeries au nord-ouest, avec son panneau.
    Au centre, les avenues : Ping sur l’avenue, la rangée décalée de deux cases, qui coupe la rue transversale,
-   et l’avenue du sud. À l’est, le Chantier : le terminal de Root dans la cour, le cadre de la Famiglia qui endort
+   et l’avenue du sud. À l’est, le Chantier : le terminal de Katia dans la cour, le cadre de la Famiglia qui endort
    Colonne, le pan d’immeuble mobile, et l’échelle de lignes vides qui monte au belvédère. Au sud-est, la faille,
    qu’on ne borde que par l’ouest, et la place du Grand Écran, où attend le Golem, devant le sas. */
 

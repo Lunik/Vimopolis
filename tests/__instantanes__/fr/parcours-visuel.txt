@@ -9,7 +9,7 @@ ping           | monde (7,9)  reg ∅ | Réaligner la rangée décalée : depuis
 cul-de-sac     | monde (8,12)  reg ∅ | Réaligner la rangée décalée : depuis le cul-de-sac de la rue transversale, {V}{j}{<} | {j} · Le cul-de-sac : la rangée du dessous a glissé. {V}{j} l’allume avec la vôtre, {<} la ramène.
 mur            | monde (8,12)  reg ∅ | Réaligner la rangée décalée : depuis le cul-de-sac de la rue transversale, {V}{j}{<} | Bloqué.
 Vj<            | monde (8,12)  reg ∅ | Déboguer le Décaleur, sur l’avenue du sud | {<} : la rangée glisse vers l’ouest et se réaligne.
-v2 fin         | monde (11,13)  reg ∅ | Lire le terminal de Root, dans la cour du Chantier ({K}) | Glitch Décaleur débogué ! L’avenue du sud mène à la faille ; le terminal de Root s’allume au Chantier.
+v2 fin         | monde (11,13)  reg ∅ | Lire le terminal de Katia, dans la cour du Chantier ({K}) | Glitch Décaleur débogué ! L’avenue du sud mène à la faille ; le terminal de Katia s’allume au Chantier.
 root           | monde (6,23)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | Nouvelle routine : {I} et {A} en bloc (insertion en bloc)
 échelle        | monde (6,18)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | {5h} · Le pied de l’échelle : quatre lignes vides. {Ctrl}{v}{4}{k}, puis {I}, une lettre et {Échap} les écrivent d’un coup.
 bloc           | monde (2,18)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | Mode Normal. 4 dalles écrites en bloc ; Cursy revient en haut du bloc.

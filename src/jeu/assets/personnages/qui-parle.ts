@@ -5,6 +5,7 @@ const PORTRAITS: Record<string, string> = {
   root: 'root',
   'root-holo': 'root',
   katia: 'kea',
+  'katia-holo': 'kea',
   ping: 'ping',
   puntatore: 'puntatore',
   'puntatore-holo': 'puntatore',

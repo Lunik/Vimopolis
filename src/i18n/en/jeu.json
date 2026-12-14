@@ -17,7 +17,9 @@
     "monte-charge": "Market freight lift",
     "panneau": "Lookout noticeboard",
     "panneau-galeries": "Galleries noticeboard",
-    "grand-ecran": "Big Screen"
+    "grand-ecran": "Big Screen",
+    "terminal-katia": "Katia’s terminal",
+    "katia-holo": "Katia · holo"
   },
   "combat": {
     "combat": {
@@ -199,7 +201,7 @@
       "quiEnseigne": {
         "v": "Root installs it, by the freight lift.",
         "V": "Ping farms it on the avenue.",
-        "b": "Root’s terminal, in the Building Site yard, installs it.",
+        "b": "Katia’s terminal, in the Building Site yard, installs it.",
         "bI": "Neko-chan adds it, after Root."
       },
       "entre": {
@@ -987,21 +989,21 @@
           ]
         },
         "P": {
-          "1": ["The terminal lights up. A smell of noodles, and a fan humming."],
+          "1": ["The terminal lights up. A smell of wrench grease, and a fan humming."],
           "2": [
-            "*slurp* Cursy! Visual is choosing before acting. Here at the Building Site, the Famiglia framed Column in dotted lines.",
+            "Davai, Cursy! Here at the Building Site, the Famiglia framed Column in dotted lines. I show you how to break them, tovarich.",
             "A frame breaks if you select exactly its shape, then {d}. Too wide, or too narrow, and the ants hold.",
             "This one is a rectangle. {Ctrl}{v} lights up a rectangle: a block, from the anchor to the head.",
             "And while Column holds the building slab on the avenue, nothing cuts it. After that, {Ctrl}{v} on the slab, {d}, and {p} lays it flat at the edge of the rift."
           ],
           "3": "New routine: {Ctrl}{v} (block selection)",
           "4": [
-            "And in a block, {I} writes on every line of the block at once! One letter, and the whole ladder is written. Root-senpai always forgets to say it ♡",
+            "And in a block, {I} writes on every line of the block at once! One letter, and the whole ladder is written. Katia always forgets to say it ♡",
             "The ladder is right next to the terminal, it goes up to the lookout."
           ],
           "5": "New routine: {I} and {A} in a block (block insert)",
           "6": [
-            "*slurp* {o} jumps to the other corner of the block. Handy when you started from the wrong side."
+            "Davai, {o} jumps to the other corner of the block. Handy when you started from the wrong side."
           ],
           "7": ["In a browser, {Ctrl}{v} means paste. Here, it means block. We caught it. Everywhere."],
           "8": ["Neko-chan saw the Golem. She says it is made of text. Like everything here."]
@@ -1072,7 +1074,7 @@
         },
         "victoire": {
           "v1": "Inverti glitch debugged! Ping is farming on the avenue, just east.",
-          "v2": "Shifter glitch debugged! The south avenue leads to the rift; Root’s terminal lights up at the Building Site.",
+          "v2": "Shifter glitch debugged! The south avenue leads to the rift; Katia’s terminal lights up at the Building Site.",
           "v3": "Column glitch debugged! The building slab on the avenue is held by nothing now: it can be cut.",
           "golem": [
             "Mamma mia… My Golem. It collapses into tiles. Nicely aligned, too.",
@@ -1099,7 +1101,7 @@
         "ping": "Find Ping, on the avenue ({K})",
         "rangee": "Realign the shifted row: from the dead end of the cross street, {V}{j}{<}",
         "decaleur": "Debug the Shifter, on the south avenue",
-        "root": "Read Root’s terminal, in the Building Site yard ({K})",
+        "root": "Read Katia’s terminal, in the Building Site yard ({K})",
         "cadre": "Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d}",
         "colonne": "Debug the Column glitch, awake in the Building Site yard",
         "pan": "Cut the building slab on the avenue: {Ctrl}{v} over it, then {d}",
@@ -1119,7 +1121,7 @@
         "echelle": "The foot of the ladder: four empty lines. {Ctrl}{v}{4}{k}, then {I}, a letter and {Échap} write them all at once.",
         "echelleSansBloc": "The foot of the ladder: four empty lines stacked up. {O} writes one at a time.",
         "cadre": "The Building Site frame: a rectangle. {Ctrl}{v} from one corner, the head on the opposite corner, then {d}.",
-        "cadreSansBloc": "A dotted frame: it must be selected exactly. Root’s terminal, right here, explains how.",
+        "cadreSansBloc": "A dotted frame: it must be selected exactly. Katia’s terminal, right here, explains how.",
         "videEst": "An empty line to the east: {a} to write it.",
         "videOuest": "An empty line to the west: {i} to write it."
       },

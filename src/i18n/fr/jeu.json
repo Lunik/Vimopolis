@@ -17,7 +17,9 @@
     "monte-charge": "Monte-charge de la Halle",
     "panneau": "Panneau du belvédère",
     "panneau-galeries": "Panneau des Galeries",
-    "grand-ecran": "Grand Écran"
+    "grand-ecran": "Grand Écran",
+    "terminal-katia": "Terminal de Katia",
+    "katia-holo": "Katia · holo"
   },
   "combat": {
     "combat": {
@@ -199,7 +201,7 @@
       "quiEnseigne": {
         "v": "Root l’installe, près du monte-charge.",
         "V": "Ping la farme sur l’avenue.",
-        "b": "Le terminal de Root, dans la cour du Chantier, l’installe.",
+        "b": "Le terminal de Katia, dans la cour du Chantier, l’installe.",
         "bI": "Néko-chan l’ajoute, après Root."
       },
       "entre": {
@@ -997,20 +999,22 @@
           ]
         },
         "P": {
-          "1": ["Le terminal s’allume. Une odeur de nouilles, et un bourdonnement de ventilateur."],
+          "1": [
+            "Le terminal s’allume. Une odeur de graisse de clé à molette, et un bourdonnement de ventilateur."
+          ],
           "2": [
-            "*slurp* Cursy ! Le Visuel, c’est choisir avant d’agir. Ici, au Chantier, la Famiglia a encadré Colonne en pointillés.",
+            "Davaï, Cursy ! Ici, au Chantier, la Famiglia a encadré Colonne en pointillés. Je te montre comment les briser, tovarich.",
             "Un cadre se brise si tu sélectionnes exactement sa forme, puis {d}. Trop large, ou trop étroit, et les fourmis tiennent.",
             "Ce cadre-là est un rectangle. {Ctrl}{v} allume un rectangle : un bloc, de l’ancre à la tête.",
             "Et tant que Colonne tient le pan d’immeuble de l’avenue, rien ne le découpe. Après, {Ctrl}{v} sur le pan, {d}, et {p} le pose à plat, au bord de la faille."
           ],
           "3": "Nouvelle routine : {Ctrl}{v} (sélection en bloc)",
           "4": [
-            "Et en bloc, {I} écrit sur toutes les lignes du bloc à la fois ! Une lettre, et toute l’échelle est écrite. Root-senpai oublie toujours de le dire ♡",
+            "Et en bloc, {I} écrit sur toutes les lignes du bloc à la fois ! Une lettre, et toute l’échelle est écrite. Katia oublie toujours de le dire ♡",
             "L’échelle est juste à côté du terminal, elle monte au belvédère."
           ],
           "5": "Nouvelle routine : {I} et {A} en bloc (insertion en bloc)",
-          "6": ["*slurp* {o} saute à l’autre coin du bloc. Pratique quand on est parti du mauvais côté."],
+          "6": ["Davaï, {o} saute à l’autre coin du bloc. Pratique quand on est parti du mauvais côté."],
           "7": [
             "Dans un navigateur, {Ctrl}{v} veut dire coller. Ici, il veut dire bloc. On l’a intercepté. Partout."
           ],
@@ -1082,7 +1086,7 @@
         },
         "victoire": {
           "v1": "Glitch Inverti débogué ! Ping farme sur l’avenue, juste à l’est.",
-          "v2": "Glitch Décaleur débogué ! L’avenue du sud mène à la faille ; le terminal de Root s’allume au Chantier.",
+          "v2": "Glitch Décaleur débogué ! L’avenue du sud mène à la faille ; le terminal de Katia s’allume au Chantier.",
           "v3": "Glitch Colonne débogué ! Le pan d’immeuble de l’avenue ne tient plus à rien : il se découpe.",
           "golem": [
             "Mamma mia… Mon Golem. Il s’effondre en dalles. Bien alignées, en plus.",
@@ -1109,7 +1113,7 @@
         "ping": "Retrouver Ping, sur l’avenue ({K})",
         "rangee": "Réaligner la rangée décalée : depuis le cul-de-sac de la rue transversale, {V}{j}{<}",
         "decaleur": "Déboguer le Décaleur, sur l’avenue du sud",
-        "root": "Lire le terminal de Root, dans la cour du Chantier ({K})",
+        "root": "Lire le terminal de Katia, dans la cour du Chantier ({K})",
         "cadre": "Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d}",
         "colonne": "Déboguer le glitch Colonne, réveillé dans la cour du Chantier",
         "pan": "Découper le pan d’immeuble de l’avenue : {Ctrl}{v} dessus, puis {d}",
@@ -1129,7 +1133,7 @@
         "echelle": "Le pied de l’échelle : quatre lignes vides. {Ctrl}{v}{4}{k}, puis {I}, une lettre et {Échap} les écrivent d’un coup.",
         "echelleSansBloc": "Le pied de l’échelle : quatre lignes vides empilées. {O} en écrit une à la fois.",
         "cadre": "Le cadre du Chantier : un rectangle. {Ctrl}{v} depuis un coin, la tête au coin opposé, puis {d}.",
-        "cadreSansBloc": "Un cadre en pointillés : il faut le sélectionner exactement. Le terminal de Root, juste là, explique comment.",
+        "cadreSansBloc": "Un cadre en pointillés : il faut le sélectionner exactement. Le terminal de Katia, juste là, explique comment.",
         "videEst": "Une ligne vide à l’est : {a} pour l’écrire.",
         "videOuest": "Une ligne vide à l’ouest : {i} pour l’écrire."
       },

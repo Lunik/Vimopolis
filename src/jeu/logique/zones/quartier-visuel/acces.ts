@@ -1,5 +1,5 @@
-/* Ce que fait {K} au Quartier Visuel : le monte-charge d’arrivée, le terminal de Root au Chantier
-   (Root installe {Ctrl}{v}, Néko-chan l’insertion en bloc), les deux panneaux, le sas du Grand Écran. */
+/* Ce que fait {K} au Quartier Visuel : le monte-charge d’arrivée, le terminal de Katia au Chantier
+   (Katia installe {Ctrl}{v}, Néko-chan l’insertion en bloc), les deux panneaux, le sas du Grand Écran. */
 
 import { JEU, annoncer, dire, repliqueSuivante } from '../../etat';
 import { terminerZone } from '../../ville/interactions';
@@ -12,11 +12,11 @@ export const ACCES_QUARTIER_VISUEL = {
   P: () => {
     if (JEU.cap.has('b'))
       return dire(
-        'root-holo',
-        repliqueSuivante('root-z4', [lignes(A + 'P.6'), lignes(A + 'P.7'), lignes(A + 'P.8')])
+        'katia-holo',
+        repliqueSuivante('katia-z4', [lignes(A + 'P.6'), lignes(A + 'P.7'), lignes(A + 'P.8')])
       );
-    return dire('terminal-root', lignes(A + 'P.1'), () =>
-      dire('root-holo', lignes(A + 'P.2'), () => {
+    return dire('terminal-katia', lignes(A + 'P.1'), () =>
+      dire('katia-holo', lignes(A + 'P.2'), () => {
         JEU.cap.add('b');
         annoncer(texte(A + 'P.3'), 'ok');
         dire('neko-holo', lignes(A + 'P.4'), () => {

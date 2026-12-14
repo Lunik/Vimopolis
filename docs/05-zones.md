@@ -243,7 +243,7 @@ On démarre avec toutes les routines des trois premières zones, au niveau 5, le
  LES GALERIES (v, ~)              LES AVENUES (V, < >)             LE CHANTIER (Ctrl-v)
  cour des Galeries ─── avenue du nord ─────────────── échelle en bloc ── belvédère
     │                               │                       │
- montée des Galeries ─ avenue : Inverti, Ping ─────── cour : terminal de Root, cadre, Colonne
+ montée des Galeries ─ avenue : Inverti, Ping ─────── cour : terminal de Katia, cadre, Colonne
     │ enseignes GALERIE             │ rangée décalée          │ pan d’immeuble
  Monte-charge, Root              avenue du sud : Décaleur ══ faille ══ Grand Écran : le Golem, sas (sortie)
 ```
@@ -264,7 +264,7 @@ C’est la maquette de travail qui a servi à construire la carte. Le jeu dessin
 4. **Retrouver Ping** sur l’avenue. Il installe <kbd>Maj</kbd><kbd>v</kbd>, <kbd>&gt;</kbd> et <kbd>&lt;</kbd> : « Une rangée entière d’un coup, c’est du loot de raid. »
 5. **Réaligner la rangée décalée** : elle a glissé de deux cases vers l’est, et la rue transversale tombe dans un mur. Depuis le cul-de-sac, <kbd>Maj</kbd><kbd>v</kbd><kbd>j</kbd><kbd>&lt;</kbd>.
 6. **Déboguer le Décaleur**, sur l’avenue du sud.
-7. **Lire le terminal de Root**, dans la cour du Chantier. Il installe <kbd>Ctrl</kbd><kbd>v</kbd> ; Néko-chan ajoute l’insertion en bloc. Le terminal est accessible dès l’avenue : on peut le lire plus tôt.
+7. **Lire le terminal de Katia**, dans la cour du Chantier. Elle installe <kbd>Ctrl</kbd><kbd>v</kbd> ; Néko-chan ajoute l’insertion en bloc. Le terminal est accessible dès l’avenue : on peut le lire plus tôt.
 8. **Briser le cadre du Chantier** : depuis un coin, <kbd>Ctrl</kbd><kbd>v</kbd><kbd>2</kbd><kbd>k</kbd><kbd>2</kbd><kbd>l</kbd><kbd>d</kbd>. Colonne se réveille : le déboguer.
 9. **Découper le pan d’immeuble** de l’avenue : <kbd>Ctrl</kbd><kbd>v</kbd> sur le pan, <kbd>d</kbd> (ou <kbd>y</kbd>, qui le copie sans l’enlever). Tant que Colonne vit, il tient le pan. Puis <kbd>p</kbd> depuis le bout de l’avenue du sud pose le pan à plat sur la faille.
 10. **Déboguer le Golem**, sous le Grand Écran.

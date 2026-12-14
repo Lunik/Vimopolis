@@ -9,7 +9,7 @@ ping           | monde (7,9)  reg ∅ | Realign the shifted row: from the dead e
 cul-de-sac     | monde (8,12)  reg ∅ | Realign the shifted row: from the dead end of the cross street, {V}{j}{<} | {j} · The dead end: the row below has slid. {V}{j} lights it up with yours, {<} brings it back.
 mur            | monde (8,12)  reg ∅ | Realign the shifted row: from the dead end of the cross street, {V}{j}{<} | Blocked.
 Vj<            | monde (8,12)  reg ∅ | Debug the Shifter, on the south avenue | {<}: the row slides west and lines up.
-v2 fin         | monde (11,13)  reg ∅ | Read Root’s terminal, in the Building Site yard ({K}) | Shifter glitch debugged! The south avenue leads to the rift; Root’s terminal lights up at the Building Site.
+v2 fin         | monde (11,13)  reg ∅ | Read Katia’s terminal, in the Building Site yard ({K}) | Shifter glitch debugged! The south avenue leads to the rift; Katia’s terminal lights up at the Building Site.
 root           | monde (6,23)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | New routine: {I} and {A} in a block (block insert)
 échelle        | monde (6,18)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | {5h} · The foot of the ladder: four empty lines. {Ctrl}{v}{4}{k}, then {I}, a letter and {Échap} write them all at once.
 bloc           | monde (2,18)  reg ∅ | Break the Building Site frame: {Ctrl}{v}, exactly the rectangle, then {d} | Normal mode. 4 tiles written as a block; Cursy goes back to the top of the block.
