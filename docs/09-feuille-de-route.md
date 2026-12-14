@@ -25,13 +25,21 @@
 - Quatre combats, dont le Répétiteur sur plusieurs lignes ; leurs objectifs sont prouvés minimaux.
 - L’étoile d’or passe à un seuil (une route de référence plus 10 %), pour les trois zones : plus besoin de prouver le minimum de frappes d’un quartier entier.
 
+## Fait : le chapitre 4
+
+- Le Quartier Visuel jouable de bout en bout : <kbd>v</kbd>, <kbd>Maj</kbd><kbd>v</kbd> et <kbd>Ctrl</kbd><kbd>v</kbd> en ville, avec une tête de sélection qui survole les toits, <kbd>~</kbd>, <kbd>&lt;</kbd> et <kbd>&gt;</kbd>, l’insertion en bloc et un pan d’immeuble qu’on découpe puis qu’on pose sur la faille.
+- Le mode Visuel dans le Vim des combats, vérifié contre Vim 9 sur près de 150 cas.
+- Quatre combats ; les objectifs de l’Inverti, du Décaleur et de Colonne sont prouvés minimaux. Celui du Golem (15 frappes) est vérifié dans Vim, pas encore prouvé.
+- Un thème en fa lydien, et une touche <kbd>Ctrl</kbd> sur le clavier virtuel.
+
 ## Ensuite
 
 1. **Faire tester le chapitre 1 à cinq débutants** et mesurer où ils bloquent : quelle quête, quel combat, combien de frappes au-dessus de l’objectif.
 2. **Embarquer un vrai Vim** (Neovim ou vim.wasm) pour les combats, afin d’être fidèle à 100 %.
 3. **Ajouter au District Insertion son simulateur, le Réacteur**, et au Marché son simulateur, la Serre hydroponique.
-4. **Écrire les thèmes des quatre zones à venir** et affiner le mixage à l’oreille.
-5. Ajouter au registre les glitchs Swap, Usurpateur, Inverti et Botnet, au fil des quartiers.
+4. **Écrire les thèmes des deux zones à venir** et affiner le mixage à l’oreille.
+5. **Prouver l’objectif du Golem** : calculer à part le plus court chemin vers chaque sélection, pour que la recherche tienne dans les tests.
+6. Ajouter au registre les glitchs Swap, Usurpateur, Inverti et Botnet, au fil des quartiers.
 
 ## Questions ouvertes
 
