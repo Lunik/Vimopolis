@@ -7,9 +7,26 @@ import { texte, lignes } from '../../i18n';
 
 const A = 'jeu.zones.quartierVisuel.acces.';
 
+function terminalDeDepart() {
+  if (JEU.cap.has('v'))
+    return dire(
+      'root-holo',
+      repliqueSuivante('root-z4d', [lignes(A + 'PD.6'), lignes(A + 'PD.7'), lignes(A + 'PD.8')])
+    );
+  dire('terminal-root', lignes(A + 'PD.1'), () =>
+    dire('root-holo', lignes(A + 'PD.2'), () => {
+      JEU.cap.add('v');
+      annoncer(texte(A + 'PD.3'), 'ok');
+      dire('neko-holo', lignes(A + 'PD.4'), () => annoncer(texte(A + 'PD.5'), 'ok'));
+    })
+  );
+}
+
 export const ACCES_QUARTIER_VISUEL = {
   D: () => dire('monte-charge', lignes(A + 'D.1')),
   P: () => {
+    /* Deux terminaux de Root : le premier, près du monte-charge, installe {v} ; le second, au Chantier, {Ctrl}{v}. */
+    if (JEU.c < 10) return terminalDeDepart();
     if (JEU.cap.has('b'))
       return dire(
         'root-holo',

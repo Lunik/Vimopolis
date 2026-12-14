@@ -197,10 +197,11 @@
     "visuel": {
       "pasAppris": "{{enTouches}} : routine pas encore installée. {{qui}}",
       "quiEnseigne": {
-        "v": "La camarade Katia l’installe, près du monte-charge.",
+        "v": "Le terminal de Root, près du monte-charge, l’installe.",
         "V": "Ping la farme sur l’avenue.",
         "b": "Le terminal de Root, dans la cour du Chantier, l’installe.",
-        "bI": "Néko-chan l’ajoute, après Root."
+        "bI": "Néko-chan l’ajoute, après Root.",
+        "tilde": "La camarade Katia l’installe, près du monte-charge."
       },
       "entre": {
         "v": "-- VISUEL -- L’ancre est sous Cursy. Les mouvements allument case par case ; {Échap} éteint.",
@@ -972,18 +973,17 @@
         ],
         "3": [
           "Vos routines des trois premiers quartiers sont installées : comptes, {x}, {w}, Insertion, opérateurs, registre et {.}.",
-          "La camarade Katia attend près du monte-charge. Placez-vous sur elle, puis {K}."
+          "Un terminal de Root s’allume juste à côté du monte-charge. Placez-vous dessus, puis {K}."
         ]
       },
       "katia": {
         "1": [
           "Davaï, Cursy ! Regarde les enseignes, là-haut : GALERIE, en majuscules, allumées à fond. Elles barrent la montée.",
           "Au Marché, tu disais le verbe, puis jusqu’où. Ici, on fait l’inverse. Avant de scier, tovarich, on trace au marqueur.",
-          "{v} pose une ancre sous toi. Tes mouvements allument la sélection, et toi, tu restes au sol : c’est la tête de sélection qui bouge, elle survole tout.",
-          "Puis la touche suivante agit sur tout ce qui est allumé. {~} retourne les enseignes : majuscules, minuscules. Éteintes, on marche dessus.",
-          "Monte sur la première, puis {v}, jusqu’à la dernière, et {~}. Je t’installe les deux."
+          "Une fois la sélection allumée, la touche suivante agit sur tout ce qui est allumé. {~} retourne la casse : majuscules, minuscules. Éteintes, les enseignes ne retiennent plus.",
+          "Monte sur la première, puis {v} jusqu’à la dernière, et {~}. Je t’installe le marqueur."
         ],
-        "2": "Nouvelles routines : {v} (sélection) et {~} (retourner)",
+        "2": "Nouvelle routine : {~} (retourner la casse)",
         "3": ["On choisit, on voit, on agit. Ce qui est allumé sera touché, et rien d’autre."],
         "4": ["{Échap} éteint la sélection sans rien toucher. Le marqueur s’efface ; la scie, non."],
         "5": [
@@ -1073,6 +1073,27 @@
             "Ma ce que tou coupes, tou le mets où ? Dans un seul registre ? Aux Coffres, j’en ai vingt-six. Et ils sont tous à moi.",
             "Arrivederci… — Fin du chapitre 4."
           ]
+        },
+        "PD": {
+          "1": ["Le terminal s’allume. Une odeur de nouilles sort du ventilateur, comme d’habitude."],
+          "2": [
+            "*slurp* Cursy ! Le Quartier Visuel, c’est choisir avant d’agir : on allume, on regarde, et ensuite seulement on touche.",
+            "{v} pose une ancre sous toi. Tes mouvements allument la sélection de proche en proche. Toi, tu restes au sol.",
+            "Ce qui est allumé sera touché, et rien d’autre. {Échap} éteint sans rien toucher. Je t’installe {v}."
+          ],
+          "3": "Nouvelle routine : {v} (sélection)",
+          "4": [
+            "*slurp* Et la tête de sélection, c’est moi ! Je survole tout : les toits, les enseignes, les lignes vides. Là où je vais, ça s’allume ♡",
+            "La camarade Katia, juste à côté, a de quoi retourner ce qu’on allume."
+          ],
+          "5": "Néko-chan est votre tête de sélection : elle survole tout",
+          "6": [
+            "*slurp* Tu veux sauter à l’autre bout de la sélection ? {o}. Néko-chan fait le tour pour toi."
+          ],
+          "7": ["*slurp* Néko-chan adore les toits. Il y a de la place pour dormir, là-haut."],
+          "8": [
+            "Les deux autres terminaux du quartier sont à moi aussi. Celui du Chantier t’apprendra les blocs."
+          ]
         }
       },
       "rencontres": {
@@ -1134,12 +1155,13 @@
         "pan": "Découper le pan d’immeuble de l’avenue : {Ctrl}{v} dessus, puis {d}",
         "faille": "Poser le pan sur la faille : {p} depuis le bout de l’avenue du sud",
         "golem": "Déboguer le Golem, sous le Grand Écran",
-        "sas": "Prendre le sas du Grand Écran"
+        "sas": "Prendre le sas du Grand Écran",
+        "rootDepart": "Lire le terminal de Root, près du monte-charge ({K})"
       },
       "indice": {
         "panneau": "Un panneau d’affichage. {K} pour le lire.",
         "enseigne": "Une enseigne allumée vous retient. {v}, jusqu’à la dernière, puis {~} les éteint toutes.",
-        "enseigneSansV": "Une enseigne allumée vous retient. Katia, près du monte-charge, sait les éteindre.",
+        "enseigneSansV": "Une enseigne allumée vous retient. Root, au terminal près du monte-charge, apprend à choisir.",
         "rangee": "Le cul-de-sac : la rangée du dessous a glissé. {V}{j} l’allume avec la vôtre, {<} la ramène.",
         "rangeeSansV": "Le cul-de-sac : la rangée du dessous a glissé de deux cases. Ping, sur l’avenue, sait la pousser.",
         "faille": "Le bord de la faille : on n’y écrit pas. Le pan d’immeuble de l’avenue, découpé en bloc, y tiendrait.",
@@ -1149,7 +1171,8 @@
         "cadre": "Le cadre du Chantier : un rectangle. {Ctrl}{v} depuis un coin, la tête au coin opposé, puis {d}.",
         "cadreSansBloc": "Un cadre en pointillés : il faut le sélectionner exactement. Le terminal de Root, juste là, explique comment.",
         "videEst": "Une ligne vide à l’est : {a} pour l’écrire.",
-        "videOuest": "Une ligne vide à l’ouest : {i} pour l’écrire."
+        "videOuest": "Une ligne vide à l’ouest : {i} pour l’écrire.",
+        "enseigneSansTilde": "Une enseigne allumée vous retient. Katia, près du monte-charge, sait retourner la casse."
       },
       "lieu": {
         "belvedere": "Le belvédère du Chantier",

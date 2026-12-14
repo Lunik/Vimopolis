@@ -38,11 +38,17 @@ test('Le Quartier Visuel se termine, étape par étape', async () => {
   passerDialogue(30);
   etat('départ');
 
-  /* Katia installe {v} et {~}. Les enseignes retiennent Cursy : {v}{$}{~} éteint celles qu’il faut. */
-  taper('2l K');
+  /* Le terminal de Root, près du monte-charge, installe {v} : Néko-chan devient la tête de sélection. */
+  taper('l K');
+  passerDialogue(30);
+  etat('root départ');
+  expect(JEU.cap.has('v')).toBe(true);
+
+  /* Katia installe {~}. Les enseignes retiennent Cursy : {v}{$}{~} éteint celles qu’il faut. */
+  taper('l K');
   passerDialogue(30);
   etat('katia');
-  expect(JEU.cap.has('v')).toBe(true);
+  expect(JEU.cap.has('~')).toBe(true);
   taper('4k');
   etat('enseigne');
   taper('k');

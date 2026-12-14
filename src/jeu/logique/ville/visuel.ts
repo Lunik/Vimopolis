@@ -146,6 +146,7 @@ function annoncerSelection(txt: string) {
 
 /* {~} : les enseignes allumées s’éteignent, les éteintes se rallument. */
 function retourner() {
+  if (!JEU.cap.has('~')) return pasEncore('~', 'tilde');
   const cases = casesSelection(JEU.vis!).filter(([r, c]) => 'Gg'.includes(JEU.M[r][c]));
   if (!cases.length) return sortir(texte(V + 'retourner.aucune'), 'ko');
   let eteintes = 0;

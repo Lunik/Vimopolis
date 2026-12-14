@@ -101,6 +101,17 @@ export function dessinerPersonnages(g: any, now: number) {
     g.restore();
   }
 
+  /* Au Quartier Visuel, Néko-chan est la tête de sélection : elle flotte sur la case visée, toits compris. */
+  if (JEU.mode === 'monde' && JEU.vis) {
+    const x = (JEU.vis.c + 0.5) * T,
+      y = (JEU.vis.r + 0.5) * T;
+    g.save();
+    g.translate(x - T / 2, y - T / 2 - T * 0.12);
+    g.scale(T / 100, T / 100);
+    scene(g, 'neko', { t: now, mini: true, k: T / 100, phase: x / 37, decalCligne: x });
+    g.restore();
+  }
+
   /* Pendant un bond, Cursy décolle un peu. */
   const saut = bond.enCours ? Math.min(T, bond.distance * 0.3) : 0;
   dessinerCursy(g, positionAffichee.x, positionAffichee.y - saut, T, now, !!JEU.ins);

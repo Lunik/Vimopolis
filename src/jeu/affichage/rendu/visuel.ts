@@ -85,10 +85,11 @@ export function dessinerVisuel(g: CanvasRenderingContext2D, T: number, now: numb
   lueur(g, COULEURS_VILLE.cyan, 12);
   contour(g, cases, T, 1.5);
   g.stroke();
+  /* La tête de sélection, c’est Néko-chan (dessinée avec les personnages) : ici, seulement la case qu’elle survole. */
   const allume = RM || Math.floor(now / 450) % 2 === 0;
-  g.globalAlpha = allume ? 0.9 : 0.45;
-  g.fillStyle = COULEURS_VILLE.cyan;
-  g.fillRect(v.c * T + T * 0.18, v.r * T + T * 0.18, T * 0.64, T * 0.64);
+  g.globalAlpha = allume ? 1 : 0.5;
+  g.lineWidth = 2;
+  g.strokeRect(v.c * T + T * 0.1, v.r * T + T * 0.1, T * 0.8, T * 0.8);
   g.globalAlpha = 1;
   eteindre(g);
 }

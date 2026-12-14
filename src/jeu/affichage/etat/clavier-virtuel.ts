@@ -33,7 +33,8 @@ export function touchesApprises() {
   if (JEU.cap.has('y')) aj('yp');
   if (JEU.cap.has('c')) aj('c');
   /* Le Quartier Visuel. */
-  if (JEU.cap.has('v')) aj('v~o');
+  if (JEU.cap.has('v')) aj('vo');
+  if (JEU.cap.has('~')) aj('~');
   if (JEU.cap.has('V')) aj('V<>');
   if (JEU.cap.has('b')) {
     s.add('<Ctrl>');

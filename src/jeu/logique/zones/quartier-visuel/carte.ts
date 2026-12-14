@@ -24,7 +24,7 @@ export const CARTE_QUARTIER_VISUEL = [
   'T....RRR  RRRR,RR...QQQQ.T',
   'T.F..RRR####,########RRRRT',
   'T....###R,,,,,,,,VVVV...ET',
-  'TD......RRRRRRRRRVVVV....T',
+  'TDP.....RRRRRRRRRVVVV....T',
   'T..F....#########.F..F...T',
   'TTTTTTTTTTTTTTTTTTTTTTTTTT'
 ];

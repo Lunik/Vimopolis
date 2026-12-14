@@ -9,9 +9,9 @@ const KATIA = 'jeu.zones.quartierVisuel.katia.';
 const PING = 'jeu.zones.quartierVisuel.ping.';
 
 export function parlerAKatia(p: Pnj) {
-  if (!JEU.cap.has('v'))
+  if (!JEU.cap.has('~'))
     return dire(p.qui, lignes(KATIA + '1'), () => {
-      JEU.cap.add('v');
+      JEU.cap.add('~');
       annoncer(texte(KATIA + '2'), 'ok');
     });
   return dire(

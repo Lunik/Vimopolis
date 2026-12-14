@@ -1,5 +1,6 @@
-départ         | monde (12,1)  reg ∅ | Retrouver la camarade Katia, près du monte-charge ({K}) | 
-katia          | monde (12,3)  reg ∅ | Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~} | Nouvelles routines : {v} (sélection) et {~} (retourner)
+départ         | monde (12,1)  reg ∅ | Lire le terminal de Root, près du monte-charge ({K}) | 
+root départ    | monde (12,2)  reg ∅ | Retrouver la camarade Katia, près du monte-charge ({K}) | Néko-chan est votre tête de sélection : elle survole tout
+katia          | monde (12,3)  reg ∅ | Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~} | Nouvelle routine : {~} (retourner la casse)
 enseigne       | monde (8,3)  reg ∅ | Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~} | {4k} · Une enseigne allumée vous retient. {v}, jusqu’à la dernière, puis {~} les éteint toutes.
 retenu         | monde (8,3)  reg ∅ | Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~} | Une enseigne allumée vous retient. {v}, jusqu’à la dernière, puis {~} les éteint toutes.
 v$             | monde (8,3) vis v (8,3)→(8,24) reg ∅ | Sélection allumée : bougez la tête, puis agissez ({~}, {d}, {y}, {<}, {>}) ou {Échap} | {$} · 22 cases
@@ -24,4 +25,4 @@ pan            | monde (8,19)  reg bloc 2×4 | Poser le pan sur la faille : {p} 
 bord           | monde (11,16)  reg bloc 2×4 | Poser le pan sur la faille : {p} depuis le bout de l’avenue du sud | {4l} · Le bord de la faille : {p} pose le pan à plat, juste à l’est.
 posé           | monde (11,17)  reg bloc 2×4 | Déboguer le Golem, sous le Grand Écran | {p} : le pan est posé à plat. Il tient au-dessus de la faille, comme ce qui est déjà construit.
 golem fin      | monde (11,22)  reg bloc 2×4 | Prendre le sas du Grand Écran | Le Golem est débogué ! Le sas du Grand Écran est déverrouillé.
-sas            | monde (11,24)  reg bloc 2×4 | Chapitre 4 terminé. Prochain quartier : les Coffres des Registres. | Zone terminée en 123 frappes.
+sas            | monde (11,24)  reg bloc 2×4 | Chapitre 4 terminé. Prochain quartier : les Coffres des Registres. | Zone terminée en 124 frappes.
