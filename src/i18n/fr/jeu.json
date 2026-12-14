@@ -967,7 +967,7 @@
         ],
         "2": [
           "Benvenuto au Studio, piccolo. Ici, on glisse, on dépose, on recommence.",
-          "Mes gars ont un peu bougé les meubles : une rangée par-ci, un pan de mur par-là. Et les enseignes ? Rallumées à l’envers. C’est l’art moderne.",
+          "Mes gars ont un peu bougé les meubles : une rangée par-ci, un pan de mur par-là. Et les enseignes ? Rallumées en majuscules, à fond. C’est l’art moderne.",
           "Mon Golem t’attend sous le Grand Écran. Tou veux couper ? Ma tou vois même pas ce que tou coupes."
         ],
         "3": [
@@ -977,7 +977,7 @@
       },
       "katia": {
         "1": [
-          "Davaï, Cursy ! Regarde les enseignes, là-haut : GALERIE, en majuscules, allumées à l’envers. Elles barrent la montée.",
+          "Davaï, Cursy ! Regarde les enseignes, là-haut : GALERIE, en majuscules, allumées à fond. Elles barrent la montée.",
           "Au Marché, tu disais le verbe, puis jusqu’où. Ici, on fait l’inverse. Avant de scier, tovarich, on trace au marqueur.",
           "{v} pose une ancre sous toi. Tes mouvements allument la sélection, et toi, tu restes au sol : c’est la tête de sélection qui bouge, elle survole tout.",
           "Puis la touche suivante agit sur tout ce qui est allumé. {~} retourne les enseignes : majuscules, minuscules. Éteintes, on marche dessus.",

@@ -955,7 +955,7 @@
         ],
         "2": [
           "Benvenuto to the Studio, piccolo. Here, we drag, we drop, we start again.",
-          "My boys moved the furniture a little: a row here, a slab of wall there. And the signs? Lit up upside down. Is modern art.",
+          "My boys moved the furniture a little: a row here, a slab of wall there. And the signs? Lit up in capitals, full blast. Is modern art.",
           "My Golem waits for you under the Big Screen. You want to cut? Ma you don’t even see what you cut."
         ],
         "3": [
@@ -965,7 +965,7 @@
       },
       "katia": {
         "1": [
-          "Davai, Cursy! Look at the signs up there: GALLERY, in capitals, lit upside down. They block the way up.",
+          "Davai, Cursy! Look at the signs up there: GALLERY, in capitals, lit full blast. They block the way up.",
           "At the Market, you said the verb, then how far. Here, it goes the other way. Before you saw, tovarich, you trace with a marker.",
           "{v} drops an anchor under you. Your motions light up the selection, and you stay on the ground: the selection head moves, and it flies over everything.",
           "Then the next key acts on everything that is lit. {~} flips the signs: capitals, lowercase. Dark, you can walk on them.",

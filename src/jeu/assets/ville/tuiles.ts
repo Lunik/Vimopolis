@@ -163,7 +163,7 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.globalAlpha = 1;
       break;
     }
-    /* Une enseigne du Quartier Visuel, rallumée à l’envers : en MAJUSCULES, un caisson ambré qui retient Cursy. */
+    /* Une enseigne du Quartier Visuel, rallumée en MAJUSCULES, un caisson ambré qui retient Cursy. */
     case 'G': {
       sol();
       g.fillStyle = COULEURS_VILLE.bldg;

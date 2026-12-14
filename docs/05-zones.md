@@ -202,7 +202,7 @@ L’étoile d’or s’obtient en 148 frappes ou moins : la route de référence
 
 ## Le Quartier Visuel, la zone 4
 
-Le quartier des galeries et des écrans géants. La Famiglia y a ouvert son **Studio Glisser-Déposer** : tout a été déplacé à la souris, et tout est retombé de travers. Une rangée d’immeubles a glissé de deux cases, un pan d’immeuble a été découpé puis laissé en plan, les enseignes se sont rallumées à l’envers, et un **cadre de sélection en pointillés**, les « fourmis » de la souris, endort un glitch dans la cour du Chantier. Don Puntatore l’avait annoncé : « Tou vois même pas ce que tou coupes. Au Quartier Visuel, on verra si tou sais choisir. »
+Le quartier des galeries et des écrans géants. La Famiglia y a ouvert son **Studio Glisser-Déposer** : tout a été déplacé à la souris, et tout est retombé de travers. Une rangée d’immeubles a glissé de deux cases, un pan d’immeuble a été découpé puis laissé en plan, les enseignes se sont rallumées en majuscules, et un **cadre de sélection en pointillés**, les « fourmis » de la souris, endort un glitch dans la cour du Chantier. Don Puntatore l’avait annoncé : « Tou vois même pas ce que tou coupes. Au Quartier Visuel, on verra si tou sais choisir. »
 
 Au Marché, on disait l’opérateur, puis le mouvement. Ici, on fait l’inverse : on choisit d’abord, on voit ce qu’on a choisi, et on agit ensuite.
 
