@@ -208,7 +208,7 @@
         "b": "-- VISUEL BLOC -- Un rectangle s’allume, de l’ancre à la tête. {Échap} éteint."
       },
       "eteint": "Sélection éteinte. Rien n’a bougé.",
-      "inconnue": "{{enTouches}} ne fait rien sur une sélection ici. {~} retourne, {d} brise ou découpe, {y} copie, {<} et {>} décalent ; {Échap} éteint.",
+      "inconnue": "{{enTouches}} ne fait rien sur une sélection ici. {~} change la casse, {d} brise ou découpe, {y} copie, {<} et {>} décalent ; {Échap} éteint.",
       "taille": {
         "b": "un bloc de {{hauteur}} × {{largeur}}",
         "V_one": "une rangée",
@@ -221,8 +221,8 @@
         "aucune": "{~} : pas une enseigne dans la sélection. Sélection éteinte.",
         "eteintes_one": "{~} : une enseigne s’éteint. En minuscules, on marche dessus.",
         "eteintes_other": "{~} : {{count}} enseignes s’éteignent. En minuscules, on marche dessus.",
-        "rallumees_one": "{~} retourne tout ce qui est allumé : une enseigne s’est rallumée.",
-        "rallumees_other": "{~} retourne tout ce qui est allumé : {{count}} enseignes se sont rallumées."
+        "rallumees_one": "{~} change la casse de tout ce qui est allumé : une enseigne s’est rallumée.",
+        "rallumees_other": "{~} change la casse de tout ce qui est allumé : {{count}} enseignes se sont rallumées."
       },
       "cadre": {
         "brise": "Le cadre se brise : sa forme exacte, son genre exact. Les fourmis s’éparpillent, et ce qu’il endormait se réveille.",
@@ -1061,7 +1061,7 @@
         "rencontre": {
           "v1": [
             "Alerte : glitch Inverti détecté !",
-            "Il retourne la casse des mots, au hasard. {v} sélectionne, un mouvement étend, {~} retourne tout ce qui est allumé. {g}{~} fait pareil avec un mouvement."
+            "Il change la casse des mots, au hasard. {v} sélectionne, un mouvement étend, {~} change la casse de tout ce qui est allumé. {g}{~} fait pareil avec un mouvement."
           ],
           "v2": [
             "Alerte : glitch Décaleur détecté !",
@@ -1077,7 +1077,7 @@
           ],
           "golem": [
             "golem: #reveiller() #PORTER(PAN) #marcher() SOURIS SOURIS",
-            "Son texte est son corps. Une colonne de « # » en bloc, une ligne à la casse retournée, une ligne en trop. Chaque réparation remet un membre en place."
+            "Son texte est son corps. Une colonne de « # » en bloc, une ligne à la casse changée, une ligne en trop. Chaque réparation remet un membre en place."
           ]
         },
         "victoire": {
@@ -1121,7 +1121,7 @@
       "indice": {
         "panneau": "Un panneau d’affichage. {K} pour le lire.",
         "enseigne": "Une enseigne allumée vous retient. {v}, jusqu’à la dernière, puis {~} les éteint toutes.",
-        "enseigneSansV": "Une enseigne allumée vous retient. Root, près du monte-charge, apprend à choisir et à retourner la casse.",
+        "enseigneSansV": "Une enseigne allumée vous retient. Root, près du monte-charge, apprend à choisir et à changer la casse.",
         "rangee": "Le cul-de-sac : la rangée du dessous a glissé. {V}{j} l’allume avec la vôtre, {<} la ramène.",
         "rangeeSansV": "Le cul-de-sac : la rangée du dessous a glissé de deux cases. Ping, sur l’avenue, sait la pousser.",
         "faille": "Le bord de la faille : on n’y écrit pas. Le pan d’immeuble de l’avenue, découpé en bloc, y tiendrait.",
@@ -1152,9 +1152,9 @@
         "1": [
           "*slurp* Cursy ! Je suis descendu avec toi : le Quartier Visuel, ça se sent. Regarde les enseignes, là-haut : GALERIE, en majuscules, allumées à fond. Elles barrent la montée.",
           "Ici, on choisit d’abord, on agit ensuite. {v} pose une ancre sous toi, tes mouvements allument la sélection, et la touche suivante agit sur tout ce qui est allumé. Toi, tu restes au sol.",
-          "{~} retourne la casse de tout ce qui est allumé : majuscules, minuscules. Éteintes, les enseignes ne retiennent plus. Monte sur la première, {v} jusqu’à la dernière, puis {~}. Je t’installe les deux."
+          "{~} change la casse de tout ce qui est allumé : majuscules, minuscules. Éteintes, les enseignes ne retiennent plus. Monte sur la première, {v} jusqu’à la dernière, puis {~}. Je t’installe les deux."
         ],
-        "2": "Nouvelles routines : {v} (sélection) et {~} (retourner la casse)",
+        "2": "Nouvelles routines : {v} (sélection) et {~} (changer la casse)",
         "neko": [
           "*slurp* Et la tête de sélection, c’est moi ! Je survole tout : les toits, les enseignes, les lignes vides. Là où je vais, ça s’allume ♡"
         ],
