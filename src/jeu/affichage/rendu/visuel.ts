@@ -5,7 +5,14 @@
 import { RM } from '../../../commun/mouvement';
 import { eteindre, lueur } from '../../assets/ville/outils';
 import { COULEURS_VILLE } from '../../assets/ville/palette';
-import { JEU, cadreIntact, cadres, casesSelection } from '../../logique';
+import {
+  JEU,
+  RANGEES_QUARTIER_VISUEL,
+  cadreIntact,
+  cadres,
+  casesSelection,
+  rangeeAlignee
+} from '../../logique';
 import type { Position } from '../../logique';
 
 /* Le contour d’un ensemble de cases, rentré de i pixels. */
@@ -74,6 +81,21 @@ export function dessinerVisuel(g: CanvasRenderingContext2D, T: number, now: numb
       g.fillRect(x - p / 2, y - p / 2, p, p);
     eteindre(g);
   }
+
+  /* La rangée décalée : un simple contour ambré en pointillés, sans dire dans quel sens la pousser. */
+  if (!rangeeAlignee())
+    for (const { r, c1, c2 } of RANGEES_QUARTIER_VISUEL) {
+      const cases: Position[] = [];
+      for (let c = c1; c <= c2; c++) cases.push([r, c]);
+      g.strokeStyle = COULEURS_VILLE.amber;
+      g.lineWidth = 2;
+      g.setLineDash([T * 0.22, T * 0.18]);
+      lueur(g, COULEURS_VILLE.amber, 8);
+      contour(g, cases, T, T * 0.06);
+      g.stroke();
+      g.setLineDash([]);
+      eteindre(g);
+    }
 
   /* La sélection allumée, et sa tête. */
   const v = JEU.mode === 'monde' ? JEU.vis : null;

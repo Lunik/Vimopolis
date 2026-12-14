@@ -965,7 +965,7 @@
       },
       "ping": {
         "1": [
-          "Nǐ hǎo, Cursy! Seen the middle row? It slid two cells east. The cross street runs into a wall.",
+          "Nǐ hǎo, Cursy! See the row of buildings ringed in amber dashes, below the avenue? It slid. The cross street runs into a wall.",
           "One cell at a time is grind. A whole row at once is raid loot: {V}.",
           "{V} lights up whole rows. And on a selection, {<} pushes west, {>} pushes east, by two cells.",
           "Go down into the dead end of the cross street, under the avenue, then {V}, {j}, {<}. I install all of it for you. Xièxie!"
