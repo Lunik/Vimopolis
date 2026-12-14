@@ -102,6 +102,45 @@ export interface Insertion {
   pile: Dalle[];
   /** Les lettres écrites depuis l’entrée en Insertion. */
   txt: string;
+  /** Au Quartier Visuel, l’insertion en bloc ({Ctrl}{v} puis {I} ou {A}) : chaque lettre s’écrit
+      sur toutes les lignes vides du bloc, des rangées r1 à r2, à partir de la colonne c. */
+  bloc?: { r1: number; r2: number; c: number };
+}
+
+/** Le genre d’une sélection : {v} case par case, {V} des rangées entières, {Ctrl}{v} un rectangle. */
+export type GenreVisuel = 'v' | 'V' | 'b';
+
+/** Le mode Visuel dans la ville : l’ancre reste sous Cursy, la tête de sélection survole tout. */
+export interface VisuelVille {
+  genre: GenreVisuel;
+  /** L’ancre. */
+  ar: number;
+  ac: number;
+  /** La tête de sélection. */
+  r: number;
+  c: number;
+}
+
+/** Un cadre en pointillés de la Famiglia : il endort un glitch tant qu’on ne l’a pas sélectionné
+    exactement, avec le bon genre, puis brisé avec {d}. */
+export interface Cadre {
+  id: string;
+  genre: GenreVisuel;
+  /** Le rectangle du cadre, coins compris. */
+  r1: number;
+  c1: number;
+  r2: number;
+  c2: number;
+  /** Le glitch qu’il endort. */
+  garde: string;
+}
+
+/** Une rangée décalée : de la colonne c1 à c2 (comprises), {<} la ramène vers l’ouest
+    en retirant ses cases vides de tête, {>} la pousse vers l’est. */
+export interface Rangee {
+  r: number;
+  c1: number;
+  c2: number;
 }
 
 /** Ce que retient le registre de la ville : une caisse (« = »), une dalle CLIC (« C ») ou une dalle écrite (« L »),
@@ -184,6 +223,10 @@ export interface Jeu {
   op: OperateurEnAttente | null;
   /** Le registre de la ville : ce que {d}, {c}, {x} et {y} ont pris, et que {p} pose. */
   reg: CaseCopiee[];
+  /** Au Quartier Visuel, un registre pris en bloc : ses cases forment h rangées de w cases. */
+  regBloc?: { h: number; w: number } | null;
+  /** Le mode Visuel dans la ville, ou null. */
+  vis?: VisuelVille | null;
   /** Ce que {y} a copié en dernier : si un {d} l’a écrasé dans le registre, le {p} suivant le dit. */
   copie: CaseCopiee[] | null;
   /** Les touches du dernier changement, que {.} rejoue. */
@@ -227,6 +270,14 @@ export interface RegleZone {
   insertion: boolean;
   /** Les opérateurs ({d}, {c}, {y}, {p}, {.}, {0}, {$}) existent-ils dans la ville ? */
   operateurs?: boolean;
+  /** Le mode Visuel ({v}, {V}, {Ctrl}{v}) existe-t-il dans la ville ? */
+  visuel?: boolean;
+  /** Les cadres de la Famiglia, à briser par une sélection exacte. */
+  cadres?: Cadre[];
+  /** Les rangées décalées, que {<} et {>} déplacent. */
+  rangees?: Rangee[];
+  /** Pourquoi le pan d’immeuble ne se découpe pas encore (un message), ou null s’il se découpe. */
+  panRetenu?: () => string | null;
   /** Ce que fait {K} sur chaque case active (borne, accès, porte…). */
   acces: Record<string, () => void>;
   parler(p: Pnj, deja: boolean): void;

@@ -163,6 +163,65 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       g.globalAlpha = 1;
       break;
     }
+    /* Une enseigne du Quartier Visuel, rallumée en MAJUSCULES, un caisson ambré qui retient Cursy. */
+    case 'G': {
+      sol();
+      g.fillStyle = COULEURS_VILLE.bldg;
+      g.fillRect(x + T * 0.08, y + T * 0.14, T * 0.84, T * 0.72);
+      g.strokeStyle = COULEURS_VILLE.amber;
+      g.lineWidth = 1.5;
+      lueur(g, COULEURS_VILLE.amber, 8);
+      g.strokeRect(x + T * 0.1, y + T * 0.16, T * 0.8, T * 0.68);
+      g.font = policeMono(T * 0.56);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = COULEURS_VILLE.amber;
+      lueur(g, COULEURS_VILLE.amber, 14);
+      g.fillText(JEU.lettres[r + ',' + c] || '', x + T / 2, y + T * 0.53);
+      eteindre(g);
+      break;
+    }
+    /* La même enseigne, éteinte : en minuscules, posée à plat, on marche dessus. */
+    case 'g': {
+      sol();
+      g.font = policeMono(T * 0.5);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = COULEURS_VILLE.amber;
+      g.globalAlpha = 0.35;
+      g.fillText(JEU.lettres[r + ',' + c] || '', x + T / 2, y + T * 0.53);
+      g.globalAlpha = 1;
+      break;
+    }
+    /* Un pan d’immeuble mobile : un toit comme les autres, mais découpé, ses bords marqués de cyan. */
+    case 'Q': {
+      dessinerTuile(g, 'R', r, c, T);
+      g.strokeStyle = COULEURS_VILLE.cyan;
+      g.lineWidth = 1.5;
+      g.globalAlpha = 0.7;
+      g.setLineDash([3, 3]);
+      g.beginPath();
+      if (M[r - 1]?.[c] !== 'Q') {
+        g.moveTo(x, y + 1.5);
+        g.lineTo(x + T, y + 1.5);
+      }
+      if (M[r + 1]?.[c] !== 'Q') {
+        g.moveTo(x, y + T - 1.5);
+        g.lineTo(x + T, y + T - 1.5);
+      }
+      if (M[r]?.[c - 1] !== 'Q') {
+        g.moveTo(x + 1.5, y);
+        g.lineTo(x + 1.5, y + T);
+      }
+      if (M[r]?.[c + 1] !== 'Q') {
+        g.moveTo(x + T - 1.5, y);
+        g.lineTo(x + T - 1.5, y + T);
+      }
+      g.stroke();
+      g.setLineDash([]);
+      g.globalAlpha = 1;
+      break;
+    }
     /* Une dalle CLIC de la Famiglia : posée sur le vide, rouge, et piégée. */
     case 'C': {
       dessinerTuile(g, ' ', r, c, T);

@@ -32,6 +32,20 @@ export function touchesApprises() {
   if (JEU.cap.has('.')) aj('.');
   if (JEU.cap.has('y')) aj('yp');
   if (JEU.cap.has('c')) aj('c');
+  /* Le Quartier Visuel. */
+  if (JEU.cap.has('v')) aj('v~o');
+  if (JEU.cap.has('V')) aj('V<>');
+  if (JEU.cap.has('b')) {
+    s.add('<Ctrl>');
+    aj('v');
+  }
+  if (JEU.cap.has('bI')) aj('IA');
+  if (enCombat('v1')) aj('vwg~$');
+  if (enCombat('v2')) aj('Vj>');
+  if (enCombat('v3') || enCombat('golem')) {
+    s.add('<Ctrl>');
+    aj('vjGdc~gV>');
+  }
   if (enCombat('o1')) aj('fxp');
   if (enCombat('o2')) aj('wc');
   if (enCombat('o3')) aj('dwj.');
@@ -65,6 +79,17 @@ export function toucheVirtuelle(k: string) {
   if (k === '<Maj>') {
     c.majuscule = !c.majuscule;
     return notifier();
+  }
+
+  if (k === '<Ctrl>') {
+    c.ctrl = !c.ctrl;
+    return notifier();
+  }
+
+  /* Ctrl puis v : le Visuel bloc. Ctrl puis une autre touche ne fait rien de plus que la touche. */
+  if (c.ctrl) {
+    c.ctrl = false;
+    if (k === 'v') return envoyer('<C-v>');
   }
 
   if (c.majuscule && /^[a-z]$/.test(k)) {

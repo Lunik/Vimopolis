@@ -115,6 +115,11 @@
         "dialogue": "CHANNEL",
         "combat": "NORMAL · COMBAT",
         "enigme": "NORMAL · SIMULATION"
+      },
+      "visuel": {
+        "v": "-- VISUAL --",
+        "V": "-- VISUAL LINE --",
+        "b": "-- VISUAL BLOCK --"
       }
     }
   },
@@ -145,6 +150,10 @@
       "y": "copy, lay",
       "P": "lay to the west",
       "c": "change",
+      "v": "select, flip",
+      "V": "rows, shift",
+      "b": "block",
+      "bI": "write as a block",
       "aDecouvrir": "{{n}} more to discover"
     },
     "panneauMission": {
@@ -267,6 +276,7 @@
     "Tab": "Tab",
     "Effacer": "Backspace",
     "espace": "space",
-    "majusculeAide": "Shift (⇧ then k to talk)"
+    "majusculeAide": "Shift (⇧ then k to talk)",
+    "ctrlAide": "Ctrl (then v for Visual block)"
   }
 }

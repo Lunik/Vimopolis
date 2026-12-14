@@ -1,0 +1,27 @@
+départ         | monde (12,1)  reg ∅ | Retrouver Root, près du monte-charge ({K}) | 
+root           | monde (12,3)  reg ∅ | Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~} | Néko-chan est votre tête de sélection : elle survole tout
+enseigne       | monde (8,3)  reg ∅ | Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~} | {4k} · Une enseigne allumée vous retient. {v}, jusqu’à la dernière, puis {~} les éteint toutes.
+retenu         | monde (8,3)  reg ∅ | Éteindre les enseignes GALERIE : montez sur la première, {v} jusqu’à la dernière, puis {~} | Une enseigne allumée vous retient. {v}, jusqu’à la dernière, puis {~} les éteint toutes.
+v$             | monde (8,3) vis v (8,3)→(8,24) reg ∅ | Sélection allumée : bougez la tête, puis agissez ({~}, {d}, {y}, {<}, {>}) ou {Échap} | {$} · 22 cases
+~              | monde (8,3)  reg ∅ | Déboguer le glitch Inverti, sur l’avenue | {~} : 5 enseignes s’éteignent. En minuscules, on marche dessus.
+v1 fin         | monde (7,7)  reg ∅ | Retrouver Ping, sur l’avenue ({K}) | Glitch Inverti débogué ! Ping farme sur l’avenue, juste à l’est.
+ping           | monde (7,9)  reg ∅ | Réaligner la rangée décalée : depuis le cul-de-sac de la rue transversale, {V}{j}{<} | Nouvelles routines : {V} (rangées), {<} et {>} (décaler)
+cul-de-sac     | monde (8,12)  reg ∅ | Réaligner la rangée décalée : depuis le cul-de-sac de la rue transversale, {V}{j}{<} | {j} · Le cul-de-sac : la rangée du dessous a glissé. {V}{j} l’allume avec la vôtre, {<} la ramène.
+mur            | monde (8,12)  reg ∅ | Réaligner la rangée décalée : depuis le cul-de-sac de la rue transversale, {V}{j}{<} | Bloqué.
+Vj<            | monde (8,12)  reg ∅ | Déboguer le Décaleur, sur l’avenue du sud | {<} : la rangée glisse vers l’ouest et se réaligne.
+v2 fin         | monde (11,13)  reg ∅ | Lire le terminal de Katia, dans la cour du Chantier ({K}) | Glitch Décaleur débogué ! L’avenue du sud mène à la faille ; le terminal de Katia s’allume au Chantier.
+root           | monde (6,23)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | Nouvelle routine : {I} et {A} en bloc (insertion en bloc)
+échelle        | monde (6,18)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | {5h} · Le pied de l’échelle : quatre lignes vides. {Ctrl}{v}{4}{k}, puis {I}, une lettre et {Échap} les écrivent d’un coup.
+bloc           | monde (2,18)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | Mode Normal. 4 dalles écrites en bloc ; Cursy revient en haut du bloc.
+redescendu     | monde (6,18)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | {5j}
+pan retenu     | monde (7,19)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | Le pan ne bouge pas : Colonne le tient, depuis la cour du Chantier.
+coin           | monde (5,21)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | {k} · Le cadre du Chantier : un rectangle. {Ctrl}{v} depuis un coin, la tête au coin opposé, puis {d}.
+trop large     | monde (5,21)  reg ∅ | Briser le cadre du Chantier : {Ctrl}{v}, exactement le rectangle, puis {d} | Sélection trop large : 12 cases allumées pour un cadre de 9. Rien n’a bougé ; {o} saute à l’autre bout pour corriger.
+cadre brisé    | monde (5,21)  reg ∅ | Déboguer le glitch Colonne, réveillé dans la cour du Chantier | Le cadre se brise : sa forme exacte, son genre exact. Les fourmis s’éparpillent, et ce qu’il endormait se réveille.
+v3 fin         | monde (4,22)  reg ∅ | Découper le pan d’immeuble de l’avenue : {Ctrl}{v} dessus, puis {d} | Glitch Colonne débogué ! Le pan d’immeuble de l’avenue ne tient plus à rien : il se découpe.
+devant le pan  | monde (8,19)  reg ∅ | Découper le pan d’immeuble de l’avenue : {Ctrl}{v} dessus, puis {d} | {j}
+pan            | monde (8,19)  reg bloc 2×4 | Poser le pan sur la faille : {p} depuis le bout de l’avenue du sud | {d} : le pan de 2 × 4 est découpé, parti au registre en bloc. {p} le pose à plat.
+bord           | monde (11,16)  reg bloc 2×4 | Poser le pan sur la faille : {p} depuis le bout de l’avenue du sud | {4l} · Le bord de la faille : {p} pose le pan à plat, juste à l’est.
+posé           | monde (11,17)  reg bloc 2×4 | Déboguer le Golem, sous le Grand Écran | {p} : le pan est posé à plat. Il tient au-dessus de la faille, comme ce qui est déjà construit.
+golem fin      | monde (11,22)  reg bloc 2×4 | Prendre le sas du Grand Écran | Le Golem est débogué ! Le sas du Grand Écran est déverrouillé.
+sas            | monde (11,24)  reg bloc 2×4 | Chapitre 4 terminé. Prochain quartier : les Coffres des Registres. | Zone terminée en 123 frappes.

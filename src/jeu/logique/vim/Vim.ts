@@ -1,9 +1,35 @@
-/* Un petit Vim, assez complet pour les combats : mode Normal et Insertion, opérateurs d, c et y,
-   r, x, ~, p et P, annulation (u) et répétition (.). */
+/* Un petit Vim, assez complet pour les combats : modes Normal, Insertion et Visuel, opérateurs d, c, y,
+   > , < et g~, r, x, ~, p et P, annulation (u) et répétition (.). Le mode Visuel est dans visuel.ts. */
 
 import { analyserCommande } from './analyse';
 import { classeCaractere, derniereColonne, premierNonBlanc } from './caracteres';
 import { mouvement, objetTexte } from './mouvements';
+import type { GenreVisuel } from '../types';
+import type { RejeuVisuel, Selection } from './visuel';
+import {
+  decalerLigne,
+  entrerEnVisuel,
+  finirInsertionEnBloc,
+  rallumer,
+  rejouerVisuel,
+  toucheVisuelle
+} from './visuel';
+
+/** Une insertion en bloc ({Ctrl}{v} puis {I}, {A} ou {c}) : ce qu’il faudra recopier sur les autres lignes. */
+export interface InsertionEnBloc {
+  r1: number;
+  r2: number;
+  col: number;
+  /* La colonne de gauche du bloc. */
+  debut: number;
+  /* La première ligne avant l’insertion. */
+  ligne: string;
+  /* {I} et {A} : après {Échap}, le curseur revient au coin du bloc ; après {c}, il reste au bout du texte écrit. */
+  ajout: boolean;
+  /* {A} : compléter de blancs les lignes trop courtes ; fin : {A} après {$}, au bout de chaque ligne. */
+  pad: boolean;
+  fin?: boolean;
+}
 
 export class Vim {
   /* Le texte, ligne par ligne, et la position du curseur. */
@@ -12,7 +38,13 @@ export class Vim {
   c = 0;
   /* La colonne voulue : j et k y reviennent après une ligne plus courte. */
   want = 0;
-  mode: 'normal' | 'insert' = 'normal';
+  mode: 'normal' | 'insert' | 'visual' = 'normal';
+  /* La sélection en cours (en mode Visuel), la dernière (pour {g}{v}), la dernière opération en Visuel (pour {.}),
+     et l’insertion en bloc en cours. */
+  sel: Selection | null = null;
+  derniereSel: { sel: Selection; r: number; c: number; want: number } | null = null;
+  dernierVisuel: RejeuVisuel | null = null;
+  bloc: InsertionEnBloc | null = null;
   /* Les touches de la commande en cours de frappe (3, d, 2w…). */
   t: string[] = [];
   /* Les états précédents, pour u. */
@@ -25,6 +57,9 @@ export class Vim {
      (dd, yy, dj…), séparées par « \n », que p et P posent comme des lignes. */
   reg = '';
   regLignes = false;
+  /* Le registre tient un bloc ({Ctrl}{v} puis {y}) : une colonne de morceaux, de largeurBloc caractères. */
+  regBloc = false;
+  largeurBloc = 0;
 
   constructor(lines: string[]) {
     this.reset(lines);
@@ -44,6 +79,17 @@ export class Vim {
     this.replay = false;
     this.reg = '';
     this.regLignes = false;
+    this.regBloc = false;
+    this.largeurBloc = 0;
+    this.sel = null;
+    this.derniereSel = null;
+    this.dernierVisuel = null;
+    this.bloc = null;
+  }
+
+  /** Le genre de la sélection en cours, ou null hors du mode Visuel. */
+  get visuel(): GenreVisuel | null {
+    return this.mode === 'visual' && this.sel ? this.sel.genre : null;
   }
 
   setPos(r: number, c: number, want?: number) {
@@ -55,6 +101,7 @@ export class Vim {
   /* Une touche, comme la recevrait Vim. */
   key(k) {
     if (this.mode === 'insert') return this.ins(k);
+    if (this.mode === 'visual') return toucheVisuelle(this, k);
     if (k === '<Esc>') {
       this.t = [];
       return;
@@ -84,10 +131,18 @@ export class Vim {
     if (p.type === '.') {
       if (!this.last || this.replay) return false;
       this.replay = true;
-      for (const k of this.last) this.key(k);
+      if (this.last[0] === '<visuel>') rejouerVisuel(this, this.last.slice(1));
+      else for (const k of this.last) this.key(k);
       this.replay = false;
       return true;
     }
+
+    if (p.type === 'visuel') {
+      entrerEnVisuel(this, p.k);
+      return true;
+    }
+
+    if (p.type === 'gv') return rallumer(this);
 
     if (p.type === 'move') {
       const t = mouvement(L, r, c, this.want, p.m, p.n, false);
@@ -214,6 +269,8 @@ export class Vim {
     const L = this.L,
       r = this.r,
       c = this.c;
+    if (p.op === '>' || p.op === '<') return this.decaler(p);
+    if (p.op === 'g~') return this.inverserCasse(p);
     if (p.lineop) return this.opLignes(p.op, r, Math.min(L.length - 1, r + (p.n || 1) - 1));
 
     if (p.obj) {
@@ -248,10 +305,71 @@ export class Vim {
     return this.opRange(p.op, r, s, e);
   }
 
+  /* {>}{>}, {<}{<}, {>} suivi d’un mouvement : des lignes entières se décalent de deux espaces. */
+  decaler(p) {
+    const L = this.L,
+      r = this.r;
+    let haut = r,
+      bas = Math.min(L.length - 1, r + (p.n || 1) - 1);
+    if (!p.lineop) {
+      const t = p.obj ? null : mouvement(L, r, this.c, this.want, p.m, p.n, true);
+      if (!t) return false;
+      haut = Math.min(r, t.r);
+      bas = Math.max(r, t.r);
+    }
+
+    for (let i = haut; i <= bas; i++) L[i] = decalerLigne(L[i], p.op === '>' ? 1 : -1);
+    this.setPos(haut, premierNonBlanc(L[haut]));
+    return true;
+  }
+
+  /* {g}{~} : retourne la casse de ce que vise le mouvement ; le curseur va au début. */
+  inverserCasse(p) {
+    const L = this.L,
+      r = this.r,
+      c = this.c;
+    const inv = (s: string) =>
+      [...s].map(ch => (ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase())).join('');
+    let haut = r,
+      bas = r,
+      s = 0,
+      e = L[r].length;
+    if (p.lineop) bas = Math.min(L.length - 1, r + (p.n || 1) - 1);
+    else if (p.obj) {
+      const o = objetTexte(L, r, c, p.obj.kind, p.obj.ch);
+      if (!o) return false;
+      s = o.s;
+      e = o.e + 1;
+    } else {
+      const t = mouvement(L, r, c, this.want, p.m, p.n, true);
+      if (!t) return false;
+      if (t.line) {
+        haut = Math.min(r, t.r);
+        bas = Math.max(r, t.r);
+      } else if (t.r > r || t.stuck) s = c;
+      else if (t.r < r) e = c;
+      else {
+        s = Math.min(c, t.c);
+        e = Math.max(c, t.c) + (t.incl ? 1 : 0);
+      }
+    }
+
+    if (haut !== bas || p.lineop || (p.m && mouvement(L, r, c, this.want, p.m, p.n, true)?.line)) {
+      for (let i = haut; i <= bas; i++) L[i] = inv(L[i]);
+      this.setPos(haut, p.lineop ? c : Math.min(c, derniereColonne(L, haut)));
+      return true;
+    }
+
+    L[r] = L[r].slice(0, s) + inv(L[r].slice(s, e)) + L[r].slice(e);
+    this.setPos(r, s);
+    return true;
+  }
+
   /* Met un morceau de ligne (ou des lignes entières) dans le registre. */
   prendre(texte: string, lignes = false) {
     this.reg = texte;
     this.regLignes = lignes;
+    this.regBloc = false;
   }
 
   /* y : copie ce que viserait d, sans rien changer ; le curseur va au début de ce qu’on a copié. */
@@ -323,6 +441,7 @@ export class Vim {
       r = this.r,
       c = this.c;
     if (!this.reg && !this.regLignes) return false;
+    if (this.regBloc) return this.collerBloc(avant, n);
     if (this.regLignes) {
       const lignes = this.reg.split('\n');
       const bloc = Array.from({ length: n }, () => lignes).flat();
@@ -336,6 +455,24 @@ export class Vim {
     const at = avant ? c : Math.min(c + 1, L[r].length);
     L[r] = L[r].slice(0, at) + texte + L[r].slice(at);
     this.setPos(r, at + texte.length - 1);
+    return true;
+  }
+
+  /* Un bloc se colle en colonne : un morceau par ligne, à partir du curseur, chacun complété à la largeur du bloc. */
+  collerBloc(avant: boolean, n: number) {
+    const L = this.L,
+      r = this.r,
+      col = avant ? this.c : Math.min(this.c + 1, L[r].length),
+      morceaux = this.reg.split('\n');
+    morceaux.forEach((m, i) => {
+      const rr = r + i;
+      if (rr >= L.length) L.push('');
+      const ligne = L[rr].padEnd(col, ' '),
+        apres = ligne.slice(col),
+        texte = Array.from({ length: n }, () => m.padEnd(this.largeurBloc, ' ')).join('');
+      L[rr] = ligne.slice(0, col) + (apres.length ? texte : texte.trimEnd()) + apres;
+    });
+    this.setPos(r, col);
     return true;
   }
 
@@ -359,7 +496,10 @@ export class Vim {
       c = this.c;
     if (k === '<Esc>') {
       this.mode = 'normal';
-      this.setPos(r, Math.max(0, Math.min(c - 1, derniereColonne(L, r))));
+      const b = this.bloc;
+      if (b) finirInsertionEnBloc(this);
+      if (b?.ajout) this.setPos(b.r1, Math.min(b.debut, derniereColonne(this.L, b.r1)));
+      else this.setPos(r, Math.max(0, Math.min(c - 1, derniereColonne(L, r))));
       if (this.rec && !this.replay) {
         this.last = this.rec;
         this.rec = null;

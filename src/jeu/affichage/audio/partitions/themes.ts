@@ -104,6 +104,39 @@ export const OPERATEURS = construireZone({
   ]
 });
 
+/* Le Quartier Visuel : fa lydien, 120. Des galeries sous les écrans géants, une lumière cyan : Fmaj7♯11, G6,
+   Em7, Am9, puis Fmaj7♯11, Dm9, G6 et Cmaj9, qui se pose sans s'arrêter. Le si naturel, la quarte augmentée du
+   lydien, garde la ville en suspens. La mélodie choisit d'abord : elle pose une note, s'étend par degrés jusqu'à
+   l'autre bout, revient d'un saut (comme {o} qui saute à l'autre bout de la sélection), et finit sur un mi aigu tenu. */
+export const VISUEL = construireZone({
+  id: 'visuel',
+  bpm: 120,
+  basse: 'croches',
+  arp: 'sauts',
+  tonalite: 5,
+  echo: 0.14,
+  grille: [
+    a('f2', 'f3 a3 b3 e4', 'c4 e4 a4 b4', 'f4+c5'),
+    a('g2', 'g3 b3 d4 e4', undefined, 'g4+d5'),
+    a('e2', 'e3 g3 b3 d4', undefined, 'e4+b4'),
+    a('a2', 'a3 c4 e4 b4', 'e4 g4 b4 c5', 'a4+e5'),
+    a('f2', 'f3 a3 b3 e4', 'c4 e4 a4 b4', 'f4+c5'),
+    a('d3', 'a3 c4 e4 f4', undefined, 'd4+a4'),
+    a('g2', 'g3 b3 d4 e4', undefined, 'g4+d5'),
+    a('c3', 'g3 b3 d4 e4', 'e4 g4 b4 d5', 'c5+g5')
+  ],
+  lead: [
+    'c5:2 d5:2 e5:2 f5:2 g5:4 b5:4',
+    'b5:2 a5:2 g5:2 d5:2 e5:8',
+    'e5:2 f5:2 g5:2 a5:2 b5:4 e5:4',
+    'c6:4 b5:2 a5:2 e5:8',
+    'c5:2 d5:2 e5:2 f5:2 g5:4 b5:4',
+    'a5:2 f5:2 d5:2 a4:2 d5:4 f5:4',
+    'g5:2 b5:2 d6:4 b5:2 g5:2 d5:4',
+    'e5:2 g5:2 e6:8 .:4'
+  ]
+});
+
 /* Le menu et l'accueil : mi mineur, 92, plus lent et plus suspendu. C'est le thème du titre, d'un ciel de néon avant
    d'entrer dans la ville : Em9, Cmaj7, Am9, Bsus4, puis Em9, Cmaj7, Dadd9, Bsus4. La mélodie est rare, tenue, et
    monte vers un si aigu sans jamais conclure. */
@@ -140,6 +173,7 @@ export const THEMES: Record<string, Theme> = {
   'bas-tampon': BAS_TAMPON,
   insertion: INSERTION,
   operateurs: OPERATEURS,
+  visuel: VISUEL,
   menu: MENU
 };
 export const themeDe = (zone: string): Theme => THEMES[zone] || BAS_TAMPON;

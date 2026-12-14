@@ -30,6 +30,8 @@ export const UI = {
   clavier: {
     ouvert: false,
     majuscule: false,
+    /* Ctrl armé : la touche suivante part avec Ctrl ({Ctrl}{v} au Quartier Visuel). */
+    ctrl: false,
     neuves: [] as string[],
     neuf: 0,
     connues: null as Set<string> | null,

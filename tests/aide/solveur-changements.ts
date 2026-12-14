@@ -13,7 +13,10 @@
    3. Une copie prend un morceau de la cible : des lignes entières de la cible, ou un morceau de ligne
       qu’on retrouve tel quel dans la cible.
    4. Ce qu’on tape d’une traite en Insertion est, de même, un morceau d’une ligne de la cible.
-   Les commandes essayées sont toutes celles de l’émulateur, avec des comptes. */
+   Les commandes essayées sont toutes celles de l’émulateur, avec des comptes. Avec l’option visuel
+   (Quartier Visuel), s’y ajoutent les décalages ({>}{>}, {>} + mouvement…), {g}{~}, et le mode Visuel :
+   une sélection ({v}, {V} ou {Ctrl}{v} suivi d’un mouvement) puis son opération comptent pour un seul
+   changement. {g}{v} n’est pas essayé. */
 
 import { Vim } from '../../src/jeu/logique/vim/Vim';
 import { distanceEdition } from '../../src/jeu/logique/vim/distance';
@@ -33,6 +36,10 @@ interface Etat {
   reg: string;
   regLignes: boolean;
   last: string[] | null;
+  /* Le registre en bloc, et la dernière opération en Visuel, que {.} rejoue. */
+  regBloc: boolean;
+  largeurBloc: number;
+  dernierVisuel: Vim['dernierVisuel'];
   /* Une copie attend d’être collée : l’écraser avant serait l’avoir faite pour rien. */
   attente: boolean;
 }
@@ -47,6 +54,9 @@ interface Issue {
   reg: string;
   regLignes: boolean;
   last: string[] | null;
+  regBloc: boolean;
+  largeurBloc: number;
+  dernierVisuel: Vim['dernierVisuel'];
 }
 
 /* Le texte d’un tableau de lignes, calculé une fois par tableau : les états partagent les leurs. */
@@ -65,13 +75,36 @@ function vim(e: Etat) {
   v.want = e.want;
   v.reg = e.reg;
   v.regLignes = e.regLignes;
+  v.regBloc = e.regBloc;
+  v.largeurBloc = e.largeurBloc;
   v.last = e.last;
+  v.dernierVisuel = e.dernierVisuel;
   return v;
 }
 
-/* Les touches d’une commande : « ⎋ » est Échap, tout le reste se tape caractère par caractère. */
+/* Une copie de l’éditeur au milieu d’une saisie : texte, curseur, registre, insertion en bloc en cours. */
+function copier(v: Vim) {
+  const w = new Vim(v.L);
+  Object.assign(w, {
+    r: v.r,
+    c: v.c,
+    want: v.want,
+    mode: v.mode,
+    reg: v.reg,
+    regLignes: v.regLignes,
+    regBloc: v.regBloc,
+    largeurBloc: v.largeurBloc,
+    dernierVisuel: v.dernierVisuel,
+    bloc: v.bloc ? { ...v.bloc } : null
+  });
+  w.rec = v.rec ? v.rec.slice() : null;
+  w.last = v.last;
+  return w;
+}
+
+/* Les touches d’une commande : « ⎋ » est Échap, « ␖ » est Ctrl-v, tout le reste se tape caractère par caractère. */
 function jouer(v: Vim, k: string) {
-  for (const ch of k) v.key(ch === '⎋' ? '<Esc>' : ch);
+  for (const ch of k) v.key(ch === '⎋' ? '<Esc>' : ch === '␖' ? '<C-v>' : ch);
 }
 
 const issue = (k: string, v: Vim): Issue => ({
@@ -82,12 +115,17 @@ const issue = (k: string, v: Vim): Issue => ({
   want: v.want,
   reg: v.reg,
   regLignes: v.regLignes,
-  last: v.last
+  last: v.last,
+  regBloc: v.regBloc,
+  largeurBloc: v.largeurBloc,
+  dernierVisuel: v.dernierVisuel
 });
 
 /* Par lignes : chaque changement doit terminer une ligne de la cible, ou retirer une ligne en trop. */
 export interface Options {
   parLignes?: boolean;
+  /* Essayer aussi le mode Visuel, les décalages et {g}{~}. */
+  visuel?: boolean;
 }
 
 export function resoudreParChangements(
@@ -159,6 +197,33 @@ export function resoudreParChangements(
     ...aTaper.map(ch => 'r' + ch),
     ...['d', 'c'].flatMap(o => CIBLES.map(m => o + m))
   ];
+  /* Au Quartier Visuel : les décalages, {g}{~}, les comptes de {~}, et chaque sélection suivie de son opération. */
+  if (options.visuel) {
+    const lignes = ['j', 'k', '2j', '2k', '3j', '3k', 'G', 'gg'];
+    CHANGEMENTS.push(
+      ...comptes.map(n => n + '~'),
+      ...['>', '<'].flatMap(o => [o + o, ...comptes.map(n => n + o + o), ...lignes.map(m => o + m)]),
+      'g~~',
+      ...CIBLES.map(m => 'g~' + m)
+    );
+    const SELECTIONS = [
+      '',
+      ...['h', 'l', 'j', 'k', 'w', 'b', 'e'].flatMap(m => [m, ...comptes.map(n => n + m)]),
+      '0',
+      '^',
+      '$',
+      'G',
+      'gg',
+      ...caracteres.flatMap(ch => ['f' + ch, 't' + ch, 'F' + ch, 'T' + ch])
+    ];
+    const OPERATIONS = ['d', 'c', '~', 'u', 'U', '>', '<', ...aTaper.map(ch => 'r' + ch)];
+    for (const g of ['v', 'V', '␖'])
+      for (const m of SELECTIONS) {
+        for (const o of [...OPERATIONS, ...(g === '␖' ? ['I', 'A'] : [])]) CHANGEMENTS.push(g + m + o);
+        COPIES.push(g + m + 'y');
+      }
+  }
+
   /* Ceux qui en dépendent, essayés pour chaque état. */
   const REJOUER = ['p', '2p', '3p', 'P', '2P', '3P', '.'];
 
@@ -205,10 +270,7 @@ export function resoudreParChangements(
   /* Après une commande qui ouvre l’Insertion : toutes les saisies qui rapprochent de la cible. */
   function saisies(v: Vim, budget: number, tape: string, k: string, sortie: Issue[]) {
     if (budget >= 1) {
-      const fin = new Vim(v.L);
-      Object.assign(fin, { r: v.r, c: v.c, want: v.want, mode: v.mode, reg: v.reg, regLignes: v.regLignes });
-      fin.rec = v.rec ? v.rec.slice() : null;
-      fin.last = v.last;
+      const fin = copier(v);
       jouer(fin, '⎋');
       sortie.push(issue(k + tape + '⎋', fin));
     }
@@ -217,10 +279,7 @@ export function resoudreParChangements(
     const d = distance(joindre(v.L));
     for (const ch of aTaper) {
       if (!morceaux.has(tape + ch)) continue;
-      const w = new Vim(v.L);
-      Object.assign(w, { r: v.r, c: v.c, want: v.want, mode: v.mode, reg: v.reg, regLignes: v.regLignes });
-      w.rec = v.rec ? v.rec.slice() : null;
-      w.last = v.last;
+      const w = copier(v);
       jouer(w, ch);
       if (distance(joindre(w.L)) < d) saisies(w, budget - 1, tape + ch, k, sortie);
     }
@@ -247,10 +306,7 @@ export function resoudreParChangements(
       if (g.length < ligne.length || !g.startsWith(avant) || !g.endsWith(apres)) continue;
       const tape = g.slice(avant.length, g.length - apres.length);
       if (tape.length + 1 > budget) continue;
-      const w = new Vim(v.L);
-      Object.assign(w, { r: v.r, c: v.c, want: v.want, mode: v.mode, reg: v.reg, regLignes: v.regLignes });
-      w.rec = v.rec ? v.rec.slice() : null;
-      w.last = v.last;
+      const w = copier(v);
       jouer(w, tape + '⎋');
       sortie.push(issue(k + tape + '⎋', w));
     }
@@ -326,7 +382,19 @@ export function resoudreParChangements(
     const cle = joindre(L) + '|' + r + ',' + c + ',' + want(w) + '|' + budget;
     const deja = memo.get(cle);
     if (deja) return deja;
-    const e: Etat = { L, r, c, want: w, reg: '', regLignes: false, last: null, attente: false };
+    const e: Etat = {
+      L,
+      r,
+      c,
+      want: w,
+      reg: '',
+      regLignes: false,
+      last: null,
+      regBloc: false,
+      largeurBloc: 0,
+      dernierVisuel: null,
+      attente: false
+    };
     const d0 = distance(joindre(L));
     const changements: Issue[] = [];
     for (const k of CHANGEMENTS)
@@ -356,10 +424,11 @@ export function resoudreParChangements(
       ',' +
       want(p.want) +
       '|' +
-      (e0.regLignes ? 'V' : 'v') +
+      (e0.regBloc ? 'b' + e0.largeurBloc : e0.regLignes ? 'V' : 'v') +
       e0.reg +
       '|' +
-      (e0.last || []).join('\u0001');
+      (e0.last || []).join('\u0001') +
+      JSON.stringify(e0.dernierVisuel);
     let res = memoRejouer.get(cle);
     if (!res) {
       res = [];
@@ -382,17 +451,19 @@ export function resoudreParChangements(
     ',' +
     want(e.want) +
     '|' +
-    (e.regLignes ? 'V' : 'v') +
+    (e.regBloc ? 'b' + e.largeurBloc : e.regLignes ? 'V' : 'v') +
     e.reg +
     '|' +
     (e.last || []).join('\u0001') +
+    JSON.stringify(e.dernierVisuel) +
     ('attente' in e && e.attente ? '|y' : '');
 
   /* Une borne inférieure des frappes qui restent. Chaque sorte de caractère qui manque au texte doit
      être créée au moins une fois : tapée (avec l’entrée en Insertion et Échap), remplacée (r, deux
      frappes) ou retournée (~, une frappe). Les exemplaires suivants peuvent venir d’un seul p ou d’un
      seul . : une frappe de plus. Si le registre ou le dernier changement contient déjà un caractère
-     qui manque, un seul p ou un seul . peut suffire. */
+     qui manque, un seul p ou un seul . peut suffire. Au Quartier Visuel, un seul retournement suffit
+     pour toutes les sortes qu’on peut retourner. */
   const compteCible = new Map<string, number>();
   for (const ch of tgt) if (ch !== '\n') compteCible.set(ch, (compteCible.get(ch) || 0) + 1);
   const bornes = new Map<string, number>();
@@ -407,7 +478,11 @@ export function resoudreParChangements(
     let manque = 0,
       sortes = 0,
       copiable = false,
-      retournable = false;
+      retournable = false,
+      /* Au Quartier Visuel, un seul {g}{~} ou {v}…{~} retourne toutes les sortes à la fois :
+         seules celles qu’on ne peut pas retourner coûtent chacune. Et un {r} en Visuel crée
+         d’un coup tous les exemplaires d’une sorte : pas de frappe de plus pour eux. */
+      sortesFixes = 0;
     for (const [ch, n] of compteCible) {
       const m = n - (compte.get(ch) || 0);
       if (m <= 0) continue;
@@ -415,11 +490,17 @@ export function resoudreParChangements(
       sortes++;
       if (sources.includes(ch)) copiable = true;
       const autre = ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase();
-      if (autre !== ch && compte.has(autre)) retournable = true;
+      const r = autre !== ch && compte.has(autre);
+      if (r) retournable = true;
+      else sortesFixes++;
     }
 
-    const copies = manque > sortes ? 1 : 0;
-    const h = !manque ? 0 : copiable ? 1 : (retournable ? sortes : Math.min(sortes + 2, 2 * sortes)) + copies;
+    let h: number;
+    if (!manque) h = 0;
+    else if (copiable) h = 1;
+    else if (options.visuel)
+      h = (retournable ? 1 : 0) + (sortesFixes ? Math.min(sortesFixes + 2, 2 * sortesFixes) : 0);
+    else h = (retournable ? sortes : Math.min(sortes + 2, 2 * sortes)) + (manque > sortes ? 1 : 0);
     bornes.set(cle, h);
     return h;
   }
@@ -436,6 +517,9 @@ export function resoudreParChangements(
     reg: '',
     regLignes: false,
     last: null,
+    regBloc: false,
+    largeurBloc: 0,
+    dernierVisuel: null,
     attente: false
   };
   meilleurs.set(cleEtat(depart), 0);
@@ -451,7 +535,7 @@ export function resoudreParChangements(
       const d0 = distance(joindre(n.e.L));
       for (const p of positions(n.e, limite - cout - 1)) {
         const ajouter = (x: Issue, copie: boolean) => {
-          const ecrit = x.reg !== n.e.reg || x.regLignes !== n.e.regLignes;
+          const ecrit = x.reg !== n.e.reg || x.regLignes !== n.e.regLignes || x.regBloc !== n.e.regBloc;
           /* Une copie garde le texte : elle n’a d’intérêt que si le registre change,
              et pas juste après une autre copie, qu’elle écraserait. */
           if (copie && (!ecrit || n.e.attente)) return;
@@ -468,6 +552,9 @@ export function resoudreParChangements(
             reg: x.reg,
             regLignes: x.regLignes,
             last: x.last,
+            regBloc: x.regBloc,
+            largeurBloc: x.largeurBloc,
+            dernierVisuel: x.dernierVisuel,
             attente: copie || (!colle && n.e.attente)
           };
           /* Pathmax : un état ne passe jamais avant son parent, sinon il tomberait dans une file déjà vidée. */
@@ -487,11 +574,23 @@ export function resoudreParChangements(
         const fixes = issuesFixes(n.e.L, p.r, p.c, p.want, limite - cout - p.cout);
         for (const x of fixes.changements) {
           /* Calculées avec un registre vide : une commande qui n’écrit pas le registre garde celui de l’état. */
-          const garde = x.reg === '' && !x.regLignes;
-          ajouter(garde ? { ...x, reg: n.e.reg, regLignes: n.e.regLignes } : x, false);
+          const garde = x.reg === '' && !x.regLignes && !x.regBloc;
+          ajouter(
+            garde
+              ? {
+                  ...x,
+                  reg: n.e.reg,
+                  regLignes: n.e.regLignes,
+                  regBloc: n.e.regBloc,
+                  largeurBloc: n.e.largeurBloc
+                }
+              : x,
+            false
+          );
         }
 
-        for (const x of fixes.copies) ajouter({ ...x, last: n.e.last }, true);
+        for (const x of fixes.copies)
+          ajouter({ ...x, last: n.e.last, dernierVisuel: n.e.dernierVisuel }, true);
         for (const x of rejouer(n.e, p, d0)) ajouter(x, false);
       }
     }

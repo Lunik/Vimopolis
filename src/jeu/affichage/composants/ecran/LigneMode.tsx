@@ -5,12 +5,16 @@ import { useTranslation } from 'react-i18next';
 export function LigneMode() {
   const { t } = useTranslation();
   const insertion = (JEU.combat && JEU.combat.vim.mode === 'insert') || (JEU.mode === 'monde' && !!JEU.ins);
+  const visuel =
+    JEU.mode === 'combat' ? JEU.combat!.vim.visuel : JEU.mode === 'monde' && JEU.vis ? JEU.vis.genre : null;
   return (
     <div className="ligne-mode">
-      <span className="m" data-m={insertion ? 'insert' : JEU.mode}>
+      <span className="m" data-m={insertion ? 'insert' : visuel ? 'visuel' : JEU.mode}>
         {insertion
           ? t('interface.ecran.ligneMode.LigneMode.1')
-          : t('interface.ecran.ligneMode.modes.' + JEU.mode)}
+          : visuel
+            ? t('interface.ecran.ligneMode.visuel.' + visuel)
+            : t('interface.ecran.ligneMode.modes.' + JEU.mode)}
       </span>
       <span className="pend">{commandeEnCours()}</span>
       <span className="droite">

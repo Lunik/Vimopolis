@@ -64,7 +64,11 @@ export const ZONES: ZoneListee[] = [
     },
     get notions() {
       return texte('jeu.zones.liste.visuel.notions');
-    }
+    },
+    seuil: 101,
+    /* Les objectifs prouvés des quatre combats (4 + 3 + 3 + 15), sans compter un seul pas. */
+    plancher: 25,
+    jouable: true
   },
   {
     id: 'registres',

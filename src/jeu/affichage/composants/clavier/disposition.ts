@@ -9,6 +9,8 @@ export const RANGEES: [string, string, string?][][] = [
     ['.', '.'],
     ['$', '$'],
     ['"', '"'],
+    ['<', '<'],
+    ['>', '>'],
     ['⌫', '<BS>', 'spe large']
   ],
   [...'1234567890'].map(c => [c, c]),
@@ -16,13 +18,14 @@ export const RANGEES: [string, string, string?][][] = [
   [...'qsdfghjklm'].map(c => [c, c]),
   [['⇧', '<Maj>', 'spe large'], ...[...'wxcvbn'].map(c => [c, c] as [string, string])],
   [
+    ['Ctrl', '<Ctrl>', 'spe large'],
     ['espace', ' ', 'espace spe'],
     ['Entrée', '<CR>', 'spe large']
   ]
 ];
 
 /* Les libellés écrits en toutes lettres, traduits à l’affichage (interface.touches). */
-export const LIBELLES_TRADUITS = new Set(['Échap', 'espace', 'Entrée']);
+export const LIBELLES_TRADUITS = new Set(['Échap', 'espace', 'Entrée', 'Ctrl']);
 
 /* Les noms lus par les lecteurs d’écran, quand le libellé ne suffit pas (clés de interface.touches). */
 export const NOMS_ACCESSIBLES: Record<string, string> = {
@@ -30,5 +33,6 @@ export const NOMS_ACCESSIBLES: Record<string, string> = {
   '<BS>': 'Effacer',
   '<CR>': 'Entrée',
   ' ': 'Espace',
-  '<Maj>': 'majusculeAide'
+  '<Maj>': 'majusculeAide',
+  '<Ctrl>': 'ctrlAide'
 };

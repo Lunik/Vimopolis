@@ -10,6 +10,7 @@ import { dessinerDecor } from './decor';
 import { dessinerEffets } from './effets';
 import { dessinerNumerosRelatifs } from './numeros-relatifs';
 import { dessinerPlanLointain, dessinerPremierPlan } from './parallaxe';
+import { dessinerVisuel } from './visuel';
 import { ctxBas, ctxHaut, tailleCase } from './toiles';
 import { scene } from '../../assets/personnages/scene';
 import { dessinerCursy } from '../../assets/ville/cursy';
@@ -53,6 +54,7 @@ export function dessinerVille(now: number) {
   h.save();
   h.scale(ZOOM, ZOOM);
   h.translate(-camera.x, -camera.y);
+  dessinerVisuel(h, T, now);
   dessinerBulles(h, now);
   dessinerEffets(h, T, false, now);
   h.restore();
@@ -96,6 +98,17 @@ export function dessinerPersonnages(g: any, now: number) {
     g.translate(x - T / 2, y - T / 2);
     g.scale(T / 100, T / 100);
     scene(g, p.genre, { t: now, mini: true, k: T / 100, phase: x / 37, decalCligne: x });
+    g.restore();
+  }
+
+  /* Au Quartier Visuel, Néko-chan est la tête de sélection : elle flotte sur la case visée, toits compris. */
+  if (JEU.mode === 'monde' && JEU.vis) {
+    const x = (JEU.vis.c + 0.5) * T,
+      y = (JEU.vis.r + 0.5) * T;
+    g.save();
+    g.translate(x - T / 2, y - T / 2 - T * 0.12);
+    g.scale(T / 100, T / 100);
+    scene(g, 'neko', { t: now, mini: true, k: T / 100, phase: x / 37, decalCligne: x });
     g.restore();
   }
 

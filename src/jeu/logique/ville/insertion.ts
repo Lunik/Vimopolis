@@ -8,6 +8,7 @@ import { estBloquee, estFaille, glitchEn, retient } from './carte';
 import { indice, rencontre } from './interactions';
 import { changementFini, noterTouche } from './changements';
 import { texte } from '../i18n';
+import { finirBloc, lettreEnBloc } from './visuel';
 
 export const estVide = (r: number, c: number) => JEU.M[r]?.[c] === ' ';
 
@@ -100,6 +101,13 @@ export function entrerEnInsertion(k, txt) {
 export function toucheInsertion(k: string) {
   const ins = JEU.ins;
   noterTouche(k);
+  /* L’insertion en bloc du Quartier Visuel : une lettre pour toutes les lignes vides du bloc. */
+  if (ins.bloc) {
+    if (k === '<Esc>') return finirBloc();
+    if (k.length === 1) return lettreEnBloc(k);
+    return annoncer(texte('jeu.ville.visuel.bloc.touche'), 'ko');
+  }
+
   if (k === '<Esc>') {
     JEU.ins = null;
     changementFini();

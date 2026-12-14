@@ -33,7 +33,11 @@ const SOLUTIONS = {
       'w',
       ...'ouvrir',
       '<Esc>'
-    ]
+    ],
+    v1: ['w', 'g', '~', '$'],
+    v2: ['j', '>', 'j'],
+    v3: ['<C-v>', 'G', 'd'],
+    golem: ['j', '<C-v>', '2', 'j', 'c', ' ', ' ', '<Esc>', 'j', 'g', '~', '~', 'G', 'd', 'd']
   },
   en: {
     c1: ['f', 'q', 'x', 'f', 'e', 'x'],
@@ -61,7 +65,11 @@ const SOLUTIONS = {
       'w',
       ...'restart',
       '<Esc>'
-    ]
+    ],
+    v1: ['w', 'g', '~', '$'],
+    v2: ['j', '>', 'j'],
+    v3: ['<C-v>', 'G', 'd'],
+    golem: ['j', '<C-v>', '2', 'j', 'c', ' ', ' ', '<Esc>', 'j', 'g', '~', '~', 'G', 'd', 'd']
   }
 };
 export const SOLUTION: Record<string, string[]> = SOLUTIONS[LANGUE];

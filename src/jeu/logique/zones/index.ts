@@ -8,11 +8,20 @@ import { REGLES_MARCHE_OPERATEURS } from './marche-operateurs/regles';
 import { REGLES_DISTRICT_INSERTION } from './district-insertion/regles';
 import { COMBATS_PETIT_OCTET } from './petit-octet/combats';
 import { REGLES_PETIT_OCTET } from './petit-octet/regles';
+import { COMBATS_QUARTIER_VISUEL } from './quartier-visuel/combats';
+import { REGLES_QUARTIER_VISUEL } from './quartier-visuel/regles';
 
 Object.assign(REGLES, {
   'bas-tampon': REGLES_PETIT_OCTET,
   insertion: REGLES_DISTRICT_INSERTION,
-  operateurs: REGLES_MARCHE_OPERATEURS
+  operateurs: REGLES_MARCHE_OPERATEURS,
+  visuel: REGLES_QUARTIER_VISUEL
 });
 
-Object.assign(COMBATS, COMBATS_PETIT_OCTET, COMBATS_DISTRICT_INSERTION, COMBATS_MARCHE_OPERATEURS);
+Object.assign(
+  COMBATS,
+  COMBATS_PETIT_OCTET,
+  COMBATS_DISTRICT_INSERTION,
+  COMBATS_MARCHE_OPERATEURS,
+  COMBATS_QUARTIER_VISUEL
+);

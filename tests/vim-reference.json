@@ -439,5 +439,1292 @@
     "c": 5,
     "registre": "fermer",
     "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wvex",
+    "texte": "le  dort",
+    "r": 0,
+    "c": 3,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wved",
+    "texte": "le  dort",
+    "r": 0,
+    "c": 3,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wvey",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 3,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wv2ey",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 3,
+    "registre": "chat dort",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wwvby",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 3,
+    "registre": "chat d",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wvecchien⎋",
+    "texte": "le chien dort",
+    "r": 0,
+    "c": 7,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wvesloup⎋",
+    "texte": "le loup dort",
+    "r": 0,
+    "c": 6,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "v$d",
+    "texte": "",
+    "r": 0,
+    "c": 0,
+    "registre": "le chat dort",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort\nfin",
+    "touches": "wv$d",
+    "texte": "le fin",
+    "r": 0,
+    "c": 3,
+    "registre": "chat dort\n",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort\nfin",
+    "touches": "wv$y",
+    "texte": "le chat dort\nfin",
+    "r": 0,
+    "c": 3,
+    "registre": "chat dort\n",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort\nfin",
+    "touches": "wvjd",
+    "texte": "le ",
+    "r": 0,
+    "c": 2,
+    "registre": "chat dort\nfin",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort\nfin",
+    "touches": "wvjy",
+    "texte": "le chat dort\nfin",
+    "r": 0,
+    "c": 3,
+    "registre": "chat dort\nfin",
+    "type": "v"
+  },
+  {
+    "src": "abc\n\ndef",
+    "touches": "lvjd",
+    "texte": "adef",
+    "r": 0,
+    "c": 1,
+    "registre": "bc\n\n",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wve~",
+    "texte": "le CHAT dort",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "wlve~",
+    "texte": "le néon bRILLE",
+    "r": 0,
+    "c": 4,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "v$U",
+    "texte": "LE NÉON BRILLE",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wverx",
+    "texte": "le xxxx dort",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wveo",
+    "texte": "le chat dort",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wveohd",
+    "texte": "le dort",
+    "r": 0,
+    "c": 2,
+    "registre": " chat",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wvevx",
+    "texte": "le cha dort",
+    "r": 0,
+    "c": 6,
+    "registre": "t",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Vd",
+    "texte": "deux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jVjd",
+    "texte": "un",
+    "r": 0,
+    "c": 0,
+    "registre": "deux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jjVkd",
+    "texte": "un",
+    "r": 0,
+    "c": 0,
+    "registre": "deux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "lVjy",
+    "texte": "un\ndeux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jlVky",
+    "texte": "un\ndeux\ntrois",
+    "r": 0,
+    "c": 1,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Vjcneuf⎋",
+    "texte": "neuf\ntrois",
+    "r": 0,
+    "c": 3,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jV~",
+    "texte": "un\nDEUX\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jllV~",
+    "texte": "un\nDEUX\ntrois",
+    "r": 1,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "VGd",
+    "texte": "",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux\ntrois",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Vj>",
+    "texte": "  un\n  deux\ntrois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jVj3>",
+    "texte": "un\n      deux\n      trois",
+    "r": 1,
+    "c": 6,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "    un\n  deux\ntrois",
+    "touches": "Vj<",
+    "texte": "  un\ndeux\ntrois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "    un\n  deux\ntrois",
+    "touches": "VG2<",
+    "texte": "un\ndeux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\n\ntrois",
+    "touches": "VG>",
+    "texte": "  un\n\n  trois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": ">>",
+    "texte": "  un\ndeux\ntrois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "2>>",
+    "texte": "  un\n  deux\ntrois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": ">j",
+    "texte": "  un\n  deux\ntrois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "j>k",
+    "texte": "  un\n  deux\ntrois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": ">G",
+    "texte": "  un\n  deux\n  trois",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "  un\ndeux",
+    "touches": "<<",
+    "texte": "un\ndeux",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "   un\ndeux",
+    "touches": "<<",
+    "texte": " un\ndeux",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": " un\ndeux",
+    "touches": "<<",
+    "texte": "un\ndeux",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": ">>j.",
+    "texte": "  un\n  deux\ntrois",
+    "r": 1,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "pour rue:\nallumer()\néteindre()",
+    "touches": "j>j",
+    "texte": "pour rue:\n  allumer()\n  éteindre()",
+    "r": 1,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "pour rue:\nallumer()\néteindre()",
+    "touches": "jVj>",
+    "texte": "pour rue:\n  allumer()\n  éteindre()",
+    "r": 1,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "wl3~wl5~",
+    "texte": "le néon brille",
+    "r": 0,
+    "c": 13,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "wg~e",
+    "texte": "le Néon bRILLE",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "wg~iw",
+    "texte": "le Néon bRILLE",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "g~~",
+    "texte": "LE Néon Brille",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "g~g~",
+    "texte": "LE Néon Brille",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE\nAbc",
+    "touches": "lg~j",
+    "texte": "LE Néon Brille\naBC",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "wg~$",
+    "texte": "le Néon Brille",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "␖2jd",
+    "texte": "rue\npont\ntoit",
+    "r": 0,
+    "c": 0,
+    "registre": "#\n#\n#",
+    "type": "b"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "␖2jx",
+    "texte": "rue\npont\ntoit",
+    "r": 0,
+    "c": 0,
+    "registre": "#\n#\n#",
+    "type": "b"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "␖2jy",
+    "texte": "#rue\n#pont\n#toit",
+    "r": 0,
+    "c": 0,
+    "registre": "#\n#\n#",
+    "type": "b"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "l␖jly",
+    "texte": "#rue\n#pont\n#toit",
+    "r": 0,
+    "c": 1,
+    "registre": "ru\npo",
+    "type": "b"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "l␖2jl~",
+    "texte": "#RUe\n#POnt\n#TOit",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "␖2jr ",
+    "texte": " rue\n pont\n toit",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "␖2jc  ⎋",
+    "texte": "  rue\n  pont\n  toit",
+    "r": 0,
+    "c": 1,
+    "registre": "#\n#\n#",
+    "type": "b"
+  },
+  {
+    "src": "#rue\n#pont\n#toit",
+    "touches": "␖2jc-⎋",
+    "texte": "-rue\n-pont\n-toit",
+    "r": 0,
+    "c": 0,
+    "registre": "#\n#\n#",
+    "type": "b"
+  },
+  {
+    "src": "rue\npont\ntoit",
+    "touches": "␖2jI# ⎋",
+    "texte": "# rue\n# pont\n# toit",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\npont\ntoit",
+    "touches": "l␖2jIx⎋",
+    "texte": "rxue\npxont\ntxoit",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\npont\ntoit",
+    "touches": "␖2jA!⎋",
+    "texte": "r!ue\np!ont\nt!oit",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\npont\ntoit",
+    "touches": "ll␖2jA!⎋",
+    "texte": "rue!\npon!t\ntoi!t",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\npont\ntoit",
+    "touches": "␖2j$A;⎋",
+    "texte": "rue;\npont;\ntoit;",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\n\ntoit",
+    "touches": "l␖jjIx⎋",
+    "texte": "rxue\n\ntxoit",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\n\ntoit",
+    "touches": "␖jjIx⎋",
+    "texte": "xrue\nx\nxtoit",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\n\ntoit",
+    "touches": "l␖jjA!⎋",
+    "texte": "ru!e\n  !\nto!it",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "rue\npont\ntoit",
+    "touches": "l␖2j>",
+    "texte": "r  ue\np  ont\nt  oit",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "r  ue\np  ont\nt  oit",
+    "touches": "l␖2j<",
+    "texte": "rue\npont\ntoit",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "abcd\nefgh",
+    "touches": "l␖jly$p",
+    "texte": "abcdbc\nefghfg",
+    "r": 0,
+    "c": 4,
+    "registre": "bc\nfg",
+    "type": "b"
+  },
+  {
+    "src": "abcd\nefgh",
+    "touches": "l␖jly0P",
+    "texte": "bcabcd\nfgefgh",
+    "r": 0,
+    "c": 0,
+    "registre": "bc\nfg",
+    "type": "b"
+  },
+  {
+    "src": "abcd\nefgh\nij",
+    "touches": "l␖jlyjjp",
+    "texte": "abcd\nefgh\nijbc\n  fg",
+    "r": 2,
+    "c": 2,
+    "registre": "bc\nfg",
+    "type": "b"
+  },
+  {
+    "src": "abcd\nefgh",
+    "touches": "l␖jld",
+    "texte": "ad\neh",
+    "r": 0,
+    "c": 1,
+    "registre": "bc\nfg",
+    "type": "b"
+  },
+  {
+    "src": "abcd\nefgh",
+    "touches": "l␖j$d",
+    "texte": "a\ne",
+    "r": 0,
+    "c": 0,
+    "registre": "bcd\nfgh",
+    "type": "b"
+  },
+  {
+    "src": "abcd\nef",
+    "touches": "ll␖jd",
+    "texte": "abd\nef",
+    "r": 0,
+    "c": 2,
+    "registre": "c\n",
+    "type": "b"
+  },
+  {
+    "src": "abcd\nefgh",
+    "touches": "l␖jlo",
+    "texte": "abcd\nefgh",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "abcd\nefgh",
+    "touches": "l␖jlod",
+    "texte": "ad\neh",
+    "r": 0,
+    "c": 1,
+    "registre": "bc\nfg",
+    "type": "b"
+  },
+  {
+    "src": "golem:\n#reveiller()\n#PORTER(PAN)\n#marcher()\nSOURIS SOURIS",
+    "touches": "j␖2jc  ⎋jg~~Gdd",
+    "texte": "golem:\n  reveiller()\n  porter(pan)\n  marcher()",
+    "r": 3,
+    "c": 2,
+    "registre": "SOURIS SOURIS",
+    "type": "V"
+  },
+  {
+    "src": "golem:\n#reveiller()\n#PORTER(PAN)\n#marcher()\nSOURIS SOURIS",
+    "touches": "j␖2jd>2jjg~~Gdd",
+    "texte": "golem:\n  reveiller()\n  porter(pan)\n  marcher()",
+    "r": 3,
+    "c": 2,
+    "registre": "SOURIS SOURIS",
+    "type": "V"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wvex0gvd",
+    "texte": "le t",
+    "r": 0,
+    "c": 3,
+    "registre": " dor",
+    "type": "v"
+  },
+  {
+    "src": "le chat dort",
+    "touches": "wve⎋0gvd",
+    "texte": "le  dort",
+    "r": 0,
+    "c": 3,
+    "registre": "chat",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois quatre",
+    "touches": "vex.",
+    "texte": "eux trois quatre",
+    "r": 0,
+    "c": 0,
+    "registre": " d",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois quatre",
+    "touches": "vlld.",
+    "texte": "x trois quatre",
+    "r": 0,
+    "c": 0,
+    "registre": "deu",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois\nquatre",
+    "touches": "Vjdj.",
+    "texte": "trois",
+    "r": 0,
+    "c": 0,
+    "registre": "quatre",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois\nquatre",
+    "touches": "Vj>j.",
+    "texte": "  un\n    deux\n  trois\nquatre",
+    "r": 1,
+    "c": 4,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "ab\ncd\nef\ngh",
+    "touches": "␖jd.",
+    "texte": "\n\nef\ngh",
+    "r": 0,
+    "c": 0,
+    "registre": "b\nd",
+    "type": "b"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "vecxy⎋w.",
+    "texte": "xy xyux trois",
+    "r": 0,
+    "c": 4,
+    "registre": "de",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux",
+    "touches": "yyjVp",
+    "texte": "un\nun",
+    "r": 1,
+    "c": 0,
+    "registre": "deux",
+    "type": "V"
+  },
+  {
+    "src": "un deux",
+    "touches": "yiwwvep",
+    "texte": "un un",
+    "r": 0,
+    "c": 4,
+    "registre": "deux",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux",
+    "touches": "ywjVp",
+    "texte": "un\nun",
+    "r": 1,
+    "c": 0,
+    "registre": "deux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux trois",
+    "touches": "yyjwvep",
+    "texte": "un\ndeux \nun\n",
+    "r": 2,
+    "c": 0,
+    "registre": "trois",
+    "type": "v"
+  },
+  {
+    "src": "un deux",
+    "touches": "wvVd",
+    "texte": "",
+    "r": 0,
+    "c": 0,
+    "registre": "un deux",
+    "type": "V"
+  },
+  {
+    "src": "un deux\ntrois",
+    "touches": "wv␖jd",
+    "texte": "un eux\ntros",
+    "r": 0,
+    "c": 3,
+    "registre": "d\ni",
+    "type": "b"
+  },
+  {
+    "src": "un deux",
+    "touches": "vVv",
+    "texte": "un deux",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "wvu",
+    "texte": "un deux trois",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "vexu",
+    "texte": "un deux trois",
+    "r": 0,
+    "c": 0,
+    "registre": "un",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Vjdu",
+    "texte": "un\ndeux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "le nÉON bRILLE",
+    "touches": "wlveu",
+    "texte": "le néon bRILLE",
+    "r": 0,
+    "c": 4,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois\nquatre cinq",
+    "touches": "wvj~",
+    "texte": "un DEUX TROIS\nQUATre cinq",
+    "r": 0,
+    "c": 3,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois\nquatre cinq",
+    "touches": "wvjd",
+    "texte": "un re cinq",
+    "r": 0,
+    "c": 3,
+    "registre": "deux trois\nquat",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "wvjdj.",
+    "texte": "un re cinq\nsi",
+    "r": 1,
+    "c": 1,
+    "registre": "x",
+    "type": "v"
+  },
+  {
+    "src": "ab\ncd\nef\ngh",
+    "touches": "␖jcX⎋jj.",
+    "texte": "Xb\nXd\nXf\nXh",
+    "r": 2,
+    "c": 0,
+    "registre": "e\ng",
+    "type": "b"
+  },
+  {
+    "src": "ab\ncd\nef\ngh",
+    "touches": "␖jIX⎋jj.",
+    "texte": "Xab\nXcd\nXef\nXgh",
+    "r": 2,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "ab\ncd\nef\ngh",
+    "touches": "␖jAX⎋jj.",
+    "texte": "aXb\ncXd\neXf\ngXh",
+    "r": 2,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "v2ed",
+    "texte": " trois",
+    "r": 0,
+    "c": 0,
+    "registre": "un deux",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "v$hd",
+    "texte": "",
+    "r": 0,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "$vbd",
+    "texte": "un deux ",
+    "r": 0,
+    "c": 7,
+    "registre": "trois",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "wvfxd",
+    "texte": "un  trois",
+    "r": 0,
+    "c": 3,
+    "registre": "deux",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "wvtod",
+    "texte": "un ois",
+    "r": 0,
+    "c": 3,
+    "registre": "deux tr",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "vlly$p",
+    "texte": "un deux troisun ",
+    "r": 0,
+    "c": 15,
+    "registre": "un ",
+    "type": "v"
+  },
+  {
+    "src": "un deux trois",
+    "touches": "ywwwvP",
+    "texte": "un deux un rois",
+    "r": 0,
+    "c": 10,
+    "registre": "un ",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Vjs⎋",
+    "texte": "\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "VjcX⎋",
+    "texte": "X\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "un\ndeux\ntrois\nquatre",
+    "touches": "3>>",
+    "texte": "  un\n  deux\n  trois\nquatre",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois\nquatre",
+    "touches": ">2j",
+    "texte": "  un\n  deux\n  trois\nquatre",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois\nquatre",
+    "touches": "V2j>u",
+    "texte": "un\ndeux\ntrois\nquatre",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "    un\ndeux",
+    "touches": "V3<",
+    "texte": "un\ndeux",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Vj>gv>",
+    "texte": "    un\n    deux\ntrois",
+    "r": 0,
+    "c": 4,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "Vjygvd",
+    "texte": "trois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux",
+    "type": "V"
+  },
+  {
+    "src": "abc\nde\nfghij",
+    "touches": "l␖jj$d",
+    "texte": "a\nd\nf",
+    "r": 0,
+    "c": 0,
+    "registre": "bc\ne\nghij",
+    "type": "b"
+  },
+  {
+    "src": "abc\nde\nfghij",
+    "touches": "l␖jj$y",
+    "texte": "abc\nde\nfghij",
+    "r": 0,
+    "c": 1,
+    "registre": "bc\ne\nghij",
+    "type": "b"
+  },
+  {
+    "src": "abc\nde\nfghij",
+    "touches": "ll␖jjd",
+    "texte": "ab\nde\nfgij",
+    "r": 0,
+    "c": 1,
+    "registre": "c\n\nh",
+    "type": "b"
+  },
+  {
+    "src": "abc\nde\nfghij",
+    "touches": "ll␖jjIX⎋",
+    "texte": "abXc\ndeX\nfgXhij",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "abc\nde\nfghij",
+    "touches": "ll␖jjAX⎋",
+    "texte": "abcX\nde X\nfghXij",
+    "r": 0,
+    "c": 2,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "abc\nde\nfghij",
+    "touches": "ll␖jjcX⎋",
+    "texte": "abX\ndeX\nfgXij",
+    "r": 0,
+    "c": 2,
+    "registre": "c\n\nh",
+    "type": "b"
+  },
+  {
+    "src": "abc\nde\nfghij",
+    "touches": "l␖jjr-",
+    "texte": "a-c\nd-\nf-hij",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "ab\ncd",
+    "touches": "l␖jyP",
+    "texte": "abb\ncdd",
+    "r": 0,
+    "c": 1,
+    "registre": "b\nd",
+    "type": "b"
+  },
+  {
+    "src": "ab\ncd",
+    "touches": "␖jy$p",
+    "texte": "aba\ncdc",
+    "r": 0,
+    "c": 2,
+    "registre": "a\nc",
+    "type": "b"
+  },
+  {
+    "src": "ab\ncd",
+    "touches": "␖jyjp",
+    "texte": "ab\ncad\n c",
+    "r": 1,
+    "c": 1,
+    "registre": "a\nc",
+    "type": "b"
+  },
+  {
+    "src": "ab\ncd",
+    "touches": "l␖jy2P",
+    "texte": "abbb\ncddd",
+    "r": 0,
+    "c": 1,
+    "registre": "b\nd",
+    "type": "b"
+  },
+  {
+    "src": "a b c",
+    "touches": "v~w.w.",
+    "texte": "A B C",
+    "r": 0,
+    "c": 4,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "Hello World",
+    "touches": "vU",
+    "texte": "Hello World",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "Hello World",
+    "touches": "veU",
+    "texte": "HELLO World",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "hello",
+    "touches": "vg~",
+    "texte": "Hello",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un deux",
+    "touches": "wv0d",
+    "texte": "eux",
+    "r": 0,
+    "c": 0,
+    "registre": "un d",
+    "type": "v"
+  },
+  {
+    "src": "  un deux",
+    "touches": "wv^d",
+    "texte": "  n deux",
+    "r": 0,
+    "c": 2,
+    "registre": "u",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "vGd",
+    "texte": "rois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\ndeux\nt",
+    "type": "v"
+  },
+  {
+    "src": "un\ndeux\ntrois",
+    "touches": "jvggd",
+    "texte": "eux\ntrois",
+    "r": 0,
+    "c": 0,
+    "registre": "un\nd",
+    "type": "v"
+  },
+  {
+    "src": "un deux",
+    "touches": "vlv",
+    "texte": "un deux",
+    "r": 0,
+    "c": 1,
+    "registre": "",
+    "type": "v"
+  },
+  {
+    "src": "un deux",
+    "touches": "v␖V⎋x",
+    "texte": "n deux",
+    "r": 0,
+    "c": 0,
+    "registre": "u",
+    "type": "v"
+  },
+  {
+    "src": "un deux",
+    "touches": "wvex⎋",
+    "texte": "un ",
+    "r": 0,
+    "c": 2,
+    "registre": "deux",
+    "type": "v"
+  },
+  {
+    "src": "golem:\n#reveiller()\n#PORTER(PAN)\n#marcher()\nSOURIS SOURIS",
+    "touches": "j␖2jr jg~~Gdd",
+    "texte": "golem:\n reveiller()\n porter(pan)\n marcher()",
+    "r": 3,
+    "c": 1,
+    "registre": "SOURIS SOURIS",
+    "type": "V"
   }
 ]

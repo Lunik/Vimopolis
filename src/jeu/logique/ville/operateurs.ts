@@ -14,6 +14,7 @@ import { changementFini, rejouer } from './changements';
 import { estVide, filerAuBout, poserDalle } from './insertion';
 import { indice, rencontre } from './interactions';
 import { texte } from '../i18n';
+import { collerBloc } from './visuel';
 
 /* Ce que portent les cases : une caisse, une dalle CLIC, une dalle écrite. */
 const OBJETS = '=CL';
@@ -31,8 +32,9 @@ const pasEncore = (k: string, routine: string) =>
     'ko'
   );
 
-/* Le registre tel que le HUD l’écrit : une caisse est un carré, une dalle sa lettre. */
-export const texteRegistre = (cases: CaseCopiee[]) => cases.map(x => (x.t === '=' ? '▪' : x.ch)).join('');
+/* Le registre tel que le HUD l’écrit : une caisse est un carré, une dalle sa lettre, un pan d’immeuble une trame. */
+export const texteRegistre = (cases: CaseCopiee[]) =>
+  cases.map(x => (x.t === '=' ? '▪' : x.t === 'Q' ? '▦' : x.ch)).join('');
 
 /* Une suite de touches telle qu’on l’écrit dans un message : {Échap} devient ⎋. */
 const enClair = (touches: string[]) => touches.map(k => (k === '<Esc>' ? '⎋' : k)).join('');
@@ -98,6 +100,7 @@ export function operer(op: string, colonnes: number[], sens: number, txt: string
     return annoncer(texte('jeu.ville.operateurs.rien.' + op, { enTouches: enTouches(txt) }), 'ko');
 
   JEU.reg = cases;
+  JEU.regBloc = null;
   if (op === 'y') {
     JEU.copie = cases;
     FX.label(txt, JEU.r, JEU.c);
@@ -166,6 +169,7 @@ export function coller(k: string, n: number, txt: string) {
   if (!JEU.cap.has(k === 'p' ? 'y' : 'P')) return pasEncore(k, k === 'p' ? 'y' : 'P');
   if (retient(JEU.r, JEU.c)) return annoncer(indice(), 'ko');
   if (!JEU.reg.length) return annoncer(texte('jeu.ville.operateurs.registreVide'), 'ko');
+  if (JEU.regBloc) return collerBloc(k, txt);
   const sens = k === 'p' ? 1 : -1,
     r = JEU.r,
     c = JEU.c,

@@ -12,12 +12,27 @@ import { longueurVisible } from '../texte-a-touches';
 import { JEU, jouerTouche } from '../../logique';
 import { positionAffichee } from '../rendu/camera';
 
+/* Les symboles ASCII : ni lettre, ni chiffre, ni espace. */
+const SYMBOLE_ASCII = /^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]$/;
+
 /* Une touche physique, dans la notation du moteur ; null si le jeu ne s’en sert pas.
-   Les flèches sont « confisquées » : le moteur les refuse avec un message. Ctrl+[ et Ctrl+C valent Échap. */
+   Les flèches sont « confisquées » : le moteur les refuse avec un message. Ctrl+[ et Ctrl+C valent Échap.
+   Ctrl+V ouvre le Visuel bloc, comme dans Vim (le navigateur ne colle rien : l’écran retient la touche) ;
+   Ctrl+Q fait de même, comme dans Vim sous Windows. */
 export function toucheDuClavier(e: KeyboardEvent): string | null {
-  if (e.metaKey || e.altKey) return null;
+  if (e.metaKey) return null;
   if (e.key.startsWith('Arrow')) return '<Fleche>';
-  if (e.ctrlKey) return e.key === '[' || e.key === 'c' ? '<Esc>' : null;
+  /* Option (Mac) et AltGr (Windows, Linux) servent à taper des symboles : {~}, {[}, {|}… Sous macOS, Option+n est la
+     touche morte du tilde : le navigateur envoie « Dead », qu’on lit comme {~} sans attendre la lettre suivante.
+     Les autres combinaisons avec Alt restent au navigateur (menus, raccourcis). */
+  if (e.altKey) {
+    if (e.key === 'Dead') return e.code === 'KeyN' ? '~' : null;
+    return SYMBOLE_ASCII.test(e.key) ? e.key : null;
+  }
+  if (e.ctrlKey) {
+    const k = e.key.toLowerCase();
+    return k === '[' || k === 'c' ? '<Esc>' : k === 'v' || k === 'q' ? '<C-v>' : null;
+  }
   switch (e.key) {
     case 'Escape':
       return '<Esc>';

@@ -130,6 +130,11 @@
   background: var(--neon-lime);
 }
 
+.p-jeu .ligne-mode .m[data-m='visuel'] {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 14px rgb(var(--neon-cyan-rgb) / 0.55);
+}
+
 .p-jeu .ligne-mode .m[data-m='enigme'] {
   background: var(--neon-violet);
 }

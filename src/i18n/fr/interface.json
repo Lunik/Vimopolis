@@ -115,6 +115,11 @@
         "dialogue": "CANAL",
         "combat": "NORMAL · COMBAT",
         "enigme": "NORMAL · SIMULATION"
+      },
+      "visuel": {
+        "v": "-- VISUEL --",
+        "V": "-- VISUEL LIGNE --",
+        "b": "-- VISUEL BLOC --"
       }
     }
   },
@@ -145,6 +150,10 @@
       "y": "copier, poser",
       "P": "poser à l’ouest",
       "c": "changer",
+      "v": "choisir, changer la casse",
+      "V": "rangées, décaler",
+      "b": "bloc",
+      "bI": "écrire en bloc",
       "aDecouvrir": "Encore {{n}} à découvrir"
     },
     "panneauMission": {
@@ -267,6 +276,7 @@
     "Tab": "Tab",
     "Effacer": "Effacer",
     "espace": "espace",
-    "majusculeAide": "Majuscule (⇧ puis k pour parler)"
+    "majusculeAide": "Majuscule (⇧ puis k pour parler)",
+    "ctrlAide": "Ctrl (puis v pour le Visuel bloc)"
   }
 }
