@@ -246,7 +246,11 @@ On démarre avec toutes les routines des trois premières zones, au niveau 7.
 
 ![Carte du Quartier Visuel](maquettes/zone4-carte.png)
 
-C’est une maquette de travail. Les tuiles, les personnages et les sprites viennent du rendu du jeu ; les sélections, les cadres, les enseignes, le Grand Écran et les sprites des nouveaux glitchs y sont peints par-dessus. Elle suit le déroulé ci-dessous, à deux réserves près (voir les questions ouvertes).
+C’est une maquette de travail. Les tuiles, les personnages et les sprites viennent du rendu du jeu ; les sélections, les cadres, les enseignes, le Grand Écran et les sprites des nouveaux glitchs y sont peints par-dessus. Elle suit le déroulé ci-dessous. En parcourant sa grille, on vérifie que le sas reste hors d’atteinte tant que les enseignes ne sont pas éteintes et la rangée réalignée, et que le pan ne peut pas servir de raccourci :
+
+- **La faille ne se borde qu’à l’ouest**, par le bout de l’avenue du sud. Comme au Marché, <kbd>p</kbd> pose à l’est de Cursy : le pan découpé au Chantier ne sert donc qu’une fois la rangée réalignée, et il ne permet pas d’éviter Ping ni le Décaleur.
+- **L’échelle ne s’écrit que par ses deux bouts**, depuis la cour ou depuis le belvédère. Le bout de l’avenue du nord est fermé, sinon on pourrait l’écrire ligne par ligne, par le côté.
+- **Les deux cases vides** laissées par la rangée décalée ne touchent aucune case où l’on marche : un immeuble les sépare de la place de départ.
 
 ### Déroulé
 
@@ -258,13 +262,13 @@ C’est une maquette de travail. Les tuiles, les personnages et les sprites vien
 6. **Déboguer le Décaleur**, avenue du sud : un bloc de code dont l’indentation est tombée.
 7. **Lire le terminal de Root**, dans la cour du Chantier. Il installe <kbd>Ctrl</kbd><kbd>v</kbd> ; Néko-chan ajoute l’insertion en bloc.
 8. **Briser le cadre rectangle** et déboguer le glitch **Colonne**, qu’il retenait.
-9. **Déplacer le pan d’immeuble** : <kbd>Ctrl</kbd><kbd>v</kbd> sur le pan, <kbd>d</kbd>, puis <kbd>p</kbd> au bord de la faille. Comme au Marché, seul ce qui est déjà construit tient au-dessus de la faille.
+9. **Déplacer le pan d’immeuble** : <kbd>Ctrl</kbd><kbd>v</kbd> sur le pan, <kbd>d</kbd>, puis <kbd>p</kbd> depuis le bout de l’avenue du sud, au bord ouest de la faille. Comme au Marché, seul ce qui est déjà construit tient au-dessus de la faille.
 10. **Déboguer le Bloc-Golem**, sous le Grand Écran (voir plus bas).
 11. **Prendre le sas**. Fin du chapitre 4 ; Don Puntatore donne rendez-vous aux Coffres des Registres.
 
 Deux passages sont facultatifs :
 - **La cour des Galeries** est fermée par un cadre en serpentin, la première vraie leçon de <kbd>v</kbd> sur plusieurs rangées. Elle garde le panneau d’affichage du quartier.
-- **L’échelle du Chantier** est faite de quatre lignes vides empilées. <kbd>Ctrl</kbd><kbd>v</kbd><kbd>3</kbd><kbd>k</kbd><kbd>Maj</kbd><kbd>i</kbd>, une lettre, puis <kbd>Échap</kbd> l’écrivent d’un coup. En haut, le belvédère garde l’implant `cursorcolumn`, qui éclaire la colonne de Cursy et aide à viser les blocs.
+- **L’échelle du Chantier** est faite de quatre lignes vides empilées. <kbd>Ctrl</kbd><kbd>v</kbd><kbd>3</kbd><kbd>k</kbd><kbd>Maj</kbd><kbd>i</kbd>, une lettre, puis <kbd>Échap</kbd> l’écrivent d’un coup. On peut aussi la monter ligne par ligne avec <kbd>Maj</kbd><kbd>o</kbd>, une lettre et <kbd>Échap</kbd> à chaque ligne : c’est possible, mais plus long. Le compte exact dépend de la façon dont la sélection en bloc traitera la case de départ, qui n’est pas une ligne vide ; c’est à fixer avec le moteur. En haut, le belvédère garde l’implant `cursorcolumn`, qui éclaire la colonne de Cursy et aide à viser les blocs.
 
 ### Les glitchs
 
@@ -310,7 +314,6 @@ Les objectifs des combats suivent le minimum prouvé. Or le Visuel coûte souven
 
 ### Questions ouvertes
 
-- **Deux raccourcis sur la maquette** : les deux cases « ~ » laissées par la rangée décalée touchent la place de départ, et on pourrait y écrire une passerelle pour éviter les enseignes. À fermer en dessinant la vraie carte.
 - **<kbd>Maj</kbd><kbd>v</kbd><kbd>d</kbd> doit-il effondrer une rangée**, la carte remontant d’une ligne comme dans Vim ? C’est spectaculaire, mais lourd pour le rendu. On peut le réserver à un moment scénarisé.
 - **La cour des Galeries est facultative**, alors qu’elle porte la leçon de <kbd>v</kbd> sur plusieurs rangées. Faut-il la rendre obligatoire, ou la compter pour l’étoile d’or ?
 - **Qui installe <kbd>g</kbd><kbd>v</kbd>** (rallumer la dernière sélection) ? Ping s’y prête : « du loot gratuit, encore ».
