@@ -153,3 +153,26 @@
 .p-jeu.plein-ecran .monde {
   overflow-x: clip;
 }
+
+/* Sur un écran plus large que haut (un pliable ouvert, un téléphone couché), le clavier en bas
+   laisserait trop peu de hauteur à la ville : il passe à droite de l’écran du jeu. */
+@media (min-aspect-ratio: 5/4) {
+  .p-jeu.plein-ecran.clavier-ouvert {
+    flex-direction: row;
+  }
+  .p-jeu.plein-ecran.clavier-ouvert .page.seul-jeu {
+    min-width: 0;
+    padding-right: 0;
+  }
+  .p-jeu.plein-ecran.clavier-ouvert .clavier {
+    width: clamp(280px, 40%, 440px);
+    align-content: center;
+    border-top: 0;
+    border-left: 1px solid rgb(var(--neon-cyan-rgb) / 0.5);
+    box-shadow: -10px 0 30px rgb(var(--neon-cyan-rgb) / 0.16);
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+  }
+  .p-jeu.plein-ecran.clavier-ouvert .clavier .touches button.spe {
+    font-size: 11px;
+  }
+}
