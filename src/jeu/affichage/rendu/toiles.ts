@@ -1,5 +1,5 @@
 /* Les toiles de la ville : un canvas en dessous des personnages, un au-dessus.
-   La taille d’une case suit la largeur de la scène ; ajusterToiles() redimensionne tout. */
+   La taille d’une case suit la largeur de la scène, et en plein écran sa hauteur aussi ; ajusterToiles() redimensionne tout. */
 
 import { camera, positionAffichee } from './camera';
 import { invaliderDecor } from './decor';
@@ -19,12 +19,14 @@ export let ctxHaut: CanvasRenderingContext2D;
 
 export function ajusterToiles(
   largeur: number,
+  hauteur: number,
   bas: HTMLCanvasElement,
   dessus: HTMLCanvasElement,
   simulateur: HTMLCanvasElement | null
 ) {
   const W = largeur || 640;
-  tailleCase = Math.max(11, Math.min(32, Math.floor(W / LARGEUR_CARTE)));
+  const parHauteur = hauteur > 0 ? Math.floor(hauteur / HAUTEUR_CARTE) : Infinity;
+  tailleCase = Math.max(11, Math.min(32, Math.floor(W / LARGEUR_CARTE), parHauteur));
   for (const cv of [bas, dessus]) dimensionner(cv, LARGEUR_CARTE * tailleCase, HAUTEUR_CARTE * tailleCase);
   ctxBas = bas.getContext('2d')!;
   ctxHaut = dessus.getContext('2d')!;

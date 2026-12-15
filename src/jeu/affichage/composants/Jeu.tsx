@@ -9,6 +9,7 @@ import { UI } from '../etat/interface';
 import { useJeu, notifier } from '../etat/abonnement';
 import { demarrer } from '../etat/partie';
 import { relire } from '../etat/sauvegarde';
+import { suivrePleinEcran } from '../etat/plein-ecran';
 import { Ecran } from './ecran/Ecran';
 import { BoutonClavier } from './clavier/BoutonClavier';
 import { ClavierVirtuel } from './clavier/ClavierVirtuel';
@@ -35,8 +36,10 @@ export default function Jeu() {
     notifier();
     /* Une nouvelle version attend la fin de la zone en cours, et que son bilan soit refermé. */
     MISE_A_JOUR.occupe = () => (JEU.frappes > 0 && !JEU.fin) || (UI.menu.ouvert && !!UI.menu.bilan);
-    /* En quittant le jeu, la musique s’arrête. */
+    const oublierPleinEcran = suivrePleinEcran();
+    /* En quittant le jeu, la musique s’arrête, et le plein écran se referme. */
     return () => {
+      oublierPleinEcran();
       MISE_A_JOUR.occupe = () => false;
       arreterAudio();
     };
@@ -49,7 +52,11 @@ export default function Jeu() {
   );
 
   return (
-    <div className={'p-jeu' + (UI.clavier.ouvert ? ' clavier-ouvert' : '')}>
+    <div
+      className={
+        'p-jeu' + (UI.clavier.ouvert ? ' clavier-ouvert' : '') + (UI.pleinEcran ? ' plein-ecran' : '')
+      }
+    >
       <Nav variante="jeu" />
       <main className="page seul-jeu">
         <header className="titre-jeu">

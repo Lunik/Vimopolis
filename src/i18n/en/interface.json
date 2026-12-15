@@ -90,7 +90,9 @@
         "2": "Jump simulator",
         "3": "← Zones",
         "4": "⇩ Save",
-        "5": "☰ Zones"
+        "5": "☰ Zones",
+        "6": "Full screen",
+        "7": "Exit full screen"
       }
     },
     "hud": {
