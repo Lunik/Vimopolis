@@ -334,7 +334,8 @@ export default function Concept() {
                   <td>{t('concept.Concept.123')}</td>
                   <td>
                     <kbd>v</kbd> <kbd>{t('concept.Concept.124')}</kbd>+<kbd>v</kbd>{' '}
-                    <kbd>{t('concept.Concept.125')}</kbd>+<kbd>v</kbd>, <kbd>p</kbd>, <kbd>&gt;</kbd>
+                    <kbd>{t('concept.Concept.125')}</kbd>+<kbd>v</kbd>, <kbd>~</kbd>, <kbd>&gt;</kbd>{' '}
+                    <kbd>&lt;</kbd>
                   </td>
                   <td>{t('concept.Concept.126')}</td>
                   <td>{t('concept.Concept.127')}</td>
