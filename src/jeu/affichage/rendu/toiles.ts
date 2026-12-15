@@ -1,7 +1,9 @@
 /* Les toiles de la ville : un canvas en dessous des personnages, un au-dessus.
-   La taille d’une case suit la largeur de la scène, et en plein écran sa hauteur aussi ; ajusterToiles() redimensionne tout. */
+   Hors plein écran, la vue a les proportions de la carte et la taille d’une case suit la largeur de la scène.
+   En plein écran, la vue prend toute la scène : la hauteur fixe la case, un peu plus grande, et la largeur
+   montre autant de colonnes qu’il y a de place (la caméra fait défiler le reste). ajusterToiles() redimensionne tout. */
 
-import { camera, positionAffichee } from './camera';
+import { ZOOM, camera, positionAffichee } from './camera';
 import { invaliderDecor } from './decor';
 import { effetsEnCours } from './effets';
 import { oublierMotifLointain } from './parallaxe';
@@ -14,6 +16,14 @@ export const DPR = typeof devicePixelRatio === 'number' ? Math.min(2, devicePixe
 export let tailleCase = 24;
 export let tailleCaseSimulateur = 28;
 
+/* La vue : la taille des toiles, en pixels CSS. Hors plein écran, c’est celle de la carte. */
+export const vue = { l: 0, h: 0 };
+
+/* En plein écran : les cases sont 25 % plus grandes que s’il fallait montrer toute la hauteur de la carte
+   (on y voit mieux, la caméra suit Cursy), et la vue garde au moins 16 colonnes sur un écran étroit. */
+const RAPPROCHE_PLEIN_ECRAN = 1.25;
+const COLONNES_MIN = 16;
+
 export let ctxBas: CanvasRenderingContext2D;
 export let ctxHaut: CanvasRenderingContext2D;
 
@@ -25,11 +35,25 @@ export function ajusterToiles(
   simulateur: HTMLCanvasElement | null
 ) {
   const W = largeur || 640;
-  /* En plein écran, la hauteur peut manquer (un téléphone couché, clavier ouvert) : les cases descendent
-     alors sous le minimum habituel plutôt que de couper la carte. */
-  const parHauteur = hauteur > 0 ? Math.floor(hauteur / HAUTEUR_CARTE) : Infinity;
-  tailleCase = Math.max(hauteur > 0 ? 6 : 11, Math.min(32, Math.floor(W / LARGEUR_CARTE), parHauteur));
-  for (const cv of [bas, dessus]) dimensionner(cv, LARGEUR_CARTE * tailleCase, HAUTEUR_CARTE * tailleCase);
+  if (hauteur > 0) {
+    /* Plein écran. La hauteur peut manquer (un téléphone couché, clavier ouvert) : les cases descendent
+       alors sous le minimum habituel. La vue ne dépasse jamais la carte entière. */
+    tailleCase = Math.max(
+      6,
+      Math.min(
+        40,
+        Math.floor((hauteur * RAPPROCHE_PLEIN_ECRAN) / HAUTEUR_CARTE),
+        Math.floor(W / (COLONNES_MIN * ZOOM))
+      )
+    );
+    vue.l = Math.min(W, Math.floor(LARGEUR_CARTE * tailleCase * ZOOM));
+    vue.h = Math.min(hauteur, Math.floor(HAUTEUR_CARTE * tailleCase * ZOOM));
+  } else {
+    tailleCase = Math.max(11, Math.min(32, Math.floor(W / LARGEUR_CARTE)));
+    vue.l = LARGEUR_CARTE * tailleCase;
+    vue.h = HAUTEUR_CARTE * tailleCase;
+  }
+  for (const cv of [bas, dessus]) dimensionner(cv, vue.l, vue.h);
   ctxBas = bas.getContext('2d')!;
   ctxHaut = dessus.getContext('2d')!;
 
@@ -62,4 +86,4 @@ export function oublierAffichage() {
   invaliderDecor();
 }
 
-export const tailleDeLaVille = () => ({ l: LARGEUR_CARTE * tailleCase, h: HAUTEUR_CARTE * tailleCase });
+export const tailleDeLaVille = () => ({ l: vue.l, h: vue.h });

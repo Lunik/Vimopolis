@@ -182,3 +182,14 @@
     font-size: 11px;
   }
 }
+
+/* Le journal garde une hauteur fixe de deux lignes : une annonce d’une ligne puis de deux changeait
+   la hauteur de la scène, et la carte se redimensionnait (sautait) à chaque pas.
+   Une annonce plus longue défile dans ces deux lignes. */
+.p-jeu.plein-ecran .ecran > .journal {
+  line-height: 1.7;
+  padding-block: 4px;
+  height: calc(3.4em + 8px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
