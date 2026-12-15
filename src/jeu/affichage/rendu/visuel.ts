@@ -5,14 +5,7 @@
 import { RM } from '../../../commun/mouvement';
 import { eteindre, lueur } from '../../assets/ville/outils';
 import { COULEURS_VILLE } from '../../assets/ville/palette';
-import {
-  JEU,
-  cadreIntact,
-  cadres,
-  casesSelection,
-  rangeeAlignee,
-  zoneCourante
-} from '../../logique';
+import { JEU, cadreIntact, cadres, casesSelection, rangeeAlignee, zoneCourante } from '../../logique';
 import type { Position } from '../../logique';
 
 /* Le contour d’un ensemble de cases, rentré de i pixels. */
