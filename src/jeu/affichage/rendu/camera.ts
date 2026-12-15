@@ -2,7 +2,7 @@
    un bond se voit (traînée et petit saut). ZOOM : la ville est zoomée de 35 %. */
 
 import { RM } from '../../../commun/mouvement';
-import { tailleCase } from './toiles';
+import { tailleCase, vue } from './toiles';
 import { HAUTEUR_CARTE, JEU, LARGEUR_CARTE } from '../../logique';
 
 export const ZOOM = 1.35;
@@ -19,8 +19,8 @@ export function suivreCursy() {
   const T = tailleCase,
     VW = LARGEUR_CARTE * T,
     VH = HAUTEUR_CARTE * T,
-    vw = VW / ZOOM,
-    vh = VH / ZOOM;
+    vw = vue.l / ZOOM,
+    vh = vue.h / ZOOM;
   const tx = (JEU.c + 0.5) * T,
     ty = (JEU.r + 0.5) * T;
   const p = positionAffichee;
@@ -37,9 +37,11 @@ export function suivreCursy() {
   p.x += (tx - p.x) * (RM ? 1 : 0.3);
   p.y += (ty - p.y) * (RM ? 1 : 0.3);
 
-  /* La caméra centre Cursy sans sortir de la carte, et rattrape doucement. */
-  const cx = Math.max(0, Math.min(VW - vw, p.x - vw / 2)),
-    cy = Math.max(0, Math.min(VH - vh, p.y - vh / 2));
+  /* La caméra centre Cursy sans sortir de la carte, et rattrape doucement. Une vue plus large
+     (ou plus haute) que la carte la garde centrée. */
+  const borner = (v: number, max: number) => (max < 0 ? max / 2 : Math.max(0, Math.min(max, v)));
+  const cx = borner(p.x - vw / 2, VW - vw),
+    cy = borner(p.y - vh / 2, VH - vh);
   if (camera.x < 0 || RM) {
     camera.x = cx;
     camera.y = cy;

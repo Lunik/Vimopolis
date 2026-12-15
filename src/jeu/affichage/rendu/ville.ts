@@ -11,7 +11,7 @@ import { dessinerEffets } from './effets';
 import { dessinerNumerosRelatifs } from './numeros-relatifs';
 import { dessinerPlanLointain, dessinerPremierPlan } from './parallaxe';
 import { dessinerVisuel } from './visuel';
-import { ctxBas, ctxHaut, tailleCase } from './toiles';
+import { ctxBas, ctxHaut, tailleCase, vue } from './toiles';
 import { scene } from '../../assets/personnages/scene';
 import { dessinerCursy } from '../../assets/ville/cursy';
 import { TAILLE_GLITCHS, dessinerGlitch } from '../../assets/ville/glitchs';
@@ -25,15 +25,18 @@ export function dessinerVille(now: number) {
   dessinerDecor();
   suivreCursy();
 
+  /* VW, VH : la carte, dans son repère ; L, H : la vue (les toiles). */
   const T = tailleCase,
     VW = LARGEUR_CARTE * T,
-    VH = HAUTEUR_CARTE * T;
+    VH = HAUTEUR_CARTE * T,
+    L = vue.l,
+    H = vue.h;
 
   /* Le canvas du bas */
   const g = ctxBas;
   g.fillStyle = COULEURS_VILLE.void;
-  g.fillRect(0, 0, VW, VH);
-  dessinerPlanLointain(VW, VH);
+  g.fillRect(0, 0, L, H);
+  dessinerPlanLointain(L, H);
 
   g.save();
   g.scale(ZOOM, ZOOM);
@@ -50,7 +53,7 @@ export function dessinerVille(now: number) {
 
   /* Le canvas du haut */
   const h = ctxHaut;
-  h.clearRect(0, 0, VW, VH);
+  h.clearRect(0, 0, L, H);
   h.save();
   h.scale(ZOOM, ZOOM);
   h.translate(-camera.x, -camera.y);
@@ -59,8 +62,8 @@ export function dessinerVille(now: number) {
   dessinerEffets(h, T, false, now);
   h.restore();
 
-  dessinerPremierPlan(h, now, VW, VH);
-  if (JEU.cap.has('rel')) dessinerNumerosRelatifs(h, VH);
+  dessinerPremierPlan(h, now, L, H);
+  if (JEU.cap.has('rel')) dessinerNumerosRelatifs(h, H);
 }
 
 /* Pendant un bond, trois silhouettes de Cursy de plus en plus pâles, derrière lui. */
