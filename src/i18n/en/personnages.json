@@ -26,7 +26,7 @@
       "nom": "Root",
       "forme": "circle",
       "role": "Ally · legendary engineer, leader of the Little Byte resistance",
-      "essence": "Big, slow to get up, unbeatable at the keyboard. He lives on noodles and cold coffee, under Néko-chan’s watchful eye.",
+      "essence": "Big, slow to get up, unbeatable at the keyboard. He lives on noodles and cold coffee, under Néko-chan’s watchful eye. He guides Cursy from his terminals, then comes down in person to the Visual Quarter.",
       "signes": [
         ["Circle", "a ball sitting on the ground, the widest of the crew, topped with a big headset"],
         ["Headset and round glasses", "no screen: his ASCII eyes sit right in the lenses"],
@@ -46,7 +46,7 @@
     "kea": {
       "nom": "Comrade Katia",
       "forme": "trapezoid",
-      "role": "Ally · tinkerer at the patch workshop",
+      "role": "Ally · tinkerer at the patch workshop, who follows Cursy from district to district",
       "essence": "She fixes everything with a hammer and duct tape. Blunt, warm, afraid of nothing. “Davaï!”",
       "signes": [
         ["Trapezoid", "a body that flares out towards the bottom, topped with an ushanka"],
@@ -65,7 +65,7 @@
     "ping": {
       "nom": "Ping",
       "forme": "oval",
-      "role": "Ally · packet farmer, camped by the stream",
+      "role": "Ally · packet farmer, who moves to a new spot in every district",
       "essence": "A former MMO player, he farms twenty hours a day and knows every relay in the stream. Counts everything in loot. “Nǐ hǎo!”",
       "signes": [
         ["Oval", "a round head on a rounded body, leaning on his bag"],
@@ -102,12 +102,16 @@
     "neko": {
       "nom": "Néko-chan",
       "forme": "triangle",
-      "role": "Ally · Root’s holographic intelligence",
+      "role": "Ally · Root’s holographic intelligence, the selection head of the Visual Quarter",
       "essence": "The only one who can tell Root to go to sleep. Gentle, worried about him, always projected. “Ganbatte!”",
       "signes": [
         ["Triangle", "a triangular dress, pigtails falling straight along the body"],
         ["Hologram", "translucent, scanlines across the dress, she flickers"],
         ["Cat ears", "two triangles above the head, visible at 44 px"],
+        [
+          "Selection head",
+          "in the Visual Quarter, she floats over the targeted tile and flies over the rooftops: wherever she goes, the selection lights up"
+        ],
         [
           "On the portrait",
           "projector beam and base, a bow in her hair, strands, violet cheeks, frills, an ASCII heart and sparkles"
@@ -121,9 +125,12 @@
       "nom": "The glitches",
       "forme": "grid",
       "role": "Enemies · typos that grew confident",
-      "essence": "The parasite gnaws at letters, the echo repeats everything it touches. They don’t talk: they distort.",
+      "essence": "One species per typo: the parasite adds letters, the echo repeats, the gap eats them, the Swap switches them round, the Inverti changes the case… Every district has its own, and a boss. They don’t talk: they distort.",
       "signes": [
-        ["Pixel grids", "the parasite is a tick with legs, the echo a diamond-shaped sound wave"],
+        [
+          "Pixel grids",
+          "each species has its own: the parasite is a tick with legs, the echo a diamond-shaped sound wave; the bosses, the Loop, the Repeater and the Golem, spill over their tile"
+        ],
         ["Doubling in dark magenta", "never in cyan, the player’s colour"],
         ["Icy eyes", "two light pixels, the only fixed thing about them"],
         ["On the portrait", "the echo trails two ghost copies; each carries above it the word it corrupted"]
@@ -142,11 +149,12 @@
   },
   "holos": {
     "root-holo": "Root · holo",
-    "katia": "Comrade Katia · holo",
+    "katia-holo": "Comrade Katia · holo",
     "ping": "Ping · holo",
     "puntatore-holo": "Don Puntatore · holo",
     "neko-holo": "Néko-chan · holo",
     "systeme": "// System",
+    "terminal-root": "Root’s terminal",
     "borne": "Holo kiosk",
     "simulateur": "Jump simulator",
     "butin": "Loot",
@@ -182,7 +190,7 @@
     "14": "map ×2",
     "15": "silhouette",
     "16": "In transmission",
-    "17": "When a character speaks from afar, in the middle of someone else’s dialogue, they appear as a hologram: the same drawing, but tinted with their colour, crossed by scanlines and a band of light, with a flicker, slices that jump like a disturbed signal, a beam and a projector base. The dialogue box switches to dotted lines. Néko-chan is already a hologram: she keeps her own rendering. Faceless voices speak through a monitor, itself projected when it’s a holo kiosk.",
+    "17": "When a character speaks from afar, in the middle of someone else’s dialogue, they appear as a hologram: the same drawing, but tinted with their colour, crossed by scanlines and a band of light, with a flicker, slices that jump like a disturbed signal, a beam and a projector base. The dialogue box switches to dotted lines. Néko-chan is already a hologram: she keeps her own rendering. Faceless voices speak through a monitor, itself projected when it’s a holo kiosk. Root’s and Katia’s terminals, the elevator, the noticeboards and the Big Screen speak through the same monitor.",
     "18": "The crew to scale",
     "19": "All the characters at map size",
     "20": "At the actual size of a map tile (44 px). Root spills over his tile, Cursy is the smallest and the only one in reverse video.",

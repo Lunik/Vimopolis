@@ -26,7 +26,7 @@
       "nom": "Root",
       "forme": "cercle",
       "role": "Allié · ingénieur légendaire, chef de la résistance de Petit-Octet",
-      "essence": "Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan.",
+      "essence": "Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan. Il guide Cursy depuis ses terminaux, puis descend en personne au Quartier Visuel.",
       "signes": [
         ["Cercle", "une boule posée au sol, la plus large de la troupe, coiffée d’un gros casque"],
         ["Casque et lunettes rondes", "pas d’écran : ses yeux ASCII sont directement dans les verres"],
@@ -46,7 +46,7 @@
     "kea": {
       "nom": "Camarade Katia",
       "forme": "trapèze",
-      "role": "Alliée · bricoleuse de l’atelier de patchs",
+      "role": "Alliée · bricoleuse de l’atelier de patchs, qui suit Cursy de quartier en quartier",
       "essence": "Elle répare tout avec un marteau et du ruban adhésif. Directe, chaleureuse, n’a peur de rien. « Davaï ! »",
       "signes": [
         ["Trapèze", "un corps qui s’évase vers le bas, coiffé d’une chapka"],
@@ -65,7 +65,7 @@
     "ping": {
       "nom": "Ping",
       "forme": "ovale",
-      "role": "Allié · farmeur de paquets, campé près du flux",
+      "role": "Allié · farmeur de paquets, qui change de spot à chaque quartier",
       "essence": "Joueur de MMO reconverti, il farme vingt heures par jour et connaît chaque relais du flux. Calcule tout en loot. « Nǐ hǎo ! »",
       "signes": [
         ["Ovale", "une tête ronde sur un corps arrondi, adossé à son sac"],
@@ -105,12 +105,16 @@
     "neko": {
       "nom": "Néko-chan",
       "forme": "triangle",
-      "role": "Alliée · intelligence holographique de Root",
+      "role": "Alliée · intelligence holographique de Root, tête de sélection du Quartier Visuel",
       "essence": "La seule à pouvoir dire à Root d’aller dormir. Douce, inquiète pour lui, toujours en projection. « Ganbatte ! »",
       "signes": [
         ["Triangle", "une robe triangulaire, des couettes qui tombent droit le long du corps"],
         ["Hologramme", "translucide, lignes de balayage sur la robe, elle scintille"],
         ["Oreilles de chat", "deux triangles au-dessus de la tête, visibles à 44 px"],
+        [
+          "Tête de sélection",
+          "au Quartier Visuel, elle flotte sur la case visée et survole les toits : là où elle va, la sélection s’allume"
+        ],
         [
           "Sur le portrait",
           "faisceau et socle de projecteur, nœud dans les cheveux, mèches, joues violettes, volants, cœur et étincelles en ASCII"
@@ -124,9 +128,12 @@
       "nom": "Les glitchs",
       "forme": "grille",
       "role": "Ennemis · fautes de frappe qui ont pris confiance en elles",
-      "essence": "Le parasite ronge les lettres, l’écho répète tout ce qu’il touche. Ils ne parlent pas : ils déforment.",
+      "essence": "Une espèce par faute de frappe : le parasite ajoute des lettres, l’écho répète, la lacune en mange, le Swap les intervertit, l’Inverti change la casse… Chaque quartier a les siens, et un boss. Ils ne parlent pas : ils déforment.",
       "signes": [
-        ["Grilles de pixels", "le parasite est une tique à pattes, l’écho une onde sonore en losange"],
+        [
+          "Grilles de pixels",
+          "chaque espèce a la sienne : le parasite est une tique à pattes, l’écho une onde sonore en losange ; les boss, la Boucle, le Répétiteur et le Golem, débordent de leur case"
+        ],
         ["Dédoublement en magenta sombre", "jamais en cyan, la couleur du joueur"],
         ["Yeux glacés", "deux pixels clairs, la seule chose fixe chez eux"],
         [
@@ -148,11 +155,12 @@
   },
   "holos": {
     "root-holo": "Root · holo",
-    "katia": "Camarade Katia · holo",
+    "katia-holo": "Camarade Katia · holo",
     "ping": "Ping · holo",
     "puntatore-holo": "Don Puntatore · holo",
     "neko-holo": "Néko-chan · holo",
     "systeme": "// Système",
+    "terminal-root": "Terminal de Root",
     "borne": "Borne holo",
     "simulateur": "Simulateur de bond",
     "butin": "Butin",
@@ -188,7 +196,7 @@
     "14": "carte ×2",
     "15": "silhouette",
     "16": "En transmission",
-    "17": "Quand un personnage intervient à distance, au milieu du dialogue d’un autre, il apparaît en hologramme : même dessin, mais teinté de sa couleur, traversé de lignes de balayage et d’une bande lumineuse, avec un scintillement, des tranches qui sautent comme un signal perturbé, un faisceau et un socle de projecteur. La boîte de dialogue passe en pointillés. Néko-chan est déjà un hologramme : elle garde son rendu. Les voix sans visage parlent par un moniteur, projeté lui aussi quand c’est une borne holo.",
+    "17": "Quand un personnage intervient à distance, au milieu du dialogue d’un autre, il apparaît en hologramme : même dessin, mais teinté de sa couleur, traversé de lignes de balayage et d’une bande lumineuse, avec un scintillement, des tranches qui sautent comme un signal perturbé, un faisceau et un socle de projecteur. La boîte de dialogue passe en pointillés. Néko-chan est déjà un hologramme : elle garde son rendu. Les voix sans visage parlent par un moniteur, projeté lui aussi quand c’est une borne holo. Les terminaux de Root et de Katia, l’ascenseur, les panneaux d’affichage et le Grand Écran parlent par le même moniteur.",
     "18": "La troupe à l’échelle",
     "19": "Tous les personnages à la taille de la carte",
     "20": "À la taille réelle d’une case de la carte (44 px). Root déborde de sa case, Cursy est le plus petit et le seul en inverse vidéo.",

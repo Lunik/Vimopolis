@@ -139,12 +139,15 @@
       "menu": "Menu et accueil",
       "bas-tampon": "Petit-Octet (zone 1)",
       "insertion": "District Insertion (zone 2)",
+      "operateurs": "Marché des Opérateurs (zone 3)",
+      "visuel": "Quartier Visuel (zone 4)",
       "couches": {
         "titre": "Accueil",
         "menu": "Choix des zones",
         "ville": "Ville",
         "insertion": "Insertion",
-        "combat": "Combat"
+        "combat": "Combat",
+        "boss": "Boss"
       },
       "bruitages": "Bruitages",
       "jingles": "Fanfares",

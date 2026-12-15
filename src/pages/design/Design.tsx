@@ -489,6 +489,32 @@ export default function Design() {
                 label={t('design.son.ecouter.couches.combat')}
               />
             </div>
+            <div className="rang-ecoute">
+              <strong>{t('design.son.ecouter.operateurs')}</strong>
+              <EcouterTheme theme="operateurs" couche="ville" label={t('design.son.ecouter.couches.ville')} />
+              <EcouterTheme
+                theme="operateurs"
+                couche="insertion"
+                label={t('design.son.ecouter.couches.insertion')}
+              />
+              <EcouterTheme
+                theme="operateurs"
+                couche="combat"
+                label={t('design.son.ecouter.couches.combat')}
+              />
+              <EcouterTheme theme="operateurs" couche="boss" label={t('design.son.ecouter.couches.boss')} />
+            </div>
+            <div className="rang-ecoute">
+              <strong>{t('design.son.ecouter.visuel')}</strong>
+              <EcouterTheme theme="visuel" couche="ville" label={t('design.son.ecouter.couches.ville')} />
+              <EcouterTheme
+                theme="visuel"
+                couche="insertion"
+                label={t('design.son.ecouter.couches.insertion')}
+              />
+              <EcouterTheme theme="visuel" couche="combat" label={t('design.son.ecouter.couches.combat')} />
+              <EcouterTheme theme="visuel" couche="boss" label={t('design.son.ecouter.couches.boss')} />
+            </div>
             <h4>{t('design.son.ecouter.bruitages')}</h4>
             <div className="liste-ecoute">
               <EcouterSon son="pas" label={t('design.son.ecouter.sons.pas')} />
