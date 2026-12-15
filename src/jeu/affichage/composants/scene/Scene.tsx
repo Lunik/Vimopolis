@@ -23,10 +23,19 @@ export function Scene() {
     simulateur = useRef<HTMLCanvasElement>(null);
   const [taille, setTaille] = useState({ l: 0, h: 0, t: 0 });
 
-  /* Les toiles suivent la largeur de la scène (avec un temps de répit pendant le redimensionnement). */
+  /* Les toiles suivent la largeur de la scène, et en plein écran sa hauteur, que fixe la mise en page
+     (avec un temps de répit pendant le redimensionnement). Hors plein écran, la hauteur de la scène vient
+     de son contenu : elle n’entre pas en compte, sinon les toiles se courraient après. */
   useEffect(() => {
+    let dejaRegle = '';
     const regler = () => {
-      ajusterToiles(scene.current!.clientWidth, bas.current!, dessus.current!, simulateur.current);
+      const s = scene.current;
+      if (!s) return;
+      const l = s.clientWidth,
+        h = UI.pleinEcran ? s.clientHeight : 0;
+      if (l + 'x' + h === dejaRegle) return;
+      dejaRegle = l + 'x' + h;
+      ajusterToiles(l, h, bas.current!, dessus.current!, simulateur.current);
       setTaille({ ...tailleDeLaVille(), t: Date.now() });
     };
     regler();
@@ -37,12 +46,16 @@ export function Scene() {
       attente = window.setTimeout(regler, 120);
     };
     addEventListener('resize', surTaille);
+    /* Le clavier qui s’ouvre ou le plein écran changent la place de la scène sans changer la fenêtre. */
+    const observateur = typeof ResizeObserver === 'function' ? new ResizeObserver(surTaille) : null;
+    observateur?.observe(scene.current!);
 
     /* Les lettres gravées et le « ~ » attendent la police du jeu. */
     document.fonts?.ready.then(invaliderDecor);
 
     return () => {
       removeEventListener('resize', surTaille);
+      observateur?.disconnect();
       clearTimeout(attente);
     };
   }, []);
