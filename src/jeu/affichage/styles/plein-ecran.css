@@ -119,37 +119,68 @@
   flex: none;
 }
 
-/* Sur un écran bas (un petit téléphone, ou Safari qui garde ses barres), le clavier et l’en-tête
-   se resserrent pour laisser de la place à la ville. */
+/* Tout ce qui entoure la ville se resserre, pour lui laisser la hauteur : l’en-tête (sur une ligne
+   dès que la largeur le permet), la ligne de mode, et le clavier, aux touches un peu plus petites. */
+.p-jeu.plein-ecran .ecran-haut {
+  padding: 3px 10px;
+  gap: 2px 12px;
+  align-items: center;
+  font-size: 11.5px;
+}
+.p-jeu.plein-ecran .ecran-haut .hud {
+  gap: 4px 10px;
+}
+.p-jeu.plein-ecran .ecran-haut .btn-zones {
+  min-height: 24px;
+  padding: 0 8px;
+  font-size: 10.5px;
+}
+.p-jeu.plein-ecran .btn-plein svg {
+  width: 14px;
+  height: 14px;
+}
+.p-jeu.plein-ecran .ligne-mode {
+  min-height: 22px;
+}
+.p-jeu.plein-ecran .ligne-mode .m {
+  padding-block: 2px;
+}
+.p-jeu.plein-ecran .clavier {
+  gap: 4px;
+  padding-top: 4px;
+  padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+}
+.p-jeu.plein-ecran .clavier .entete {
+  font-size: 10px;
+}
+.p-jeu.plein-ecran .clavier .entete .indic {
+  font-size: 11px;
+}
+.p-jeu.plein-ecran .clavier .touches {
+  gap: 4px;
+}
+.p-jeu.plein-ecran .clavier .touches button {
+  min-height: 38px;
+  font-size: 15px;
+}
+.p-jeu.plein-ecran .clavier .touches button.spe {
+  font-size: 12px;
+}
+.p-jeu.plein-ecran .clavier .fermer {
+  min-height: 26px;
+  font-size: 11px;
+}
+
+/* Sur un écran bas (un petit téléphone, ou Safari qui garde ses barres), les touches rapetissent encore. */
 @media (max-height: 740px) {
-  .p-jeu.plein-ecran .ecran-haut {
-    padding-block: 4px;
-    row-gap: 2px;
-  }
-  .p-jeu.plein-ecran .ecran-haut .btn-zones {
-    min-height: 26px;
-  }
-  .p-jeu.plein-ecran .journal {
-    padding-block: 4px 6px;
-  }
-  .p-jeu.plein-ecran .clavier {
-    gap: 4px;
-    padding-top: 4px;
-  }
-  .p-jeu.plein-ecran .clavier .touches {
-    gap: 4px;
-  }
   .p-jeu.plein-ecran .clavier .touches button {
-    min-height: 36px;
-  }
-  .p-jeu.plein-ecran .clavier .fermer {
-    min-height: 28px;
+    min-height: 34px;
   }
 }
 
 @media (max-height: 600px) {
   .p-jeu.plein-ecran .clavier .touches button {
-    min-height: 32px;
+    min-height: 30px;
   }
 }
 
@@ -187,9 +218,10 @@
    la hauteur de la scène, et la carte se redimensionnait (sautait) à chaque pas.
    Une annonce plus longue défile dans ces deux lignes. */
 .p-jeu.plein-ecran .ecran > .journal {
-  line-height: 1.7;
-  padding-block: 4px;
-  height: calc(3.4em + 8px);
+  font-size: 12px;
+  line-height: 1.55;
+  padding-block: 3px;
+  height: calc(3.1em + 6px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
