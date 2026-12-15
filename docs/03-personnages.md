@@ -100,7 +100,7 @@ Le Système, les bornes holo, le Simulateur de bond, le butin et les sas parlent
 - les **panneaux d’affichage** du belvédère du Marché, de la cour des Galeries et du belvédère du Chantier, qui racontent la ville d’avant, une affichette à chaque lecture ;
 - le **Grand Écran** du Quartier Visuel.
 
-Seul le **Système** a un thème : la mineur, 120, des sinus froids et numériques, des bips sur un accord 8 bits. Les bornes, le butin, les sas, les panneaux et les machines n’en ont pas : la musique de la zone continue. Le terminal de Root joue le thème de Root.
+Seul le **Système** a un thème : la mineur, 120, des sinus froids et numériques, des bips sur un accord 8 bits. Les bornes, le butin, les sas, les panneaux et les machines n’en ont pas : la musique de la zone continue. Les terminaux de Root et de Katia jouent le thème de leur propriétaire.
 
 ## Identité sonore
 

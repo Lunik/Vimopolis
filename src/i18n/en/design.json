@@ -137,14 +137,17 @@
       "intro": "Only one theme plays at a time; switching crossfades, as in the game. The button turns the sound on if it was muted.",
       "themes": "Themes",
       "menu": "Menu and title",
-      "bas-tampon": "Petit-Octet (zone 1)",
-      "insertion": "Insertion District (zone 2)",
+      "bas-tampon": "Little Byte (zone 1)",
+      "insertion": "Insert District (zone 2)",
+      "operateurs": "Operators’ Market (zone 3)",
+      "visuel": "Visual Quarter (zone 4)",
       "couches": {
         "titre": "Title",
         "menu": "Zone select",
         "ville": "Town",
         "insertion": "Insertion",
-        "combat": "Combat"
+        "combat": "Combat",
+        "boss": "Boss"
       },
       "bruitages": "Sound effects",
       "jingles": "Fanfares",

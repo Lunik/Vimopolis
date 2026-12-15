@@ -120,6 +120,8 @@ export function signatureDe(qui: string): string | null {
     case 'terminal-root':
       return 'root';
     case 'katia':
+    case 'katia-holo':
+    case 'terminal-katia':
       return 'katia';
     case 'ping':
       return 'ping';

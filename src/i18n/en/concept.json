@@ -172,6 +172,6 @@
     "166": "Have five beginners playtest this chapter and measure where they get stuck.",
     "167": "Replace the home-made emulation with embedded Neovim (or vim.wasm) for combats, to be 100% faithful.",
     "168": "Add the Insert District’s simulator, the Reactor, then write the Register Vaults.",
-    "169": "Compose a synthwave soundtrack that changes with the mode: Normal, Insert, combat."
+    "169": "Prove the Golem’s target (15 keystrokes), or simplify its text until the proof fits in the tests."
   }
 }

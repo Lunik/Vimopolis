@@ -172,6 +172,6 @@
     "166": "Faire tester ce chapitre à cinq débutants et mesurer où ils bloquent.",
     "167": "Remplacer l’émulation maison par Neovim embarqué (ou vim.wasm) pour les combats, afin d’être fidèle à 100 %.",
     "168": "Ajouter au District Insertion son simulateur, le Réacteur, puis écrire les Coffres des Registres.",
-    "169": "Composer une bande-son synthwave qui change avec le mode : Normal, Insertion, combat."
+    "169": "Prouver l’objectif du Golem (15 frappes), ou simplifier son texte jusqu’à ce que la preuve tienne dans les tests."
   }
 }
