@@ -154,9 +154,10 @@
   overflow-x: clip;
 }
 
-/* Sur un écran plus large que haut (un pliable ouvert, un téléphone couché), le clavier en bas
-   laisserait trop peu de hauteur à la ville : il passe à droite de l’écran du jeu. */
-@media (min-aspect-ratio: 5/4) {
+/* Sur un écran très allongé (un téléphone couché), le clavier en bas laisserait trop peu de hauteur
+   à la ville : il passe à droite de l’écran du jeu. Un pliable comme l’iPhone Duo, ouvert ou fermé,
+   reste moins allongé que 16:9 : son clavier reste en bas, à la verticale. */
+@media (min-aspect-ratio: 16/9) {
   .p-jeu.plein-ecran.clavier-ouvert {
     flex-direction: row;
   }

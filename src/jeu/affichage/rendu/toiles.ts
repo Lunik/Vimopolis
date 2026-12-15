@@ -25,8 +25,10 @@ export function ajusterToiles(
   simulateur: HTMLCanvasElement | null
 ) {
   const W = largeur || 640;
+  /* En plein écran, la hauteur peut manquer (un téléphone couché, clavier ouvert) : les cases descendent
+     alors sous le minimum habituel plutôt que de couper la carte. */
   const parHauteur = hauteur > 0 ? Math.floor(hauteur / HAUTEUR_CARTE) : Infinity;
-  tailleCase = Math.max(11, Math.min(32, Math.floor(W / LARGEUR_CARTE), parHauteur));
+  tailleCase = Math.max(hauteur > 0 ? 6 : 11, Math.min(32, Math.floor(W / LARGEUR_CARTE), parHauteur));
   for (const cv of [bas, dessus]) dimensionner(cv, LARGEUR_CARTE * tailleCase, HAUTEUR_CARTE * tailleCase);
   ctxBas = bas.getContext('2d')!;
   ctxHaut = dessus.getContext('2d')!;
