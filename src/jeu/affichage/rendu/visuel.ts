@@ -7,11 +7,11 @@ import { eteindre, lueur } from '../../assets/ville/outils';
 import { COULEURS_VILLE } from '../../assets/ville/palette';
 import {
   JEU,
-  RANGEES_QUARTIER_VISUEL,
   cadreIntact,
   cadres,
   casesSelection,
-  rangeeAlignee
+  rangeeAlignee,
+  zoneCourante
 } from '../../logique';
 import type { Position } from '../../logique';
 
@@ -82,9 +82,11 @@ export function dessinerVisuel(g: CanvasRenderingContext2D, T: number, now: numb
     eteindre(g);
   }
 
-  /* La rangée décalée : un simple contour ambré en pointillés, sans dire dans quel sens la pousser. */
-  if (!rangeeAlignee())
-    for (const { r, c1, c2 } of RANGEES_QUARTIER_VISUEL) {
+  /* La rangée décalée : un simple contour ambré en pointillés, sans dire dans quel sens la pousser.
+     Seulement dans la zone qui en a une (le Quartier Visuel), pas dans toutes. */
+  const rangees = zoneCourante().rangees || [];
+  if (rangees.length && !rangeeAlignee())
+    for (const { r, c1, c2 } of rangees) {
       const cases: Position[] = [];
       for (let c = c1; c <= c2; c++) cases.push([r, c]);
       g.strokeStyle = COULEURS_VILLE.amber;
