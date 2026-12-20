@@ -5,7 +5,9 @@
    Au Marché des Opérateurs : « = » caisse, « C » dalle CLIC posée sur le vide, « M » auvent d’étal,
    « B » panneau d’affichage (on le lit avec {K}), « V » la faille, un vide trop profond pour qu’on y écrive : seule une dalle déjà écrite, posée, y tient.
    Au Quartier Visuel : « G » enseigne allumée (en majuscules : on y monte, mais elle retient), « g » enseigne
-   éteinte (en minuscules : on y marche), « Q » pan d’immeuble mobile, qu’on découpe en bloc. */
+   éteinte (en minuscules : on y marche), « Q » pan d’immeuble mobile, qu’on découpe en bloc.
+   Aux Coffres des Registres : « X » casier piégé (il retient Cursy comme une caisse, et il s’arrache avec {d}),
+   « K » coffre (on le lit avec {K} : il dit ce qu’il garde). */
 
 import { JEU, zoneCourante } from '../etat';
 
@@ -18,11 +20,11 @@ export const SOLIDES = 'TR#~WM VQ';
 export const estFaille = (r: number, c: number) => JEU.M[r]?.[c] === 'V';
 
 /* Cases où l’on se pose pour agir : comme dans Vim, {x} et {K} visent ce qui est sous le curseur. */
-export const ACTIVES = 'DoPSEB';
+export const ACTIVES = 'DoPSEBK';
 
 /* Cases qui retiennent Cursy, comme un mot retient le curseur : on n’en ressort que par où l’on est entré.
    Le bloc corrompu de Petit-Octet, les caisses et les dalles CLIC du Marché, les enseignes allumées du Quartier Visuel. */
-export const RETIENT = 'o=CG';
+export const RETIENT = 'o=CGX';
 export const retient = (r: number, c: number) => RETIENT.includes(JEU.M[r]?.[c]);
 
 export const pnjs = () => zoneCourante().pnj;

@@ -137,6 +137,38 @@ export const VISUEL = construireZone({
   ]
 });
 
+/* Les Coffres des Registres : ré dorien, 100. Des chambres fortes sous le Grand Écran, un écho long comme un couloir de
+   casiers : Dm9, Bbmaj7, Gm9, A7sus4, puis Dm9, Fmaj7, Gm9 et A7sus4, qui reste en suspens. Le si bémol des accords
+   ferme chaque coffre sur lui-même ; la mélodie en ouvre un, puis un autre, et revient toujours à la note de départ. */
+export const REGISTRES = construireZone({
+  id: 'registres',
+  bpm: 100,
+  basse: 'noires',
+  arp: 'sauts',
+  tonalite: 2,
+  echo: 0.2,
+  grille: [
+    a('d2', 'd3 f3 a3 e4', 'a3 c4 e4 f4', 'd4+a4'),
+    a('a#1', 'a#2 d3 f3 a3', undefined, 'a#3+f4'),
+    a('g2', 'g3 a#3 d4 f4', 'd4 f4 a4 a#4', 'g4+d5'),
+    a('a2', 'a3 d4 e4 g4', undefined, 'a4+e5'),
+    a('d2', 'd3 f3 a3 e4', 'a3 c4 e4 f4', 'd4+a4'),
+    a('f2', 'f3 a3 c4 e4', undefined, 'f4+c5'),
+    a('g2', 'g3 a#3 d4 f4', 'd4 f4 a4 a#4', 'g4+d5'),
+    a('a2', 'a3 d4 e4 g4', undefined, 'a4+e5')
+  ],
+  lead: [
+    'a4:4 d5:4 f5:4 e5:4',
+    'd5:6 f5:2 a5:8',
+    'g5:4 f5:4 d5:4 a4:4',
+    'e5:4 g5:4 a5:8',
+    'a4:4 d5:4 f5:4 e5:4',
+    'c5:6 a4:2 f5:8',
+    'g5:4 f5:4 d5:4 f5:4',
+    'e5:8 a4:4 .:4'
+  ]
+});
+
 /* Le menu et l'accueil : mi mineur, 92, plus lent et plus suspendu. C'est le thème du titre, d'un ciel de néon avant
    d'entrer dans la ville : Em9, Cmaj7, Am9, Bsus4, puis Em9, Cmaj7, Dadd9, Bsus4. La mélodie est rare, tenue, et
    monte vers un si aigu sans jamais conclure. */
@@ -174,6 +206,7 @@ export const THEMES: Record<string, Theme> = {
   insertion: INSERTION,
   operateurs: OPERATEURS,
   visuel: VISUEL,
+  registres: REGISTRES,
   menu: MENU
 };
 export const themeDe = (zone: string): Theme => THEMES[zone] || BAS_TAMPON;

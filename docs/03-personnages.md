@@ -63,6 +63,7 @@ La planche illustrée est sur le site : [personnages](https://lunik.github.io/Vi
 - **Rôle** : des fautes de frappe qui ont pris confiance en elles.
 - **Forme** : grilles de pixels, dédoublées en magenta sombre (jamais en cyan, la couleur du joueur), yeux glacés.
 - **Espèces** : voir [Gameplay](04-gameplay.md#les-glitchs). Dans la démo, le **parasite** (une tique à pattes) et l’**écho** (une onde sonore en losange).
+- **Zone 5** : le **Doublon** (deux lignes qui s’échangent), le **Fantôme** (un spectre à frange) et l’**Écrasé** (une plaque aplatie), puis l’**Archiviste**, un classeur à trois tiroirs, boss des Coffres des Registres.
 - **Thème** : mi mineur, 140, un arpège de carré qui bégaie et monte d’un demi-ton, sur la caisse de combat.
 
 ## Les voix sans visage

@@ -160,7 +160,10 @@
         ".": "Ping la farme à l’entrée de la Serre.",
         "y": "Le terminal de Root, à la Criée, l’installe.",
         "P": "Néko-chan l’ajoute, après Root.",
-        "c": "Le glitch Usurpateur garde le module de recâblage sur lui."
+        "c": "Le glitch Usurpateur garde le module de recâblage sur lui.",
+        "\"": "Ping l’installe, dans son sac, à l’entrée du hall des coffres.",
+        "\"0": "Le terminal de Root, au sud du hall, l’installe.",
+        "\"_": "Néko-chan l’ajoute, après Root."
       },
       "attente": "{{enTouches}}… attend un mouvement : {w}, {b}, {$}, {0}, ou la même touche pour toute la rue. {Échap} annule.",
       "mouvementInconnu": "{{enTouches}} : {{op}} attend un mouvement ({w}, {b}, {$}, {0}, {h}, {l}), ou {{op}} une seconde fois.",
@@ -268,6 +271,18 @@
         "fini_other": "Mode Normal. {{count}} dalles écrites en bloc ; Cursy revient en haut du bloc.{{indice}}",
         "touche": "En insertion en bloc : des lettres, puis {Échap}."
       }
+    },
+    "registres": {
+      "attente": "{\"} attend le nom d’un coffre : une lettre, {0} (la dernière copie) ou {_} (le trou noir). {Échap} annule.",
+      "inconnu": "{{enTouches}} : ce n’est pas un coffre. Une lettre de {a} à {z}, {0} ou {_}.",
+      "choisi": "Coffre {{nom}}. {y} y copie, {d} y coupe, {p} le pose.",
+      "zero": "Coffre {0} : la dernière copie, que {d} n’écrase jamais. {p} la pose.",
+      "troNoir": "Le trou noir : {d} et {c} y jettent ce qu’ils prennent, et rien d’autre n’est écrasé.",
+      "troNoirRienACopier": "{{enTouches}} : le trou noir ne garde rien, il n’y a rien à copier.",
+      "retireTroNoir_one": "{{enTouches}} : une case retirée, avalée par le trou noir.",
+      "retireTroNoir_other": "{{enTouches}} : {{count}} cases retirées, avalées par le trou noir.",
+      "copie": "{{enTouches}} : « {{registre}} » copié dans le coffre {{nom}}. Rien d’autre ne l’écrase.",
+      "coffreVide": "Le coffre {{nom}} est vide : rien n’y a été rangé."
     }
   },
   "zones": {
@@ -723,7 +738,7 @@
       },
       "registres": {
         "nom": "Coffres des Registres",
-        "notions": "{\"}{a}, {q}{a}…{@}{a}, {m}{a}"
+        "notions": "{\"}{a}, {\"}{0}, {\"}{_}"
       },
       "spire": {
         "nom": "Spire de Commande",
@@ -1168,6 +1183,171 @@
         "5": ["{o} saute à l’autre bout de la sélection. Pour corriger le début sans tout recommencer."],
         "6": ["Néko-chan adore les toits. Il y a de la place pour dormir, là-haut."]
       }
+    },
+    "coffresRegistres": {
+      "carte": {
+        "pont": "PONT",
+        "rail": "RAIL"
+      },
+      "introduction": {
+        "1": [
+          "Coffres des Registres, 06 h 31. Sous le Grand Écran, les chambres fortes de la Famiglia : des casiers à perte de vue, chacun avec sa lettre.",
+          "Don Puntatore y range « tout ce que les gens copient ». Dans une seule étagère : chaque nouvelle copie écrase la précédente."
+        ],
+        "2": [
+          "Benvenuto aux Coffres, piccolo. Ici, on garde tout.",
+          "Enfin, presque : une seule étagère pour tout le monde, c’est plus simple à surveiller. Ma qui copie trop, il écrase.",
+          "Mes casiers piégés barrent la rue. Un coup de {d} pour les arracher… et vlan, ta copie dans les choux. Ah, ah !"
+        ],
+        "3": [
+          "Vos routines des quatre premiers quartiers sont installées : comptes, {x}, {w}, Insertion, opérateurs, registre, {.} et Visuel.",
+          "Ping vous attend à l’entrée du hall, avec son sac. Placez-vous sur lui, puis {K}."
+        ]
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy ! Tu vois les casiers piégés, sur la rue ? Chaque {d} remplit l’étagère unique de Puntatore : ta copie y passe à la trappe.",
+            "Moi, je range tout dans mon sac, poche par poche. Une poche, un nom, et rien n’écrase une poche.",
+            "Tape {\"} puis une lettre avant {y}, {d} ou {p} : {\"}{a}{y}{w} copie dans le coffre {a}, {\"}{a}{p} le pose. Xièxie !"
+          ],
+          "2": "Nouvelle routine : {\"} + lettre, les coffres nommés",
+          "3": [
+            "Un coffre par tronçon : {\"}{a} pour « PONT », {\"}{b} pour « RAIL ». Ensuite, tu arraches les casiers tranquille."
+          ],
+          "4": ["Pose-toi sur un coffre avec {K} : il te dit ce qu’il garde."],
+          "5": [
+            "Dans Vim, une lettre minuscule remplace le contenu du registre. La majuscule ajoute à la suite : {\"}{Maj}{a}, mais c’est pour un autre chapitre."
+          ],
+          "6": [
+            "Dans mon sac, j’ai vingt-six poches. Puntatore a vingt-six coffres. Je me demande qui a copié sur qui."
+          ]
+        }
+      },
+      "acces": {
+        "D": {
+          "1": ["L’ascenseur de la Famiglia est en panne : il ne monte que dans les rêves de Puntatore."]
+        },
+        "P": {
+          "1": ["Le terminal de Root s’allume. Une odeur de café brûlé sort du ventilateur."],
+          "2": [
+            "Cursy. Ping t’a donné les coffres nommés. Il en existe deux autres, qui ne sont pas des lettres.",
+            "{\"}{0} : le coffre zéro. Il garde la dernière chose que tu as copiée avec {y}, et jamais ce qu’une coupe a prise. {y}{w}, puis {d}{w}, puis {\"}{0}{p} : ta copie est toujours là.",
+            "Comme dans Vim, {d} et {c} écrasent le registre sans nom. Le zéro, jamais."
+          ],
+          "3": "Nouvelle routine : {\"}{0}, la dernière copie",
+          "4": [
+            "*slurp* Et {\"}{_}, le trou noir ! Ce que {d} ou {c} y jette disparaît sans écraser personne : ni le registre sans nom, ni le zéro, ni un coffre.",
+            "{\"}{_}{d}{w} jette sans rien écraser. Néko-chan trouve ça propre ♡"
+          ],
+          "5": "Nouvelle routine : {\"}{_}, le trou noir",
+          "6": [
+            "Les coffres, c’est comme les tiroirs : on n’en a jamais assez, mais on se souvient toujours où on a rangé quoi."
+          ],
+          "7": ["Pas de {\"}{Maj}{a} pour l’instant : ajouter à un coffre, c’est pour un autre chapitre."],
+          "8": ["Si tu hésites : {\"}{0}{p} repose ta dernière copie, quoi qu’il se soit passé entre-temps."]
+        },
+        "K": {
+          "plein": "Coffre {{nom}} : « {{registre}} ».",
+          "vide": "Coffre {{nom}} : vide. {\"}{{nom}}{y} et un mouvement y rangent une copie."
+        },
+        "E": {
+          "1": [
+            "Le sas ne s’ouvre pas. Sur le panneau des Archives, une ligne clignote : « classement en cours ».",
+            "L’Archiviste bloque le mécanisme."
+          ],
+          "2": ["Le sas s’ouvre. Les Archives s’éteignent, une à une, comme des tiroirs qu’on referme."],
+          "3": [
+            "Bravo, piccolo. Tou as rangé, tou as nommé. Mon Archiviste n’a plus rien à dire.",
+            "Ma ce que tou cherches, tou le trouves comment ? À la Spire de Commande, on ne copie plus : on cherche, et on réécrit tout un quartier d’un coup.",
+            "Arrivederci… — Fin du chapitre 5."
+          ]
+        }
+      },
+      "rencontres": {
+        "rencontre": {
+          "r3": [
+            "Alerte : glitch Doublon détecté !",
+            "Deux lignes ont échangé leur place, et il y tient. {2}{d}{d} en coupe deux, {p} les repose. Un coffre ({\"}{a}) garde une coupe pendant que {d} en fait d’autres."
+          ],
+          "r1": [
+            "Alerte : glitch Fantôme détecté !",
+            "Il hante une ligne de trop et se fait passer pour une autre. Copiez avant de couper : {2}{y}{y}, {P}, puis {d}{d}. Un coffre ({\"}{a}{2}{y}{y}) rend la copie à l’abri, pour deux frappes de plus."
+          ],
+          "r2": [
+            "Alerte : glitch Écrasé détecté !",
+            "Il aplatit tout ce qu’on copie. Mais {\"}{0} garde la dernière copie : {y}{y}, {d}{d}, puis {\"}{0}{p}."
+          ],
+          "puntatore": [
+            "Vingt-six coffres, piccolo. Et mon Archiviste les connaît tous.",
+            "Il range tout ce que tou copies. Ma quand il se trompe, il range tout dans le désordre."
+          ],
+          "archiviste": [
+            "archives: pont rail toit… — fichier en cours de classement",
+            "Son texte est son fichier. Chaque ligne rangée au bon endroit remet un tiroir en ordre."
+          ]
+        },
+        "victoire": {
+          "r3": "Glitch Doublon débogué ! La rue principale mène aux casiers piégés.",
+          "r1": "Glitch Fantôme débogué ! La galerie mène à la seconde faille.",
+          "r2": "Glitch Écrasé débogué ! L’aile est mène aux Archives.",
+          "archiviste": [
+            "Mamma mia… Mon Archiviste. Il classe ses propres tiroirs, maintenant.",
+            "Va, prends le sas. Ma à la Spire de Commande, tou ne copieras plus rien : tou chercheras."
+          ],
+          "archivisteAnnonce": "L’Archiviste est débogué ! Le sas des Archives est déverrouillé."
+        },
+        "defaite": {
+          "1": ["Ah, ah ! Tou as copié, tou as coupé, et tou as tout perdu. L’étagère unique, c’est la vie."],
+          "2": [
+            "Ping t’a rapatrié à l’entrée du hall, avec son sac. Ton intégrité est recompilée, et ce que tu as réparé reste réparé.",
+            "Nomme ta copie avant de couper : elle t’attendra."
+          ]
+        }
+      },
+      "quete": {
+        "queteCoffresRegistres": {
+          "fin": "Chapitre 5 terminé. Prochain quartier : la Spire de Commande.",
+          "insertion": "Mode Insertion : écrivez, puis {Échap}",
+          "coffre": "Un coffre est choisi : {y}, {d}, {c}, {p} ou {P}, ou {Échap} pour l’oublier",
+          "operateur": "Un opérateur attend son mouvement : {w}, {b}, {$}, {0}…",
+          "ping": "Retrouver Ping, à l’entrée du hall ({K})",
+          "terminal": "Lire le terminal de Root, au sud du hall ({K})",
+          "doublon": "Déboguer le glitch Doublon, au départ de la rue principale",
+          "casiers": "Arracher les casiers piégés : copier « PONT » dans un coffre ({\"}{a}{y}{w}), puis {d}{w} dessus",
+          "pont": "Poser « PONT » sur la première faille : {\"}{a}{p} depuis son bord ouest",
+          "casierGalerie": "Copier « RAIL » dans un coffre ({\"}{b}{y}{w}), puis arracher le casier de la galerie avec {d}{w}",
+          "fantome": "Déboguer le glitch Fantôme, au bord de la seconde faille",
+          "rail": "Poser « RAIL » sur la seconde faille : {\"}{b}{p} depuis son bord ouest",
+          "ecrase": "Déboguer le glitch Écrasé, dans l’aile est",
+          "archiviste": "Déboguer l’Archiviste, aux Archives",
+          "sas": "Prendre le sas des Archives"
+        },
+        "indiceCoffresRegistres": {
+          "casier": "Un casier piégé retient Cursy. {d}{w} l’arrache, mais écrase le registre sans nom : gardez avant ce qu’il faut dans un coffre.",
+          "casierSansD": "Un casier piégé retient Cursy.",
+          "coffre": "Un coffre : {K} dit ce qu’il garde.",
+          "troncon": "Un tronçon de passerelle gravé : {y}{w} le copie.",
+          "tronconCoffre": "Un tronçon gravé : {\"}{a}{y}{w} le copie dans le coffre {a}, à l’abri d’un {d}.",
+          "faille": "La faille ne s’écrit pas : seule une dalle déjà écrite y tient. Copiez un tronçon, puis {p} ici.",
+          "failleRegistre": "La faille : posez-y un tronçon copié. {p} pose le registre sans nom, {\"}{a}{p} le coffre {a}, {\"}{0}{p} la dernière copie.",
+          "coffresPleins": "Vos coffres sont pleins : {\"}{a}{p} ou {\"}{b}{p} posent ce qu’ils gardent."
+        },
+        "lieuCoffresRegistres": {
+          "archives": "Les Archives",
+          "aileEst": "L’aile est",
+          "faille2": "La seconde faille",
+          "galerie": "La galerie",
+          "faille1": "La première faille",
+          "ascenseur": "L’ascenseur de la Famiglia",
+          "terminal": "Le terminal de Root",
+          "rue": "La rue des casiers",
+          "hall": "Le hall des coffres"
+        }
+      },
+      "regles": {
+        "conseil": "Garder chaque copie dans son coffre : {\"}{a}{y}…, {\"}{b}{y}… avant d’arracher quoi que ce soit, et {\"}{_} pour jeter sans rien écraser."
+      }
     }
   },
   "combats": {
@@ -1248,6 +1428,30 @@
       "src": "golem:\n#reveiller()\n#PORTER(PAN)\n#marcher()\nSOURIS SOURIS",
       "tgt": "golem:\n  reveiller()\n  porter(pan)\n  marcher()",
       "lecon": "Tout le Visuel : un bloc remplacé d’un coup, une casse inversée, des lignes décalées. Et le Visuel ne gagne pas toujours : {dd} reste le plus court pour une ligne."
+    },
+    "r3": {
+      "nom": "Glitch Doublon",
+      "src": "pont\nrue\nrail",
+      "tgt": "rail\nrue\npont",
+      "lecon": "Échanger deux lignes : {2}{d}{d} en coupe deux, {p} les repose, {d}{d} puis {p} rangent la dernière. Un coffre ({\"}{a}) garde une coupe pendant que {d} en fait d’autres."
+    },
+    "r1": {
+      "nom": "Glitch Fantôme",
+      "src": "pont\nrail\nbug",
+      "tgt": "pont\nrail\npont\nrail",
+      "lecon": "Copier d’abord, couper ensuite : {2}{y}{y} puis {P}, et {d}{d} sur la ligne en trop ne perd rien. Avec un coffre, {\"}{a}{2}{y}{y} puis {\"}{a}{P} le font à l’abri, pour deux frappes de plus."
+    },
+    "r2": {
+      "nom": "Glitch Écrasé",
+      "src": "pont\nbug\nrail",
+      "tgt": "pont\nrail\npont",
+      "lecon": "{\"}{0} garde la dernière copie, que {d} n’écrase jamais : {y}{y}, {d}{d}, puis {\"}{0}{p}. C’est aussi la route la plus courte."
+    },
+    "archiviste": {
+      "nom": "Glitch · l’Archiviste",
+      "src": "pont\nrail\nbug\ntoit",
+      "tgt": "toit\npont\nrail\ntoit",
+      "lecon": "Tout ensemble : couper la ligne en trop, copier, remettre à sa place. Les registres ({\"}{0}, {\"}{a}) rendent la route sûre ; ici, la plus courte n’en a pas besoin."
     }
   },
   "progression": {

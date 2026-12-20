@@ -19,6 +19,7 @@ Le menu et l'accueil ont leur thème, qui ne se joue nulle part ailleurs ; les z
 | Menu | splash, accueil, choix des zones | mi mineur | 92 | Em9, Cmaj7, Am9, Bsus4, puis Em9, Cmaj7, Dadd9, Bsus4 | Un ciel de néon avant d'entrer dans la ville : lent, suspendu, mélodie rare qui monte vers un si aigu sans conclure. |
 | Petit-Octet | zone 1 | la mineur | 116 | Am9, Fmaj7, Cmaj9, G6, puis Am9, Fmaj7, Gsus4, E7sus4 | Une ville qui s'éveille. Un appel qui monte (l'arpège de la mineur, saut au la aigu), deux phrases, un mi aigu tenu comme un cri. Basse qui roule. |
 | District Insertion | zone 2 | ré majeur | 124 | Dmaj9, Bm7, Gmaj7, Asus4, puis Dmaj9, Em7, Gmaj7, A7sus4 | Plus clair, une lumière lime : gammes et sauts de tierces, syncopes, mélodie qui reste en l'air sur un mi aigu. Basse en contretemps. |
+| Coffres des Registres | zone 5 | ré dorien | 100 | Dm9, Bbmaj7, Gm9, A7sus4, puis Dm9, Fmaj7, Gm9, A7sus4 | Des chambres fortes sous le Grand Écran, un écho long comme un couloir de casiers : la mélodie ouvre un coffre, puis un autre, et revient à la note de départ. |
 | Autres zones | à venir | | | (thème de Petit-Octet, en attendant les leurs) | |
 
 Dans une zone, les états montent en intensité en ajoutant des pistes (strates verticales) ; le changement prend effet au prochain temps.
@@ -31,7 +32,7 @@ Dans une zone, les états montent en intensité en ajoutant des pistes (strates 
 | Insertion | mode Insertion (lime) | basse 8es, arpège, mélodie clairsemée et sa doublure, batterie quatre temps |
 | Simulateur | Simulateur de bond | basse, arpège, batterie douce |
 | Combat | glitch (magenta) | basse en doubles-croches, accents de cuivre, arpège rapide, batterie serrée |
-| Boss | Boucle infinie, Don Puntatore | combat + thème de Don Puntatore (tritone) |
+| Boss | Boucle infinie, Répétiteur, Golem, Archiviste, Don Puntatore | combat + thème de Don Puntatore (tritone) |
 | Victoire | combat gagné, fin de zone, bilan | pad, arpège, mélodie complète + fanfare (la zone, en triomphe) |
 | Défaite | combat perdu | pad grave seul + chute en trois notes |
 

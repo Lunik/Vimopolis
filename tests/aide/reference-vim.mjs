@@ -4,6 +4,7 @@
      node tests/aide/reference-vim.mjs cas.json > resultats.json
 
    Un registre de lignes est écrit sans son saut de ligne final ; un bloc a le type « b ».
+   La sortie donne aussi les registres a, b et 0 (« regs »).
 
    cas.json : [{ "src": "un\ndeux", "touches": "jdd" }, …]. Dans les touches, « ⎋ » est Échap et « ␖ » est Ctrl-v.
    Vim est lancé sans configuration (vim -N -u NONE), avec les réglages de Vimopolis : shiftwidth=2 et
@@ -32,10 +33,17 @@ const resultats = cas.map(({ src, touches }, i) => {
     script,
     [
       'set encoding=utf-8 shiftwidth=2 expandtab',
+      'function! Reg(n)',
+      '  let l:t = getregtype(a:n)',
+      `  return {'registre': getreg(a:n), 'type': l:t ==# '' ? 'v' : (l:t[0] ==# "\\<C-v>" ? 'b' : l:t)}`,
+      'endfunction',
       'normal! gg0',
-      `execute "normal! ${enNotation(touches)}"`,
+      'try',
+      `  execute "normal! ${enNotation(touches)}"`,
+      'catch',
+      'endtry',
       "let s:t = getregtype('\"')",
-      `call writefile([json_encode({'texte': join(getline(1, '$'), "\\n"), 'r': line('.') - 1, 'c': charcol('.') - 1, 'registre': getreg('"'), 'type': s:t[0] ==# "\\<C-v>" ? 'b' : s:t})], '${sortie}')`,
+      `call writefile([json_encode({'texte': join(getline(1, '$'), "\\n"), 'r': line('.') - 1, 'c': charcol('.') - 1, 'registre': getreg('"'), 'type': s:t[0] ==# "\\<C-v>" ? 'b' : s:t, 'regs': {'a': Reg('a'), 'b': Reg('b'), '0': Reg('0')}})], '${sortie}')`,
       'qall!'
     ].join('\n')
   );
@@ -46,7 +54,25 @@ const resultats = cas.map(({ src, touches }, i) => {
   /* Un registre de lignes finit par un saut de ligne dans Vim ; la référence l’écrit sans. */
   const registre = r.type === 'V' ? r.registre.replace(/\n$/, '') : r.registre;
   /* Un registre vide n’a pas de type dans Vim ; la référence lui donne « v ». */
-  return { src, touches, texte: r.texte, r: r.r, c: r.c, registre, type: r.type || 'v' };
+  /* Les registres a, b et 0, quand le cas en parle. */
+  const regs = true
+    ? Object.fromEntries(
+        Object.entries(r.regs).map(([n, g]) => [
+          n,
+          { registre: g.type === 'V' ? g.registre.replace(/\n$/, '') : g.registre, type: g.type }
+        ])
+      )
+    : undefined;
+  return {
+    src,
+    touches,
+    texte: r.texte,
+    r: r.r,
+    c: r.c,
+    registre,
+    type: r.type || 'v',
+    ...(regs && { regs })
+  };
 });
 
 process.stdout.write(JSON.stringify(resultats, null, 2) + '\n');

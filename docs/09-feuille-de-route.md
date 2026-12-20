@@ -40,6 +40,7 @@
 4. **Écrire les thèmes des deux zones à venir** et affiner le mixage à l’oreille.
 5. **Prouver l’objectif du Golem** : calculer à part le plus court chemin vers chaque sélection, pour que la recherche tienne dans les tests.
 6. Ajouter au registre les glitchs Swap, Usurpateur, Inverti et Botnet, au fil des quartiers.
+7. **Les Coffres des Registres** (zone 5, [jouable](05-zones.md#les-coffres-des-registres-la-zone-5)) : registres nommés dans le Vim de combat (104 cas vérifiés dans Vim 9) puis dans la ville, carte, quatre combats, dessin et thème. Reste à vérifier à l’œil dans le navigateur. Les macros et les marques viendront ensuite.
 
 ## Questions ouvertes
 

@@ -21,6 +21,10 @@ Puis la **Famiglia Puntatore**, un clan qui ne jure que par le clic, a mis la ma
 | Le flux de données | Une rivière de paquets qu’on franchit par un seul relais, sur la 8ᵉ ligne. Ping y farme. |
 | La tour Puntatore | Gardée par le glitch écho. Son sas ne s’ouvre qu’une fois l’Écho débogué. |
 
+## Les Coffres des Registres
+
+Sous le Grand Écran, les chambres fortes de la Famiglia. Don Puntatore y a rangé « tout ce que les gens copient » dans une seule étagère : chaque nouvelle copie écrase la précédente, et ses casiers piégés barrent la rue pour que personne ne coupe sans perdre. Deux failles séparent le quartier en trois ; on les comble avec des tronçons gravés (« PONT », « RAIL ») qu’il faut copier, garder, puis poser. Ping y installe son sac, une poche par lettre (<kbd>"</kbd>), Root le coffre de la dernière copie (<kbd>"</kbd><kbd>0</kbd>), Néko-chan le trou noir (<kbd>"</kbd><kbd>_</kbd>). Le gardien est l’Archiviste, un classeur à trois tiroirs. Le sas des Archives mène à la Spire de Commande.
+
 ## Le ton
 
 Nerveux et plein d’humour de développeur, jamais scolaire : on se moque de la souris, pas du joueur. Les jeux de mots viennent de l’informatique (Root, Ping, octet, flux), jamais au détriment de la consigne.

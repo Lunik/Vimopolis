@@ -2,6 +2,7 @@
    > , < et g~, r, x, ~, p et P, annulation (u) et répétition (.). Le mode Visuel est dans visuel.ts. */
 
 import { analyserCommande } from './analyse';
+import { estChiffre } from './caracteres';
 import { classeCaractere, derniereColonne, premierNonBlanc } from './caracteres';
 import { mouvement, objetTexte } from './mouvements';
 import type { GenreVisuel } from '../types';
@@ -30,6 +31,17 @@ export interface InsertionEnBloc {
   pad: boolean;
   fin?: boolean;
 }
+
+/** Un registre nommé (a à z) ou le registre 0 : une copie de ce que le registre sans nom tenait au moment de l’écriture. */
+export interface Registre {
+  texte: string;
+  lignes: boolean;
+  bloc: boolean;
+  largeur: number;
+}
+
+/** Les noms de registre acceptés après {"} : a à z, 0 (la dernière copie) et _ (le trou noir). {A} et les autres sont refusés. */
+export const estNomDeRegistre = (k: string) => /^[a-z0_]$/.test(k);
 
 export class Vim {
   /* Le texte, ligne par ligne, et la position du curseur. */
@@ -60,6 +72,11 @@ export class Vim {
   /* Le registre tient un bloc ({Ctrl}{v} puis {y}) : une colonne de morceaux, de largeurBloc caractères. */
   regBloc = false;
   largeurBloc = 0;
+  /* Les registres nommés (a à z) et le registre 0, que seule une copie sans nom remplit. Le registre sans nom,
+     ci-dessus, reste celui de p : il suit la dernière écriture, nommée ou non. */
+  nommes: Record<string, Registre> = {};
+  /* Le registre demandé par la commande en cours ({"}{a}{y}{w}), ou null. */
+  cible: string | null = null;
 
   constructor(lines: string[]) {
     this.reset(lines);
@@ -81,6 +98,8 @@ export class Vim {
     this.regLignes = false;
     this.regBloc = false;
     this.largeurBloc = 0;
+    this.nommes = {};
+    this.cible = null;
     this.sel = null;
     this.derniereSel = null;
     this.dernierVisuel = null;
@@ -108,11 +127,33 @@ export class Vim {
     }
 
     this.t.push(k);
-    const p = analyserCommande(this.t);
+    /* {"}{a} se glisse avant le compte ou après lui ({"}{a}{3}{y}{w}, {3}{"}{a}{y}{w}) : on le retire pour lire le reste. */
+    let t = this.t,
+      nom: string | null = null;
+    let i = 0;
+    while (i < t.length && estChiffre(t[i]) && !(t[i] === '0' && i === 0)) i++;
+    if (t[i] === '"') {
+      if (i + 1 >= t.length) return;
+      if (!estNomDeRegistre(t[i + 1])) {
+        this.t = [];
+        return;
+      }
+
+      nom = t[i + 1];
+      t = [...t.slice(0, i), ...t.slice(i + 2)];
+    }
+
+    const p = analyserCommande(t);
     if (p === 'more') return;
     const toks = this.t;
     this.t = [];
-    if (p !== 'bad') this.exec(p, toks);
+    if (p === 'bad') return;
+    this.cible = nom;
+    try {
+      this.exec(p, toks);
+    } finally {
+      this.cible = null;
+    }
   }
 
   /* Exécute une commande complète (voir analyserCommande). */
@@ -184,7 +225,9 @@ export class Vim {
       }
       case 'p':
       case 'P':
-        ok = this.coller(p.type === 'P', p.n || 1);
+        ok = this.cible
+          ? this.collerRegistre(this.cible, p.type === 'P', p.n || 1)
+          : this.coller(p.type === 'P', p.n || 1);
         break;
       case '~': {
         const line = L[r];
@@ -366,10 +409,28 @@ export class Vim {
   }
 
   /* Met un morceau de ligne (ou des lignes entières) dans le registre. */
-  prendre(texte: string, lignes = false) {
+  prendre(texte: string, lignes = false, copie = false, largeurBloc = 0) {
+    const nom = this.cible;
+    /* Le trou noir ne garde rien : ni le registre sans nom, ni le 0. */
+    if (nom === '_') return;
     this.reg = texte;
     this.regLignes = lignes;
-    this.regBloc = false;
+    this.regBloc = largeurBloc > 0;
+    this.largeurBloc = largeurBloc;
+    const registre = { texte, lignes, bloc: largeurBloc > 0, largeur: largeurBloc };
+    if (nom) this.nommes[nom] = registre;
+    else if (copie) this.nommes['0'] = registre;
+  }
+
+  /* {p} et {P} avec {"}{a} : pose le registre demandé, sans changer le registre sans nom. Faux si le registre est vide. */
+  collerRegistre(nom: string, avant: boolean, n: number) {
+    const g = nom === '_' ? undefined : this.nommes[nom];
+    if (!g || (!g.texte && !g.lignes)) return false;
+    const sauve = [this.reg, this.regLignes, this.regBloc, this.largeurBloc] as const;
+    [this.reg, this.regLignes, this.regBloc, this.largeurBloc] = [g.texte, g.lignes, g.bloc, g.largeur];
+    const ok = this.coller(avant, n);
+    [this.reg, this.regLignes, this.regBloc, this.largeurBloc] = sauve;
+    return ok;
   }
 
   /* y : copie ce que viserait d, sans rien changer ; le curseur va au début de ce qu’on a copié. */
@@ -378,14 +439,14 @@ export class Vim {
       r = this.r,
       c = this.c;
     if (p.type === 'Y' || p.lineop) {
-      this.prendre(L.slice(r, Math.min(L.length, r + (p.n || 1))).join('\n'), true);
+      this.prendre(L.slice(r, Math.min(L.length, r + (p.n || 1))).join('\n'), true, true);
       return true;
     }
 
     if (p.obj) {
       const o = objetTexte(L, r, c, p.obj.kind, p.obj.ch);
       if (!o) return false;
-      this.prendre(L[r].slice(o.s, o.e + 1));
+      this.prendre(L[r].slice(o.s, o.e + 1), false, true);
       this.setPos(r, o.s);
       return true;
     }
@@ -394,7 +455,7 @@ export class Vim {
     if (!t) return false;
     if (t.line) {
       const haut = Math.min(r, t.r);
-      this.prendre(L.slice(haut, Math.max(r, t.r) + 1).join('\n'), true);
+      this.prendre(L.slice(haut, Math.max(r, t.r) + 1).join('\n'), true, true);
       if (t.r < r) this.setPos(t.r, t.c, t.want);
       return true;
     }
@@ -411,7 +472,7 @@ export class Vim {
       e = Math.max(c, t.c) + (t.incl ? 1 : 0);
     }
 
-    this.prendre(L[r].slice(s, Math.max(s, e)));
+    this.prendre(L[r].slice(s, Math.max(s, e)), false, true);
     this.setPos(r, s);
     return true;
   }

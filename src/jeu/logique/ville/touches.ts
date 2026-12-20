@@ -6,7 +6,16 @@ import { toucheSimulateur } from '../simulateur/simulateur';
 import { bondir, marcher } from './deplacement';
 import { entrerEnInsertion, toucheInsertion } from './insertion';
 import { nouvelleCommande, noterTouche } from './changements';
-import { coller, commencerOperateur, filer, finirOperateur, repeter, retirerSousCursy } from './operateurs';
+import {
+  choisirRegistre,
+  coller,
+  commencerOperateur,
+  demanderRegistre,
+  filer,
+  finirOperateur,
+  repeter,
+  retirerSousCursy
+} from './operateurs';
 import { interagir } from './interactions';
 import { entrerEnVisuel, toucheVisuelle } from './visuel';
 import { texte } from '../i18n';
@@ -56,7 +65,7 @@ export function toucheVille(k: string) {
   /* Au Marché, les touches de chaque commande sont notées : {.} rejouera le dernier changement. */
   const operateurs = !!zoneCourante().operateurs;
   if (operateurs) {
-    if (!JEU.pend && !JEU.op && !JEU.vis) nouvelleCommande();
+    if (!JEU.pend && !JEU.op && !JEU.vis && !JEU.nomReg) nouvelleCommande();
     noterTouche(k);
   }
 
@@ -67,11 +76,13 @@ export function toucheVille(k: string) {
   if (k === '<Esc>') {
     JEU.pend = '';
     JEU.op = null;
+    JEU.nomReg = null;
     return;
   }
 
   if (k === '<CR>') {
     JEU.op = null;
+    JEU.nomReg = null;
     return interagir();
   }
 
@@ -82,6 +93,12 @@ export function toucheVille(k: string) {
   }
 
   if (k.length !== 1) return;
+  /* Aux Coffres des Registres, {"} demande un coffre : la touche suivante en est le nom, même si c'est {0}. */
+  const registres = !!zoneCourante().registres;
+  if (registres && JEU.nomReg === '?') return choisirRegistre(k);
+  if (registres && k === '"' && !JEU.op) return demanderRegistre();
+  /* Un coffre choisi ne sert qu'à la commande qui suit : tout autre geste l'oublie. */
+  if (JEU.nomReg && !JEU.op && !'dcypP'.includes(k) && !/[0-9]/.test(k)) JEU.nomReg = null;
   /* Un compte se tape avant la commande : « 6 » puis « l ». Un 0 seul n’est pas un compte. */
   if (/[0-9]/.test(k) && !(k === '0' && JEU.pend === '')) {
     JEU.pend += k;
@@ -100,7 +117,7 @@ export function toucheVille(k: string) {
     if (k === 'p' || k === 'P') return coller(k, n, txt);
     if (k === '.') return repeter(pend, t => (JEU.ins ? toucheInsertion(t) : toucheVille(t)));
     if (k === '$' || k === '0') return filer(k, txt);
-    if (k === 'x' && JEU.cap.has('x') && '=C'.includes(JEU.M[JEU.r][JEU.c])) return retirerSousCursy(n, txt);
+    if (k === 'x' && JEU.cap.has('x') && '=CX'.includes(JEU.M[JEU.r][JEU.c])) return retirerSousCursy(n, txt);
   }
 
   const DIRS = { h: [0, -1], j: [1, 0], k: [-1, 0], l: [0, 1] };

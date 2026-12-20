@@ -17,10 +17,10 @@ import { texte } from '../i18n';
 import { collerBloc } from './visuel';
 
 /* Ce que portent les cases : une caisse, une dalle CLIC, une dalle écrite. */
-const OBJETS = '=CL';
+const OBJETS = '=CLX';
 
 /* Ce que {d} et {c} peuvent retirer : les dalles écrites tiennent, elles. */
-const RETIRABLES = '=C';
+const RETIRABLES = '=CX';
 
 /* Qui installe chaque routine du Marché (jeu.ville.operateurs.quiEnseigne). */
 const pasEncore = (k: string, routine: string) =>
@@ -32,9 +32,43 @@ const pasEncore = (k: string, routine: string) =>
     'ko'
   );
 
+/* Les noms de coffre : a à z, {0} (la dernière copie) et {_} (le trou noir). */
+const NOMS_DE_COFFRE = /^[a-z0_]$/;
+
+/* {"} : le nom du coffre est la touche suivante. */
+export function demanderRegistre() {
+  if (!JEU.cap.has('"')) return pasEncore('"', '"');
+  JEU.nomReg = '?';
+  annoncer(texte('jeu.ville.registres.attente'));
+}
+
+export function choisirRegistre(k: string) {
+  if (!NOMS_DE_COFFRE.test(k)) {
+    JEU.nomReg = null;
+    return annoncer(texte('jeu.ville.registres.inconnu', { enTouches: enTouches(k) }), 'ko');
+  }
+
+  if ((k === '0' || k === '_') && !JEU.cap.has('"' + k)) {
+    JEU.nomReg = null;
+    return pasEncore('"' + k, '"' + k);
+  }
+
+  JEU.nomReg = k;
+  annoncer(
+    texte('jeu.ville.registres.' + (k === '_' ? 'troNoir' : k === '0' ? 'zero' : 'choisi'), { nom: k })
+  );
+}
+
+/* Le coffre demandé pour la commande qui s'achève ; il est oublié aussitôt. */
+function prendreNomReg(): string | null {
+  const nom = JEU.nomReg && JEU.nomReg !== '?' ? JEU.nomReg : null;
+  JEU.nomReg = null;
+  return nom;
+}
+
 /* Le registre tel que le HUD l’écrit : une caisse est un carré, une dalle sa lettre, un pan d’immeuble une trame. */
 export const texteRegistre = (cases: CaseCopiee[]) =>
-  cases.map(x => (x.t === '=' ? '▪' : x.t === 'Q' ? '▦' : x.ch)).join('');
+  cases.map(x => (x.t === '=' || x.t === 'X' ? '▪' : x.t === 'Q' ? '▦' : x.ch)).join('');
 
 /* Une suite de touches telle qu’on l’écrit dans un message : {Échap} devient ⎋. */
 const enClair = (touches: string[]) => touches.map(k => (k === '<Esc>' ? '⎋' : k)).join('');
@@ -92,20 +126,33 @@ export function colonnesDuMouvement(k: string, n: number): number[] {
 }
 
 /* {d}, {c} ou {y} sur les colonnes données ; sens : où écrire ensuite, pour {c}. */
-export function operer(op: string, colonnes: number[], sens: number, txt: string) {
+export function operer(op: string, colonnes: number[], sens: number, txt: string, nom = prendreNomReg()) {
   const r = JEU.r,
     prises = colonnes.filter(cc => (op === 'y' ? OBJETS : RETIRABLES).includes(JEU.M[r][cc])),
     cases = prises.map(cc => ({ t: JEU.M[r][cc], ch: JEU.lettres[r + ',' + cc] || '' }));
   if (!cases.length)
     return annoncer(texte('jeu.ville.operateurs.rien.' + op, { enTouches: enTouches(txt) }), 'ko');
 
-  JEU.reg = cases;
-  JEU.regBloc = null;
+  /* Le trou noir ne garde rien : ni le registre sans nom, ni le 0. Sinon le sans nom suit la dernière écriture,
+     un coffre nommé la reçoit aussi, et seule une copie sans nom remplit le 0. */
+  if (nom !== '_') {
+    JEU.reg = cases;
+    JEU.regBloc = null;
+    if (nom) JEU.regs![nom] = cases;
+    else if (op === 'y') JEU.regs!['0'] = cases;
+  }
+
+  if (op === 'y' && nom === '_')
+    return annoncer(texte('jeu.ville.registres.troNoirRienACopier', { enTouches: enTouches(txt) }), 'ko');
   if (op === 'y') {
     JEU.copie = cases;
     FX.label(txt, JEU.r, JEU.c);
     return annoncer(
-      texte('jeu.ville.operateurs.copie', { enTouches: enTouches(txt), registre: texteRegistre(cases) }),
+      texte(nom ? 'jeu.ville.registres.copie' : 'jeu.ville.operateurs.copie', {
+        enTouches: enTouches(txt),
+        registre: texteRegistre(cases),
+        nom
+      }),
       'ok'
     );
   }
@@ -126,7 +173,10 @@ export function operer(op: string, colonnes: number[], sens: number, txt: string
     [JEU.r, JEU.c] = JEU.entree ? [JEU.entree[0], JEU.entree[1]] : [r - JEU.dir[0], JEU.c - JEU.dir[1]];
   if (!retient(JEU.r, JEU.c)) JEU.entree = null;
   FX.label(txt, JEU.r, JEU.c);
-  const bilan = texte('jeu.ville.operateurs.retire', { enTouches: enTouches(txt), count: cases.length });
+  const bilan = texte(nom === '_' ? 'jeu.ville.registres.retireTroNoir' : 'jeu.ville.operateurs.retire', {
+    enTouches: enTouches(txt),
+    count: cases.length
+  });
   const vide = clics ? ' ' + texte('jeu.ville.operateurs.videDessous') : '';
   if (op === 'c') {
     JEU.ins = { sens, pile: [], txt: '' };
@@ -149,6 +199,7 @@ export function commencerOperateur(k: string, pend: string) {
 export function finirOperateur(k: string) {
   const op = JEU.op!;
   JEU.op = null;
+  const nom = prendreNomReg();
   const n = (op.n ? +op.n : 1) * (JEU.pend ? +JEU.pend : 1),
     txt = op.n + op.k + JEU.pend + k;
   JEU.pend = '';
@@ -157,7 +208,7 @@ export function finirOperateur(k: string) {
       texte('jeu.ville.operateurs.mouvementInconnu', { enTouches: enTouches(txt), op: enTouches(op.k) }),
       'ko'
     );
-  return operer(op.k, colonnesDuMouvement(k, n), 'b0h'.includes(k) ? -1 : 1, txt);
+  return operer(op.k, colonnesDuMouvement(k, n), 'b0h'.includes(k) ? -1 : 1, txt, nom);
 }
 
 /* {x} sur une caisse ou une dalle CLIC : {d}{l}, une seule case. */
@@ -166,14 +217,21 @@ export const retirerSousCursy = (n: number, txt: string) => operer('d', colonnes
 /* {p} pose le registre sur la ligne vide à l’est de Cursy, {P} à l’ouest ; Cursy finit sur la dernière case
    posée, comme le curseur de Vim. Posé à plat, ce qui était une caisse se traverse ; une dalle CLIC reste un piège. */
 export function coller(k: string, n: number, txt: string) {
+  const nom = prendreNomReg();
   if (!JEU.cap.has(k === 'p' ? 'y' : 'P')) return pasEncore(k, k === 'p' ? 'y' : 'P');
   if (retient(JEU.r, JEU.c)) return annoncer(indice(), 'ko');
-  if (!JEU.reg.length) return annoncer(texte('jeu.ville.operateurs.registreVide'), 'ko');
-  if (JEU.regBloc) return collerBloc(k, txt);
+  /* Le registre à poser : un coffre nommé, ou celui sans nom. */
+  const registre = nom ? (nom === '_' ? [] : (JEU.regs![nom] ?? [])) : JEU.reg;
+  if (!registre.length)
+    return annoncer(
+      texte(nom ? 'jeu.ville.registres.coffreVide' : 'jeu.ville.operateurs.registreVide', { nom }),
+      'ko'
+    );
+  if (!nom && JEU.regBloc) return collerBloc(k, txt);
   const sens = k === 'p' ? 1 : -1,
     r = JEU.r,
     c = JEU.c,
-    cases = Array.from({ length: n }, () => JEU.reg).flat();
+    cases = Array.from({ length: n }, () => registre).flat();
   let libres = 0;
   const libre = (cc: number) => estVide(r, cc) || estFaille(r, cc);
   while (libres < cases.length && libre(c + sens * (libres + 1))) libres++;
@@ -192,7 +250,7 @@ export function coller(k: string, n: number, txt: string) {
     else if (x.t === 'C') {
       JEU.M[r][c0 + i] = 'C';
       JEU.lettres[r + ',' + (c0 + i)] = x.ch;
-    } else poserDalle(r, c0 + i, x.t === '=' ? '▪' : x.ch);
+    } else poserDalle(r, c0 + i, x.t === '=' || x.t === 'X' ? '▪' : x.ch);
   });
   JEU.dir = [0, sens];
   /* Cursy avance sur ce qui a été posé, jusqu’à la première case qui ne le porte pas. */
@@ -211,7 +269,8 @@ export function coller(k: string, n: number, txt: string) {
     t += ' ' + texte('jeu.ville.operateurs.tropLong', { count: cases.length - libres });
   else if (libre(c0 + (sens > 0 ? libres : -1))) t += ' ' + texte('jeu.ville.operateurs.tropCourt');
   /* Le piège du registre : un {d} a écrasé ce qu’on venait de copier. */
-  if (JEU.copie && texteRegistre(JEU.copie) !== texteRegistre(JEU.reg)) {
+  /* Poser un coffre nommé n'est jamais ce piège-là : c'est ce qu'on aurait dû faire. */
+  if (!nom && JEU.copie && texteRegistre(JEU.copie) !== texteRegistre(JEU.reg)) {
     t = texte('jeu.ville.operateurs.ecrase', {
       enTouches: enTouches(txt),
       registre: pose,

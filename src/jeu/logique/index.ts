@@ -30,6 +30,8 @@ export * from './zones/marche-operateurs/carte';
 export * from './zones/marche-operateurs/quete';
 export * from './zones/quartier-visuel/carte';
 export * from './zones/quartier-visuel/combats';
+export * from './zones/coffres-registres/carte';
+export * from './zones/coffres-registres/combats';
 export * from './ville/visuel';
 export * from './progression/format';
 export * from './progression/chiffrement';

@@ -36,12 +36,30 @@ export function Hud() {
           {t('interface.ecran.hud.Hud.8')} <b>{texteRegistre(JEU.reg) || t('interface.ecran.hud.Hud.9')}</b>
         </span>
       ) : null}
+      {zoneCourante()?.registres ? <Coffres /> : null}
       {JEU.etoiles ? (
         <span>
           {t('interface.ecran.hud.Hud.6')}
           <span className="etoile">{'★'.repeat(JEU.etoiles)}</span>
         </span>
       ) : null}
+    </span>
+  );
+}
+
+/* Les coffres nommés qui gardent quelque chose, et celui qu'on vient de choisir. */
+function Coffres() {
+  const { t } = useTranslation();
+  const noms = Object.keys(JEU.regs || {})
+      .filter(n => JEU.regs![n].length)
+      .sort(),
+    liste =
+      noms.map(n => `"${n} ${texteRegistre(JEU.regs![n])}`).join('  ') || t('interface.ecran.hud.Hud.11'),
+    attente = JEU.nomReg && JEU.nomReg !== '?' ? '"' + JEU.nomReg : JEU.nomReg === '?' ? '"' : '';
+  return (
+    <span className="registre" aria-label={t('interface.ecran.hud.Hud.10', { liste })}>
+      {t('interface.ecran.hud.Hud.10', { liste: '' })} <b>{liste}</b>
+      {attente ? <i> {attente}…</i> : null}
     </span>
   );
 }

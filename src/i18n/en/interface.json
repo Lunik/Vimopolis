@@ -103,7 +103,9 @@
         "6": "Sim ",
         "7": "Register: {{reg}}",
         "8": "Reg.",
-        "9": "empty"
+        "9": "empty",
+        "10": "Vaults: {{liste}}",
+        "11": "none"
       }
     },
     "ligneMode": {

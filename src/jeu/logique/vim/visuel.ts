@@ -177,7 +177,7 @@ function operer(v: Vim, k: string, n: number, toks: string[], arg?: string) {
   const genre = p.genre;
   const L = v.L;
   if (k === 'y') {
-    prendre(v, p);
+    prendre(v, p, true);
     const enHaut = v.r === p.r1;
     sortirDuVisuel(v);
     /* Par lignes, le curseur garde sa colonne s’il était sur la première ligne, sinon il va au début. */
@@ -326,23 +326,26 @@ export function appliquer(v: Vim, k: string, p: Plage, n: number, arg?: string):
 const supprimeTout = (p: Plage, L: string[]) => p.r1 === 0 && L.length === 1;
 
 /* Met le contenu de la plage dans le registre. */
-function prendre(v: Vim, p: Plage) {
+function prendre(v: Vim, p: Plage, copie = false) {
   const L = v.L;
   if (p.genre === 'V') {
-    v.prendre(L.slice(p.r1, p.r2 + 1).join('\n'), true);
+    v.prendre(L.slice(p.r1, p.r2 + 1).join('\n'), true, copie);
     return;
   }
 
   if (p.genre === 'b') {
     const morceaux = [];
     for (let r = p.r1; r <= p.r2; r++) morceaux.push(L[r].slice(p.c1, p.fin ? undefined : p.c2 + 1));
-    v.prendre(morceaux.join('\n'));
-    v.regBloc = true;
-    v.largeurBloc = p.fin ? Math.max(...morceaux.map(m => m.length)) : p.c2 - p.c1 + 1;
+    v.prendre(
+      morceaux.join('\n'),
+      false,
+      copie,
+      p.fin ? Math.max(...morceaux.map(m => m.length)) : p.c2 - p.c1 + 1
+    );
     return;
   }
 
-  v.prendre(texteParCaracteres(L, p));
+  v.prendre(texteParCaracteres(L, p), false, copie);
 }
 
 /* Par caractères, la sélection prend le saut de ligne quand elle déborde du bout de sa dernière ligne. */

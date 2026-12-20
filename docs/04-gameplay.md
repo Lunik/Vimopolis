@@ -44,6 +44,10 @@ Un combat est une petite émulation de Vim, sur une ligne ou sur plusieurs pour 
 | Inverti | la casse retournée | pARIS → Paris | <kbd>~</kbd> | |
 | Botnet | la même faute sur plusieurs lignes | clic ouvrir, clic lire… → ouvrir, lire… | <kbd>.</kbd>, plus tard <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> | zone 3, prévu, objectif 8 frappes |
 | Le Répétiteur (boss) | des annonces répétées | etal("souris") ×4 → etal("clavier") ×3 | <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd>, <kbd>.</kbd>, <kbd>d</kbd><kbd>d</kbd> ou <kbd>c</kbd><kbd>j</kbd> | zone 3, prévu, objectif 27 frappes |
+| Doublon | deux lignes échangées | pont / rue / rail → rail / rue / pont | <kbd>2</kbd><kbd>d</kbd><kbd>d</kbd>, <kbd>p</kbd>, <kbd>"</kbd><kbd>a</kbd> | zone 5, objectif 7 frappes |
+| Fantôme | une ligne de trop qui se fait passer pour une autre | pont / rail / bug → pont / rail / pont / rail | <kbd>2</kbd><kbd>y</kbd><kbd>y</kbd>, <kbd>P</kbd>, <kbd>d</kbd><kbd>d</kbd> | zone 5, objectif 7 frappes |
+| Écrasé | une copie aplatie par une coupe | pont / bug / rail → pont / rail / pont | <kbd>y</kbd><kbd>y</kbd>, <kbd>d</kbd><kbd>d</kbd>, <kbd>"</kbd><kbd>0</kbd><kbd>p</kbd> | zone 5, objectif 8 frappes |
+| L’Archiviste (boss) | des lignes rangées dans le désordre | pont / rail / bug / toit → toit / pont / rail / toit | <kbd>d</kbd><kbd>d</kbd>, <kbd>y</kbd><kbd>y</kbd>, <kbd>P</kbd>, <kbd>"</kbd><kbd>0</kbd> | zone 5, objectif 9 frappes |
 
 ## Les simulateurs
 
@@ -67,7 +71,7 @@ Des mini-jeux cachés dans la ville. Chacun isole une notion de Vim dans une rè
 ## Les frappes et les étoiles
 
 - Le HUD affiche le compteur de **frappes** de la zone. Comptent les touches en ville, en combat et en simulation ; lire un dialogue et l’écran de fin sont gratuits.
-- **Étoile d’argent** : zone terminée. **Étoile d’or** : terminée sous le seuil de frappes de la zone (53 pour Petit-Octet, 86 pour le District Insertion, 148 pour le Marché des Opérateurs). Le seuil n’est pas le minimum possible : c’est une bonne route de référence plus 10 % de marge, et le record reste à battre.
+- **Étoile d’argent** : zone terminée. **Étoile d’or** : terminée sous le seuil de frappes de la zone (53 pour Petit-Octet, 86 pour le District Insertion, 148 pour le Marché des Opérateurs, 101 pour le Quartier Visuel, 92 pour les Coffres des Registres). Le seuil n’est pas le minimum possible : c’est une bonne route de référence plus 10 % de marge, et le record reste à battre.
 - Le menu **☰ Zones** (<kbd>j</kbd> <kbd>k</kbd> <kbd>Entrée</kbd> <kbd>Échap</kbd>) permet de rejouer une zone terminée et garde le record de chaque zone dans le navigateur.
 - L’écran de fin résume la partie et propose « Copier mon score ».
 

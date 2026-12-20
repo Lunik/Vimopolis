@@ -77,7 +77,11 @@ export const ZONES: ZoneListee[] = [
     },
     get notions() {
       return texte('jeu.zones.liste.registres.notions');
-    }
+    },
+    seuil: 92,
+    /* Les objectifs des quatre combats (7 + 7 + 8 + 9), sans compter un seul pas. */
+    plancher: 31,
+    jouable: true
   },
   {
     id: 'spire',

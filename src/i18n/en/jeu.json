@@ -160,7 +160,10 @@
         ".": "Ping farms it at the entrance of the Greenhouse.",
         "y": "Root’s terminal, at the Auction Floor, installs it.",
         "P": "Néko-chan adds it, after Root.",
-        "c": "The Usurper glitch keeps the rewiring module on itself."
+        "c": "The Usurper glitch keeps the rewiring module on itself.",
+        "\"": "Ping installs it, from his bag, at the entrance of the vault hall.",
+        "\"0": "Root’s terminal, south of the hall, installs it.",
+        "\"_": "Néko-chan adds it, after Root."
       },
       "attente": "{{enTouches}}… waits for a motion: {w}, {b}, {$}, {0}, or the same key for the whole street. {Échap} cancels.",
       "mouvementInconnu": "{{enTouches}}: {{op}} waits for a motion ({w}, {b}, {$}, {0}, {h}, {l}), or {{op}} a second time.",
@@ -268,6 +271,18 @@
         "fini_other": "Normal mode. {{count}} tiles written as a block; Cursy goes back to the top of the block.{{indice}}",
         "touche": "In block insert: letters, then {Échap}."
       }
+    },
+    "registres": {
+      "attente": "{\"} waits for the name of a vault: a letter, {0} (the last copy) or {_} (the black hole). {Échap} cancels.",
+      "inconnu": "{{enTouches}}: that is not a vault. A letter from {a} to {z}, {0} or {_}.",
+      "choisi": "Vault {{nom}}. {y} copies into it, {d} cuts into it, {p} lays it down.",
+      "zero": "Vault {0}: the last copy, which {d} never overwrites. {p} lays it down.",
+      "troNoir": "The black hole: {d} and {c} throw what they take into it, and nothing else is overwritten.",
+      "troNoirRienACopier": "{{enTouches}}: the black hole keeps nothing, so there is nothing to copy.",
+      "retireTroNoir_one": "{{enTouches}}: one square removed, swallowed by the black hole.",
+      "retireTroNoir_other": "{{enTouches}}: {{count}} squares removed, swallowed by the black hole.",
+      "copie": "{{enTouches}}: “{{registre}}” copied into vault {{nom}}. Nothing else overwrites it.",
+      "coffreVide": "Vault {{nom}} is empty: nothing was stored in it."
     }
   },
   "zones": {
@@ -719,7 +734,7 @@
       },
       "registres": {
         "nom": "Register Vaults",
-        "notions": "{\"}{a}, {q}{a}…{@}{a}, {m}{a}"
+        "notions": "{\"}{a}, {\"}{0}, {\"}{_}"
       },
       "spire": {
         "nom": "Command Spire",
@@ -1158,6 +1173,171 @@
         "5": ["{o} jumps to the other end of the selection. To fix the start without starting over."],
         "6": ["Neko-chan loves roofs. There is room to nap up there."]
       }
+    },
+    "coffresRegistres": {
+      "carte": {
+        "pont": "SPAN",
+        "rail": "RAIL"
+      },
+      "introduction": {
+        "1": [
+          "Register Vaults, 06:31. Under the Big Screen, the Famiglia’s strongrooms: lockers as far as the eye can see, each with its own letter.",
+          "Don Puntatore stores “everything people copy” there. On a single shelf: every new copy overwrites the last."
+        ],
+        "2": [
+          "Benvenuto to the Vaults, piccolo. Here, we keep everything.",
+          "Well, almost: one shelf for everybody is easier to watch. Ma whoever copies too much, he overwrites.",
+          "My trapped lockers block the street. One {d} to tear them out… and bam, your copy is gone. Ha, ha!"
+        ],
+        "3": [
+          "Your routines from the first four districts are installed: counts, {x}, {w}, Insert, operators, register, {.} and Visual.",
+          "Ping is waiting at the entrance of the hall, with his bag. Stand on him, then {K}."
+        ]
+      },
+      "ping": {
+        "parlerAPing": {
+          "1": [
+            "Nǐ hǎo, Cursy! See the trapped lockers on the street? Every {d} fills Puntatore’s single shelf: your copy drops through the trapdoor.",
+            "Me, I put everything in my bag, pocket by pocket. One pocket, one name, and nothing overwrites a pocket.",
+            "Type {\"} then a letter before {y}, {d} or {p}: {\"}{a}{y}{w} copies into vault {a}, {\"}{a}{p} lays it down. Xièxie!"
+          ],
+          "2": "New routine: {\"} + letter, the named vaults",
+          "3": [
+            "One vault per span: {\"}{a} for “SPAN”, {\"}{b} for “RAIL”. Then you tear out the lockers at your leisure."
+          ],
+          "4": ["Stand on a vault with {K}: it tells you what it keeps."],
+          "5": [
+            "In Vim, a lowercase letter replaces what the register holds. A capital appends: {\"}{Maj}{a}, but that is for another chapter."
+          ],
+          "6": [
+            "In my bag, I have twenty-six pockets. Puntatore has twenty-six vaults. I wonder who copied whom."
+          ]
+        }
+      },
+      "acces": {
+        "D": {
+          "1": ["The Famiglia elevator is out of order: it only goes up in Puntatore’s dreams."]
+        },
+        "P": {
+          "1": ["Root’s terminal lights up. A smell of burnt coffee comes out of the fan."],
+          "2": [
+            "Cursy. Ping gave you the named vaults. There are two others, and they are not letters.",
+            "{\"}{0}: vault zero. It keeps the last thing you copied with {y}, and never what a cut took. {y}{w}, then {d}{w}, then {\"}{0}{p}: your copy is still there.",
+            "As in Vim, {d} and {c} overwrite the unnamed register. Zero, never."
+          ],
+          "3": "New routine: {\"}{0}, the last copy",
+          "4": [
+            "*slurp* And {\"}{_}, the black hole! What {d} or {c} throws in vanishes without overwriting anyone: not the unnamed register, not zero, not a vault.",
+            "{\"}{_}{d}{w} throws away without overwriting anything. Néko-chan finds that tidy ♡"
+          ],
+          "5": "New routine: {\"}{_}, the black hole",
+          "6": [
+            "Vaults are like drawers: you never have enough, but you always remember what you put where."
+          ],
+          "7": ["No {\"}{Maj}{a} for now: appending to a vault is for another chapter."],
+          "8": ["If in doubt: {\"}{0}{p} lays down your last copy, whatever happened in between."]
+        },
+        "K": {
+          "plein": "Vault {{nom}}: “{{registre}}”.",
+          "vide": "Vault {{nom}}: empty. {\"}{{nom}}{y} and a motion store a copy in it."
+        },
+        "E": {
+          "1": [
+            "The airlock does not open. On the Archives panel, a line blinks: “filing in progress”.",
+            "The Archivist is jamming the mechanism."
+          ],
+          "2": ["The airlock opens. The Archives go dark, one by one, like drawers being shut."],
+          "3": [
+            "Well done, piccolo. You filed, you named. My Archivist has nothing left to say.",
+            "Ma what you are looking for, how do you find it? At the Command Spire, you no longer copy: you search, and rewrite a whole district at once.",
+            "Arrivederci… — End of chapter 5."
+          ]
+        }
+      },
+      "rencontres": {
+        "rencontre": {
+          "r3": [
+            "Alert: Twin glitch detected!",
+            "Two lines swapped places, and it loves it. {2}{d}{d} cuts two, {p} lays them back. A vault ({\"}{a}) keeps a cut while {d} makes others."
+          ],
+          "r1": [
+            "Alert: Phantom glitch detected!",
+            "It haunts one line too many and passes for another. Copy before cutting: {2}{y}{y}, {P}, then {d}{d}. A vault ({\"}{a}{2}{y}{y}) keeps the copy safe, for two keystrokes more."
+          ],
+          "r2": [
+            "Alert: Flattened glitch detected!",
+            "It flattens everything you copy. But {\"}{0} keeps the last copy: {y}{y}, {d}{d}, then {\"}{0}{p}."
+          ],
+          "puntatore": [
+            "Twenty-six vaults, piccolo. And my Archivist knows them all.",
+            "He files everything you copy. Ma when he is wrong, he files everything in the wrong order."
+          ],
+          "archiviste": [
+            "archives: span rail roof… — filing in progress",
+            "Its text is its file. Each line put in the right place puts a drawer back in order."
+          ]
+        },
+        "victoire": {
+          "r3": "Twin glitch debugged! The main street leads to the trapped lockers.",
+          "r1": "Phantom glitch debugged! The gallery leads to the second rift.",
+          "r2": "Flattened glitch debugged! The east wing leads to the Archives.",
+          "archiviste": [
+            "Mamma mia… My Archivist. He is filing his own drawers now.",
+            "Go, take the airlock. Ma at the Command Spire, you will not copy anything: you will search."
+          ],
+          "archivisteAnnonce": "The Archivist is debugged! The Archives airlock is unlocked."
+        },
+        "defaite": {
+          "1": ["Ha, ha! You copied, you cut, and you lost everything. The single shelf, that is life."],
+          "2": [
+            "Ping brought you back to the hall entrance, with his bag. Your integrity is recompiled, and what you fixed stays fixed.",
+            "Name your copy before you cut: it will wait for you."
+          ]
+        }
+      },
+      "quete": {
+        "queteCoffresRegistres": {
+          "fin": "Chapter 5 complete. Next district: the Command Spire.",
+          "insertion": "Insert mode: write, then {Échap}",
+          "coffre": "A vault is chosen: {y}, {d}, {c}, {p} or {P}, or {Échap} to forget it",
+          "operateur": "An operator is waiting for its motion: {w}, {b}, {$}, {0}…",
+          "ping": "Find Ping, at the entrance of the hall ({K})",
+          "terminal": "Read Root’s terminal, south of the hall ({K})",
+          "doublon": "Debug the Twin glitch, at the start of the main street",
+          "casiers": "Tear out the trapped lockers: copy “SPAN” into a vault ({\"}{a}{y}{w}) first, then {d}{w} on them",
+          "pont": "Lay “SPAN” across the first rift: {\"}{a}{p} from its west edge",
+          "casierGalerie": "Copy “RAIL” into a vault ({\"}{b}{y}{w}), then tear out the gallery locker with {d}{w}",
+          "fantome": "Debug the Phantom glitch, at the edge of the second rift",
+          "rail": "Lay “RAIL” across the second rift: {\"}{b}{p} from its west edge",
+          "ecrase": "Debug the Flattened glitch, in the east wing",
+          "archiviste": "Debug the Archivist, in the Archives",
+          "sas": "Take the Archives airlock"
+        },
+        "indiceCoffresRegistres": {
+          "casier": "A trapped locker holds Cursy. {d}{w} tears it out, but overwrites the unnamed register: store what you need in a vault first.",
+          "casierSansD": "A trapped locker holds Cursy.",
+          "coffre": "A vault: {K} tells you what it keeps.",
+          "troncon": "An engraved footbridge span: {y}{w} copies it.",
+          "tronconCoffre": "An engraved span: {\"}{a}{y}{w} copies it into vault {a}, safe from a {d}.",
+          "faille": "The rift cannot be written over: only an already written tile holds there. Copy a span, then {p} here.",
+          "failleRegistre": "The rift: lay a copied span across it. {p} lays the unnamed register, {\"}{a}{p} vault {a}, {\"}{0}{p} the last copy.",
+          "coffresPleins": "Your vaults are full: {\"}{a}{p} or {\"}{b}{p} lay what they keep."
+        },
+        "lieuCoffresRegistres": {
+          "archives": "The Archives",
+          "aileEst": "The east wing",
+          "faille2": "The second rift",
+          "galerie": "The gallery",
+          "faille1": "The first rift",
+          "ascenseur": "The Famiglia elevator",
+          "terminal": "Root’s terminal",
+          "rue": "The locker street",
+          "hall": "The vault hall"
+        }
+      },
+      "regles": {
+        "conseil": "Keep each copy in its own vault: {\"}{a}{y}…, {\"}{b}{y}… before tearing anything out, and {\"}{_} to throw away without overwriting."
+      }
     }
   },
   "combats": {
@@ -1238,6 +1418,30 @@
       "src": "golem:\n#wake()\n#CARRY(SLAB)\n#walk()\nMOUSE MOUSE",
       "tgt": "golem:\n  wake()\n  carry(slab)\n  walk()",
       "lecon": "All of Visual: a block replaced at once, case flipped, lines shifted. And Visual does not always win: {dd} is still the shortest way to drop one line."
+    },
+    "r3": {
+      "nom": "Twin glitch",
+      "src": "span\nstreet\nrail",
+      "tgt": "rail\nstreet\nspan",
+      "lecon": "Swapping two lines: {2}{d}{d} cuts two, {p} lays them back, {d}{d} then {p} files the last one. A vault ({\"}{a}) keeps one cut while {d} makes others."
+    },
+    "r1": {
+      "nom": "Phantom glitch",
+      "src": "span\nrail\nbug",
+      "tgt": "span\nrail\nspan\nrail",
+      "lecon": "Copy first, cut after: {2}{y}{y} then {P}, and {d}{d} on the extra line loses nothing. With a vault, {\"}{a}{2}{y}{y} then {\"}{a}{P} do it safely, for two keystrokes more."
+    },
+    "r2": {
+      "nom": "Flattened glitch",
+      "src": "span\nbug\nrail",
+      "tgt": "span\nrail\nspan",
+      "lecon": "{\"}{0} keeps the last copy, which {d} never overwrites: {y}{y}, {d}{d}, then {\"}{0}{p}. It is also the shortest route."
+    },
+    "archiviste": {
+      "nom": "Glitch · the Archivist",
+      "src": "span\nrail\nbug\nroof",
+      "tgt": "roof\nspan\nrail\nroof",
+      "lecon": "All together: cut the extra line, copy, put it back where it belongs. Registers ({\"}{0}, {\"}{a}) make the route safe; here, the shortest does not need them."
     }
   },
   "progression": {

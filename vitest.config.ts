@@ -13,6 +13,7 @@ const EN_AUSSI = [
   'parcours-operateurs',
   'combats-visuel',
   'parcours-visuel',
+  'parcours-registres',
   'etoiles'
 ];
 
