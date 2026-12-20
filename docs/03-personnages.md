@@ -88,6 +88,7 @@ La planche illustrée est sur le site : [personnages](https://lunik.github.io/Vi
 | District Insertion | la **lacune**, qui mange des lettres ; le **tronqueur**, qui coupe les mots par les deux bouts | la **Boucle infinie**, un anneau, une boucle sans condition ni sortie |
 | Marché des Opérateurs | le **Swap**, qui intervertit les lettres ; l’**Usurpateur**, qui remplace des mots par les siens ; le **Botnet**, qui colle le même mot devant chaque ligne | le **Répétiteur**, le commissaire-priseur qui répète chaque annonce |
 | Quartier Visuel | l’**Inverti**, qui change la casse ; le **Décaleur**, qui fait tomber l’indentation ; **Colonne**, qui plante un « # » au début de chaque ligne, endormi dans un cadre de la Famiglia | le **Golem**, une silhouette en blocs dont le texte est le corps : chaque réparation remet un membre en place |
+| Coffres des Registres | le **Doublon**, deux lignes qui s’échangent ; le **Fantôme**, un spectre à frange ; l’**Écrasé**, une plaque aplatie | l’**Archiviste**, un classeur à trois tiroirs, qui range les lignes dans le désordre |
 
 - **Thème** : mi mineur, 140, un arpège de carré qui bégaie et monte d’un demi-ton, sur la caisse de combat.
 

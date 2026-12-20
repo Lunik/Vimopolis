@@ -46,6 +46,10 @@ export function touchesApprises() {
     s.add('<Ctrl>');
     aj('vjGdc~gV>');
   }
+  /* Les Coffres des Registres. */
+  if (JEU.cap.has('"')) aj('"');
+  if (JEU.cap.has('"_')) aj('_');
+  if (enCombat('r2')) aj('"0');
   if (enCombat('o1')) aj('fxp');
   if (enCombat('o2')) aj('wc');
   if (enCombat('o3')) aj('dwj.');

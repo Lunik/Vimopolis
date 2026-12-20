@@ -1,0 +1,18 @@
+départ         | monde (12,2) reg ∅ "a=∅ "b=∅ "0=∅ | Find Ping, at the entrance of the hall ({K}) | 
+ping           | monde (12,3) reg ∅ "a=∅ "b=∅ "0=∅ | Read Root’s terminal, south of the hall ({K}) | New routine: {"} + letter, the named vaults
+terminal       | monde (13,8) reg ∅ "a=∅ "b=∅ "0=∅ | Debug the Twin glitch, at the start of the main street | New routine: {"}{_}, the black hole
+r3 fin         | monde (7,3) reg ∅ "a=∅ "b=∅ "0=∅ | Tear out the trapped lockers: copy “SPAN” into a vault ({"}{a}{y}{w}) first, then {d}{w} on them | Twin glitch debugged! The main street leads to the trapped lockers.
+PONT           | monde (4,4) reg ∅ "a=∅ "b=∅ "0=∅ | Tear out the trapped lockers: copy “SPAN” into a vault ({"}{a}{y}{w}) first, then {d}{w} on them | {l} · An engraved span: {"}{a}{y}{w} copies it into vault {a}, safe from a {d}.
+"ayw           | monde (4,4) reg SPAN "a=SPAN "b=∅ "0=∅ | Tear out the trapped lockers: copy “SPAN” into a vault ({"}{a}{y}{w}) first, then {d}{w} on them | {yw}: “SPAN” copied into vault a. Nothing else overwrites it.
+"byw           | monde (10,4) reg RAIL "a=SPAN "b=RAIL "0=∅ | Tear out the trapped lockers: copy “SPAN” into a vault ({"}{a}{y}{w}) first, then {d}{w} on them | {yw}: “RAIL” copied into vault b. Nothing else overwrites it.
+casier         | monde (7,6) reg RAIL "a=SPAN "b=RAIL "0=∅ | Tear out the trapped lockers: copy “SPAN” into a vault ({"}{a}{y}{w}) first, then {d}{w} on them | {3l} · A trapped locker holds Cursy. {d}{w} tears it out, but overwrites the unnamed register: store what you need in a vault first.
+dw             | monde (7,6) reg ▪▪▪▪ "a=SPAN "b=RAIL "0=∅ | Lay “SPAN” across the first rift: {"}{a}{p} from its west edge | {dw}: 4 squares removed, sent to the register.
+"ap            | monde (7,13) reg ▪▪▪▪ "a=SPAN "b=RAIL "0=∅ | Copy “RAIL” into a vault ({"}{b}{y}{w}), then tear out the gallery locker with {d}{w} | {p}: “SPAN” laid on the empty line.
+casier 2       | monde (7,14) reg ▪ "a=SPAN "b=RAIL "0=∅ | Debug the Phantom glitch, at the edge of the second rift | {dw}: one square removed, sent to the register.
+r1 fin         | monde (7,15) reg ▪ "a=SPAN "b=RAIL "0=∅ | Lay “RAIL” across the second rift: {"}{b}{p} from its west edge | Phantom glitch debugged! The gallery leads to the second rift.
+"bp            | monde (7,19) reg ▪ "a=SPAN "b=RAIL "0=∅ | Debug the Flattened glitch, in the east wing | {p}: “RAIL” laid on the empty line.
+aile est       | monde (7,20) reg ▪ "a=SPAN "b=RAIL "0=∅ | Debug the Flattened glitch, in the east wing | {l} · Your vaults are full: {"}{a}{p} or {"}{b}{p} lay what they keep.
+r2 fin         | monde (7,21) reg ▪ "a=SPAN "b=RAIL "0=∅ | Debug the Archivist, in the Archives | Flattened glitch debugged! The east wing leads to the Archives.
+archiviste fin | monde (4,23) reg ▪ "a=SPAN "b=RAIL "0=∅ | Take the Archives airlock | The Archivist is debugged! The Archives airlock is unlocked.
+sas            | monde (3,23) reg ▪ "a=SPAN "b=RAIL "0=∅ | Chapter 5 complete. Next district: the Command Spire. | Zone cleared in 83 keystrokes.
+frappes 83

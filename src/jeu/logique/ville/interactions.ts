@@ -10,6 +10,9 @@ export function lancerZone(zone?: string) {
   /* Le mode Visuel et le registre en bloc n’existent qu’au Quartier Visuel : on ne les emporte pas ailleurs. */
   JEU.vis = null;
   JEU.regBloc = null;
+  /* Les coffres n'existent qu'aux Coffres des Registres : on ne les emporte pas ailleurs. */
+  JEU.regs = {};
+  JEU.nomReg = null;
   (REGLES[zone] || REGLES['bas-tampon']).reset();
 }
 

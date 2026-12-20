@@ -105,7 +105,9 @@
         "6": "Sim ",
         "7": "Registre : {{reg}}",
         "8": "Reg.",
-        "9": "vide"
+        "9": "vide",
+        "10": "Coffres : {{liste}}",
+        "11": "aucun"
       }
     },
     "ligneMode": {

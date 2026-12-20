@@ -227,6 +227,10 @@ export interface Jeu {
   regBloc?: { h: number; w: number } | null;
   /** Le mode Visuel dans la ville, ou null. */
   vis?: VisuelVille | null;
+  /** Les coffres de la ville (Coffres des Registres) : les registres a à z, et le 0, que seule une copie sans nom remplit. */
+  regs?: Record<string, CaseCopiee[]>;
+  /** Le coffre demandé par {"} : « ? » tant que son nom n'est pas tapé, puis la lettre, {0} ou {_}. null hors d'une commande. */
+  nomReg?: string | null;
   /** Ce que {y} a copié en dernier : si un {d} l’a écrasé dans le registre, le {p} suivant le dit. */
   copie: CaseCopiee[] | null;
   /** Les touches du dernier changement, que {.} rejoue. */
@@ -272,6 +276,8 @@ export interface RegleZone {
   operateurs?: boolean;
   /** Le mode Visuel ({v}, {V}, {Ctrl}{v}) existe-t-il dans la ville ? */
   visuel?: boolean;
+  /** Les registres nommés ({"}{a}, {"}{0}, {"}{_}) existent-ils dans la ville ? */
+  registres?: boolean;
   /** Les cadres de la Famiglia, à briser par une sélection exacte. */
   cadres?: Cadre[];
   /** Les rangées décalées, que {<} et {>} déplacent. */

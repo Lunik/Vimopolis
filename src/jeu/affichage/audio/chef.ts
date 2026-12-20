@@ -61,7 +61,7 @@ export const VIDE: Instantane = {
 };
 
 /* Les combats de boss ont leur propre piste (le thème de Don Puntatore). */
-const BOSS = new Set(['boucle', 'repetiteur', 'golem', 'puntatore']);
+const BOSS = new Set(['boucle', 'repetiteur', 'golem', 'archiviste', 'puntatore']);
 
 /* Ce qui joue : un thème (« menu », l'identifiant d'une zone, ou « perso:root » pour un personnage) et sa couche.
    Le menu et l'accueil ont leur propre musique ; en jeu, c'est celle de la zone, sauf pendant un dialogue :

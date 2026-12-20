@@ -8,7 +8,7 @@ Chaque quartier enseigne une famille de commandes et la transforme en routine. L
 | 2 | **District Insertion** | <kbd>i</kbd> <kbd>a</kbd> <kbd>Maj</kbd><kbd>a</kbd> <kbd>Maj</kbd><kbd>i</kbd> <kbd>o</kbd> <kbd>Maj</kbd><kbd>o</kbd>, <kbd>Échap</kbd> | écrire des passerelles dans les lignes vides, ouvrir des lignes | la Boucle infinie, qui n’échappe jamais | jouable |
 | 3 | **Marché des Opérateurs** | <kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + mouvements, objets de texte, <kbd>.</kbd> | découper, copier, recâbler, rejouer un geste | le Répétiteur | jouable |
 | 4 | **Quartier Visuel** | <kbd>v</kbd> <kbd>Maj</kbd><kbd>v</kbd> <kbd>Ctrl</kbd><kbd>v</kbd>, <kbd>~</kbd>, <kbd>&gt;</kbd> <kbd>&lt;</kbd>, insertion en bloc | choisir avant d’agir, réaligner des rangées, déplacer des pans entiers d’immeubles | le Golem | jouable |
-| 5 | Coffres des Registres | <kbd>"</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>, marques <kbd>m</kbd><kbd>a</kbd> | mémoires nommées, drone qui rejoue vos gestes | l’Archiviste | à venir |
+| 5 | **Coffres des Registres** | <kbd>"</kbd><kbd>a</kbd>, <kbd>"</kbd><kbd>0</kbd>, <kbd>"</kbd><kbd>_</kbd> (puis, plus tard, <kbd>"</kbd><kbd>Maj</kbd><kbd>a</kbd>, macros <kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd> et marques <kbd>m</kbd><kbd>a</kbd>) | mémoires nommées qu’une coupe n’écrase pas | l’Archiviste | jouable |
 | 6 | Spire de Commande | <kbd>/</kbd>, `:s`, `:g`, `:normal` | se téléporter par recherche, réécrire tout un quartier | Don Puntatore | à venir |
 
 ## Petit-Octet, la zone 1
@@ -329,3 +329,163 @@ Les objectifs des combats suivent le minimum prouvé. Or le Visuel coûte souven
 - **<kbd>Maj</kbd><kbd>v</kbd><kbd>d</kbd> doit-il effondrer une rangée**, la carte remontant d’une ligne comme dans Vim ? C’est spectaculaire, mais lourd pour le rendu.
 - **<kbd>g</kbd><kbd>v</kbd> dans la ville** (rallumer la dernière sélection) n’existe pas encore. Ping s’y prête : « du loot gratuit, encore ».
 - **Le Grand Écran** n’est dessiné que par le logo de la Famiglia au-dessus de la place.
+
+
+## Les Coffres des Registres, la zone 5
+
+> **En conception.** Rien de cette zone n’est encore dans le jeu : cette section fixe la règle, la carte, le déroulé et les combats avant d’écrire le moindre code. Les textes et les objectifs des combats sont indicatifs ; ils seront figés en jouant chaque route dans Vim 9, comme pour le Golem.
+
+Sous le Grand Écran, les chambres fortes de la Famiglia. Don Puntatore y a rangé « tout ce que les gens copient » dans **une seule étagère** : chaque nouvelle copie écrase la précédente, et plus personne ne retrouve rien. Les Coffres, eux, sont des casiers en métal portant chacun une lettre, `a`, `b`, `c`… Ils appartiennent à celui qui les nomme, et rien ne les écrase.
+
+Au Marché, un seul registre, et un piège : un <kbd>d</kbd> de trop effaçait la copie. Ici, la parade.
+
+### La règle de la zone
+
+> **Une copie qu’on nomme ne s’écrase plus.**
+
+<kbd>"</kbd> suivi d’une lettre, avant une commande, choisit le coffre. Le HUD affiche les coffres remplis (`"a PONT`, `"b RAIL`…), et la touche en attente passe de « d… » à « "a… ».
+
+| Touches | Dans la ville |
+|---|---|
+| <kbd>"</kbd><kbd>a</kbd><kbd>y</kbd> + mouvement | copier dans le coffre `a` : rien d’autre ne l’écrase |
+| <kbd>"</kbd><kbd>a</kbd><kbd>d</kbd> / <kbd>"</kbd><kbd>a</kbd><kbd>c</kbd> + mouvement | couper dans le coffre `a`. Comme dans Vim, la coupe reste aussi dans le registre sans nom |
+| <kbd>"</kbd><kbd>a</kbd><kbd>p</kbd> / <kbd>"</kbd><kbd>a</kbd><kbd>Maj</kbd><kbd>p</kbd> | poser le contenu du coffre `a`, à l’est / à l’ouest de Cursy |
+| <kbd>"</kbd><kbd>0</kbd><kbd>p</kbd> | poser **la dernière copie**, que <kbd>d</kbd> et <kbd>c</kbd> n’écrasent jamais. C’est la parade directe au piège du « PONT », sans avoir rien nommé |
+| <kbd>"</kbd><kbd>_</kbd><kbd>d</kbd> / <kbd>"</kbd><kbd>_</kbd><kbd>c</kbd> + mouvement | couper dans **le trou noir** : le texte disparaît et aucun registre n’est touché, ni le sans nom, ni `"0`, ni un coffre. Rien à poser ensuite |
+| <kbd>p</kbd> sans nom | inchangé : pose le registre sans nom, donc la dernière copie **ou** la dernière coupe |
+
+Dans Vim, `"0` ne reçoit que les copies (<kbd>y</kbd>) ; les coupes (<kbd>d</kbd>, <kbd>c</kbd>) n’y touchent pas. Le jeu suit Vim à la lettre, et c’est la preuve par les tests contre Vim 9 qui fera foi.
+
+On démarre avec toutes les routines des quatre premières zones. **Une routine gagnée dans la zone N ne marche pas dans les zones précédentes** : <kbd>"</kbd> n’existe ni au Marché ni au Quartier Visuel, même en rejouant ces zones depuis le menu. C’est le drapeau `RegleZone.registres` qui l’allume, et `lancerZone` qui le remet à zéro. Les macros (<kbd>q</kbd><kbd>a</kbd>…<kbd>@</kbd><kbd>a</kbd>) et les marques (<kbd>m</kbd><kbd>a</kbd>) viendront dans un chapitre à part : cette zone ne parle que de registres.
+
+### Le plan
+
+```
+ LE HALL DES COFFRES                 │ faille 1 │            L’AILE EST
+                                     │          │
+ Ascenseur ── hall : Ping, coffre a ════════════ galerie : Fantôme, coffre b (RAIL)
+    │              │                 │          │                 │
+ casiers piégés ── salle d’écrasement             │            faille 2 ══ Écrasé
+ (d écrase tout)   (terminal, "0)    │          │                 │
+    │                                │          │            Archives : l’Archiviste, sas (sortie)
+ Doublon : l’échange de lignes ──────────────────────────────────────┘
+```
+
+Deux failles, deux tronçons différents : « PONT » pour la première, « RAIL » pour la seconde. Une rangée de **casiers piégés** barre le hall : il faut la défaire avec <kbd>d</kbd>, qui écraserait la copie du tronçon. Le joueur doit donc **copier les deux tronçons dans deux coffres avant d’y toucher**, puis les poser chacun à sa faille.
+
+### Déroulé
+
+1. **Sortir de l’ascenseur** et retrouver Ping, qui a fait le déplacement avec son sac : il y range « plein de trucs », chacun dans sa poche. Il installe <kbd>"</kbd> : « Donne un nom à ta copie, et elle t’attendra. »
+2. **Copier le tronçon « PONT »** dans le coffre `a`, avec <kbd>"</kbd><kbd>a</kbd><kbd>y</kbd> et le mouvement que la carte impose (<kbd>$</kbd>, <kbd>y</kbd><kbd>y</kbd>…).
+3. **Défaire les casiers piégés** avec <kbd>d</kbd> : le registre sans nom est écrasé, le coffre `a` tient bon.
+4. **Déboguer le Fantôme**, dans la galerie : il demande de replacer un mot sans l’avoir perdu.
+5. **Copier le tronçon « RAIL »** dans le coffre `b`.
+6. **Lire le terminal de la salle d’écrasement**, qui explique <kbd>"</kbd><kbd>0</kbd> : « Ta dernière copie est toujours là, même après une coupe. »
+7. **Poser « PONT »** sur la première faille : <kbd>"</kbd><kbd>a</kbd><kbd>p</kbd>.
+8. **Déboguer l’Écrasé**, sur l’aile est : récupérer la dernière copie par <kbd>"</kbd><kbd>0</kbd><kbd>p</kbd> après une coupe.
+9. **Poser « RAIL »** sur la seconde faille : <kbd>"</kbd><kbd>b</kbd><kbd>p</kbd>.
+10. **Déboguer le Doublon**, que Ping garde dans la salle de l’échange : deux lignes à intervertir par deux coffres.
+11. **Déboguer l’Archiviste**, dans les Archives, puis **prendre le sas**. Fin du chapitre 5 ; rendez-vous à la Spire de Commande.
+
+La route de référence et l’étoile d’or seront fixées une fois la carte construite.
+
+### Les glitchs
+
+Les objectifs ne sont **pas prouvés minimaux** : le solveur ne connaît pas les registres nommés. Chaque route est vérifiée dans Vim 9 et rejouée par les tests, comme celle du Golem. Les textes ci-dessous sont des exemples ; l’objectif en frappes sera chiffré en jouant la route.
+
+| Glitch | Texte corrompu → texte sain (indicatif) | Une route de référence |
+|---|---|---|
+| Fantôme | *le pont bug* → *le pont pont* | <kbd>w</kbd><kbd>y</kbd><kbd>i</kbd><kbd>w</kbd><kbd>w</kbd><kbd>d</kbd><kbd>i</kbd><kbd>w</kbd><kbd>"</kbd><kbd>0</kbd><kbd>p</kbd> |
+| Écrasé | un mot copié, puis une coupe qui l’aurait écrasé | <kbd>"</kbd><kbd>a</kbd><kbd>y</kbd>…<kbd>d</kbd>…<kbd>"</kbd><kbd>a</kbd><kbd>p</kbd> |
+| Doublon | deux lignes échangées | <kbd>"</kbd><kbd>a</kbd><kbd>d</kbd><kbd>d</kbd>, <kbd>"</kbd><kbd>b</kbd><kbd>d</kbd><kbd>d</kbd>, puis <kbd>"</kbd><kbd>a</kbd><kbd>p</kbd> et <kbd>"</kbd><kbd>b</kbd><kbd>p</kbd> |
+| **L’Archiviste** (boss) | plusieurs lignes à reconstituer depuis plusieurs coffres | à fixer, sur plusieurs lignes |
+
+**L’Archiviste**, le boss. Son texte est son fichier : chaque ligne rangée au bon endroit remet un tiroir en ordre. Le combat demandera deux coffres au moins, et un <kbd>"</kbd><kbd>0</kbd> pour rattraper une coupe malheureuse.
+
+### Direction graphique
+
+![Maquette graphique des Coffres des Registres](maquettes/zone5-design.svg)
+
+La maquette est dessinée à la main en SVG (`docs/maquettes/zone5-design.svg`) à partir des jetons de couleur. Comme celle des zones 3 et 4, c’est une maquette de travail : le jeu dessinera lui-même les cases. Sa carte (26 × 15) n’est pas la carte finale, seulement une façon de voir les masses, les failles et les tuiles.
+
+**Ambiance.** Des chambres fortes, froides et rangées : nuit profonde, murs en bleus de structure, rangées de casiers alignées au cordeau, presque pas de décor. Rien ne bouge sans raison, ce qui détache les coffres et les glitchs. Le contraste avec le Quartier Visuel est voulu : là-bas des aplats et des fourmis qui bougent, ici de l’ordre.
+
+**Une couleur, un seul sens** (voir [la direction artistique](06-direction-artistique.md)) :
+
+| Couleur | Dans la zone |
+|---|---|
+| Rouge | la Famiglia : un coffre **vide**, les casiers piégés |
+| Cyan | ce qu’on contrôle : un coffre **plein**, avec sa lueur ; la copie en attente dans le HUD |
+| Ambre | le canal et ce qui se pose : les terminaux, les tronçons « PONT » et « RAIL » en pointillés, comme au Marché ; `"0`, la copie récente que rien n’a écrasée |
+| Magenta | la corruption : les glitchs et le bord des failles |
+| Violet | l’allié : Ping |
+| Lime | la sortie : le sas |
+| Glace | la lettre du coffre et le trou noir |
+
+Un coffre qui passe de vide à plein passe du rouge au cyan : le joueur *reprend* le casier à la Famiglia. C’est le seul changement de couleur de la zone, et le seul qui compte.
+
+**Les cases nouvelles** (planche de la maquette) :
+
+- **Coffre** : un casier carré, bord épais, fenêtre sombre au centre et la lettre en grand, en police de code. Plein, il s’allume en cyan et le HUD répète son contenu. Il ne se marche pas ; on y accède comme à un terminal.
+- **Casier piégé** : même gabarit en rouge, barré de trois chevrons qui pointent vers le bas : « ça écrase ». Il retient Cursy comme une caisse du Marché. Le défaire avec <kbd>d</kbd> libère la rue.
+- **Tronçon** : une dalle en pointillés ambre portant son mot, avec la taille d’une case par lettre, comme « PONT » au Marché.
+- **Faille** : le vide de la nuit, hachuré en bleu de structure, bordé de deux filets magenta.
+- **Trou noir** : un disque noir cerclé de glace, avec un anneau pointillé à l’intérieur. Il ne figure pas sur la carte : il n’apparaît que dans le HUD, quand on tape <kbd>"</kbd><kbd>_</kbd>.
+
+**Les glitchs.** Comme tous les autres, ils sont des grilles de pixels magenta (`MOTIFS_GLITCHS`), avec un fantôme sombre décalé et deux yeux de glace dans deux cases éteintes. Voici les grilles proposées, avec la ligne et les colonnes des yeux, et la taille sur la carte en cases :
+
+| Id | Glitch | Grille (1 = allumé) | Yeux | Taille |
+|---|---|---|---|---|
+| `r1` | Fantôme, un drap qui flotte, bas dentelé | `0011100` `0111110` `1101011` `1111111` `1111111` `1010101` | ligne 2, colonnes 2 et 4 | 1,0 |
+| `r2` | Écrasé, une bête aplatie sous une presse | `011111110` `000010000` `110111011` `111111111` | ligne 2, colonnes 2 et 6 | 1,1 |
+| `r3` | Doublon, deux têtes jumelles collées par une couture | `1110111` `1010101` `1110111` `1111111` `0110110` | ligne 1, colonnes 1 et 5 | 1,1 |
+| `archiviste` | le boss, un classeur à trois tiroirs | `111111111` `110111011` `111111111` `111000111` `111111111` `111000111` `111111111` `011000110` `011000110` | ligne 1, colonnes 2 et 6 | 1,7 |
+
+Les grilles sont dessinées dans la maquette. Chaque glitch se lit à sa silhouette seule : un drap (haut arrondi, bas dentelé), un « T » écrasé (une presse sur un corps plat), deux masses jumelles (couture au milieu), un bloc haut à tiroirs. L’Archiviste partage la taille du Golem (1,7) : on voit que c’est un boss à sa masse.
+
+**Dans le combat**, le glitch garde sa grille, agrandie. La ligne de mode dit `-- NORMAL --` en cyan, et la barre des registres, juste en dessous du flux, répète les capuchons de la ville : le registre sans nom (`"` suivi du contenu), `"0` en ambre, chaque coffre rempli en cyan. C’est ce qui permet de **voir** ce que `d` vient d’écraser : le capuchon sans nom change, `"0` et les coffres ne bougent pas. Quand `"` est tapé, le capuchon « `"a…` » s’allume à droite de la ligne de mode, comme la touche en attente en ville.
+
+**Mouvements** (tous figés avec `prefers-reduced-motion`) :
+
+| Élément | Mouvement |
+|---|---|
+| Coffre plein | la lueur cyan respire (lente, 3 s) |
+| Coffre qu’on remplit | un éclat cyan de la case de Cursy au coffre : on voit la copie partir |
+| Casier piégé | les chevrons pulsent d’un cran, du haut vers le bas |
+| Casier défait par `d` | les trois chevrons s’effondrent et la case redevient rue |
+| Trou noir | l’anneau pointillé tourne ; le texte coupé y est aspiré, en un trait |
+| Fantôme | le bas du drap ondule, d’une case sur deux |
+| Écrasé | la presse monte et descend, la bête se gonfle puis s’aplatit |
+| Doublon | la seconde tête suit la première avec un temps de retard |
+| Archiviste | un tiroir s’ouvre à chaque phase du combat |
+
+**Le thème sonore** de la chambre forte : plus sec et plus lent que le Quartier Visuel (120 bpm, fa lydien). Proposition : 96 bpm, mineur, basse en noires, arpège espacé et écho court, pour un lieu où rien ne se précipite. Un petit « tchak » de coffre qui se ferme quand un registre est rempli, un « fwip » bref pour le trou noir. Le son ne porte jamais seul l’information : chaque bruit a son équivalent visuel (l’éclat, la lueur).
+
+**Le HUD des coffres.** Une rangée de capuchons dans la barre du haut : un par coffre rempli (`"a PONT`, `"b RAIL`), en cyan ; `"0` en ambre ; le trou noir `"_` en glace, avec la mention « vide ». Dès que `"` est tapé, un capuchon « `"a…` attente » s’allume, comme « d… » au Marché. Les coffres vides n’apparaissent pas : le HUD ne montre que ce qui est utile.
+
+**Accessibilité et mouvement.**
+- La couleur n’est jamais seule : la lettre du coffre est toujours écrite, un coffre plein montre son contenu, et le casier piégé se reconnaît à ses chevrons, pas à sa couleur seule.
+- Les chevrons des casiers pulsent doucement et la lueur des coffres respire. Avec `prefers-reduced-motion`, tout est figé, avec les bords gardés.
+- Le texte du HUD reste à 4,5:1 sur la nuit.
+
+**À dessiner.** Quatre sprites (Fantôme, Écrasé, Doublon, Archiviste) dans `assets/ville/glitchs.ts` (`MOTIFS_GLITCHS`, `YEUX_GLITCHS`, `TAILLE_GLITCHS`), trois nouvelles lettres de carte dans `assets/ville/tuiles.ts` (coffre, casier piégé, et la faille déjà dessinée) et un module `rendu/registres.ts` branché dans `rendu/ville.ts`, comme `dessinerVisuel`. Le thème sonore reste à écrire : une tonalité de plus, plus sèche et plus lente, pour la chambre forte (voir [la bande-son](10-bande-son.md)).
+
+### Dans le moteur
+
+Rien n’est encore écrit. Voici ce que la zone demandera, d’après la zone 4. Le trou noir `"_` est le registre le plus simple : l’opérateur jette le texte au lieu de l’écrire.
+
+- **Combats** (`logique/vim/Vim.ts`, `analyse.ts`) : le registre unique (`reg`, `regLignes`, `regBloc`, `largeurBloc`) devient une table de registres nommés, avec le registre `0`. `analyse.ts` rejette aujourd’hui <kbd>"</kbd> (`'bad'`). Tout est à vérifier contre Vim 9 : cas à ajouter à `tests/aide/reference-vim.mjs` et `tests/vim-reference.json`.
+- **Ville** (`logique/ville/touches.ts`, `operateurs.ts`, `types.ts`) : un état d’attente pour <kbd>"</kbd> (comme `JEU.pend` pour les comptes), une table `JEU.regs`, un drapeau `RegleZone.registres`, et une remise à zéro dans `lancerZone`.
+- **Affichage** : le HUD (`Hud.tsx`) et `rendu/bulles.ts` ne lisent aujourd’hui que `JEU.reg` ; les cases de coffres (`assets/ville/tuiles.ts`) ; une touche <kbd>"</kbd> au clavier virtuel ; le grimoire ; un thème (`audio/partitions/themes.ts`) et la couche de boss de l’Archiviste (`audio/chef.ts`).
+- **Enregistrement** : `zones/index.ts`, puis `zones/liste.ts` (`seuil`, `plancher`, `jouable: true`), les textes FR et EN, `tests/parcours-registres.test.ts` et ses instantanés, `tests/etoiles.test.ts`, `vitest.config.ts` (`EN_AUSSI`).
+- **Solveur** (`tests/aide/solveur-changements.ts`) : il copie l’état du registre unique. Il ne gérera pas les registres nommés : les objectifs de cette zone passent par des solutions de référence (`tests/aide/langue.ts`), pas par une preuve.
+
+### Décisions
+
+- **Ping installe <kbd>"</kbd>**, en référence à son sac. Le dialogue du Marché sur Néko-chan (« les Coffres en cachent d’autres ») reste vrai : elle ne fait qu’en parler.
+- **Les coffres en Visuel** : <kbd>v</kbd>…<kbd>"</kbd><kbd>a</kbd><kbd>y</kbd> marche dans la zone 5, qui a les deux routines. Il ne marche pas dans la zone 4, où <kbd>"</kbd> n’existe pas encore.
+
+### Questions ouvertes
+
+- **<kbd>"</kbd><kbd>Maj</kbd><kbd>a</kbd> (ajouter à un coffre)** : reporté. Le coffre grossirait morceau par morceau, ce qui demande un affichage dédié et le mélange copie par lignes et par mots, à vérifier dans Vim 9.
+- **Les objectifs** : à chiffrer en jouant chaque route dans Vim 9. Un jour, étendre le solveur aux registres nommés pour les prouver.

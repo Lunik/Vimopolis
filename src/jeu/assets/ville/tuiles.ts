@@ -241,6 +241,53 @@ export function dessinerTuile(g: CanvasRenderingContext2D, t: string, r: number,
       eteindre(g);
       break;
     }
+    /* Un casier piégé de la Famiglia : sur la rue, rouge, des chevrons qui retiennent. */
+    case 'X': {
+      dessinerTuile(g, ',', r, c, T);
+      g.fillStyle = COULEURS_VILLE.void;
+      g.globalAlpha = 0.8;
+      g.fillRect(x + T * 0.1, y + T * 0.1, T * 0.8, T * 0.8);
+      g.globalAlpha = 1;
+      g.strokeStyle = COULEURS_VILLE.red;
+      g.lineWidth = 1.5;
+      lueur(g, COULEURS_VILLE.red, 8);
+      g.strokeRect(x + T * 0.1, y + T * 0.1, T * 0.8, T * 0.8);
+      g.beginPath();
+      for (const dy of [0.3, 0.55]) {
+        g.moveTo(x + T * 0.26, y + T * dy);
+        g.lineTo(x + T * 0.5, y + T * (dy + 0.16));
+        g.lineTo(x + T * 0.74, y + T * dy);
+      }
+      g.stroke();
+      eteindre(g);
+      break;
+    }
+    /* Un coffre nommé : sa lettre, cyan quand il garde quelque chose. */
+    case 'K': {
+      dessinerTuile(g, ',', r, c, T);
+      const nom = JEU.lettres[r + ',' + c] || '',
+        plein = !!JEU.regs?.[nom]?.length,
+        couleur = plein ? COULEURS_VILLE.cyan : COULEURS_VILLE.grid;
+      g.fillStyle = COULEURS_VILLE.void;
+      g.globalAlpha = 0.85;
+      g.fillRect(x + T * 0.12, y + T * 0.22, T * 0.76, T * 0.62);
+      g.globalAlpha = 1;
+      g.strokeStyle = couleur;
+      g.lineWidth = 1.5;
+      if (plein) lueur(g, couleur, 10);
+      g.strokeRect(x + T * 0.12, y + T * 0.22, T * 0.76, T * 0.62);
+      g.beginPath();
+      g.moveTo(x + T * 0.12, y + T * 0.42);
+      g.lineTo(x + T * 0.88, y + T * 0.42);
+      g.stroke();
+      g.font = policeMono(T * 0.4);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = couleur;
+      g.fillText(nom, x + T / 2, y + T * 0.64);
+      eteindre(g);
+      break;
+    }
     /* Un auvent d’étal du marché, rayé, sur la façade ; sur le comptoir, des touches en vrac. */
     case 'M': {
       dessinerTuile(g, 'T', r, c, T);

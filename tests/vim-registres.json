@@ -1,0 +1,2394 @@
+[
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$p",
+    "texte": "le pont bugle ",
+    "r": 0,
+    "c": 13,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$\"ap",
+    "texte": "le pont bugle ",
+    "r": 0,
+    "c": 13,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$\"aP",
+    "texte": "le pont bule g",
+    "r": 0,
+    "c": 12,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw$dw\"0p",
+    "texte": "le pont bule ",
+    "r": 0,
+    "c": 12,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw$dw\"0P",
+    "texte": "le pont ble u",
+    "r": 0,
+    "c": 11,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw$dwp",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 10,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$dw\"ap",
+    "texte": "le pont bule ",
+    "r": 0,
+    "c": 12,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$dwp",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 10,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$dw\"0p",
+    "texte": "le pont bu",
+    "r": 0,
+    "c": 9,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$dw\"0P",
+    "texte": "le pont bu",
+    "r": 0,
+    "c": 9,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"adw$\"ap",
+    "texte": "pont bugle ",
+    "r": 0,
+    "c": 10,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"adw$p",
+    "texte": "pont bugle ",
+    "r": 0,
+    "c": 10,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"adwP",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 2,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"_dw",
+    "texte": "pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"_dw$p",
+    "texte": "pont bug",
+    "r": 0,
+    "c": 7,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw\"_dw$p",
+    "texte": "pont bugle ",
+    "r": 0,
+    "c": 10,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw\"_dw$\"0p",
+    "texte": "pont bugle ",
+    "r": 0,
+    "c": 10,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw\"_dw$P",
+    "texte": "pont bule g",
+    "r": 0,
+    "c": 9,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw$\"_dw\"0p",
+    "texte": "le pont bule ",
+    "r": 0,
+    "c": 12,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"_p",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"bp",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"0p",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$\"bp",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 10,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw\"byw$\"bp\"ap",
+    "texte": "le pont bugle le ",
+    "r": 0,
+    "c": 16,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "le ",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw\"byw$\"ap\"bp",
+    "texte": "le pont bugle le ",
+    "r": 0,
+    "c": 16,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "le ",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayiwwdiw\"ap",
+    "texte": "le  lebug",
+    "r": 0,
+    "c": 5,
+    "registre": "pont",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayiwwdiw\"0p",
+    "texte": "le  bug",
+    "r": 0,
+    "c": 3,
+    "registre": "pont",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yiwwdiw\"0p",
+    "texte": "le  lebug",
+    "r": 0,
+    "c": 5,
+    "registre": "pont",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yiwwdiw\"0P",
+    "texte": "le le bug",
+    "r": 0,
+    "c": 4,
+    "registre": "pont",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "wyiwwdiwp",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 10,
+    "registre": "bug",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "pont",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ax\"ap",
+    "texte": "el pont bug",
+    "r": 0,
+    "c": 1,
+    "registre": "l",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "l",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"axp",
+    "texte": "el pont bug",
+    "r": 0,
+    "c": 1,
+    "registre": "l",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "l",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "x\"0p",
+    "texte": "e pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "l",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "yw$\"axP\"ap",
+    "texte": "le pont bggu",
+    "r": 0,
+    "c": 10,
+    "registre": "g",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "g",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "3\"ayw",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "le pont bug",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le pont bug",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"a3yw",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "le pont bug",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le pont bug",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"a2dw$\"ap",
+    "texte": "bugle pont ",
+    "r": 0,
+    "c": 10,
+    "registre": "le pont ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le pont ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "2\"adw$\"ap",
+    "texte": "bugle pont ",
+    "r": 0,
+    "c": 10,
+    "registre": "le pont ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le pont ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "2\"ayw$\"aP",
+    "texte": "le pont bule pont g",
+    "r": 0,
+    "c": 17,
+    "registre": "le pont ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le pont ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw.",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"adw.",
+    "texte": "bug",
+    "r": 0,
+    "c": 0,
+    "registre": "pont ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "pont ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"adw$\"ap.",
+    "texte": "pont bugle le ",
+    "r": 0,
+    "c": 13,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ap.",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ap2.",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"_dw.",
+    "texte": "bug",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"_dw..",
+    "texte": "",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"cwXY⎋\"ap",
+    "texte": "lepont bug",
+    "r": 0,
+    "c": 2,
+    "registre": "lepont bug",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "lepont bug",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"acwXY⎋$\"ap",
+    "texte": "XY pont bugle",
+    "r": 0,
+    "c": 12,
+    "registre": "le",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"acwXY⎋p",
+    "texte": "XYle pont bug",
+    "r": 0,
+    "c": 3,
+    "registre": "le",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"aD\"ap",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 10,
+    "registre": "le pont bug",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le pont bug",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ay$$\"ap",
+    "texte": "le pont bugle pont bug",
+    "r": 0,
+    "c": 21,
+    "registre": "le pont bug",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le pont bug",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"aye$\"ap",
+    "texte": "le pont bugle",
+    "r": 0,
+    "c": 12,
+    "registre": "le",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"zyw$\"zp",
+    "texte": "le pont bugle ",
+    "r": 0,
+    "c": 13,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"zdw\"zp",
+    "texte": "ple ont bug",
+    "r": 0,
+    "c": 3,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw$\"aP$\"ap",
+    "texte": "le pont bule gle ",
+    "r": 0,
+    "c": 16,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"0yw",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"0yw$\"0p",
+    "texte": "le pont bugle ",
+    "r": 0,
+    "c": 13,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw0\"0p",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw0\"0P",
+    "texte": "le pont bug",
+    "r": 0,
+    "c": 0,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "ywwyw$\"0p",
+    "texte": "le pont bugpont ",
+    "r": 0,
+    "c": 15,
+    "registre": "pont ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "pont ",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "le pont bug",
+    "touches": "\"ayw\"_dw\"ap",
+    "texte": "ple ont bug",
+    "r": 0,
+    "c": 3,
+    "registre": "le ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "le ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayy",
+    "texte": "un deux trois\nquatre cinq\nsix",
+    "r": 0,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyj\"ap",
+    "texte": "un deux trois\nquatre cinq\nun deux trois\nsix",
+    "r": 2,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyj\"aP",
+    "texte": "un deux trois\nun deux trois\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyjp",
+    "texte": "un deux trois\nquatre cinq\nun deux trois\nsix",
+    "r": 2,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yyj\"ayy\"0p",
+    "texte": "un deux trois\nquatre cinq\nun deux trois\nsix",
+    "r": 2,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "quatre cinq",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yyjdd\"0p",
+    "texte": "un deux trois\nsix\nun deux trois",
+    "r": 2,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yyjdd\"0P",
+    "texte": "un deux trois\nun deux trois\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yyjddp",
+    "texte": "un deux trois\nsix\nquatre cinq",
+    "r": 2,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"addj\"ap",
+    "texte": "quatre cinq\nsix\nun deux trois",
+    "r": 2,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"addj\"aP",
+    "texte": "quatre cinq\nun deux trois\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"adj\"ap",
+    "texte": "six\nun deux trois\nquatre cinq",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois\nquatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois\nquatre cinq",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"adjp",
+    "texte": "six\nun deux trois\nquatre cinq",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois\nquatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois\nquatre cinq",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yyjjdd\"0p",
+    "texte": "un deux trois\nquatre cinq\nun deux trois",
+    "r": 2,
+    "c": 0,
+    "registre": "six",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"_ddp",
+    "texte": "quatre cinq\nsix",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"_dd\"0p",
+    "texte": "quatre cinq\nsix",
+    "r": 0,
+    "c": 0,
+    "registre": "",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yy\"_dd\"0p",
+    "texte": "quatre cinq\nun deux trois\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yy\"_ddp",
+    "texte": "quatre cinq\nun deux trois\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "yyj\"_ddP",
+    "texte": "un deux trois\nun deux trois\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"aYj\"ap",
+    "texte": "un deux trois\nquatre cinq\nun deux trois\nsix",
+    "r": 2,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"aYj\"aP",
+    "texte": "un deux trois\nun deux trois\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "Yj\"0p",
+    "texte": "un deux trois\nquatre cinq\nun deux trois\nsix",
+    "r": 2,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyj\"byyj\"ap\"bp",
+    "texte": "un deux trois\nquatre cinq\nsix\nun deux trois\nquatre cinq",
+    "r": 4,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "quatre cinq",
+        "type": "V"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ay2jG\"ap",
+    "texte": "un deux trois\nquatre cinq\nsix\nun deux trois\nquatre cinq\nsix",
+    "r": 3,
+    "c": 0,
+    "registre": "un deux trois\nquatre cinq\nsix",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois\nquatre cinq\nsix",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ay2j\"0p",
+    "texte": "un deux trois\nquatre cinq\nsix",
+    "r": 0,
+    "c": 0,
+    "registre": "un deux trois\nquatre cinq\nsix",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois\nquatre cinq\nsix",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"adGp",
+    "texte": "\nun deux trois\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois\nquatre cinq\nsix",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois\nquatre cinq\nsix",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"a2yy\"ap",
+    "texte": "un deux trois\nun deux trois\nquatre cinq\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois\nquatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois\nquatre cinq",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "2\"ayy\"ap",
+    "texte": "un deux trois\nun deux trois\nquatre cinq\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois\nquatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois\nquatre cinq",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyG\"ap",
+    "texte": "un deux trois\nquatre cinq\nsix\nun deux trois",
+    "r": 3,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyG3\"ap",
+    "texte": "un deux trois\nquatre cinq\nsix\nun deux trois\nun deux trois\nun deux trois",
+    "r": 3,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyjj3\"ap",
+    "texte": "un deux trois\nquatre cinq\nsix\nun deux trois\nun deux trois\nun deux trois",
+    "r": 3,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "wyiwj\"_ddP",
+    "texte": "un deux trois\ndeuxsix",
+    "r": 1,
+    "c": 3,
+    "registre": "deux",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "deux",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "wyiwj\"_dd\"0P",
+    "texte": "un deux trois\ndeuxsix",
+    "r": 1,
+    "c": 3,
+    "registre": "deux",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "deux",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "wyiwjddP",
+    "texte": "un deux trois\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "deux",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "wyiwjdd\"0P",
+    "texte": "un deux trois\ndeuxsix",
+    "r": 1,
+    "c": 3,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "deux",
+        "type": "v"
+      },
+      "a": {
+        "registre": "",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyjdd\"ap",
+    "texte": "un deux trois\nsix\nun deux trois",
+    "r": 2,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyjdd\"aP",
+    "texte": "un deux trois\nun deux trois\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyjddp",
+    "texte": "un deux trois\nsix\nquatre cinq",
+    "r": 2,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyjddP",
+    "texte": "un deux trois\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "quatre cinq",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"ayyj.",
+    "texte": "un deux trois\nquatre cinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "un deux trois",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un deux trois",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"addj.",
+    "texte": "quatre cinq",
+    "r": 0,
+    "c": 0,
+    "registre": "six",
+    "type": "V",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "six",
+        "type": "V"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"adwj.",
+    "texte": "deux trois\ncinq\nsix",
+    "r": 1,
+    "c": 0,
+    "registre": "quatre ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "quatre ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  },
+  {
+    "src": "un deux trois\nquatre cinq\nsix",
+    "touches": "\"adw\"_dd\"ap",
+    "texte": "qun uatre cinq\nsix",
+    "r": 0,
+    "c": 3,
+    "registre": "un ",
+    "type": "v",
+    "regs": {
+      "0": {
+        "registre": "",
+        "type": "v"
+      },
+      "a": {
+        "registre": "un ",
+        "type": "v"
+      },
+      "b": {
+        "registre": "",
+        "type": "v"
+      }
+    }
+  }
+]

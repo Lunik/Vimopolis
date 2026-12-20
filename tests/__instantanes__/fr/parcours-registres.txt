@@ -1,0 +1,18 @@
+départ         | monde (12,2) reg ∅ "a=∅ "b=∅ "0=∅ | Retrouver Ping, à l’entrée du hall ({K}) | 
+ping           | monde (12,3) reg ∅ "a=∅ "b=∅ "0=∅ | Lire le terminal de Root, au sud du hall ({K}) | Nouvelle routine : {"} + lettre, les coffres nommés
+terminal       | monde (13,8) reg ∅ "a=∅ "b=∅ "0=∅ | Déboguer le glitch Doublon, au départ de la rue principale | Nouvelle routine : {"}{_}, le trou noir
+r3 fin         | monde (7,3) reg ∅ "a=∅ "b=∅ "0=∅ | Arracher les casiers piégés : copier « PONT » dans un coffre ({"}{a}{y}{w}), puis {d}{w} dessus | Glitch Doublon débogué ! La rue principale mène aux casiers piégés.
+PONT           | monde (4,4) reg ∅ "a=∅ "b=∅ "0=∅ | Arracher les casiers piégés : copier « PONT » dans un coffre ({"}{a}{y}{w}), puis {d}{w} dessus | {l} · Un tronçon gravé : {"}{a}{y}{w} le copie dans le coffre {a}, à l’abri d’un {d}.
+"ayw           | monde (4,4) reg PONT "a=PONT "b=∅ "0=∅ | Arracher les casiers piégés : copier « PONT » dans un coffre ({"}{a}{y}{w}), puis {d}{w} dessus | {yw} : « PONT » copié dans le coffre a. Rien d’autre ne l’écrase.
+"byw           | monde (10,4) reg RAIL "a=PONT "b=RAIL "0=∅ | Arracher les casiers piégés : copier « PONT » dans un coffre ({"}{a}{y}{w}), puis {d}{w} dessus | {yw} : « RAIL » copié dans le coffre b. Rien d’autre ne l’écrase.
+casier         | monde (7,6) reg RAIL "a=PONT "b=RAIL "0=∅ | Arracher les casiers piégés : copier « PONT » dans un coffre ({"}{a}{y}{w}), puis {d}{w} dessus | {3l} · Un casier piégé retient Cursy. {d}{w} l’arrache, mais écrase le registre sans nom : gardez avant ce qu’il faut dans un coffre.
+dw             | monde (7,6) reg ▪▪▪▪ "a=PONT "b=RAIL "0=∅ | Poser « PONT » sur la première faille : {"}{a}{p} depuis son bord ouest | {dw} : 4 cases retirées, parties au registre.
+"ap            | monde (7,13) reg ▪▪▪▪ "a=PONT "b=RAIL "0=∅ | Copier « RAIL » dans un coffre ({"}{b}{y}{w}), puis arracher le casier de la galerie avec {d}{w} | {p} : « PONT » posé sur la ligne vide.
+casier 2       | monde (7,14) reg ▪ "a=PONT "b=RAIL "0=∅ | Déboguer le glitch Fantôme, au bord de la seconde faille | {dw} : une case retirée, partie au registre.
+r1 fin         | monde (7,15) reg ▪ "a=PONT "b=RAIL "0=∅ | Poser « RAIL » sur la seconde faille : {"}{b}{p} depuis son bord ouest | Glitch Fantôme débogué ! La galerie mène à la seconde faille.
+"bp            | monde (7,19) reg ▪ "a=PONT "b=RAIL "0=∅ | Déboguer le glitch Écrasé, dans l’aile est | {p} : « RAIL » posé sur la ligne vide.
+aile est       | monde (7,20) reg ▪ "a=PONT "b=RAIL "0=∅ | Déboguer le glitch Écrasé, dans l’aile est | {l} · Vos coffres sont pleins : {"}{a}{p} ou {"}{b}{p} posent ce qu’ils gardent.
+r2 fin         | monde (7,21) reg ▪ "a=PONT "b=RAIL "0=∅ | Déboguer l’Archiviste, aux Archives | Glitch Écrasé débogué ! L’aile est mène aux Archives.
+archiviste fin | monde (4,23) reg ▪ "a=PONT "b=RAIL "0=∅ | Prendre le sas des Archives | L’Archiviste est débogué ! Le sas des Archives est déverrouillé.
+sas            | monde (3,23) reg ▪ "a=PONT "b=RAIL "0=∅ | Chapitre 5 terminé. Prochain quartier : la Spire de Commande. | Zone terminée en 83 frappes.
+frappes 83

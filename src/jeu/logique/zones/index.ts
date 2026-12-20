@@ -2,6 +2,8 @@
    Une nouvelle zone ajoute son dossier et une ligne ici. */
 
 import { COMBATS, REGLES } from '../etat';
+import { COMBATS_COFFRES_REGISTRES } from './coffres-registres/combats';
+import { REGLES_COFFRES_REGISTRES } from './coffres-registres/regles';
 import { COMBATS_DISTRICT_INSERTION } from './district-insertion/combats';
 import { COMBATS_MARCHE_OPERATEURS } from './marche-operateurs/combats';
 import { REGLES_MARCHE_OPERATEURS } from './marche-operateurs/regles';
@@ -15,7 +17,8 @@ Object.assign(REGLES, {
   'bas-tampon': REGLES_PETIT_OCTET,
   insertion: REGLES_DISTRICT_INSERTION,
   operateurs: REGLES_MARCHE_OPERATEURS,
-  visuel: REGLES_QUARTIER_VISUEL
+  visuel: REGLES_QUARTIER_VISUEL,
+  registres: REGLES_COFFRES_REGISTRES
 });
 
 Object.assign(
@@ -23,5 +26,6 @@ Object.assign(
   COMBATS_PETIT_OCTET,
   COMBATS_DISTRICT_INSERTION,
   COMBATS_MARCHE_OPERATEURS,
-  COMBATS_QUARTIER_VISUEL
+  COMBATS_QUARTIER_VISUEL,
+  COMBATS_COFFRES_REGISTRES
 );

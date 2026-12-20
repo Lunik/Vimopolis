@@ -89,7 +89,7 @@ describe('cohérence : des faux bien signés sont refusés', () => {
   const st = (t: number, f: number, d = 0) => ({ terminees: t, frappes: f, defaites: d });
   test.each([
     ['record sous le plancher', codeBrut(brut({ [z1.id]: z1.plancher - 1 }), st(1, 500), 0, 7)],
-    ['zone à venir terminée', codeBrut(brut({ [z1.id]: z1.plancher, registres: 300 }), st(2, 900), 0, 7)],
+    ['zone à venir terminée', codeBrut(brut({ [z1.id]: z1.plancher, spire: 300 }), st(2, 900), 0, 7)],
     ['frappes < somme des records', codeBrut(brut({ [z1.id]: 100, [z2.id]: 100 }), st(2, 150), 0, 7)],
     ['terminées < zones terminées', codeBrut(brut({ [z1.id]: 100, [z2.id]: 100 }), st(1, 900), 0, 7)],
     ['frappes < terminées × plancher', codeBrut(brut({ [z1.id]: 100 }), st(50, 300), 0, 7)],
