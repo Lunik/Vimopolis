@@ -53,6 +53,8 @@ const VOIX: Record<string, number> = {
   'root-holo': 69,
   'terminal-root': 57,
   katia: 72,
+  'katia-holo': 79,
+  'terminal-katia': 67,
   ping: 60,
   'neko-holo': 84,
   puntatore: 43,

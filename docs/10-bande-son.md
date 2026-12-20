@@ -19,6 +19,8 @@ Le menu et l'accueil ont leur thème, qui ne se joue nulle part ailleurs ; les z
 | Menu | splash, accueil, choix des zones | mi mineur | 92 | Em9, Cmaj7, Am9, Bsus4, puis Em9, Cmaj7, Dadd9, Bsus4 | Un ciel de néon avant d'entrer dans la ville : lent, suspendu, mélodie rare qui monte vers un si aigu sans conclure. |
 | Petit-Octet | zone 1 | la mineur | 116 | Am9, Fmaj7, Cmaj9, G6, puis Am9, Fmaj7, Gsus4, E7sus4 | Une ville qui s'éveille. Un appel qui monte (l'arpège de la mineur, saut au la aigu), deux phrases, un mi aigu tenu comme un cri. Basse qui roule. |
 | District Insertion | zone 2 | ré majeur | 124 | Dmaj9, Bm7, Gmaj7, Asus4, puis Dmaj9, Em7, Gmaj7, A7sus4 | Plus clair, une lumière lime : gammes et sauts de tierces, syncopes, mélodie qui reste en l'air sur un mi aigu. Basse en contretemps. |
+| Marché des Opérateurs | zone 3 | sol mineur | 132 | Gm9, E♭maj7, Cm9, D7sus4, puis Gm9, B♭maj7, Am7♭5, D7 | Un marché couvert à la criée. La mélodie fait le commissaire-priseur : trois fois la même note avant de retomber, comme une annonce qu'on rejoue, et un ré aigu tenu, adjugé. Basse en contretemps. |
+| Quartier Visuel | zone 4 | fa lydien | 120 | Fmaj7♯11, G6, Em7, Am9, puis Fmaj7♯11, Dm9, G6, Cmaj9 | Des galeries sous les écrans géants. Le si naturel, la quarte augmentée du lydien, garde la ville en suspens. La mélodie choisit d'abord : elle pose une note, s'étend par degrés jusqu'à l'autre bout, revient d'un saut (comme <kbd>o</kbd> dans une sélection) et finit sur un mi aigu tenu. |
 | Coffres des Registres | zone 5 | ré dorien | 100 | Dm9, Bbmaj7, Gm9, A7sus4, puis Dm9, Fmaj7, Gm9, A7sus4 | Des chambres fortes sous le Grand Écran, un écho long comme un couloir de casiers : la mélodie ouvre un coffre, puis un autre, et revient à la note de départ. |
 | Autres zones | à venir | | | (thème de Petit-Octet, en attendant les leurs) | |
 
@@ -32,18 +34,18 @@ Dans une zone, les états montent en intensité en ajoutant des pistes (strates 
 | Insertion | mode Insertion (lime) | basse 8es, arpège, mélodie clairsemée et sa doublure, batterie quatre temps |
 | Simulateur | Simulateur de bond | basse, arpège, batterie douce |
 | Combat | glitch (magenta) | basse en doubles-croches, accents de cuivre, arpège rapide, batterie serrée |
-| Boss | Boucle infinie, Répétiteur, Golem, Archiviste, Don Puntatore | combat + thème de Don Puntatore (tritone) |
+| Boss | la Boucle infinie, le Répétiteur, le Golem, l’Archiviste, Don Puntatore | combat + thème de Don Puntatore (tritone) |
 | Victoire | combat gagné, fin de zone, bilan | pad, arpège, mélodie complète + fanfare (la zone, en triomphe) |
 | Défaite | combat perdu | pad grave seul + chute en trois notes |
 
 ## Les thèmes des personnages
 
-Quand un dialogue est à l'écran, **c'est le thème de qui parle qui joue**, en fond, quatre mesures qui bouclent. Le passage de l'un à l'autre est un fondu enchaîné (voir ci-dessous), d'un personnage à l'autre comme au retour à la zone. Dès que le dialogue se ferme, la musique de la zone reprend. Son interlocuteur fixe aussi la hauteur du « blip » de la machine à écrire. Une borne, un sas ou un terminal n'ont pas de thème : la zone continue de jouer.
+Quand un dialogue est à l'écran, **c'est le thème de qui parle qui joue**, en fond, quatre mesures qui bouclent. Le passage de l'un à l'autre est un fondu enchaîné (voir ci-dessous), d'un personnage à l'autre comme au retour à la zone. Dès que le dialogue se ferme, la musique de la zone reprend. Son interlocuteur fixe aussi la hauteur du « blip » de la machine à écrire. Un terminal joue le thème de son propriétaire, avec un blip une quarte plus bas. Une borne, un sas, un panneau ou une machine n'ont pas de thème : la zone continue de jouer.
 
 | Personnage | Tonalité, tempo | Timbre | Idée |
 |---|---|---|---|
-| Root (et ses hologrammes) | do majeur, 84 | pluck | lent et chaud, une mélodie qui descend se poser |
-| Katia | do majeur, 128 | arpège carré | espiègle, qui sautille, caisse douce |
+| Root (ses hologrammes et son terminal) | do majeur, 84 | pluck | lent et chaud, une mélodie qui descend se poser |
+| Katia (son hologramme et son terminal) | do majeur, 128 | arpège carré | espiègle, qui sautille, caisse douce |
 | Ping | sol majeur, 100 | pluck | ritournelle de ferme, sans batterie |
 | Don Puntatore (et son hologramme) | la mineur, 96 | cuivre grave | un tritone qui gronde, caisse lourde |
 | Néko-chan | ré majeur, 110 | cloche FM | holographique, un pad qui scintille |

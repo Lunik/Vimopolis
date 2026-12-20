@@ -37,7 +37,9 @@ export const UI = {
     connues: null as Set<string> | null,
     eclair: 0
   },
-  dlg: { cle: '', t0: 0 }
+  dlg: { cle: '', t0: 0 },
+  /* Le plein écran : l’écran du jeu et le clavier virtuel occupent toute la fenêtre, sans défilement. */
+  pleinEcran: false
 };
 
 /* Les composants branchent ici ce qui touche au DOM (focus). */

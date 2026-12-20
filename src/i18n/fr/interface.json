@@ -90,7 +90,9 @@
         "2": "Simulateur de bond",
         "3": "← Zones",
         "4": "⇩ Sauvegarde",
-        "5": "☰ Zones"
+        "5": "☰ Zones",
+        "6": "Plein écran",
+        "7": "Quitter le plein écran"
       }
     },
     "hud": {

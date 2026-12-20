@@ -16,11 +16,12 @@ const EXPRS = ['neutre', 'joie', 'colere', 'surprise', 'suffisant'];
 /* [personnage, qui parle (sa voix dans le jeu, et la clé de son nom : personnages.holos.<qui>), en hologramme] */
 const HOLOS: [string, string, boolean][] = [
   ['root', 'root-holo', true],
-  ['kea', 'katia', true],
+  ['kea', 'katia-holo', true],
   ['ping', 'ping', true],
   ['puntatore', 'puntatore-holo', true],
   ['neko', 'neko-holo', true],
   ['systeme', 'systeme', false],
+  ['systeme', 'terminal-root', false],
   ['systeme', 'borne', true],
   ['systeme', 'simulateur', false],
   ['systeme', 'butin', false],
