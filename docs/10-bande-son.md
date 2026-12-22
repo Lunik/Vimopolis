@@ -21,8 +21,8 @@ Le menu et l'accueil ont leur thème, qui ne se joue nulle part ailleurs ; les z
 | District Insertion | zone 2 | ré majeur | 124 | Dmaj9, Bm7, Gmaj7, Asus4, puis Dmaj9, Em7, Gmaj7, A7sus4 | Plus clair, une lumière lime : gammes et sauts de tierces, syncopes, mélodie qui reste en l'air sur un mi aigu. Basse en contretemps. |
 | Marché des Opérateurs | zone 3 | sol mineur | 132 | Gm9, E♭maj7, Cm9, D7sus4, puis Gm9, B♭maj7, Am7♭5, D7 | Un marché couvert à la criée. La mélodie fait le commissaire-priseur : trois fois la même note avant de retomber, comme une annonce qu'on rejoue, et un ré aigu tenu, adjugé. Basse en contretemps. |
 | Quartier Visuel | zone 4 | fa lydien | 120 | Fmaj7♯11, G6, Em7, Am9, puis Fmaj7♯11, Dm9, G6, Cmaj9 | Des galeries sous les écrans géants. Le si naturel, la quarte augmentée du lydien, garde la ville en suspens. La mélodie choisit d'abord : elle pose une note, s'étend par degrés jusqu'à l'autre bout, revient d'un saut (comme <kbd>o</kbd> dans une sélection) et finit sur un mi aigu tenu. |
-| Coffres des Registres | zone 5 | ré dorien | 100 | Dm9, Bbmaj7, Gm9, A7sus4, puis Dm9, Fmaj7, Gm9, A7sus4 | Des chambres fortes sous le Grand Écran, un écho long comme un couloir de casiers : la mélodie ouvre un coffre, puis un autre, et revient à la note de départ. |
-| Autres zones | à venir | | | (thème de Petit-Octet, en attendant les leurs) | |
+| Coffres des Registres | zone 5 | ré dorien | 100 | Dm9, B♭maj7, Gm9, A7sus4, puis Dm9, Fmaj7, Gm9, A7sus4 | Des chambres fortes sous le Grand Écran, un écho long comme un couloir de casiers : la mélodie ouvre un coffre, puis un autre, et revient à la note de départ. |
+| Spire de Commande | à venir | | | (thème de Petit-Octet, en attendant le sien) | |
 
 Dans une zone, les états montent en intensité en ajoutant des pistes (strates verticales) ; le changement prend effet au prochain temps.
 

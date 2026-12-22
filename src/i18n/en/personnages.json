@@ -26,7 +26,7 @@
       "nom": "Root",
       "forme": "circle",
       "role": "Ally · legendary engineer, leader of the Little Byte resistance",
-      "essence": "Big, slow to get up, unbeatable at the keyboard. He lives on noodles and cold coffee, under Néko-chan’s watchful eye. He guides Cursy from his terminals, then comes down in person to the Visual Quarter.",
+      "essence": "Big, slow to get up, unbeatable at the keyboard. He lives on noodles and cold coffee, under Néko-chan’s watchful eye. He guides Cursy from his terminals, comes down in person to the Visual Quarter, then switches a terminal back on in the Register Vaults.",
       "signes": [
         ["Circle", "a ball sitting on the ground, the widest of the crew, topped with a big headset"],
         ["Headset and round glasses", "no screen: his ASCII eyes sit right in the lenses"],
@@ -69,7 +69,10 @@
       "essence": "A former MMO player, he farms twenty hours a day and knows every relay in the stream. Counts everything in loot. “Nǐ hǎo!”",
       "signes": [
         ["Oval", "a round head on a rounded body, leaning on his bag"],
-        ["Hiking backpack", "a narrow backpack sticking up above his shoulders"],
+        [
+          "Hiking backpack",
+          "a narrow backpack sticking up above his shoulders; in the Register Vaults, its twenty-six pockets explain named registers"
+        ],
         ["Diode antenna", "screwed onto the headset band, the diode blinks on the portrait as on the map"],
         [
           "On the portrait",
@@ -113,6 +116,10 @@
           "in the Visual Quarter, she floats over the targeted tile and flies over the rooftops: wherever she goes, the selection lights up"
         ],
         [
+          "The black hole",
+          "in the Register Vaults, she completes Root’s lesson with the vault that keeps nothing: “Néko-chan finds that tidy ♡”"
+        ],
+        [
           "On the portrait",
           "projector beam and base, a bow in her hair, strands, violet cheeks, frills, an ASCII heart and sparkles"
         ]
@@ -125,11 +132,15 @@
       "nom": "The glitches",
       "forme": "grid",
       "role": "Enemies · typos that grew confident",
-      "essence": "One species per typo: the parasite adds letters, the echo repeats, the gap eats them, the Swap switches them round, the Inverti changes the case… Every district has its own, and a boss. They don’t talk: they distort.",
+      "essence": "One species per typo: the parasite adds letters, the echo repeats, the gap eats them, the Swap switches them round, the Inverti changes the case, the Twin swaps whole lines… Every district has its own, and a boss. They don’t talk: they distort.",
       "signes": [
         [
           "Pixel grids",
-          "each species has its own: the parasite is a tick with legs, the echo a diamond-shaped sound wave; the bosses, the Loop, the Repeater and the Golem, spill over their tile"
+          "each species has its own: the parasite is a tick with legs, the echo a diamond-shaped sound wave; the bosses, the Loop, the Repeater, the Golem and the Archivist, spill over their tile"
+        ],
+        [
+          "In the Register Vaults",
+          "the Phantom is a sheet with a ragged hem, the Flattened a beast squashed under a press, the Twin two matching heads, the Archivist a cabinet with three drawers"
         ],
         ["Doubling in dark magenta", "never in cyan, the player’s colour"],
         ["Icy eyes", "two light pixels, the only fixed thing about them"],

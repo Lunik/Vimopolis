@@ -26,7 +26,7 @@
       "nom": "Root",
       "forme": "cercle",
       "role": "Allié · ingénieur légendaire, chef de la résistance de Petit-Octet",
-      "essence": "Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan. Il guide Cursy depuis ses terminaux, puis descend en personne au Quartier Visuel.",
+      "essence": "Gros, lent à se lever, imbattable au clavier. Il vit de nouilles et de café froid, sous l’œil de Néko-chan. Il guide Cursy depuis ses terminaux, descend en personne au Quartier Visuel, puis rallume un terminal aux Coffres des Registres.",
       "signes": [
         ["Cercle", "une boule posée au sol, la plus large de la troupe, coiffée d’un gros casque"],
         ["Casque et lunettes rondes", "pas d’écran : ses yeux ASCII sont directement dans les verres"],
@@ -69,7 +69,10 @@
       "essence": "Joueur de MMO reconverti, il farme vingt heures par jour et connaît chaque relais du flux. Calcule tout en loot. « Nǐ hǎo ! »",
       "signes": [
         ["Ovale", "une tête ronde sur un corps arrondi, adossé à son sac"],
-        ["Sac de randonnée", "un sac à dos étroit qui dépasse au-dessus des épaules"],
+        [
+          "Sac de randonnée",
+          "un sac à dos étroit qui dépasse au-dessus des épaules ; aux Coffres des Registres, ses vingt-six poches expliquent les registres nommés"
+        ],
         [
           "Antenne à diode",
           "vissée sur l’arceau du casque, la diode clignote sur le portrait comme sur la carte"
@@ -116,6 +119,10 @@
           "au Quartier Visuel, elle flotte sur la case visée et survole les toits : là où elle va, la sélection s’allume"
         ],
         [
+          "Le trou noir",
+          "aux Coffres des Registres, elle complète Root avec le coffre qui ne garde rien : « Néko-chan trouve ça propre ♡ »"
+        ],
+        [
           "Sur le portrait",
           "faisceau et socle de projecteur, nœud dans les cheveux, mèches, joues violettes, volants, cœur et étincelles en ASCII"
         ]
@@ -128,11 +135,15 @@
       "nom": "Les glitchs",
       "forme": "grille",
       "role": "Ennemis · fautes de frappe qui ont pris confiance en elles",
-      "essence": "Une espèce par faute de frappe : le parasite ajoute des lettres, l’écho répète, la lacune en mange, le Swap les intervertit, l’Inverti change la casse… Chaque quartier a les siens, et un boss. Ils ne parlent pas : ils déforment.",
+      "essence": "Une espèce par faute de frappe : le parasite ajoute des lettres, l’écho répète, la lacune en mange, le Swap les intervertit, l’Inverti change la casse, le Doublon échange des lignes entières… Chaque quartier a les siens, et un boss. Ils ne parlent pas : ils déforment.",
       "signes": [
         [
           "Grilles de pixels",
-          "chaque espèce a la sienne : le parasite est une tique à pattes, l’écho une onde sonore en losange ; les boss, la Boucle, le Répétiteur et le Golem, débordent de leur case"
+          "chaque espèce a la sienne : le parasite est une tique à pattes, l’écho une onde sonore en losange ; les boss, la Boucle, le Répétiteur, le Golem et l’Archiviste, débordent de leur case"
+        ],
+        [
+          "Aux Coffres des Registres",
+          "le Fantôme est un drap au bas dentelé, l’Écrasé une bête aplatie sous une presse, le Doublon deux têtes jumelles, l’Archiviste un classeur à trois tiroirs"
         ],
         ["Dédoublement en magenta sombre", "jamais en cyan, la couleur du joueur"],
         ["Yeux glacés", "deux pixels clairs, la seule chose fixe chez eux"],

@@ -81,6 +81,8 @@ Une émulation de Vim sur une ou plusieurs lignes : mouvements, opérateurs <kbd
 | `combats-insertion.test.ts` | que l’objectif de chaque combat du District Insertion est le minimum possible (IDA\*) |
 | `parcours-operateurs.test.ts` | une partie complète du Marché des Opérateurs, piège du registre compris, et le panneau du belvédère |
 | `combats-operateurs.test.ts` | que l’objectif de chaque combat du Marché est minimal (recherche de changement en changement) |
+| `parcours-registres.test.ts` | une partie complète des Coffres des Registres : les deux tronçons gardés dans deux coffres pendant qu’on arrache les casiers |
+| `vim-registres.test.ts` | que les registres nommés du petit Vim font comme Vim 9, sur 104 cas |
 | `etoiles.test.ts` | la route de référence de chaque zone, rejouée : elle finit la zone avec l’étoile d’or, et le seuil vaut la route plus 10 % |
 | `code.test.ts` | l’écriture et la lecture du code de progression : aller-retour, sel, altération, saisie, faux codes |
 | `compat.test.ts` | que les codes produits par l’ancien site (`codes-v1.json`) se relisent à l’identique |

@@ -12,9 +12,9 @@ Puis la **Famiglia Puntatore**, un clan qui ne jure que par le clic, a mis la ma
 
 ## Une seule nuit
 
-Toute l’aventure tient en une nuit, et chaque chapitre s’ouvre sur l’heure qu’il est : Petit-Octet à 03 h 14, le District Insertion à 04 h 02, le Marché des Opérateurs à 05 h 17, le Quartier Visuel à 06 h 02. Root n’a pas dormi depuis 72 heures, et Néko-chan compte sur Cursy pour que ça s’arrête.
+Toute l’aventure tient en une nuit, et chaque chapitre s’ouvre sur l’heure qu’il est : Petit-Octet à 03 h 14, le District Insertion à 04 h 02, le Marché des Opérateurs à 05 h 17, le Quartier Visuel à 06 h 02, les Coffres des Registres à 06 h 31. Root n’a pas dormi depuis 72 heures, et Néko-chan compte sur Cursy pour que ça s’arrête.
 
-On passe d’un quartier à l’autre par les machines de la Famiglia elle-même : son ascenseur au fond du District Insertion, le monte-charge de la Halle au Marché, le sas du Grand Écran au Quartier Visuel. À chaque fin de chapitre, Don Puntatore apparaît en hologramme, encaisse sa défaite avec élégance et donne rendez-vous au quartier suivant, en annonçant ce que Cursy ne sait pas encore faire.
+On passe d’un quartier à l’autre par les machines de la Famiglia elle-même : son ascenseur au fond du District Insertion, le monte-charge de la Halle au Marché, le sas du Grand Écran au Quartier Visuel, celui des Archives aux Coffres des Registres. À chaque fin de chapitre, Don Puntatore apparaît en hologramme, encaisse sa défaite avec élégance et donne rendez-vous au quartier suivant, en annonçant ce que Cursy ne sait pas encore faire.
 
 ## Le fil rouge : la Famiglia, quartier par quartier
 
@@ -26,7 +26,7 @@ Dans chaque quartier, la Famiglia a cassé ce que la résistance savait faire, e
 | District Insertion | effacé la moitié des rues | des passerelles en kit, 99 crédits, livrées en six semaines | la Boucle infinie, « mon associée », qui tourne depuis 1987 |
 | Marché des Opérateurs | racheté le marché, coupé les passerelles aux ciseaux, empilé des caisses de souris invendues | « Tout doit disparaître » | le Répétiteur, son commissaire-priseur |
 | Quartier Visuel | ouvert le Studio Glisser-Déposer : tout a été déplacé à la souris, et tout est retombé de travers | « Tout se déplace » | le Golem, son « chef-d’œuvre », monté à la souris bloc par bloc |
-| Coffres des Registres | à venir : « J’en ai vingt-six. Et ils sont tous à moi. » | | l’Archiviste |
+| Coffres des Registres | rangé toutes les copies de la ville dans une seule étagère, où chacune écrase la précédente, et barré la rue de casiers piégés | « Ici, on garde tout » | l’Archiviste, qui connaît les vingt-six coffres et range tout dans le désordre |
 | Spire de Commande | à venir | | Don Puntatore |
 
 Sur les murs, la résistance répond par des tags : « <kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> ou rien » sur une pub de la Famiglia à Petit-Octet, « <kbd>a</kbd> + 3 lettres » sur celle des passerelles en kit, et, au marqueur rouge, « LE CLAVIER GAGNE » au Marché et « CE QUI EST ALLUMÉ SERA TOUCHÉ » aux Galeries, signés d’un K et d’une étoile.
@@ -86,9 +86,19 @@ Le quartier des galeries et des écrans géants, où l’on venait voir avant de
 | Le belvédère du Chantier | Au sommet d’une échelle de lignes vides, qu’on écrit d’un seul geste en bloc. Néko-chan y a laissé un mot. |
 | La place du Grand Écran | Le Grand Écran affichait autrefois la ligne de mode de toute la ville, en lettres de trois étages. Le Golem a pris la place ; une fois débogué, l’écran affiche « -- NORMAL -- ». |
 
-## Les Coffres des Registres
+### Les Coffres des Registres
 
-Sous le Grand Écran, les chambres fortes de la Famiglia. Don Puntatore y a rangé « tout ce que les gens copient » dans une seule étagère : chaque nouvelle copie écrase la précédente, et ses casiers piégés barrent la rue pour que personne ne coupe sans perdre. Deux failles séparent le quartier en trois ; on les comble avec des tronçons gravés (« PONT », « RAIL ») qu’il faut copier, garder, puis poser. Ping y installe son sac, une poche par lettre (<kbd>"</kbd>), Root le coffre de la dernière copie (<kbd>"</kbd><kbd>0</kbd>), Néko-chan le trou noir (<kbd>"</kbd><kbd>_</kbd>). Le gardien est l’Archiviste, un classeur à trois tiroirs. Le sas des Archives mène à la Spire de Commande.
+Sous le Grand Écran, les chambres fortes de la Famiglia : des casiers à perte de vue, chacun avec sa lettre. Don Puntatore y a rangé « tout ce que les gens copient » dans une seule étagère : chaque nouvelle copie écrase la précédente. Ses casiers piégés barrent la rue, pour que personne ne coupe sans perdre sa copie. Deux failles séparent le quartier en trois ; on les comble avec des tronçons gravés (« PONT », « RAIL ») qu’il faut copier, garder, puis poser.
+
+| Lieu | Ce qu’on y trouve |
+|---|---|
+| L’ascenseur de la Famiglia | L’arrivée, en panne : « il ne monte que dans les rêves de Puntatore ». Ping attend juste à côté, avec son sac à vingt-six poches. Il installe les coffres nommés, <kbd>"</kbd> + lettre. |
+| Le hall des coffres | Deux coffres au nord, `a` et `b`, qui disent ce qu’ils gardent, et les deux tronçons gravés. |
+| Le terminal de Root | Au sud du hall. Son ventilateur sent le café brûlé. Root y installe le coffre de la dernière copie (<kbd>"</kbd><kbd>0</kbd>), Néko-chan le trou noir (<kbd>"</kbd><kbd>_</kbd>). |
+| La rue des casiers | Le glitch Doublon, puis quatre casiers piégés, jusqu’à la première faille. |
+| La galerie | Une bande étroite entre les deux failles : un dernier casier, et le glitch Fantôme. |
+| L’aile est | Le glitch Écrasé. |
+| Les Archives | L’Archiviste, dont le texte est le fichier, bloque le sas : « classement en cours ». Le sas mène à la Spire de Commande. |
 
 ## Le ton
 
