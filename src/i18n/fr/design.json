@@ -17,7 +17,7 @@
     "11": "Une couleur, un seul sens",
     "12": "Le joueur apprend les couleurs comme il apprend les touches : une fois pour toutes. Une couleur ne change jamais de sens, ni dans la ville, ni en combat, ni dans l’interface.",
     "13": "Cyan",
-    "14": "vous : Cursy, votre curseur, votre intégrité, les touches",
+    "14": "vous : Cursy, votre curseur, votre intégrité, les touches, un coffre rempli",
     "15": "Magenta",
     "16": "les glitchs et la corruption",
     "17": "Ambre",
@@ -27,7 +27,7 @@
     "21": "Lime",
     "22": "la réussite, le mode Insertion, une touche gagnée",
     "23": "Rouge",
-    "24": "la Famiglia Puntatore et les dégâts",
+    "24": "la Famiglia Puntatore, ses casiers piégés et les dégâts",
     "25": "Glace",
     "26": "yeux et accessoires des personnages, étoile d’argent",
     "27": "Nuit",
@@ -113,7 +113,10 @@
     "108": "« Patch appliqué », « Délai dépassé », « Crash système… Entrée pour rebooter ».",
     "109": "Chaque réplique enseigne",
     "110": "Les jeux de mots viennent de l’informatique, jamais au détriment de la consigne : la touche à essayer est toujours dans la réplique.",
-    "111": "Curseur · <lien>Vimopolis</lien> · <a>code source</a>"
+    "111": "Curseur · <lien>Vimopolis</lien> · <a>code source</a>",
+    "112": "Reg. <b>▪▪▪▪</b>",
+    "113": "Coffres : <b>\"a PONT  \"b RAIL</b>",
+    "114": "Aux Coffres des Registres, le HUD montre aussi le registre sans nom, que chaque coupe écrase, et les coffres remplis, avec leur nom et leur contenu. Sur la carte, un coffre porte toujours sa lettre et s’allume en cyan quand il garde une copie ; un casier piégé se reconnaît à ses chevrons rouges."
   },
   "sommaire": "Sommaire",
   "son": {
@@ -141,6 +144,7 @@
       "insertion": "District Insertion (zone 2)",
       "operateurs": "Marché des Opérateurs (zone 3)",
       "visuel": "Quartier Visuel (zone 4)",
+      "registres": "Coffres des Registres (zone 5)",
       "couches": {
         "titre": "Accueil",
         "menu": "Choix des zones",

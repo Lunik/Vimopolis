@@ -238,6 +238,36 @@ export default function Concept() {
               <p>{t('concept.Concept.83')}</p>
               <span className="ex">{t('concept.Concept.84')}</span>
             </div>
+            <div className="carte glitch">
+              <b>{t('concept.Concept.170')}</b>
+              <span className="cmd">
+                <kbd>2</kbd>
+                <kbd>d</kbd>
+                <kbd>d</kbd> · <kbd>p</kbd>
+              </span>
+              <p>{t('concept.Concept.171')}</p>
+              <span className="ex">{t('concept.Concept.172')}</span>
+            </div>
+            <div className="carte glitch">
+              <b>{t('concept.Concept.173')}</b>
+              <span className="cmd">
+                <kbd>2</kbd>
+                <kbd>y</kbd>
+                <kbd>y</kbd> · <kbd>{t('concept.Concept.174')}</kbd>+<kbd>p</kbd>
+              </span>
+              <p>{t('concept.Concept.175')}</p>
+              <span className="ex">{t('concept.Concept.176')}</span>
+            </div>
+            <div className="carte glitch">
+              <b>{t('concept.Concept.177')}</b>
+              <span className="cmd">
+                <kbd>&quot;</kbd>
+                <kbd>0</kbd>
+                <kbd>p</kbd>
+              </span>
+              <p>{t('concept.Concept.178')}</p>
+              <span className="ex">{t('concept.Concept.179')}</span>
+            </div>
           </div>
         </section>
 
@@ -322,7 +352,7 @@ export default function Concept() {
                   <td>{t('concept.Concept.117')}</td>
                   <td>{t('concept.Concept.118')}</td>
                 </tr>
-                <tr>
+                <tr className="ici">
                   <td>{t('concept.Concept.119')}</td>
                   <td>
                     <Trans i18nKey="concept.Concept.120" components={{ kbd: <kbd /> }} />
@@ -330,7 +360,7 @@ export default function Concept() {
                   <td>{t('concept.Concept.121')}</td>
                   <td>{t('concept.Concept.122')}</td>
                 </tr>
-                <tr>
+                <tr className="ici">
                   <td>{t('concept.Concept.123')}</td>
                   <td>
                     <kbd>v</kbd> <kbd>{t('concept.Concept.124')}</kbd>+<kbd>v</kbd>{' '}
@@ -340,7 +370,7 @@ export default function Concept() {
                   <td>{t('concept.Concept.126')}</td>
                   <td>{t('concept.Concept.127')}</td>
                 </tr>
-                <tr>
+                <tr className="ici">
                   <td>{t('concept.Concept.128')}</td>
                   <td>
                     <Trans i18nKey="concept.Concept.129" components={{ kbd: <kbd /> }} />

@@ -32,15 +32,23 @@
 - Quatre combats ; les objectifs de l’Inverti, du Décaleur et de Colonne sont prouvés minimaux. Celui du Golem (15 frappes) est vérifié dans Vim, pas encore prouvé.
 - Un thème en fa lydien, et une touche <kbd>Ctrl</kbd> sur le clavier virtuel.
 
+## Fait : le chapitre 5
+
+- Les [Coffres des Registres](05-zones.md#les-coffres-des-registres-la-zone-5) jouables de bout en bout : <kbd>"</kbd> + lettre, <kbd>"</kbd><kbd>0</kbd> et <kbd>"</kbd><kbd>_</kbd>, en ville comme en combat, deux failles à combler et des casiers piégés qui écrasent le registre sans nom.
+- Les registres nommés dans le Vim des combats, vérifiés contre Vim 9 sur 104 cas.
+- Quatre combats, dont l’Archiviste ; leurs objectifs ne sont pas encore prouvés minimaux dans les tests.
+- Un thème en ré dorien, et les coffres remplis dans le HUD.
+
 ## Ensuite
 
 1. **Faire tester le chapitre 1 à cinq débutants** et mesurer où ils bloquent : quelle quête, quel combat, combien de frappes au-dessus de l’objectif.
 2. **Embarquer un vrai Vim** (Neovim ou vim.wasm) pour les combats, afin d’être fidèle à 100 %.
 3. **Ajouter au District Insertion son simulateur, le Réacteur**, et au Marché son simulateur, la Serre hydroponique.
-4. **Écrire les thèmes des deux zones à venir** et affiner le mixage à l’oreille.
+4. **Écrire le thème de la Spire de Commande** et affiner le mixage à l’oreille.
 5. **Prouver l’objectif du Golem** : calculer à part le plus court chemin vers chaque sélection, pour que la recherche tienne dans les tests.
 6. Ajouter au registre les glitchs Swap, Usurpateur, Inverti et Botnet, au fil des quartiers.
-7. **Les Coffres des Registres** (zone 5, [jouable](05-zones.md#les-coffres-des-registres-la-zone-5)) : registres nommés dans le Vim de combat (104 cas vérifiés dans Vim 9) puis dans la ville, carte, quatre combats, dessin et thème. Reste à vérifier à l’œil dans le navigateur. Les macros et les marques viendront ensuite.
+7. **Prouver les objectifs des Coffres des Registres**, en apprenant les registres nommés au solveur.
+8. **Écrire la Spire de Commande**, puis un chapitre à part pour les macros et les marques.
 
 ## Questions ouvertes
 

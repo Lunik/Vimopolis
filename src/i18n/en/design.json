@@ -17,7 +17,7 @@
     "11": "One colour, one meaning",
     "12": "Players learn the colours the way they learn the keys: once and for all. A colour never changes meaning, not in the city, not in combat, not in the interface.",
     "13": "Cyan",
-    "14": "you: Cursy, your cursor, your integrity, the keys",
+    "14": "you: Cursy, your cursor, your integrity, the keys, a filled vault",
     "15": "Magenta",
     "16": "the glitches and corruption",
     "17": "Amber",
@@ -27,7 +27,7 @@
     "21": "Lime",
     "22": "success, Insert mode, a key just earned",
     "23": "Red",
-    "24": "the Famiglia Puntatore and damage",
+    "24": "the Famiglia Puntatore, its trapped lockers and damage",
     "25": "Ice",
     "26": "characters’ eyes and accessories, silver star",
     "27": "Night",
@@ -113,7 +113,10 @@
     "108": "“Patch applied”, “Timer expired”, “System crash… Enter to reboot”.",
     "109": "Every line teaches",
     "110": "Puns come from computing, never at the expense of the instruction: the key to try is always in the line.",
-    "111": "Curseur · <lien>Vimopolis</lien> · <a>source code</a>"
+    "111": "Curseur · <lien>Vimopolis</lien> · <a>source code</a>",
+    "112": "Reg. <b>▪▪▪▪</b>",
+    "113": "Vaults: <b>\"a SPAN  \"b RAIL</b>",
+    "114": "In the Register Vaults, the HUD also shows the unnamed register, which every cut overwrites, and the filled vaults with their name and contents. On the map, a vault always bears its letter and lights up in cyan when it keeps a copy; a trapped locker is recognised by its red chevrons."
   },
   "sommaire": "Contents",
   "son": {
@@ -141,6 +144,7 @@
       "insertion": "Insert District (zone 2)",
       "operateurs": "Operators’ Market (zone 3)",
       "visuel": "Visual Quarter (zone 4)",
+      "registres": "Register Vaults (zone 5)",
       "couches": {
         "titre": "Title",
         "menu": "Zone select",

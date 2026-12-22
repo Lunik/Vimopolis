@@ -24,6 +24,7 @@ Les valeurs font foi dans les jetons de design (`design/tokens/couleurs.tokens.j
 
 - La couleur n’est jamais le seul signal : un mode s’affiche aussi en toutes lettres, une étoile a deux formes (argent, or).
 - Pas de dégradé entre deux sens. Un halo reprend la couleur de son objet.
+- Un même objet peut changer de couleur quand il change de sens : aux Coffres des Registres, un coffre vide est en bleu de structure, comme les murs, et passe au cyan quand il garde une copie. Sa lettre reste écrite dans les deux cas.
 - Contraste d’au moins 4,5:1 pour le texte sur la nuit.
 
 ## Typographies
@@ -57,7 +58,7 @@ Chaque personnage est dessiné une fois, en vectoriel, dans une boîte de 100 un
 
 ## L’interface
 
-- **HUD** : niveau, intégrité, frappes de la zone, quête en cours.
+- **HUD** : niveau, intégrité, frappes de la zone, quête en cours ; à partir du Marché, le registre ; aux Coffres des Registres, les coffres remplis, avec leur nom et leur contenu (`"a PONT  "b RAIL`).
 - **Ligne de mode**, comme dans Vim : NORMAL en cyan, COMBAT en magenta, INSERTION en lime, CANAL en ambre.
 - **Clavier virtuel** : touche inconnue éteinte, touche apprise allumée, touche tout juste gagnée qui pulse en lime.
 
@@ -67,7 +68,7 @@ Le son suit les mêmes règles que l’image : **une couleur, un seul sens** dev
 
 - **Palette sonore** : une synthwave sombre et nette, entre chiptune et néon. Basses légèrement saturées, pads larges et « pompés » sous la grosse caisse, arpèges à écho, cuivres synthétiques. Tout est synthétisé dans le navigateur, sans fichier son.
 - **Signature** : sous chaque thème, une petite voix 8 bits arpège l’accord de la mesure sur une onde carrée étroite, comme les consoles d’autrefois. C’est le fil qui relie tous les lieux.
-- **Un lieu, une musique** : le menu, chaque zone et chaque personnage ont leur tonalité, leur tempo et leur mélodie. À l’oreille, on sait où l’on est (menu en mi mineur, Petit-Octet en la mineur, District Insertion en ré majeur).
+- **Un lieu, une musique** : le menu, chaque zone et chaque personnage ont leur tonalité, leur tempo et leur mélodie. À l’oreille, on sait où l’on est (menu en mi mineur, Petit-Octet en la mineur, District Insertion en ré majeur, Marché des Opérateurs en sol mineur, Quartier Visuel en fa lydien, Coffres des Registres en ré dorien).
 - **Le mode s’entend** : les couches s’ajoutent selon l’état. Ville : pad, basse douce, mélodie clairsemée. Insertion (lime) : arpège et batterie pleine, plus lumineux. Combat (magenta) : basse rapide et caisse dure. Victoire : pad, arpège et mélodie doublée. Défaite : un pad grave seul.
 - **Les glitchs ont leur voix** : un arpège de carré qui bégaie et monte d’un demi-ton ; le Système, des sinus froids et numériques. Le héros n’a pas de thème : c’est le lead clair de la zone que l’on entend en jouant.
 - **Sobre et lisible** : l’écho reste en retrait (jamais une seconde mélodie), le grave est réservé à la basse et à la grosse caisse, et les transitions se font en fondu enchaîné, calé sur le tempo.

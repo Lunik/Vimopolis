@@ -314,6 +314,15 @@ export default function Design() {
               </span>
             </div>
             <p className="legende">{t('design.Design.65')}</p>
+            <div className="hud">
+              <span>
+                <Trans i18nKey="design.Design.112" components={{ b: <b /> }} />
+              </span>
+              <span>
+                <Trans i18nKey="design.Design.113" components={{ b: <b /> }} />
+              </span>
+            </div>
+            <p className="legende">{t('design.Design.114')}</p>
             <div className="ligne-mode" style={{ '--c': 'var(--neon-cyan)' }}>
               <span className="m">{t('design.Design.66')}</span>
               <span className="pos">12,7</span>
@@ -514,6 +523,21 @@ export default function Design() {
               />
               <EcouterTheme theme="visuel" couche="combat" label={t('design.son.ecouter.couches.combat')} />
               <EcouterTheme theme="visuel" couche="boss" label={t('design.son.ecouter.couches.boss')} />
+            </div>
+            <div className="rang-ecoute">
+              <strong>{t('design.son.ecouter.registres')}</strong>
+              <EcouterTheme theme="registres" couche="ville" label={t('design.son.ecouter.couches.ville')} />
+              <EcouterTheme
+                theme="registres"
+                couche="insertion"
+                label={t('design.son.ecouter.couches.insertion')}
+              />
+              <EcouterTheme
+                theme="registres"
+                couche="combat"
+                label={t('design.son.ecouter.couches.combat')}
+              />
+              <EcouterTheme theme="registres" couche="boss" label={t('design.son.ecouter.couches.boss')} />
             </div>
             <h4>{t('design.son.ecouter.bruitages')}</h4>
             <div className="liste-ecoute">

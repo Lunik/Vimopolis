@@ -38,7 +38,7 @@ npm run tokens     # régénère les styles après un changement dans design/tok
 npm test
 ```
 
-Les tests (Vitest) rejouent le moteur dans Node, en français puis en anglais ; `npm run test:watch` les relance à chaque modification. Ils vérifient le parcours complet des trois zones, les combats (fuite et défaite), la rotation des dialogues, que les objectifs des combats du District Insertion et du Marché des Opérateurs sont minimaux, que le petit Vim des combats fait comme le vrai (texte, curseur, registre), que la route de référence de chaque zone décroche l’étoile d’or sous son seuil (53, 86 et 148 frappes), que les codes de progression de l’ancien site restent valides, que tout se joue aussi en anglais, et que les textes français et anglais se correspondent.
+Les tests (Vitest) rejouent le moteur dans Node, en français puis en anglais ; `npm run test:watch` les relance à chaque modification. Ils vérifient le parcours complet des cinq zones, les combats (fuite et défaite), la rotation des dialogues, que les objectifs des combats du District Insertion et du Marché des Opérateurs sont minimaux, que le petit Vim des combats comme le vrai (texte, curseur, registres), que la route de référence de chaque zone décroche l’étoile d’or sous son seuil (53, 86, 148, 101 et 92 frappes), que les codes de progression de l’ancien site restent valides, que tout se joue aussi en anglais, et que les textes français et anglais se correspondent.
 
 ## Publier
 
